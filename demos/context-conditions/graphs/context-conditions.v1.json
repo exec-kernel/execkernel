@@ -1,0 +1,167 @@
+{
+  "graph_code": "context-conditions",
+  "graph_id": 62104,
+  "root_node_id": 10,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "strict_validation": true,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    },
+    {
+      "id": 91,
+      "is_terminal": true
+    },
+    {
+      "id": 92,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 90
+    },
+    {
+      "id": 102,
+      "from": 10,
+      "to": 91
+    },
+    {
+      "id": 103,
+      "from": 10,
+      "to": 92
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Basic route",
+      "description": "No conditions."
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Ruta básica",
+      "description": "Sin condiciones."
+    },
+    {
+      "edge_id": 102,
+      "lang": "en",
+      "text": "Advanced route",
+      "description": "Requires a score of at least 10."
+    },
+    {
+      "edge_id": 102,
+      "lang": "es",
+      "text": "Ruta avanzada",
+      "description": "Requiere una puntuación de al menos 10."
+    },
+    {
+      "edge_id": 103,
+      "lang": "en",
+      "text": "Bonus route",
+      "description": "Requires a score of at least 20 and bonus enabled."
+    },
+    {
+      "edge_id": 103,
+      "lang": "es",
+      "text": "Ruta bonus",
+      "description": "Requiere una puntuación de al menos 20 y el bonus activado."
+    }
+  ],
+  "metadata": [
+    {
+      "id": 101,
+      "node_id": 10,
+      "lang": "en",
+      "title": "Choose a route"
+    },
+    {
+      "id": 102,
+      "node_id": 10,
+      "lang": "es",
+      "title": "Seleccionar ruta"
+    },
+    {
+      "id": 901,
+      "node_id": 90,
+      "lang": "en",
+      "title": "Basic route completed"
+    },
+    {
+      "id": 902,
+      "node_id": 90,
+      "lang": "es",
+      "title": "Ruta básica completada"
+    },
+    {
+      "id": 911,
+      "node_id": 91,
+      "lang": "en",
+      "title": "Advanced route completed"
+    },
+    {
+      "id": 912,
+      "node_id": 91,
+      "lang": "es",
+      "title": "Ruta avanzada completada"
+    },
+    {
+      "id": 921,
+      "node_id": 92,
+      "lang": "en",
+      "title": "Bonus route completed"
+    },
+    {
+      "id": 922,
+      "node_id": 92,
+      "lang": "es",
+      "title": "Ruta bonus completada"
+    }
+  ],
+  "outputs": [],
+  "conditions": [
+    {
+      "edge_id": 102,
+      "rule": "context_value",
+      "params": {
+        "key": "score",
+        "operator": ">=",
+        "value": 10
+      }
+    },
+    {
+      "edge_id": 103,
+      "rule": "context_value",
+      "params": {
+        "key": "score",
+        "operator": ">=",
+        "value": 20
+      }
+    },
+    {
+      "edge_id": 103,
+      "rule": "context_value",
+      "params": {
+        "key": "bonus",
+        "operator": "==",
+        "value": true
+      }
+    }
+  ]
+}

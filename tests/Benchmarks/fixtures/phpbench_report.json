@@ -1,0 +1,95 @@
+{
+  "kind": "historical_transition_summary",
+  "units": {
+    "latency": "ms",
+    "throughput": "transitions/s",
+    "memory": "bytes"
+  },
+  "benchmarks": [
+    {
+      "subject": "S1",
+      "groups": [
+        "S1"
+      ],
+      "variants": [
+        {
+          "percentiles": {
+            "50": 4.2,
+            "95": 12.8,
+            "99": 18.5
+          },
+          "ops": 15000,
+          "mem_peak": 33554432
+        }
+      ]
+    },
+    {
+      "subject": "S2",
+      "groups": [
+        "S2"
+      ],
+      "variants": [
+        {
+          "percentiles": {
+            "50": 6.5,
+            "95": 18.0,
+            "99": 28.0
+          },
+          "ops": 60000,
+          "mem_peak": 41943040
+        }
+      ]
+    },
+    {
+      "subject": "S3",
+      "groups": [
+        "S3"
+      ],
+      "variants": [
+        {
+          "percentiles": {
+            "50": 10.0,
+            "95": 30.0,
+            "99": 42.0
+          },
+          "ops": 9000,
+          "mem_peak": 67108864
+        }
+      ]
+    },
+    {
+      "subject": "S4",
+      "groups": [
+        "S4"
+      ],
+      "variants": [
+        {
+          "percentiles": {
+            "50": 12.0,
+            "95": 19.0,
+            "99": 32.0
+          },
+          "ops": 52000,
+          "mem_peak": 220200960
+        }
+      ]
+    },
+    {
+      "subject": "S5",
+      "groups": [
+        "S5"
+      ],
+      "variants": [
+        {
+          "percentiles": {
+            "50": 15.0,
+            "95": 22.0,
+            "99": 30.0
+          },
+          "ops": 55000,
+          "mem_peak": 100663296
+        }
+      ]
+    }
+  ]
+}

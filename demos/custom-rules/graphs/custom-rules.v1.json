@@ -1,0 +1,168 @@
+{
+  "graph_code": "custom-rules",
+  "graph_id": 62105,
+  "root_node_id": 10,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "strict_validation": true,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    },
+    {
+      "id": 91,
+      "is_terminal": true
+    },
+    {
+      "id": 92,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 90
+    },
+    {
+      "id": 102,
+      "from": 10,
+      "to": 91
+    },
+    {
+      "id": 103,
+      "from": 10,
+      "to": 92
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Individual units",
+      "description": "No conditions; prepare individual units."
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Por unidades",
+      "description": "Sin condiciones; prepara las unidades individualmente."
+    },
+    {
+      "edge_id": 102,
+      "lang": "en",
+      "text": "Base route",
+      "description": "Requires at least six units."
+    },
+    {
+      "edge_id": 102,
+      "lang": "es",
+      "text": "Ruta base",
+      "description": "Requiere al menos seis unidades."
+    },
+    {
+      "edge_id": 103,
+      "lang": "en",
+      "text": "Full boxes",
+      "description": "Requires at least six units and no remainder in boxes of six."
+    },
+    {
+      "edge_id": 103,
+      "lang": "es",
+      "text": "Cajas completas",
+      "description": "Requiere al menos seis unidades y que no sobre ninguna al agrupar de seis en seis."
+    }
+  ],
+  "metadata": [
+    {
+      "id": 101,
+      "node_id": 10,
+      "lang": "en",
+      "title": "Prepare units"
+    },
+    {
+      "id": 102,
+      "node_id": 10,
+      "lang": "es",
+      "title": "Preparar unidades"
+    },
+    {
+      "id": 901,
+      "node_id": 90,
+      "lang": "en",
+      "title": "Individual route completed"
+    },
+    {
+      "id": 902,
+      "node_id": 90,
+      "lang": "es",
+      "title": "Ruta por unidades completada"
+    },
+    {
+      "id": 911,
+      "node_id": 91,
+      "lang": "en",
+      "title": "Base route completed"
+    },
+    {
+      "id": 912,
+      "node_id": 91,
+      "lang": "es",
+      "title": "Ruta base completada"
+    },
+    {
+      "id": 921,
+      "node_id": 92,
+      "lang": "en",
+      "title": "Full-box route completed"
+    },
+    {
+      "id": 922,
+      "node_id": 92,
+      "lang": "es",
+      "title": "Ruta de cajas completas finalizada"
+    }
+  ],
+  "outputs": [],
+  "conditions": [
+    {
+      "edge_id": 102,
+      "rule": "context_value",
+      "params": {
+        "key": "quantity",
+        "operator": ">=",
+        "value": 6
+      }
+    },
+    {
+      "edge_id": 103,
+      "rule": "context_value",
+      "params": {
+        "key": "quantity",
+        "operator": ">=",
+        "value": 6
+      }
+    },
+    {
+      "edge_id": 103,
+      "rule": "custom_rule",
+      "params": {
+        "handler": "full_boxes",
+        "args": {
+          "box_size": 6
+        }
+      }
+    }
+  ]
+}

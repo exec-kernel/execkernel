@@ -1,0 +1,4 @@
+# Canonical landing routes for public documentation.
+/ /getting-started/overview/ 302
+/es /es/getting-started/overview/ 302
+/es/ /es/getting-started/overview/ 302

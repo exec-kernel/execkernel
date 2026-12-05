@@ -1,0 +1,116 @@
+{
+  "graph_code": "expense-review",
+  "graph_id": 610,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "root_node_id": 10,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10
+    },
+    {
+      "id": 20
+    },
+    {
+      "id": 30,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 102,
+      "from": 20,
+      "to": 30
+    }
+  ],
+  "conditions": [
+    {
+      "edge_id": 102,
+      "rule": "context_value",
+      "params": {
+        "key": "amount",
+        "operator": "<=",
+        "value": 150
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 10,
+      "lang": "en",
+      "title": "Enter an expense"
+    },
+    {
+      "node_id": 10,
+      "lang": "es",
+      "title": "Introduce un gasto"
+    },
+    {
+      "node_id": 20,
+      "lang": "en",
+      "title": "Review the amount"
+    },
+    {
+      "node_id": 20,
+      "lang": "es",
+      "title": "Revisa el importe"
+    },
+    {
+      "node_id": 30,
+      "lang": "en",
+      "title": "Request ready"
+    },
+    {
+      "node_id": 30,
+      "lang": "es",
+      "title": "Solicitud preparada"
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Review"
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Revisar"
+    },
+    {
+      "edge_id": 102,
+      "lang": "en",
+      "text": "Submit"
+    },
+    {
+      "edge_id": 102,
+      "lang": "es",
+      "text": "Enviar"
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 30,
+      "type": "content",
+      "lang": "en",
+      "content": "Your application can now process the request."
+    },
+    {
+      "node_id": 30,
+      "type": "content",
+      "lang": "es",
+      "content": "Tu aplicación ya puede tramitar la solicitud."
+    }
+  ]
+}

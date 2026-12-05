@@ -1,0 +1,11 @@
+{
+    "secret": "reference-test-key",
+    "body_file": "webhook-signature-body.json",
+    "body_bytes": 393,
+    "body_sha256": "84c00ab1dd5f6db4fc6f6ee5276b052167f2950054883fb52f135cce2d2467e4",
+    "signature_header": "sha256=2a9d28567b2a4a84389afab592de301ba6d25007a056bf4f017d734b762360da",
+    "idempotency_key": "bb568b03c79fcdc495479d93e49654a610a7b31e8010e8bed8e2c2a5a51a020d",
+    "valid": true,
+    "altered_reference": "R-43",
+    "altered_valid": false
+}

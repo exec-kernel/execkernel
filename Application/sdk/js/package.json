@@ -1,0 +1,48 @@
+{
+  "name": "@execkernel/sdk",
+  "version": "0.2.0",
+  "type": "commonjs",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "node --test tests/*.test.js",
+    "typecheck": "tsc --strict --noEmit --target ES2022 --module commonjs --moduleResolution node --lib ES2022,DOM tests/types/consumer.ts"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.3.3",
+    "typescript": "5.9.3"
+  },
+  "description": "JavaScript client SDK for the ExecKernel HTTP API.",
+  "license": "MIT",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exec-kernel/execkernel.git",
+    "directory": "Application/sdk/js"
+  },
+  "homepage": "https://docs.execkernel.org/integration/javascript-typescript-sdk/",
+  "bugs": {
+    "url": "https://github.com/exec-kernel/execkernel/issues"
+  },
+  "keywords": [
+    "execkernel",
+    "workflow",
+    "graph",
+    "http-api",
+    "sdk",
+    "typescript"
+  ]
+}

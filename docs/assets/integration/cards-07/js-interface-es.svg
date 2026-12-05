@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="830" viewBox="0 0 420 830" role="img" aria-labelledby="title description">
+<title id="title">Del payload a la pantalla</title><desc id="description">Ilustración de una interfaz de tu aplicación. El nodo 10 muestra dos opciones. Un rechazo mantiene las opciones; elegir la guía llega al terminal 20.</desc>
+<style>
+:root{--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--blue:#1749c5;--soft:#edf4ff;--amber:#854700;--warning:#fff8e9;--disabled:#e8edf4}
+@media(prefers-color-scheme:dark){:root{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--blue:#9bbcff;--soft:#203350;--amber:#ffca80;--warning:#30291f;--disabled:#273449}}
+text{font-family:system-ui,-apple-system,sans-serif;fill:var(--text);font-size:17px}
+.head{font-size:22px;font-weight:700}.section{font-size:17px;font-weight:700}.small{font-size:15px}.muted{fill:var(--muted)}.blue{fill:var(--blue)}.amber{fill:var(--amber)}
+</style>
+<rect width="420" height="830" rx="18" fill="var(--paper)"/>
+<text x="20" y="37" class="head">Del payload a la pantalla</text>
+<rect x="20" y="60" width="380" height="240" rx="13" fill="var(--card)" stroke="var(--border)"/>
+<text x="37" y="89" class="section">Opciones · nodo 10</text>
+<text x="37" y="124">¿Cómo quieres aprender?</text>
+<rect x="37" y="147" width="346" height="47" rx="8" fill="var(--soft)" stroke="var(--blue)"/>
+<text x="53" y="176" class="blue">Leer la guía</text>
+<rect x="37" y="209" width="346" height="47" rx="8" fill="var(--disabled)" stroke="var(--border)"/>
+<text x="53" y="238" class="muted">Practicar en el navegador</text>
+<text x="37" y="283" class="small muted">La práctica no está disponible</text>
+<rect x="20" y="318" width="380" height="72" rx="10" fill="var(--soft)" stroke="var(--border)"/>
+<text x="37" y="345" class="section">Durante la petición</text>
+<text x="37" y="373" class="small">Tu aplicación desactiva los controles.</text>
+<rect x="20" y="411" width="380" height="150" rx="13" fill="var(--card)" stroke="var(--border)"/>
+<text x="37" y="440" class="section">Elección rechazada</text>
+<rect x="37" y="457" width="346" height="44" rx="8" fill="var(--warning)" stroke="var(--amber)"/>
+<text x="53" y="485" class="amber">Elige otra opción.</text>
+<text x="37" y="525" class="small muted">La vista conserva las opciones del nodo 10.</text>
+<text x="37" y="547" class="small">EK-RULE-403</text>
+<rect x="20" y="582" width="380" height="207" rx="13" fill="var(--card)" stroke="var(--border)"/>
+<text x="37" y="612" class="section">Elección aceptada · terminal 20</text>
+<text x="37" y="650" class="head">Guía seleccionada</text>
+<text x="37" y="682">Lee la guía a tu ritmo.</text>
+<rect x="37" y="708" width="346" height="48" rx="8" fill="var(--soft)" stroke="var(--blue)"/>
+<text x="53" y="738" class="blue">Abrir la guía</text>
+<text x="210" y="816" text-anchor="middle" class="small muted">Interfaz ilustrativa de tu aplicación</text>
+</svg>

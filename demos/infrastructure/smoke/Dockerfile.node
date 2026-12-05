@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS deps
+WORKDIR /showcase/infrastructure/smoke
+COPY .artifacts/execkernel-sdk-0.2.0.tgz /showcase/.artifacts/
+COPY infrastructure/smoke/package.json infrastructure/smoke/package-lock.json ./
+ARG SHOWCASE_SDK_SHA256
+RUN test "${#SHOWCASE_SDK_SHA256}" -eq 64 && echo "${SHOWCASE_SDK_SHA256}  /showcase/.artifacts/execkernel-sdk-0.2.0.tgz" | sha256sum -c - && \
+    npm ci --ignore-scripts --no-audit --no-fund
+COPY infrastructure/smoke/remote.ts infrastructure/smoke/tsconfig.json ./
+RUN npm run typecheck && npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+WORKDIR /app
+COPY --from=deps /showcase/infrastructure/smoke/node_modules ./node_modules
+COPY --from=deps /showcase/infrastructure/smoke/build ./build
+USER node
+CMD ["node", "/app/build/remote.js"]

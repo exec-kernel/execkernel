@@ -1,0 +1,23 @@
+# presentación del contexto candidato
+
+## Interacción
+
+Se reutilizan shell claro, locale, pantalla partida, toolbar, renderer, leyenda y zoom/ajuste. Contexto confirmado en tarjeta azul independiente; candidato en tarjeta ámbar con slider entero nativo 0–30 e interruptor booleano accesible. Usar valores confirmados descarta el candidato local, no la ejecución. Navegación correcta sustituye candidato por contexto realmente confirmado. Terminal muestra sólo contexto confirmado y recorrido, sin output ni más elecciones. Una recarga inicia el candidato local desde el contexto confirmado, no desde un borrador persistido.
+
+Disponibilidad confirmada de raíz procede del payload SDK. Preview mediante POST /run/preview de semántica de lectura. Debounce 120 ms y aborto de transportes obsoletos. Cancelación sólo optimiza: aceptación exige generación vigente, identidad/checksum de grafo, workspace, run, revisión, nodo, historial, idioma y candidato/confirmado exactos y tipados. Se invalida inmediatamente el preview anterior al editar o leer. Mientras está pendiente o falla no existe observación candidata; elecciones deshabilitadas y aristas no informadas, no bloqueadas. Error de preview permite reintento/lectura explícitos; revisión obsoleta requiere leer y adoptar expresamente cambios observados.
+
+Tarjetas distinguen disponibilidad confirmada y candidata. Filas de condiciones asocian orden real de trazas con declaraciones verificadas. Cumplida/incumplida procede sólo del motor; operandos del fallo y EK-RULE-003 se verifican y muestran; filas posteriores omitidas tras fallo se indican no evaluadas. Valor candidato junto a condición evaluada, sin evaluador de reglas ni disponibilidad inferida en navegador. Grafo muestra nodo/historial confirmados y disponibilidad exclusivamente del preview candidato vigente. Renderer existente distingue bloqueada roja discontinua de no informada gris; caption identifica origen. Geometría fija por layout, no cambia al editar/idioma/navegar. Estrella vertical hasta 540px y detalle textual con labels reales.
+
+Sólo elegir arista permitida por preview vigente, enviando exactamente candidato/revisión observados; motor reevalúa y consolida. Journal por pestaña incluye contexto confirmado anterior y candidato pretendido, además de identidad/historial. Recuperación contrasta contexto y recorrido; terminal correcto con otros valores es divergencia, no éxito. No replay de escritura incierta. Si lectura observa estado sin cambios se recupera candidato original para reintento explícito tras preview nuevo; adopción de otra ejecución inicializa editor con su contexto confirmado. EN/ES conserva candidato durante lectura invariante y solicita preview en idioma elegido. Reset reemplaza run y vuelve a valores iniciales.
+
+La demo está disponible en /context-conditions/ y enlazada desde el catálogo. La interfaz incluye reinicio, visores de fuentes y actividad confirmada.
+
+## Presentación didáctica
+
+Instrucciones bilingües distinguen contexto confirmado, preview del candidato, evaluación y navegación correcta. Conceptos de contexto, condición, disponibilidad, preview y navegación; explicación del cortocircuito distingue no evaluada de incumplida. El contexto inicial es un parámetro de arranque de la aplicación, no declaración del grafo.
+
+Actividad reconstruida sólo desde historial verificado, más reciente primero. Raíz informa disponibilidad confirmada real del SDK, no candidata. Terminal muestra contexto consolidado, arista recorrida y visita a raíz. Los labels históricos proceden de definición localizada; no reconstruir trazas de condiciones pasadas ni atribuirlas a un preview anterior. Editar, evaluar, descartar candidato o cambiar idioma no añade entradas de historial. Ejecución incierta oculta actividad hasta reconciliación verificada. Explicación terminal describe contexto consolidado y reevaluación independiente de la navegación.
+
+Graph JSON y FlowDSL reutilizan CodeViewer y endpoint source fijo. JSON contrastado con identidad, topología, metadata, labels y condiciones tipadas y ordenadas de la definición inspeccionada; campos de presentación omitidos normalizados sólo para comparar. Contexto inicial sigue siendo parámetro de aplicación. Vista/copia mantiene texto original del backend, fallback de clipboard y fallo explícito. FlowDSL canónico RC2, sin evaluador/exportador duplicado en navegador.
+
+Botón de elección junto al título de cada ruta. Condiciones siempre visibles con disponibilidad confirmada/candidata separada, diagnóstico real y cortocircuito; no se ocultan fallos para ganar espacio. Escritorio compacto, grafo y actividad reciente juntos; móvil mantiene grafo vertical y saltos a grafo/actividad.

@@ -1,0 +1,11 @@
+{
+  "name": "showcase-qr-pass",
+  "version": "1.0.0",
+  "requires": {
+    "execkernel": ">=1.0.0 <=1.0.0"
+  },
+  "provides": {
+    "terminal_outputs": ["qr-pass"],
+    "outputs": ["Showcase\\QrPass\\QrPassPayloadHook"]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "engine_model": {
+    "matrix": {
+      "1": {
+        "1": "unsupported"
+      }
+    },
+    "minor_constraints": []
+  },
+  "sdk_api": {
+    "matrix": {
+      "1": ["v1"]
+    }
+  }
+}

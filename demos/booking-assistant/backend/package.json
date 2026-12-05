@@ -1,0 +1,25 @@
+{
+  "name": "@execkernel/showcase-booking-assistant-backend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node build/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@execkernel/sdk": "file:../../.artifacts/execkernel-sdk-0.2.0.tgz",
+    "fastify": "5.12.8",
+    "@fastify/cookie": "11.1.5"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.18.12",
+    "vitest": "5.1.2"
+  }
+}

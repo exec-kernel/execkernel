@@ -1,0 +1,13 @@
+{
+  "stats": [
+    {
+      "name": "Aggregated",
+      "median_response_time": 12.5,
+      "avg_response_time": 15.2,
+      "max_response_time": 40.0,
+      "total_rps": 350.0,
+      "num_failures": 2,
+      "num_requests": 200
+    }
+  ]
+}

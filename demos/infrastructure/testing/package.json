@@ -1,0 +1,16 @@
+{
+  "name": "@execkernel/showcase-prep-e2e",
+  "private": true,
+  "version": "0.0.1",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.18.12",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "test": "playwright test"
+  }
+}

@@ -1,0 +1,9 @@
+POST /webhook HTTP/1.1
+Host: 127.0.0.1:8089
+Content-Type: application/json
+Accept: application/json
+Idempotency-Key: 637b91f1d89b159bcea7ba9a3b32604bf34a8abe82ba120b63a95842e2c97c63
+X-ExecKernel-Signature: sha256=b2c8f6ce2dfce81b68ab17b46e0c79c846850c21332c5f5ab96c65809ab9d11e
+Content-Length: 610
+
+{"event":"execkernel.node.terminal","version":"1.0","graph":"review-notice","graph_version":"1.0.0","event_id":"5aa5f4fa56725c6dd140dc3974681a49812ea78c9db120a9b2200b7daeb5fe80","runtime_event_id":"05b348224a3fb7c77a8447eadfdbcc7a9ad7add35b457c079ed3ccb0052fbbab","operation_id":"review-42-complete","timestamp":"2026-01-01T00:00:01Z","session_id":"review-42","context_scope":"result","context":{"reference":"REQ-42"},"node_id":20,"outputs":[],"subscription_id":"e4da44a440d80bd03d448a9d3a869051ec9bd534bb5ed8c8e695811e8f1a6d36","delivery_id":"cac54391f991546976de8a86dd3f924dd07b1a95d0e90e61520bc853b2d916c6"}

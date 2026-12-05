@@ -1,0 +1,1821 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/graph_cli_helpers.php';
+require_once __DIR__ . '/cli_options.php';
+require_once __DIR__ . '/scaffold_cli_helpers.php';
+require_once __DIR__ . '/../src/Optimizer/OptimizerReport.php';
+require_once __DIR__ . '/../src/Optimizer/GraphScanner.php';
+require_once __DIR__ . '/../src/Optimizer/RulesInspector.php';
+require_once __DIR__ . '/../src/Optimizer/Simulator.php';
+require_once __DIR__ . '/../src/Optimizer/OptimizerRunner.php';
+require_once __DIR__ . '/../tools/validators/benchmark_compare.php';
+require_once __DIR__ . '/../tools/benchmarks/performance_report.php';
+
+use ExecKernel\Exception\ExecKernelException;
+use ExecKernel\Exception\GraphValidationException;
+use ExecKernel\Exception\ImporterParseException;
+use ExecKernel\Domain\Versioning\CompatibilityMode;
+use ExecKernel\Infrastructure\Migration\MigrationCliAdapter;
+use ExecKernel\Infrastructure\Loader\JsonGraphLoader;
+use ExecKernel\Infrastructure\Validation\RawGraphData;
+use ExecKernel\Optimizer\OptimizerRunner;
+
+const CLI_VERSION = '1.0.0';
+const EXIT_SUCCESS = 0;
+const EXIT_VALIDATION = 1;
+const EXIT_RULES = 2;
+const EXIT_SESSION = 3;
+const EXIT_LOADER = 4;
+const EXIT_INTERNAL = 5;
+const EXIT_USAGE = EXIT_LOADER;
+const EXIT_FAILURE = EXIT_INTERNAL;
+
+$argv = $_SERVER['argv'] ?? [];
+$command = $argv[1] ?? null;
+
+function cliHelp($stream):void
+{
+    fwrite($stream, "Usage: execkernel <command> [options]\n");
+    fwrite($stream, "Commands:\n");
+    fwrite($stream, "  validate graph.json [--json]\n");
+    fwrite($stream, "  lint graph.json [--json]\n");
+    fwrite($stream, "  explain graph.json [--lang=es] [--json]\n");
+    fwrite($stream, "  graph stats graph.json [--json]\n");
+    fwrite($stream, "  graph export graph.json --format=json|yaml|mermaid|mermaid-rich [--out=graph.mmd]\n");
+    fwrite($stream, "  scaffold list [--family=wizard --format=json --status=pending --json]\n");
+    fwrite(
+        $stream,
+        "  scaffold init --template=wizard_onboarding_v1 --version=v1 --family=wizard"
+        . " [--output=./templates --dry-run=false --json]\n",
+    );
+    fwrite(
+        $stream,
+        "  scaffold export --template=wizard_onboarding_v1 --version=v1 --format=json"
+        . " --output=./out [--json]\n",
+    );
+    fwrite(
+        $stream,
+        "  migrate diff --before=old.json --after=new.json --version=VERSION"
+        . " [--author=NAME --description=TEXT --output=plan.json --json]\n",
+    );
+    fwrite($stream, "  migrate validate --plan=path.yaml --graph=graph.json [--mode=strict|loose --json]\n");
+    fwrite(
+        $stream,
+        "  migrate apply --plan=path.yaml --graph=graph.json"
+        . " [--mode=strict|loose --output=graph.json --json]\n",
+    );
+    fwrite(
+        $stream,
+        "  migrate rollback --plan=path.yaml --graph-before=graph.json --graph-after=graph.json"
+        . " --rollback-version=VERSION"
+        . " [--mode=strict|loose --author=NAME --description=TEXT --output=rollback.json --json]\n",
+    );
+    fwrite($stream, "  migrate list --dir=migrations [--output=list.json --json]\n");
+    fwrite($stream, "  migrate inspect --plan=path.yaml [--output=plan.json --json]\n");
+    fwrite($stream, "  optimize --graph=path.json --mode=strict|permissive [--block-warnings|--max-warnings=NUM] [--max-paths=NUM] [--max-work=NUM]\n");
+    fwrite($stream, "  bench --compare --baseline=benchmarks/baselines.json --report=path.json\n");
+    fwrite($stream, "  bench --report --measurement=measured.json --output=report.md [--output-json=report.json]\n");
+    fwrite(
+        $stream,
+        "  bench --report --phpbench=path.json --k6=summary.json --locust=locust.json"
+        . " --metrics=kpis.json --output=report.md [--output-json=report.json]\n",
+    );
+}
+$helpArgs=array_slice($argv,1);
+if($command===null){cliHelp(STDERR);exit(EXIT_USAGE);}
+if(in_array($helpArgs[count($helpArgs)-1],['--help','-h'],true)
+    && !in_array('--',$helpArgs,true)){
+    $prefix=array_slice($helpArgs,0,-1);
+    $valid=[[],['validate'],['lint'],['explain'],['graph'],['graph','stats'],['graph','export'],
+        ['scaffold'],['scaffold','list'],['scaffold','init'],['scaffold','export'],
+        ['migrate'],['migrate','diff'],['migrate','validate'],['migrate','apply'],['migrate','rollback'],['migrate','list'],['migrate','inspect'],
+        ['optimize'],['bench']];
+    if(in_array($prefix,$valid,true)){cliHelp(STDOUT);exit(EXIT_SUCCESS);}
+}
+function cliUsageError(string $name,array $args,string $message):never
+{
+    if(cliJsonRequested($args)){
+        fwrite(STDOUT,json_encode(buildErrorPayload($name,'EK-LOADER-004',$message,'fatal',[]),
+            JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE|JSON_UNESCAPED_SLASHES).PHP_EOL);
+    }else fwrite(STDERR,$message.PHP_EOL);
+    exit(EXIT_USAGE);
+}
+function cliParsedOptions(string $name,array $args):array
+{
+    try{return parseCommandOptions($name,$args);}
+    catch(InvalidArgumentException $e){cliUsageError($name,$args,$e->getMessage());}
+}
+
+
+if (in_array($command,['validate','lint','explain','graph'],true)) {
+    $subcommand=$command==='graph'?($argv[2]??null):null;
+    $name=$command==='graph'?'graph '.($subcommand??''):$command;
+    $args=array_slice($argv,$command==='graph'?3:2);
+    $jsonOutput=cliJsonRequested($args);
+    try {
+        $allowed=['json','allow-custom-handler','allowed-custom-handlers'];
+        if ($name==='explain') $allowed[]='lang';
+        if ($name==='graph export') $allowed=['format','out','lang','orientation','include-webhooks','allow-custom-handler','allowed-custom-handlers'];
+        if (!in_array($name,['validate','lint','explain','graph stats','graph export'],true)) {
+            throw new ImporterParseException(['reason'=>'unknown_graph_subcommand']);
+        }
+        $parsed=parseGraphCliArgs($args,$allowed);
+        $options=$parsed['options'];$input=$parsed['input'];
+        $jsonOutput=($options['json']??false)===true;
+        if ($name==='explain' && isset($options['lang']) && $options['lang']==='') {
+            throw new ImporterParseException(['reason'=>'invalid_language']);
+        }
+        $loaded=loadCliGraph($input,$name==='validate',$parsed['allowlist']);
+        $graph=$loaded['graph'];$warnings=$loaded['warnings'];
+        if ($name==='graph export') {
+            $format=strtolower(trim($options['format']??''));
+            $outputPath=$options['out']??null;
+            if (!in_array($format,['json','yaml','yml','mermaid','mermaid-rich'],true) || $outputPath==='') {
+                throw new ImporterParseException(['reason'=>'invalid_export_options']);
+            }
+            if (in_array($format,['mermaid','mermaid-rich'],true)) {
+                $lang=$options['lang']??null;
+                $orientation=$options['orientation']??'TD';
+                $includeWebhooks=$options['include-webhooks']??false;
+                if ($includeWebhooks && $format!=='mermaid-rich') throw new ImporterParseException(['reason'=>'invalid_mermaid_options']);
+                $encoded=(new \ExecKernel\Infrastructure\Exporter\MermaidExporter())->export(
+                    $graph,$format==='mermaid-rich'?'rich':'visual',$lang,$orientation,$includeWebhooks);
+            } else {
+                if (array_intersect(['lang','orientation','include-webhooks'],array_keys($options))!==[]) {
+                    throw new ImporterParseException(['reason'=>'invalid_export_options']);
+                }
+                $encoded=(new \ExecKernel\Infrastructure\Exporter\GraphSchemaExporter())->export($graph,$format);
+            }
+            // Warning channel must never corrupt the portable artifact.
+            foreach (sortWarnings($warnings) as $warning) {
+                fwrite(STDERR,json_encode($warning,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION|JSON_UNESCAPED_SLASHES).PHP_EOL);
+            }
+            if ($outputPath===null) {
+                fwrite(STDOUT,$encoded.PHP_EOL);
+            } else {
+                writeNewCliArtifacts([[$outputPath,$encoded]]);
+            }
+            exit(EXIT_SUCCESS);
+        }
+        $rawData=graphDiagnosticData($graph);
+        if ($name==='lint') $warnings=array_merge($warnings,lintGraph($rawData));
+        $warnings=sortWarnings($warnings);
+        $summary=buildGraphSummary($rawData,$warnings);
+        $data=['warnings'=>$warnings];
+        if ($name==='explain') {
+            $effectiveLang=resolveExplainLang($rawData,$options['lang']??null);
+            $data=buildGraphExplanation($rawData,$effectiveLang)+$data;
+        } elseif ($name==='graph stats') {
+            $data=buildGraphStatsData($rawData)+['graph_id'=>$graph->graphId]+$data;
+        }
+        if ($jsonOutput) {
+            writeJsonLine(buildSuccessPayload($name,$summary,$data));
+        } else {
+            writeHumanSummary($name,$summary);
+            if ($name==='explain') writeHumanExplanation($data,$effectiveLang);
+            if ($name==='graph stats') {
+                $stats=$data;unset($stats['warnings']);
+                writeHumanStats($stats);
+            }
+            writeHumanWarnings($warnings);
+        }
+        exit(EXIT_SUCCESS);
+    } catch (Throwable $exception) {
+        handleCommandError($name,$jsonOutput,$exception);
+    }
+}
+
+if ($command === 'scaffold') {
+    $subcommand=$argv[2]??null;
+    $args=array_slice($argv,3);
+    if(!is_string($subcommand)||$subcommand===''||str_starts_with($subcommand,'--'))
+        cliUsageError('scaffold',array_slice($argv,2),'Missing subcommand.');
+    $options=cliParsedOptions('scaffold '.$subcommand,$args);
+    try {
+        $jsonOutput = resolveBooleanOption($options['json'] ?? null, '--json');
+    } catch (InvalidArgumentException $exception) {
+        cliUsageError('scaffold ' . $subcommand,$args,$exception->getMessage());
+    }
+
+    try {
+        $templatesRoot = resolveTemplatesRootPath();
+        switch ($subcommand) {
+            case 'list':
+                $family = $options['family'] ?? null;
+                $format = $options['format'] ?? null;
+                $status = $options['status'] ?? null;
+
+                if ($family !== null && !is_string($family)) {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --family option.\n");
+                }
+
+                if ($format !== null && !is_string($format)) {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --format option.\n");
+                }
+
+                if ($status !== null && !is_string($status)) {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --status option.\n");
+                }
+
+                if (is_string($format) && $format !== '' && normalizeTemplateFormat($format) === null) {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --format option. Use json, dsl, or mermaid.\n");
+                }
+
+                if (is_string($status) && $status !== '' && !in_array($status, ['pending', 'published'], true)) {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --status option. Use pending or published.\n");
+                }
+
+                $templates = loadTemplateManifests($templatesRoot);
+                $templates = filterTemplateManifests($templates, $family, $format, $status);
+                $templates = sortTemplatesByCodeAndVersion($templates);
+                $summary = [
+                    'templates' => count($templates),
+                ];
+                if (is_string($family) && $family !== '') {
+                    $summary['family'] = $family;
+                }
+                if (is_string($format) && $format !== '') {
+                    $summary['format'] = $format;
+                }
+                if (is_string($status) && $status !== '') {
+                    $summary['status'] = $status;
+                }
+                $data = ['templates' => $templates];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('scaffold list', $summary, $data));
+                } else {
+                    writeHumanSummary('scaffold list', $summary);
+                    writeHumanTemplateList($templates);
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'init':
+                $templateCode = $options['template'] ?? null;
+                $version = $options['version'] ?? null;
+                $family = $options['family'] ?? null;
+                $output = $options['output'] ?? './templates';
+                try {
+                    $dryRun = resolveBooleanOption($options['dry-run'] ?? true, '--dry-run');
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('scaffold ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($templateCode) || $templateCode === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --template option.\n");
+                }
+
+                if (!is_string($version) || $version === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --version option.\n");
+                }
+
+                if (!is_string($family) || $family === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --family option.\n");
+                }
+
+                if (!is_string($output) || $output === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --output option.\n");
+                }
+
+                $parsed = validateTemplateNaming($templateCode, $family, $version);
+                $scaffoldResult = scaffoldTemplateInit(
+                    templateCode: $templateCode,
+                    family: $parsed['family'],
+                    version: $parsed['version'],
+                    outputBase: $output,
+                    dryRun: $dryRun,
+                );
+
+                $summary = [
+                    'template' => $templateCode,
+                    'family' => $parsed['family'],
+                    'version' => $parsed['version'],
+                    'output' => $scaffoldResult['root'],
+                    'dry_run' => $dryRun,
+                ];
+                $data = [
+                    'paths' => $scaffoldResult['paths'],
+                    'manifest' => $scaffoldResult['manifest'],
+                ];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('scaffold init', $summary, $data));
+                } else {
+                    writeHumanSummary('scaffold init', $summary);
+                    writeHumanScaffoldPaths($scaffoldResult['paths'], $dryRun);
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'export':
+                $templateCode = $options['template'] ?? null;
+                $version = $options['version'] ?? null;
+                $format = $options['format'] ?? null;
+                $output = $options['output'] ?? null;
+
+                if (!is_string($templateCode) || $templateCode === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --template option.\n");
+                }
+
+                if (!is_string($version) || $version === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --version option.\n");
+                }
+
+                if (!is_string($format) || $format === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --format option.\n");
+                }
+
+                if (!is_string($output) || $output === '') {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Missing --output option.\n");
+                }
+
+                if (normalizeTemplateFormat($format) === null) {
+                    cliUsageError('scaffold ' . $subcommand,$args,"Invalid --format option. Use json, dsl, or mermaid.\n");
+                }
+
+                $parsed = validateTemplateNaming($templateCode, null, $version);
+                $exportResult = scaffoldTemplateExport(
+                    templatesRoot: $templatesRoot,
+                    templateCode: $templateCode,
+                    version: $parsed['version'],
+                    format: $format,
+                    output: $output,
+                );
+
+                $summary = [
+                    'template' => $templateCode,
+                    'version' => $parsed['version'],
+                    'format' => $exportResult['format'],
+                    'output' => $exportResult['output'],
+                ];
+                $data = [
+                    'paths' => $exportResult['paths'],
+                    'manifest' => $exportResult['manifest'],
+                ];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('scaffold export', $summary, $data));
+                } else {
+                    writeHumanSummary('scaffold export', $summary);
+                    writeHumanScaffoldPaths($exportResult['paths'], false);
+                }
+
+                exit(EXIT_SUCCESS);
+        }
+
+        cliUsageError('scaffold ' . $subcommand,$args,"Unknown scaffold subcommand: {$subcommand}\n");
+    } catch (Throwable $exception) {
+        handleCommandError('scaffold ' . $subcommand, $jsonOutput, $exception);
+    }
+}
+
+if ($command === 'optimize') {
+    $options = cliParsedOptions('optimize',array_slice($argv,2));
+    $unknownOptions=array_diff(array_keys($options),['graph','mode','block-warnings','max-warnings','max-paths','max-work']);
+    if ($unknownOptions!==[]) {
+        fwrite(STDERR, "Unknown optimizer option: ".implode(', ', $unknownOptions).PHP_EOL);
+        exit(EXIT_USAGE);
+    }
+    $graphInput = $options['graph'] ?? null;
+    $mode = $options['mode'] ?? OptimizerRunner::MODE_STRICT;
+    $blockWarningsOption = $options['block-warnings'] ?? null;
+    $maxWarningsOption = $options['max-warnings'] ?? null;
+
+    if (!is_string($graphInput) || $graphInput === '') {
+        fwrite(STDERR, "Missing --graph option.\n");
+        exit(EXIT_USAGE);
+    }
+
+    if (!in_array($mode, [OptimizerRunner::MODE_STRICT, OptimizerRunner::MODE_PERMISSIVE], true)) {
+        fwrite(STDERR, "Invalid --mode value. Allowed: strict, permissive.\n");
+        exit(EXIT_USAGE);
+    }
+
+    if ($blockWarningsOption !== null && $maxWarningsOption !== null) {
+        fwrite(STDERR, "Use either --block-warnings or --max-warnings, not both.\n");
+        exit(EXIT_USAGE);
+    }
+
+    $warningTolerance = null;
+
+    if ($blockWarningsOption !== null) {
+        if (is_bool($blockWarningsOption)) {
+            $warningTolerance = $blockWarningsOption ? true : null;
+        } elseif (is_string($blockWarningsOption)) {
+            $normalized = strtolower($blockWarningsOption);
+            if (in_array($normalized, ['1', 'true', 'yes', 'on'], true)) {
+                $warningTolerance = true;
+            } elseif (!in_array($normalized, ['0', 'false', 'no', 'off'], true)) {
+                fwrite(STDERR, "Invalid --block-warnings value. Use boolean-like values.\n");
+                exit(EXIT_USAGE);
+            }
+        }
+    }
+
+    if ($maxWarningsOption !== null) {
+        if (!is_string($maxWarningsOption) || !ctype_digit($maxWarningsOption)) {
+            fwrite(STDERR, "Invalid --max-warnings value. Provide a non-negative integer.\n");
+            exit(EXIT_USAGE);
+        }
+
+        $warningTolerance=filter_var(ltrim($maxWarningsOption,'0')?:'0',FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
+        if ($warningTolerance===false) {
+            fwrite(STDERR,"Invalid --max-warnings value. Integer out of range.".PHP_EOL);
+            exit(EXIT_USAGE);
+        }
+    }
+
+    $bounds=['max-paths'=>1000,'max-work'=>\ExecKernel\Optimizer\Simulator::DEFAULT_MAX_WORK];
+    foreach (['max-paths'=>\ExecKernel\Optimizer\Simulator::MAX_PATHS,'max-work'=>\ExecKernel\Optimizer\Simulator::MAX_WORK] as $key=>$maximum) {
+        if (!array_key_exists($key,$options)) continue;
+        $value=$options[$key];
+        $parsed=is_string($value) && preg_match('/^[1-9][0-9]*$/D',$value)
+            ? filter_var($value,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>$maximum]])
+            : false;
+        if ($parsed===false) {
+            fwrite(STDERR,"Invalid --$key value. Expected integer from 1 to $maximum.".PHP_EOL);
+            exit(EXIT_USAGE);
+        }
+        $bounds[$key]=$parsed;
+    }
+
+    try {
+        $loader = new JsonGraphLoader();
+        $graph = $loader->load($graphInput);
+
+        $runner = new OptimizerRunner();
+        $report = $runner->run($graph,$bounds['max-paths'],$bounds['max-work']);
+
+        echo json_encode($report->toArray(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION) . PHP_EOL;
+        exit($runner->statusCode($report, $mode, $warningTolerance));
+    } catch (ExecKernelException $exception) {
+        fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+        exit(exitCodeForException($exception));
+    } catch (Throwable $exception) {
+        fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+        exit(EXIT_INTERNAL);
+    }
+}
+
+if ($command === 'migrate') {
+    $subcommand=$argv[2]??null;
+    $args=array_slice($argv,3);
+    if(!is_string($subcommand)||$subcommand===''||str_starts_with($subcommand,'--'))
+        cliUsageError('migrate',array_slice($argv,2),'Missing subcommand.');
+    $options=cliParsedOptions('migrate '.$subcommand,$args);
+    $adapter = new MigrationCliAdapter();
+    try {
+        $jsonOutput = resolveBooleanOption($options['json'] ?? null, '--json');
+    } catch (InvalidArgumentException $exception) {
+        cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+    }
+
+    try {
+        switch ($subcommand) {
+            case 'diff':
+                $beforePath = $options['before'] ?? null;
+                $afterPath = $options['after'] ?? null;
+                $version = $options['version'] ?? null;
+                $author = $options['author'] ?? null;
+                $description = $options['description'] ?? null;
+                try {
+                    $output = normalizeOutputPath($options['output'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($beforePath) || $beforePath === '' || !is_string($afterPath) || $afterPath === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --before or --after option.\n");
+                }
+
+                if (!is_string($version) || $version === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --version option.\n");
+                }
+
+                if ($author !== null && !is_string($author)) {
+                    cliUsageError('migrate ' . $subcommand,$args,"Invalid --author option.\n");
+                }
+
+                if ($description !== null && !is_string($description)) {
+                    cliUsageError('migrate ' . $subcommand,$args,"Invalid --description option.\n");
+                }
+
+                $plan = $adapter->diff($beforePath, $afterPath, $version, $author, $description);
+                $planPayload = planToArray($plan);
+
+                if ($output !== null) {
+                    writeJsonOutput($planPayload, $output);
+                }
+
+                $summary = buildMigrationPlanSummary($planPayload, $output);
+                $data = ['plan' => $planPayload];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('migrate diff', $summary, $data));
+                } else {
+                    writeHumanSummary('migrate diff', $summary);
+                    writeHumanMigrationPlan($planPayload);
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'validate':
+                $planPath = $options['plan'] ?? null;
+                $graphPath = $options['graph'] ?? null;
+                try {
+                    $mode = resolveCompatibilityMode($options['mode'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($planPath) || $planPath === '' || !is_string($graphPath) || $graphPath === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --plan or --graph option.\n");
+                }
+
+                $adapter->validate($planPath, $graphPath, $mode);
+                $planPayload = $adapter->inspect($planPath);
+                $summary = buildMigrationPlanSummary($planPayload, null);
+                $summary['mode'] = $mode->value;
+                $data = [
+                    'plan' => $planPayload,
+                    'graph' => $graphPath,
+                ];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('migrate validate', $summary, $data));
+                } else {
+                    writeHumanSummary('migrate validate', $summary);
+                    fwrite(STDOUT, "Migration validation passed.\n");
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'apply':
+                $planPath = $options['plan'] ?? null;
+                $graphPath = $options['graph'] ?? null;
+                try {
+                    $mode = resolveCompatibilityMode($options['mode'] ?? null);
+                    $output = normalizeOutputPath($options['output'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($planPath) || $planPath === '' || !is_string($graphPath) || $graphPath === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --plan or --graph option.\n");
+                }
+
+                $snapshot = $adapter->apply($planPath, $graphPath, $mode);
+                $sortedSnapshot = $snapshot; // exact migration artifact, preserve list and rule order
+
+                if ($output !== null) {
+                    writeJsonOutput($sortedSnapshot, $output);
+                }
+
+                $summary = buildSnapshotSummary($sortedSnapshot, $output);
+                $summary['mode'] = $mode->value;
+                $data = ['graph_snapshot' => $sortedSnapshot];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('migrate apply', $summary, $data));
+                } else {
+                    writeHumanSummary('migrate apply', $summary);
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'rollback':
+                $planPath = $options['plan'] ?? null;
+                $graphBeforePath = $options['graph-before'] ?? null;
+                $graphAfterPath = $options['graph-after'] ?? null;
+                $rollbackVersion = $options['rollback-version'] ?? null;
+                try {
+                    $mode = resolveCompatibilityMode($options['mode'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+                $author = $options['author'] ?? null;
+                $description = $options['description'] ?? null;
+                try {
+                    $output = normalizeOutputPath($options['output'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($planPath) || $planPath === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --plan option.\n");
+                }
+
+                if (
+                    !is_string($graphBeforePath)
+                    || $graphBeforePath === ''
+                    || !is_string($graphAfterPath)
+                    || $graphAfterPath === ''
+                ) {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --graph-before or --graph-after option.\n");
+                }
+
+                if (!is_string($rollbackVersion) || $rollbackVersion === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --rollback-version option.\n");
+                }
+
+                if ($author !== null && !is_string($author)) {
+                    cliUsageError('migrate ' . $subcommand,$args,"Invalid --author option.\n");
+                }
+
+                if ($description !== null && !is_string($description)) {
+                    cliUsageError('migrate ' . $subcommand,$args,"Invalid --description option.\n");
+                }
+
+                $result = $adapter->rollback(
+                    planPath: $planPath,
+                    graphBeforePath: $graphBeforePath,
+                    graphAfterPath: $graphAfterPath,
+                    rollbackVersion: $rollbackVersion,
+                    mode: $mode,
+                    author: $author,
+                    description: $description,
+                );
+
+                if ($output !== null) {
+                    writeJsonOutput($result, $output);
+                }
+
+                $planPayload = $result['rollback_plan'] ?? [];
+                $summary = buildMigrationPlanSummary($planPayload, $output);
+                $summary['mode'] = $mode->value;
+                $summary['rollback_version'] = $rollbackVersion;
+                if (is_array($result['graph_snapshot'] ?? null)) {
+                    $summary = array_merge($summary, buildSnapshotSummary($result['graph_snapshot']));
+                }
+
+                $data = $result;
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('migrate rollback', $summary, $data));
+                } else {
+                    writeHumanSummary('migrate rollback', $summary);
+                    writeHumanMigrationPlan($planPayload);
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'list':
+                $directory = $options['dir'] ?? null;
+                try {
+                    $output = normalizeOutputPath($options['output'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($directory) || $directory === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --dir option.\n");
+                }
+
+                $plans = $adapter->listPlans($directory);
+                $plans = array_values($plans);
+
+                if ($output !== null) {
+                    writeJsonOutput($plans, $output);
+                }
+
+                $summary = [
+                    'directory' => $directory,
+                    'plans' => count($plans),
+                ];
+                if ($output !== null) {
+                    $summary['output'] = $output;
+                }
+                $data = ['plans' => $plans];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('migrate list', $summary, $data));
+                } else {
+                    writeHumanSummary('migrate list', $summary);
+                    writeHumanMigrationList($plans);
+                }
+
+                exit(EXIT_SUCCESS);
+            case 'inspect':
+                $planPath = $options['plan'] ?? null;
+                try {
+                    $output = normalizeOutputPath($options['output'] ?? null);
+                } catch (InvalidArgumentException $exception) {
+                    cliUsageError('migrate ' . $subcommand,$args,$exception->getMessage());
+                }
+
+                if (!is_string($planPath) || $planPath === '') {
+                    cliUsageError('migrate ' . $subcommand,$args,"Missing --plan option.\n");
+                }
+
+                $planPayload = $adapter->inspect($planPath);
+
+                if ($output !== null) {
+                    writeJsonOutput($planPayload, $output);
+                }
+
+                $summary = buildMigrationPlanSummary($planPayload, $output);
+                $data = ['plan' => $planPayload];
+
+                if ($jsonOutput) {
+                    writeJsonLine(buildSuccessPayload('migrate inspect', $summary, $data));
+                } else {
+                    writeHumanSummary('migrate inspect', $summary);
+                    writeHumanMigrationPlan($planPayload);
+                }
+
+                exit(EXIT_SUCCESS);
+        }
+
+        cliUsageError('migrate ' . $subcommand,$args,"Unknown migrate subcommand: {$subcommand}\n");
+    } catch (Throwable $exception) {
+        handleCommandError('migrate ' . $subcommand, $jsonOutput, $exception);
+    }
+}
+
+if ($command === 'bench') {
+    $options = cliParsedOptions('bench',array_slice($argv,2));
+    $compare = $options['compare'] ?? false;
+    $reportOption = $options['report'] ?? null;
+    $baselinePath = $options['baseline'] ?? null;
+    $reportPath = $options['report-path'] ?? null;
+    $phpbenchPath = $options['phpbench'] ?? null;
+    $measurementPath=$options['measurement']??null;
+    $k6Path = $options['k6'] ?? null;
+    $locustPath = $options['locust'] ?? null;
+    $metricsPath = $options['metrics'] ?? null;
+    $outputMarkdown = $options['output'] ?? null;
+    $outputJson = $options['output-json'] ?? null;
+    $templatePath = $options['template'] ?? PerformanceReportGenerator::defaultTemplatePath();
+
+    if ($compare === true && $reportOption === true) {
+        fwrite(STDERR, "Use either --compare or --report, not both.\n");
+        exit(EXIT_USAGE);
+    }
+
+    if ($compare === true) {
+        $resolvedReportPath = $reportPath;
+        if (is_string($reportOption)) {
+            $resolvedReportPath = $reportOption;
+        }
+
+        if (
+            !is_string($baselinePath)
+            || $baselinePath === ''
+            || !is_string($resolvedReportPath)
+            || $resolvedReportPath === ''
+        ) {
+            fwrite(STDERR, "Missing --baseline or --report option.\n");
+            exit(EXIT_USAGE);
+        }
+
+        try {
+            $comparator = BenchmarkBaselineComparator::fromFile($baselinePath);
+            $result = $comparator->compareFile($resolvedReportPath);
+        } catch (Throwable $exception) {
+            fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+            exit(2);
+        }
+
+        foreach ($result['missing'] as $message) {
+            fwrite(STDERR, $message . PHP_EOL);
+        }
+
+        foreach ($result['regressions'] as $message) {
+            fwrite(STDERR, $message . PHP_EOL);
+        }
+
+        if ($result['missing'] !== []) {
+            exit(2);
+        }
+
+        if ($result['regressions'] !== []) {
+            exit(1);
+        }
+
+        fwrite(STDOUT, "All benchmark scenarios are within baseline.\n");
+        exit(0);
+    }
+
+    if ($reportOption===true && $measurementPath!==null) {
+        if (!is_string($measurementPath)||!is_string($outputMarkdown)||$outputMarkdown===''
+            ||$phpbenchPath!==null||$k6Path!==null||$locustPath!==null||$metricsPath!==null) {
+            fwrite(STDERR,"Measured reports require --measurement and --output, without mixed sources.\n");
+            exit(EXIT_USAGE);
+        }
+        try {
+            $measurement=PerformanceReportGeneratorHelper::readJsonFile($measurementPath);
+            $markdown=\ExecKernel\Benchmarks\MeasurementReport::markdown($measurement);
+            $artifacts=[[$outputMarkdown,$markdown]];
+            if(is_string($outputJson)&&$outputJson!==''){
+                $summary=\ExecKernel\Benchmarks\MeasurementReport::reference($measurement);
+                $artifacts[]=[$outputJson,json_encode($summary,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_PRESERVE_ZERO_FRACTION)];
+            }
+            writeNewCliArtifacts($artifacts);
+            exit(0);
+        } catch (Throwable $failure) { fwrite(STDERR,$failure->getMessage().PHP_EOL);exit(2); }
+    }
+
+    if ($reportOption === true) {
+        if ($phpbenchPath === null && $k6Path === null && $locustPath === null && $metricsPath === null) {
+            fwrite(STDERR, "Missing --phpbench, --k6, --locust, or --metrics option.\n");
+            exit(EXIT_USAGE);
+        }
+
+        if ($outputMarkdown === null || $outputMarkdown === '') {
+            fwrite(STDERR, "Missing --output option.\n");
+            exit(EXIT_USAGE);
+        }
+
+        if (!is_file($templatePath)) {
+            fwrite(STDERR, sprintf("Template not found: %s\n", $templatePath));
+            exit(EXIT_FAILURE);
+        }
+
+        $sources = [];
+
+        try {
+            if (is_string($phpbenchPath)) {
+                $sources['phpbench'] = PerformanceReportGenerator::parsePhpBench(
+                    PerformanceReportGeneratorHelper::readJsonFile($phpbenchPath),
+                );
+            }
+
+            if (is_string($k6Path)) {
+                $sources['k6'] = PerformanceReportGenerator::parseK6(
+                    PerformanceReportGeneratorHelper::readJsonFile($k6Path),
+                );
+            }
+
+            if (is_string($locustPath)) {
+                $sources['locust'] = PerformanceReportGenerator::parseLocust(
+                    PerformanceReportGeneratorHelper::readJsonFile($locustPath),
+                );
+            }
+
+            if (is_string($metricsPath)) {
+                $sources['metrics'] = PerformanceReportGenerator::parseMetrics(
+                    PerformanceReportGeneratorHelper::readJsonFile($metricsPath),
+                );
+            }
+        } catch (Throwable $exception) {
+            fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+            exit(EXIT_FAILURE);
+        }
+
+        $reportPayload = PerformanceReportGenerator::buildReport($sources);
+        $template = file_get_contents($templatePath);
+        if ($template === false) {
+            fwrite(STDERR, sprintf("Unable to read template: %s\n", $templatePath));
+            exit(EXIT_FAILURE);
+        }
+
+        try{
+            $markdown=PerformanceReportGenerator::renderMarkdown($template,$reportPayload);
+            $artifacts=[[$outputMarkdown,$markdown]];
+            if(is_string($outputJson)&&$outputJson!=='')
+                $artifacts[]=[$outputJson,json_encode($reportPayload,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION)];
+            writeNewCliArtifacts($artifacts);
+        }catch(Throwable $e){
+            fwrite(STDERR,$e->getMessage().PHP_EOL);
+            exit(EXIT_FAILURE);
+        }
+
+        fwrite(STDOUT, "Performance report generated.\n");
+        exit(0);
+    }
+
+    fwrite(STDERR, "Missing --compare or --report flag.\n");
+    exit(EXIT_USAGE);
+}
+
+cliUsageError('unknown',array_slice($argv,2),'Unknown command.');
+
+/**
+ * @param string[] $args
+ * @return array<string, string|bool>
+ */
+function resolveBooleanOption(string|bool|null $value, string $name): bool
+{
+    if ($value === null) {
+        return false;
+    }
+
+    if (is_bool($value)) {
+        return $value;
+    }
+
+    $normalized = strtolower(trim($value));
+    if (in_array($normalized, ['1', 'true', 'yes', 'on'], true)) {
+        return true;
+    }
+
+    if (in_array($normalized, ['0', 'false', 'no', 'off'], true)) {
+        return false;
+    }
+
+    throw new InvalidArgumentException(sprintf('Invalid %s value.', $name));
+}
+
+function resolveCompatibilityMode(string|bool|null $modeOption): CompatibilityMode
+{
+    if ($modeOption === null) {
+        return CompatibilityMode::STRICT;
+    }
+
+    if ($modeOption === true) {
+        throw new InvalidArgumentException('Invalid --mode value. Use strict or loose.');
+    }
+
+    $normalized = strtolower($modeOption);
+    if ($normalized === CompatibilityMode::STRICT->value) {
+        return CompatibilityMode::STRICT;
+    }
+
+    if ($normalized === CompatibilityMode::LOOSE->value) {
+        return CompatibilityMode::LOOSE;
+    }
+
+    throw new InvalidArgumentException('Invalid --mode value. Use strict or loose.');
+}
+
+function normalizeOutputPath(string|bool|null $outputOption): ?string
+{
+    if ($outputOption === null) {
+        return null;
+    }
+
+    if ($outputOption === true) {
+        throw new InvalidArgumentException('Invalid --output value. Provide a file path.');
+    }
+
+    if ($outputOption === '') {
+        throw new InvalidArgumentException('Invalid --output value. Provide a file path.');
+    }
+
+    return $outputOption;
+}
+
+/**
+ * @param array<string, mixed>|array<int, mixed> $payload
+ */
+function writeJsonOutput(array $payload, ?string $outputPath): void
+{
+    $encoded = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+
+    if ($outputPath === null) {
+        fwrite(STDOUT, $encoded . PHP_EOL);
+        return;
+    }
+
+    writeNewCliArtifacts([[$outputPath,$encoded]]);
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function planToArray(ExecKernel\Domain\Migration\MigrationPlan $plan): array
+{
+    return [
+        'version' => $plan->version,
+        'author' => $plan->author,
+        'description' => $plan->description,
+        'actions' => $plan->actions,
+        'actions_count' => count($plan->actions),
+    ] + ($plan->sourceSnapshotHash===null?[]:['source_snapshot_hash'=>$plan->sourceSnapshotHash]);
+}
+
+/**
+ * @param array<int, array<string, mixed>> $warnings
+ * @return array<int, array<string, mixed>>
+ */
+function sortWarnings(array $warnings): array
+{
+    usort(
+        $warnings,
+        static function (array $left, array $right): int {
+            $leftKey = warningSortKey($left);
+            $rightKey = warningSortKey($right);
+            return $leftKey <=> $rightKey;
+        },
+    );
+
+    return $warnings;
+}
+
+/**
+ * @param array<string, mixed> $snapshot
+ * @return array<string, mixed>
+ */
+function sortGraphSnapshotForOutput(array $snapshot): array
+{
+    $sorted = $snapshot;
+    if (array_key_exists('nodes', $sorted) && is_array($sorted['nodes'])) {
+        $sorted['nodes'] = sortSnapshotList($sorted['nodes'], ['id']);
+    }
+    if (array_key_exists('edges', $sorted) && is_array($sorted['edges'])) {
+        $sorted['edges'] = sortSnapshotList($sorted['edges'], ['id']);
+    }
+    if (array_key_exists('labels', $sorted) && is_array($sorted['labels'])) {
+        $sorted['labels'] = sortSnapshotList($sorted['labels'], ['edge_id', 'lang', 'text']);
+    }
+    if (array_key_exists('metadata', $sorted) && is_array($sorted['metadata'])) {
+        $sorted['metadata'] = sortSnapshotList($sorted['metadata'], ['node_id', 'lang', 'title']);
+    }
+    if (array_key_exists('outputs', $sorted) && is_array($sorted['outputs'])) {
+        $sorted['outputs'] = sortSnapshotList($sorted['outputs'], ['node_id', 'type', 'lang']);
+    }
+    if (array_key_exists('conditions', $sorted) && is_array($sorted['conditions'])) {
+        $sorted['conditions'] = sortSnapshotList($sorted['conditions'], ['edge_id', 'rule']);
+    }
+
+    if (array_key_exists('flow_versions', $sorted) && is_array($sorted['flow_versions'])) {
+        $sorted['flow_versions'] = sortScalarList($sorted['flow_versions']);
+    }
+    if (array_key_exists('disabled_edges', $sorted) && is_array($sorted['disabled_edges'])) {
+        $sorted['disabled_edges'] = sortScalarList($sorted['disabled_edges']);
+    }
+    if (array_key_exists('applied_migrations', $sorted) && is_array($sorted['applied_migrations'])) {
+        $sorted['applied_migrations'] = sortScalarList($sorted['applied_migrations']);
+    }
+
+    return $sorted;
+}
+
+/**
+ * @param array<int, mixed> $list
+ * @param string[] $keys
+ * @return array<int, mixed>
+ */
+function sortSnapshotList(array $list, array $keys): array
+{
+    if ($list === []) {
+        return [];
+    }
+
+    if (!is_array($list[0] ?? null)) {
+        return $list;
+    }
+
+    usort(
+        $list,
+        static function (array $left, array $right) use ($keys): int {
+            foreach ($keys as $key) {
+                $leftValue = $left[$key] ?? null;
+                $rightValue = $right[$key] ?? null;
+                $comparison = compareSnapshotValues($leftValue, $rightValue);
+                if ($comparison !== 0) {
+                    return $comparison;
+                }
+            }
+
+            return 0;
+        },
+    );
+
+    return $list;
+}
+
+/**
+ * @param array<int, mixed> $list
+ * @return array<int, mixed>
+ */
+function sortScalarList(array $list): array
+{
+    if ($list === []) {
+        return [];
+    }
+
+    $normalized = array_values($list);
+    $allNumeric = true;
+    foreach ($normalized as $value) {
+        if (!is_int($value)) {
+            $allNumeric = false;
+            break;
+        }
+    }
+
+    if ($allNumeric) {
+        sort($normalized, SORT_NUMERIC);
+        return $normalized;
+    }
+
+    sort($normalized, SORT_STRING);
+    return $normalized;
+}
+
+function compareSnapshotValues(mixed $leftValue, mixed $rightValue): int
+{
+    if (is_int($leftValue) && is_int($rightValue)) {
+        return $leftValue <=> $rightValue;
+    }
+
+    if (is_string($leftValue) && is_string($rightValue)) {
+        return $leftValue <=> $rightValue;
+    }
+
+    return (string) $leftValue <=> (string) $rightValue;
+}
+
+/**
+ * @param array<string, mixed> $warning
+ */
+function warningSortKey(array $warning): string
+{
+    $rule = (string) ($warning['rule'] ?? '');
+    $message = (string) ($warning['message'] ?? '');
+    $context = $warning['context'] ?? [];
+    $contextKey = '';
+
+    if (is_array($context)) {
+        if (isset($context['node_id']) && is_int($context['node_id'])) {
+            $contextKey = sprintf('node_%010d', $context['node_id']);
+        } elseif (isset($context['edge_id']) && is_int($context['edge_id'])) {
+            $contextKey = sprintf('edge_%010d', $context['edge_id']);
+        } elseif (isset($context['graph_code']) && is_string($context['graph_code'])) {
+            $contextKey = $context['graph_code'];
+        }
+    }
+
+    return $rule . '|' . $contextKey . '|' . $message;
+}
+
+/**
+ * @param array<int, array<string, mixed>> $warnings
+ * @return array<string, int>
+ */
+function buildGraphSummary(RawGraphData $data, array $warnings): array
+{
+    $terminalNodes = 0;
+    foreach ($data->nodes() as $node) {
+        if (($node['is_terminal'] ?? false) === true) {
+            $terminalNodes++;
+        }
+    }
+
+    return [
+        'nodes' => count($data->nodes()),
+        'edges' => count($data->edges()),
+        'terminal_nodes' => $terminalNodes,
+        'warnings' => count($warnings),
+    ];
+}
+
+/**
+ * @param array<string, mixed> $plan
+ * @return array<string, mixed>
+ */
+function buildMigrationPlanSummary(array $plan, ?string $output = null): array
+{
+    $summary = [
+        'version' => $plan['version'] ?? 'unknown',
+        'actions' => $plan['actions_count'] ?? (is_array($plan['actions'] ?? null) ? count($plan['actions']) : 0),
+    ];
+
+    if (isset($plan['author'])) {
+        $summary['author'] = $plan['author'];
+    }
+
+    if ($output !== null) {
+        $summary['output'] = $output;
+    }
+
+    return $summary;
+}
+
+/**
+ * @param array<string, mixed> $snapshot
+ * @return array<string, mixed>
+ */
+function buildSnapshotSummary(array $snapshot, ?string $output = null): array
+{
+    $summary = [
+        'nodes' => countSnapshotList($snapshot, 'nodes'),
+        'edges' => countSnapshotList($snapshot, 'edges'),
+        'labels' => countSnapshotList($snapshot, 'labels'),
+        'metadata' => countSnapshotList($snapshot, 'metadata'),
+        'outputs' => countSnapshotList($snapshot, 'outputs'),
+        'conditions' => countSnapshotList($snapshot, 'conditions'),
+    ];
+
+    $applied = $snapshot['applied_migrations'] ?? null;
+    if (is_array($applied)) {
+        $summary['applied_migrations'] = count($applied);
+    }
+
+    if ($output !== null) {
+        $summary['output'] = $output;
+    }
+
+    return $summary;
+}
+
+/**
+ * @param array<string, mixed> $snapshot
+ */
+function countSnapshotList(array $snapshot, string $key): int
+{
+    $list = $snapshot[$key] ?? [];
+    if (!is_array($list)) {
+        return 0;
+    }
+
+    return count($list);
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function buildSuccessPayload(string $command, array $summary, array $data): array
+{
+    return [
+        'ok' => true,
+        'command' => $command,
+        'version' => CLI_VERSION,
+        'timestamp' => currentTimestamp(),
+        'summary' => $summary,
+        'data' => $data,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function buildErrorPayload(
+    string $command,
+    string $ekCode,
+    string $message,
+    string $severity,
+    array $context = [],
+    ?string $hint = null,
+): array
+{
+    $timestamp = currentTimestamp();
+    $error = [
+        'ek_code' => $ekCode,
+        'severity' => $severity,
+        'message' => $message,
+        'context' => $context,
+        'timestamp' => $timestamp,
+    ];
+
+    if ($hint !== null) {
+        $error['hint'] = $hint;
+    }
+
+    return [
+        'ok' => false,
+        'command' => $command,
+        'version' => CLI_VERSION,
+        'timestamp' => $timestamp,
+        'error' => $error,
+    ];
+}
+
+function currentTimestamp(): string
+{
+    $timestamp = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+    return $timestamp->format(DATE_ATOM);
+}
+
+/**
+ * @param array<string, mixed> $payload
+ */
+function writeJsonLine(array $payload): void
+{
+    $encoded = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+    fwrite(STDOUT, $encoded . PHP_EOL);
+}
+
+/**
+ * @param array<string, mixed> $summary
+ */
+function writeHumanSummary(string $command, array $summary): void
+{
+    fwrite(STDOUT, strtoupper($command) . " summary:\n");
+    foreach ($summary as $key => $value) {
+        fwrite(STDOUT, sprintf("  %s: %s\n", $key, $value));
+    }
+}
+
+/**
+ * @param array<int, array<string, mixed>> $warnings
+ */
+function writeHumanWarnings(array $warnings): void
+{
+    if ($warnings === []) {
+        fwrite(STDOUT, "Warnings: 0\n");
+        return;
+    }
+
+    fwrite(STDOUT, sprintf("Warnings: %d\n", count($warnings)));
+    foreach ($warnings as $warning) {
+        $rule = $warning['rule'] ?? 'lint';
+        $message = $warning['message'] ?? 'Warning';
+        $context = $warning['context'] ?? [];
+        $contextText = '';
+        if (is_array($context) && $context !== []) {
+            $contextText = ' ' . json_encode($context, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        }
+        fwrite(STDOUT, sprintf("  - [%s] %s%s\n", $rule, $message, $contextText));
+    }
+}
+
+/**
+ * @param array<string, mixed> $plan
+ */
+function writeHumanMigrationPlan(array $plan): void
+{
+    $version = $plan['version'] ?? 'unknown';
+    $author = $plan['author'] ?? null;
+    $description = $plan['description'] ?? null;
+    $actions = $plan['actions'] ?? [];
+
+    fwrite(STDOUT, sprintf("Plan version: %s\n", $version));
+    if (is_string($author) && $author !== '') {
+        fwrite(STDOUT, sprintf("Author: %s\n", $author));
+    }
+    if (is_string($description) && $description !== '') {
+        fwrite(STDOUT, sprintf("Description: %s\n", $description));
+    }
+
+    if (!is_array($actions)) {
+        return;
+    }
+
+    fwrite(STDOUT, sprintf("Actions: %d\n", count($actions)));
+    foreach ($actions as $action) {
+        if (!is_array($action)) {
+            continue;
+        }
+        $type = $action['type'] ?? 'UNKNOWN';
+        $payload = $action;
+        unset($payload['type']);
+        $details = $payload === []
+            ? ''
+            : ' ' . json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+        fwrite(STDOUT, sprintf("  - %s%s\n", $type, $details));
+    }
+}
+
+/**
+ * @param array<int, string> $plans
+ */
+function writeHumanMigrationList(array $plans): void
+{
+    if ($plans === []) {
+        fwrite(STDOUT, "No migrations found.\n");
+        return;
+    }
+
+    fwrite(STDOUT, sprintf("Plans: %d\n", count($plans)));
+    foreach ($plans as $plan) {
+        fwrite(STDOUT, sprintf("  - %s\n", $plan));
+    }
+}
+
+/**
+ * @param array<int, array<string, mixed>> $templates
+ */
+function writeHumanTemplateList(array $templates): void
+{
+    if ($templates === []) {
+        fwrite(STDOUT, "Templates: 0\n");
+        return;
+    }
+
+    fwrite(STDOUT, sprintf("Templates: %d\n", count($templates)));
+    foreach ($templates as $template) {
+        $code = $template['templateCode'] ?? 'unknown';
+        $version = $template['version'] ?? 'unknown';
+        $family = $template['family'] ?? 'unknown';
+        $status = $template['status'] ?? 'unknown';
+        $formats = $template['supportedFormats'] ?? [];
+        $formatsText = is_array($formats) ? implode(',', $formats) : '';
+        fwrite(
+            STDOUT,
+            sprintf("  - %s (%s) [%s] %s formats=%s\n", $code, $version, $family, $status, $formatsText),
+        );
+    }
+}
+
+/**
+ * @param string[] $paths
+ */
+function writeHumanScaffoldPaths(array $paths, bool $dryRun): void
+{
+    $label = $dryRun ? 'Planned paths' : 'Generated paths';
+    fwrite(STDOUT, sprintf("%s: %d\n", $label, count($paths)));
+    foreach ($paths as $path) {
+        fwrite(STDOUT, sprintf("  - %s\n", $path));
+    }
+}
+
+/**
+ * @return array<int, array<string, mixed>>
+ */
+function lintGraph(RawGraphData $data): array
+{
+    $warnings = [];
+    $graphCode = $data->graphCode();
+    $defaultLang = $data->defaultLang();
+    $allowedLangs = $data->allowedLangs();
+
+    if ($defaultLang === null || $defaultLang === '') {
+        $warnings[] = [
+            'rule' => 'lint.default_lang_missing',
+            'message' => 'Idioma principal no definido.',
+            'context' => ['graph_code' => $graphCode],
+        ];
+    }
+
+    if ($allowedLangs === []) {
+        $warnings[] = [
+            'rule' => 'lint.allowed_langs_missing',
+            'message' => 'Lista de idiomas permitidos vacía.',
+            'context' => ['graph_code' => $graphCode],
+        ];
+    }
+
+    $metadataByNode = indexByKeyAndLang($data->metadata(), 'node_id');
+    $labelsByEdge = indexByKeyAndLang($data->labels(), 'edge_id');
+    $outputsByNode = indexByKey($data->outputs(), 'node_id');
+    $edgesFromNode = $data->edgesFromNode();
+
+    foreach ($data->nodesById() as $nodeId => $node) {
+        $isTerminal = (bool) ($node['is_terminal'] ?? false);
+        if ($defaultLang !== null && $defaultLang !== '') {
+            if (!isset($metadataByNode[$nodeId][$defaultLang])) {
+                $warnings[] = [
+                    'rule' => 'lint.node_missing_metadata',
+                    'message' => 'Metadata no disponible en idioma principal.',
+                    'context' => ['node_id' => $nodeId, 'lang' => $defaultLang],
+                ];
+            }
+        }
+
+        if ($isTerminal && !isset($outputsByNode[$nodeId])) {
+            $warnings[] = [
+                'rule' => 'lint.terminal_missing_outputs',
+                'message' => 'Nodo terminal sin outputs.',
+                'context' => ['node_id' => $nodeId],
+            ];
+        }
+
+        if (!$isTerminal && ($edgesFromNode[$nodeId] ?? []) === []) {
+            $warnings[] = [
+                'rule' => 'lint.node_without_edges',
+                'message' => 'Nodo no terminal sin edges salientes.',
+                'context' => ['node_id' => $nodeId],
+            ];
+        }
+    }
+
+    if ($defaultLang !== null && $defaultLang !== '') {
+        foreach ($data->edgesById() as $edgeId => $edge) {
+            if (!isset($labelsByEdge[$edgeId][$defaultLang])) {
+                $warnings[] = [
+                    'rule' => 'lint.edge_missing_label',
+                    'message' => 'Label no disponible en idioma principal.',
+                    'context' => ['edge_id' => $edgeId, 'lang' => $defaultLang],
+                ];
+            }
+        }
+    }
+
+    return $warnings;
+}
+
+/**
+ * @param array<int, array<string, mixed>> $items
+ * @return array<int, array<string, mixed>>
+ */
+function indexByKey(array $items, string $key): array
+{
+    $indexed = [];
+    foreach ($items as $item) {
+        $value = $item[$key] ?? null;
+        if (is_int($value)) {
+            $indexed[$value][] = $item;
+        }
+    }
+
+    return $indexed;
+}
+
+/**
+ * @param array<int, array<string, mixed>> $items
+ * @return array<int, array<string, array<string, mixed>>>
+ */
+function indexByKeyAndLang(array $items, string $key): array
+{
+    $indexed = [];
+    foreach ($items as $item) {
+        $value = $item[$key] ?? null;
+        $lang = $item['lang'] ?? null;
+        if (is_int($value) && is_string($lang) && $lang !== '') {
+            $indexed[$value][$lang] = $item;
+        }
+    }
+
+    return $indexed;
+}
+
+function resolveExplainLang(RawGraphData $data, ?string $requested): ?string
+{
+    if ($requested !== null && $requested !== '') {
+        return $requested;
+    }
+
+    $defaultLang = $data->defaultLang();
+    if ($defaultLang !== null && $defaultLang !== '') {
+        return $defaultLang;
+    }
+
+    return null;
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function buildGraphExplanation(RawGraphData $data, ?string $lang): array
+{
+    $nodes = $data->nodesById();
+    $edgesById = $data->edgesById();
+    $edgesFrom = $data->edgesFromNode();
+    $labelsByEdge = indexByKeyAndLang($data->labels(), 'edge_id');
+    $metadataByNode = indexByKeyAndLang($data->metadata(), 'node_id');
+    $conditionsByEdge = indexConditionsByEdge($data->conditions());
+
+    $nodePayloads = [];
+    foreach ($nodes as $nodeId => $node) {
+        $outgoing = $edgesFrom[$nodeId] ?? [];
+        $edgePayloads = [];
+        foreach ($outgoing as $edge) {
+            $edgeId = $edge['id'] ?? null;
+            if (!is_int($edgeId)) {
+                continue;
+            }
+
+            $edgePayloads[] = [
+                'id' => $edgeId,
+                'to' => $edge['to'] ?? null,
+                'label' => resolveLabelText($labelsByEdge, $edgeId, $lang, $data->defaultLang()),
+                'conditions' => $conditionsByEdge[$edgeId] ?? [],
+            ];
+        }
+
+        $title = resolveMetadataTitle($metadataByNode, $nodeId, $lang, $data->defaultLang());
+
+        $nodePayloads[] = [
+            'id' => $nodeId,
+            'is_terminal' => (bool) ($node['is_terminal'] ?? false),
+            'title' => $title,
+            'edges' => $edgePayloads,
+        ];
+    }
+
+    $edgePayloads = [];
+    foreach ($edgesById as $edgeId => $edge) {
+        $edgePayloads[] = [
+            'id' => $edgeId,
+            'from' => $edge['from'] ?? null,
+            'to' => $edge['to'] ?? null,
+            'conditions' => $conditionsByEdge[$edgeId] ?? [],
+        ];
+    }
+
+    return [
+        'lang' => $lang,
+        'nodes' => $nodePayloads,
+        'edges' => $edgePayloads,
+    ];
+}
+
+/**
+ * @param array<int, array<string, mixed>> $conditions
+ * @return array<int, array<int, array<string, mixed>>>
+ */
+function indexConditionsByEdge(array $conditions): array
+{
+    $indexed = [];
+    foreach ($conditions as $condition) {
+        $edgeId = $condition['edge_id'] ?? null;
+        if (!is_int($edgeId)) {
+            continue;
+        }
+
+        $rule = $condition['rule'] ?? null;
+        $params = $condition['params'] ?? null;
+        $version = $condition['version'] ?? null;
+
+        $payload = [];
+        if (is_string($rule) && $rule !== '') {
+            $payload['rule'] = $rule;
+        }
+        if (is_array($params)) {
+            $payload['params'] = $params;
+        }
+        if (is_string($version) && $version !== '') {
+            $payload['version'] = $version;
+        }
+
+        $indexed[$edgeId][] = $payload;
+    }
+
+    return $indexed;
+}
+
+/**
+ * @param array<string, array<string, array<string, mixed>>> $labelsByEdge
+ */
+function resolveLabelText(array $labelsByEdge, int $edgeId, ?string $lang, ?string $defaultLang): ?string
+{
+    $labels = $labelsByEdge[$edgeId] ?? [];
+    if ($labels === []) {
+        return null;
+    }
+
+    if ($lang !== null && isset($labels[$lang]['text']) && is_string($labels[$lang]['text'])) {
+        return $labels[$lang]['text'];
+    }
+
+    $fallback = $defaultLang!==null && isset($labels[$defaultLang])
+        ? $defaultLang : array_key_first($labels);
+
+    if ($fallback !== null && isset($labels[$fallback]['text']) && is_string($labels[$fallback]['text'])) {
+        return $labels[$fallback]['text'];
+    }
+
+    return null;
+}
+
+/**
+ * @param array<string, array<string, array<string, mixed>>> $metadataByNode
+ */
+function resolveMetadataTitle(array $metadataByNode, int $nodeId, ?string $lang, ?string $defaultLang): ?string
+{
+    $metadata = $metadataByNode[$nodeId] ?? [];
+    if ($metadata === []) {
+        return null;
+    }
+
+    if ($lang !== null && isset($metadata[$lang]['title']) && is_string($metadata[$lang]['title'])) {
+        return $metadata[$lang]['title'];
+    }
+
+    $fallback = $defaultLang!==null && isset($metadata[$defaultLang])
+        ? $defaultLang : array_key_first($metadata);
+
+    if ($fallback !== null && isset($metadata[$fallback]['title']) && is_string($metadata[$fallback]['title'])) {
+        return $metadata[$fallback]['title'];
+    }
+
+    return null;
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function buildGraphStatsData(RawGraphData $data): array
+{
+    $allowedLangs = $data->allowedLangs();
+    return [
+        'graph_code' => $data->graphCode(),
+        'default_lang' => $data->defaultLang(),
+        'allowed_langs' => $allowedLangs,
+        'graph_version' => $data->graphVersion(),
+        'dsl_version' => $data->dslVersion(),
+        'schema_version' => $data->schemaVersion(),
+        'root_node_id' => $data->rootNodeId(),
+    ];
+}
+
+/**
+ * @param array<string, mixed> $data
+ */
+function writeHumanStats(array $data): void
+{
+    fwrite(STDOUT, "Graph metadata:\n");
+    foreach ($data as $key => $value) {
+        if (is_array($value)) {
+            $value = json_encode($value, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        }
+        fwrite(STDOUT, sprintf("  %s: %s\n", $key, $value));
+    }
+}
+
+/**
+ * @param array<string, mixed> $explanation
+ */
+function writeHumanExplanation(array $explanation, ?string $lang): void
+{
+    $langLabel = $lang ?? 'n/a';
+    fwrite(STDOUT, sprintf("Explain (lang=%s)\n", $langLabel));
+    foreach ($explanation['nodes'] as $node) {
+        $title = $node['title'] ?? null;
+        $titleText = $title !== null ? sprintf(' "%s"', $title) : '';
+        fwrite(STDOUT, sprintf("Node %d%s\n", $node['id'], $titleText));
+        foreach ($node['edges'] as $edge) {
+            $label = $edge['label'] ?? null;
+            $labelText = $label !== null ? sprintf(' "%s"', $label) : '';
+            $conditions = $edge['conditions'] ?? [];
+            $conditionText = $conditions !== []
+                ? ' conditions=' . json_encode($conditions, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)
+                : '';
+            fwrite(
+                STDOUT,
+                sprintf(
+                    "  -> Edge %d to %s%s%s\n",
+                    $edge['id'],
+                    (string) $edge['to'],
+                    $labelText,
+                    $conditionText,
+                ),
+            );
+        }
+    }
+}
+
+function handleCommandError(string $command, bool $jsonOutput, Throwable $exception): void
+{
+    if ($exception instanceof ExecKernelException) {
+        $payload = buildErrorPayload(
+            command: $command,
+            ekCode: $exception->ekCode,
+            message: $exception->getMessage(),
+            severity: strtolower($exception->severity),
+            context: $exception->context,
+            hint: $exception->hint,
+        );
+        $exitCode = exitCodeForException($exception);
+    } elseif ($exception instanceof InvalidArgumentException
+        && (str_starts_with($command,'migrate ')||str_starts_with($command,'scaffold '))) {
+        $payload=buildErrorPayload($command,'EK-LOADER-004',$exception->getMessage(),'fatal',[]);
+        $exitCode=EXIT_USAGE;
+    } else {
+        $payload = buildErrorPayload(
+            command: $command,
+            ekCode: 'EK-SYS-001',
+            message: $exception->getMessage(),
+            severity: 'fatal',
+            context: [],
+            hint: null,
+        );
+        $exitCode = EXIT_INTERNAL;
+    }
+
+    if ($jsonOutput) {
+        // A malformed input can itself contain invalid UTF-8; the error
+        // envelope must remain parseable, without changing success values.
+        try {
+            fwrite(STDOUT,json_encode($payload,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION|JSON_INVALID_UTF8_SUBSTITUTE).PHP_EOL);
+        } catch (JsonException) {
+            $payload['error']['context']=['reason'=>'non_serializable_error_context'];
+            fwrite(STDOUT,json_encode($payload,JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE).PHP_EOL);
+        }
+    } elseif ($exitCode===EXIT_USAGE && !$exception instanceof ExecKernelException) {
+        fwrite(STDERR,'[EK-LOADER-004] '.$exception->getMessage().PHP_EOL);
+    } else {
+        writeHumanError($exception);
+    }
+
+    exit($exitCode);
+}
+
+function writeHumanError(Throwable $exception): void
+{
+    if ($exception instanceof ExecKernelException) {
+        $line = sprintf("[%s] %s", $exception->ekCode, $exception->getMessage());
+    } else {
+        $line = $exception->getMessage();
+    }
+
+    fwrite(STDERR, $line . PHP_EOL);
+}
+
+function exitCodeForException(Throwable $exception): int
+{
+    if ($exception instanceof ExecKernelException) {
+        return exitCodeForEkCode($exception->ekCode);
+    }
+
+    return EXIT_INTERNAL;
+}
+
+function exitCodeForEkCode(string $ekCode): int
+{
+    if ($ekCode==='EK-SEC-LOD-001' || in_array($ekCode,['EK-IMPORT-001','EK-IMPORT-002','EK-IMPORT-004'],true)) return EXIT_VALIDATION;
+    if ($ekCode==='EK-IMPORT-003') return EXIT_RULES;
+    if ($ekCode==='EK-IMPORT-005') return EXIT_LOADER;
+    $prefix = strtoupper($ekCode);
+    $family = explode('-', $prefix);
+    $family = count($family) >= 2 ? $family[0] . '-' . $family[1] : $prefix;
+
+    return match ($family) {
+        'EK-VALID', 'EK-VALIDATION', 'EK-GRAPH', 'EK-META', 'EK-OUTPUT' => EXIT_VALIDATION,
+        'EK-RULE' => EXIT_RULES,
+        'EK-SESSION', 'EK-STATE', 'EK-SELECT', 'EK-CYCLE', 'EK-RUN' => EXIT_SESSION,
+        'EK-LOADER', 'EK-API' => EXIT_LOADER,
+        'EK-SYS', 'EK-INT' => EXIT_INTERNAL,
+        default => EXIT_INTERNAL,
+    };
+}

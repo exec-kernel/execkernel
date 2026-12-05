@@ -1,0 +1,34 @@
+/* Opt-in shell, visually aligned with the existing portal. No legacy global selectors. */
+.ek-showcase-shell{
+ --ek-accent:#1e4fd4;--ek-border:#d9e2ef;--ek-fg:#182339;--ek-surface:#fff;--ek-hover:#edf4ff;--ek-focus:#2662dc;
+ width:min(100%,1368px);padding:0 clamp(16px,3.3vw,48px) 32px;margin:0 auto;color:var(--ek-fg);
+}
+.ek-showcase-shell,.ek-showcase-shell *{box-sizing:border-box}
+.ek-showcase-shell a{color:inherit;text-decoration:none}
+.ek-showcase-shell a:focus-visible,.ek-showcase-shell button:focus-visible{outline:3px solid var(--ek-focus);outline-offset:3px;border-radius:6px}
+.ek-showcase-header{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;border-bottom:1px solid #e1e8f3;padding:12px 0}
+.ek-showcase-brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.08;white-space:nowrap}
+.ek-showcase-brand small{display:block;font-size:9px;letter-spacing:.17em;color:#566983;margin-top:4px}
+.ek-showcase-actions{display:flex;gap:20px;align-items:center}
+.ek-showcase-shell .ek-showcase-back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:#405a73;padding:9px 0}
+.ek-showcase-shell .ek-showcase-back:hover{color:var(--ek-accent);text-decoration:underline}
+.ek-showcase-skip{position:absolute;left:12px;top:8px;z-index:50;transform:translateY(-160%);padding:12px;background:#fff;border:2px solid var(--ek-accent);border-radius:8px}
+.ek-showcase-skip:focus{transform:none}
+#demo-main:focus{outline:none}
+.ek-demo-hero{padding:28px 0 25px;max-width:920px}
+.ek-demo-category{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:#2d58bd;margin:0 0 6px}
+.ek-demo-hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:760;letter-spacing:-.045em;margin:0}
+.ek-demo-description{font-size:16px;color:#53667f;line-height:1.55;margin:10px 0 0;max-width:760px}
+.ek-demo-concepts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:13px 0 0}
+.ek-demo-concepts li{font-size:11px;line-height:1.35;font-weight:650;border:1px solid #d9e2ef;border-radius:5px;color:#405a73;background:#fff;padding:4px 8px}
+.ek-demo-split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr);align-items:start;gap:18px}
+.ek-demo-visual{min-width:0;display:grid;gap:14px}
+.ek-demo-card{background:#fff;border:1px solid #dbe3ed;border-radius:13px;min-width:0;box-shadow:0 3px 10px #263b5808}
+.ek-demo-card-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;min-height:56px;padding:13px 17px;border-bottom:1px solid #e5eaf2}
+.ek-demo-card-heading h2{font-size:16px;line-height:1.3;letter-spacing:-.018em;font-weight:720;margin:0}
+.ek-demo-card-body{padding:17px;min-width:0}
+.ek-demo-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ek-demo-toolbar .ek-button{font-size:12px;min-height:34px;padding:6px 11px}
+@media(min-width:901px){.ek-demo-visual{position:sticky;top:14px}}
+@media(max-width:900px){.ek-demo-split{grid-template-columns:minmax(0,1fr);gap:14px}.ek-demo-hero{padding:23px 0 20px}}
+@media(max-width:540px){.ek-showcase-header{flex-direction:column;align-items:stretch;gap:7px;padding:13px 0 10px}.ek-showcase-brand{align-self:flex-start}.ek-showcase-actions{justify-content:space-between;gap:8px}.ek-demo-hero h1{font-size:30px}.ek-demo-description{font-size:14px}.ek-demo-card-heading{padding:12px 13px}.ek-demo-card-body{padding:13px}.ek-demo-toolbar .ek-button{min-height:38px}.ek-showcase-header .ek-language button{min-height:34px}}

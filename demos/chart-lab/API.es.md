@@ -1,0 +1,7 @@
+# API Chart Lab
+
+Prefijo /chart-lab/api/. GET healthz, definition, source, workspace y run?lang=en|es. run devuelve {"run":null} antes de iniciar. Source de solo lectura devuelve graphCode, graphRevision, checksum, extensionChecksum, json/dsl reales y los cuatro archivos permitidos instalados: chart-plugin.json, ChartPlugin.php, ChartPayloadHook.php y PluginRegistration.php. Checksum extensión SHA-256 de PHP json_encode(files, JSON_THROW_ON_ERROR), orden fijo de claves. Sin rutas arbitrarias.
+
+POST run/start: workspaceId, lang, mode (base|plugin). Idempotente en mismo modo; 409 mode_changed si existe otro. POST run/choose: workspaceId, runId, revision, lang, edgeId, quantity (entero 0..1000). Servidor mapea nodo actual a única entrada y arista admitidas. POST run/reset: workspaceId, runId, revision, lang, mode. Nueva ejecución/revisión en mismo workspace; elección explícita de modo. Rechaza campos extra. Sin preview/trial; cambios al navegar realmente mediante SDK. Run expone modo, identidad grafo/extensión, estado/contexto/historial verificados y payload SDK real. Chart existe sólo en modo plugin; no se persiste aparte ni lo reconstruye el BFF.
+
+Mutaciones requieren Origin exacto y application/json de hasta 4096 bytes. Cookie ek_chart_lab_v Path /chart-lab/, HttpOnly, SameSite Strict y TTL 3600. Volumen independiente y fila SQLite ligada a propietario. Revisión obsoleta/modo/ownership fallan cerrado; mutaciones atómicas con rollback. Sin IDs internos. Motor/dependencias RC2 y reloj real intactos, misma configuración FPM A01.

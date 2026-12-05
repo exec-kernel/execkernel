@@ -1,0 +1,2401 @@
+[
+    {
+        "class": "ExecKernel\\Bootstrap\\ExecKernelLocalBootstrap",
+        "interface": false,
+        "source": "Application/sdk/php/src/Bootstrap/ExecKernelLocalBootstrap.php",
+        "methods": [
+            {
+                "name": "fromFilesystem",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "graphDirectory",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "sessionDirectory",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "graphRepository",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "sessionIdFactory",
+                        "type": "?callable",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "engineFactory",
+                        "type": "?ExecKernel\\Infrastructure\\Engine\\ExecKernelFactory",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\Client\\ExecKernelLocalAdapter",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Builders\\ContextBuilder",
+        "interface": false,
+        "source": "Application/sdk/php/src/Builders/ContextBuilder.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "values",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "from",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "values",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "with",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "value",
+                        "type": "mixed",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "remove",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "merge",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "values",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "toArray",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "toJson",
+                "static": false,
+                "parameters": [],
+                "returns": "string",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Builders\\EdgeChoiceBuilder",
+        "interface": false,
+        "source": "Application/sdk/php/src/Builders/EdgeChoiceBuilder.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "edgeId",
+                        "type": "?int",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "withEdgeId",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withContext",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "context",
+                        "type": "ExecKernel\\Builders\\ContextBuilder|array",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withLang",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "toArray",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "toJson",
+                "static": false,
+                "parameters": [],
+                "returns": "string",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Builders\\SessionSnapshotBuilder",
+        "interface": false,
+        "source": "Application/sdk/php/src/Builders/SessionSnapshotBuilder.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "state",
+                        "type": "?array",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "payload",
+                        "type": "?array",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "flowId",
+                        "type": "string|int|null",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "correlationId",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "fromArray",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "snapshot",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withSessionId",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "?string",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withState",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "?array",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withPayload",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "payload",
+                        "type": "?array",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withFlowId",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string|int|null",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withLang",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "withCorrelationId",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "correlationId",
+                        "type": "?string",
+                        "optional": false
+                    }
+                ],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "toArray",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "toJson",
+                "static": false,
+                "parameters": [],
+                "returns": "string",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\Contracts\\ExecKernelClientInterface",
+        "interface": true,
+        "source": "Application/sdk/php/src/Client/Contracts/ExecKernelClientInterface.php",
+        "methods": [
+            {
+                "name": "start",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "navigate",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "ExecKernel\\DTO\\SessionStateDTO",
+                        "optional": false
+                    },
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "resume",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "destroy",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "inspect",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\GraphInspectionDTO",
+                "internal": false
+            },
+            {
+                "name": "status",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStatusDTO",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\Contracts\\LocalEngineInterface",
+        "interface": true,
+        "source": "Application/sdk/php/src/Client/Contracts/LocalEngineInterface.php",
+        "methods": [
+            {
+                "name": "start",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "next",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "array",
+                        "optional": false
+                    },
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "restore",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "destroy",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "inspect",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "status",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\Contracts\\TransportInterface",
+        "interface": true,
+        "source": "Application/sdk/php/src/Client/Contracts/TransportInterface.php",
+        "methods": [
+            {
+                "name": "request",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "method",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "uri",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "payload",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "headers",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\ExecKernelClient",
+        "interface": false,
+        "source": "Application/sdk/php/src/Client/ExecKernelClient.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "ExecKernel\\Config\\Config",
+                        "optional": false
+                    },
+                    {
+                        "name": "engine",
+                        "type": "?ExecKernel\\Client\\Contracts\\LocalEngineInterface",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "transport",
+                        "type": "?ExecKernel\\Client\\Contracts\\TransportInterface",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "dispatcher",
+                        "type": "?ExecKernel\\Utils\\SdkEventDispatcher",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "start",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "navigate",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "ExecKernel\\DTO\\SessionStateDTO",
+                        "optional": false
+                    },
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "resume",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "destroy",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "inspect",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\GraphInspectionDTO",
+                "internal": false
+            },
+            {
+                "name": "status",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStatusDTO",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\ExecKernelHttpClient",
+        "interface": false,
+        "source": "Application/sdk/php/src/Client/ExecKernelHttpClient.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "ExecKernel\\Config\\Config",
+                        "optional": false
+                    },
+                    {
+                        "name": "transport",
+                        "type": "?ExecKernel\\Client\\Contracts\\TransportInterface",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "dispatcher",
+                        "type": "?ExecKernel\\Utils\\SdkEventDispatcher",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "start",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "navigate",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "ExecKernel\\DTO\\SessionStateDTO",
+                        "optional": false
+                    },
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "resume",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "destroy",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "inspect",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\GraphInspectionDTO",
+                "internal": false
+            },
+            {
+                "name": "status",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStatusDTO",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\ExecKernelLocalAdapter",
+        "interface": false,
+        "source": "Application/sdk/php/src/Client/ExecKernelLocalAdapter.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "engine",
+                        "type": "ExecKernel\\Domain\\Engine\\ExecKernel",
+                        "optional": false
+                    },
+                    {
+                        "name": "loader",
+                        "type": "ExecKernel\\Domain\\Graph\\GraphLoaderInterface",
+                        "optional": false
+                    },
+                    {
+                        "name": "sessionStore",
+                        "type": "ExecKernel\\SessionStore\\SessionStoreInterface",
+                        "optional": false
+                    },
+                    {
+                        "name": "sessionIdFactory",
+                        "type": "?callable",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "start",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "next",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "array",
+                        "optional": false
+                    },
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "restore",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "destroy",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "inspect",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "status",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\ExecKernelLocalClient",
+        "interface": false,
+        "source": "Application/sdk/php/src/Client/ExecKernelLocalClient.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "engine",
+                        "type": "ExecKernel\\Client\\Contracts\\LocalEngineInterface",
+                        "optional": false
+                    },
+                    {
+                        "name": "dispatcher",
+                        "type": "?ExecKernel\\Utils\\SdkEventDispatcher",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "start",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "navigate",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "ExecKernel\\DTO\\SessionStateDTO",
+                        "optional": false
+                    },
+                    {
+                        "name": "edgeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "resume",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "destroy",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "inspect",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "flowId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\GraphInspectionDTO",
+                "internal": false
+            },
+            {
+                "name": "status",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStatusDTO",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\GuzzleTransport",
+        "interface": false,
+        "source": "Application/sdk/php/src/Client/GuzzleTransport.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "ExecKernel\\Config\\Config",
+                        "optional": false
+                    },
+                    {
+                        "name": "client",
+                        "type": "Psr\\Http\\Client\\ClientInterface",
+                        "optional": false
+                    },
+                    {
+                        "name": "requestFactory",
+                        "type": "Psr\\Http\\Message\\RequestFactoryInterface",
+                        "optional": false
+                    },
+                    {
+                        "name": "streamFactory",
+                        "type": "Psr\\Http\\Message\\StreamFactoryInterface",
+                        "optional": false
+                    },
+                    {
+                        "name": "dispatcher",
+                        "type": "?ExecKernel\\Utils\\SdkEventDispatcher",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "request",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "method",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "uri",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "payload",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "headers",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Client\\HttpTransport",
+        "interface": false,
+        "source": "Application/sdk/php/src/Client/HttpTransport.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "ExecKernel\\Config\\Config",
+                        "optional": false
+                    },
+                    {
+                        "name": "dispatcher",
+                        "type": "?ExecKernel\\Utils\\SdkEventDispatcher",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "request",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "method",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "uri",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "payload",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "headers",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Config\\Config",
+        "interface": false,
+        "source": "Application/sdk/php/src/Config/Config.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "baseUrl",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "authToken",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "retryPolicy",
+                        "type": "?ExecKernel\\Utils\\RetryPolicy",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "timeoutSeconds",
+                        "type": "int",
+                        "optional": true,
+                        "default": 10
+                    },
+                    {
+                        "name": "local",
+                        "type": "bool",
+                        "optional": true,
+                        "default": false
+                    },
+                    {
+                        "name": "correlationId",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "local",
+                "static": true,
+                "parameters": [],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "baseUrl",
+                "static": false,
+                "parameters": [],
+                "returns": "string",
+                "internal": false
+            },
+            {
+                "name": "authToken",
+                "static": false,
+                "parameters": [],
+                "returns": "?string",
+                "internal": false
+            },
+            {
+                "name": "retryPolicy",
+                "static": false,
+                "parameters": [],
+                "returns": "ExecKernel\\Utils\\RetryPolicy",
+                "internal": false
+            },
+            {
+                "name": "timeoutSeconds",
+                "static": false,
+                "parameters": [],
+                "returns": "int",
+                "internal": false
+            },
+            {
+                "name": "isLocal",
+                "static": false,
+                "parameters": [],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "correlationId",
+                "static": false,
+                "parameters": [],
+                "returns": "?string",
+                "internal": false
+            },
+            {
+                "name": "__serialize",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "__unserialize",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "void",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\DTO\\ErrorDTO",
+        "interface": false,
+        "source": "Application/sdk/php/src/DTO/ErrorDTO.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "ekCode",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "message",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "severity",
+                        "type": "string",
+                        "optional": true,
+                        "default": "error"
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "hint",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "details",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            }
+        ],
+        "properties": [
+            {
+                "name": "ekCode",
+                "type": "string",
+                "readonly": true
+            },
+            {
+                "name": "code",
+                "type": "string",
+                "readonly": true
+            },
+            {
+                "name": "message",
+                "type": "string",
+                "readonly": true
+            },
+            {
+                "name": "severity",
+                "type": "string",
+                "readonly": true
+            },
+            {
+                "name": "context",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "details",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "hint",
+                "type": "?string",
+                "readonly": true
+            }
+        ],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\DTO\\GraphInspectionDTO",
+        "interface": false,
+        "source": "Application/sdk/php/src/DTO/GraphInspectionDTO.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "nodes",
+                        "type": "array",
+                        "optional": false
+                    },
+                    {
+                        "name": "edges",
+                        "type": "array",
+                        "optional": false
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            }
+        ],
+        "properties": [
+            {
+                "name": "nodes",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "edges",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "labels",
+                "type": "array",
+                "readonly": true
+            }
+        ],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\DTO\\NodePayloadDTO",
+        "interface": false,
+        "source": "Application/sdk/php/src/DTO/NodePayloadDTO.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "nodeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "title",
+                        "type": "?string",
+                        "optional": false
+                    },
+                    {
+                        "name": "subtitle",
+                        "type": "?string",
+                        "optional": false
+                    },
+                    {
+                        "name": "description",
+                        "type": "?string",
+                        "optional": false
+                    },
+                    {
+                        "name": "edges",
+                        "type": "array",
+                        "optional": false
+                    },
+                    {
+                        "name": "extras",
+                        "type": "?array",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            }
+        ],
+        "properties": [
+            {
+                "name": "edges",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "extras",
+                "type": "?array",
+                "readonly": true
+            },
+            {
+                "name": "nodeId",
+                "type": "int",
+                "readonly": true
+            },
+            {
+                "name": "title",
+                "type": "?string",
+                "readonly": true
+            },
+            {
+                "name": "subtitle",
+                "type": "?string",
+                "readonly": true
+            },
+            {
+                "name": "description",
+                "type": "?string",
+                "readonly": true
+            }
+        ],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\DTO\\SessionStateDTO",
+        "interface": false,
+        "source": "Application/sdk/php/src/DTO/SessionStateDTO.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "nodeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "context",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "history",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "isTerminal",
+                        "type": "bool",
+                        "optional": true,
+                        "default": false
+                    },
+                    {
+                        "name": "payload",
+                        "type": "ExecKernel\\DTO\\NodePayloadDTO|ExecKernel\\DTO\\TerminalPayloadDTO|null",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "lang",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            }
+        ],
+        "properties": [
+            {
+                "name": "context",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "history",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "sessionId",
+                "type": "string",
+                "readonly": true
+            },
+            {
+                "name": "nodeId",
+                "type": "int",
+                "readonly": true
+            },
+            {
+                "name": "isTerminal",
+                "type": "bool",
+                "readonly": true
+            },
+            {
+                "name": "payload",
+                "type": "ExecKernel\\DTO\\NodePayloadDTO|ExecKernel\\DTO\\TerminalPayloadDTO|null",
+                "readonly": true
+            },
+            {
+                "name": "lang",
+                "type": "?string",
+                "readonly": true
+            }
+        ],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\DTO\\SessionStatusDTO",
+        "interface": false,
+        "source": "Application/sdk/php/src/DTO/SessionStatusDTO.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "currentNode",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "nodeStatus",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "logsTail",
+                        "type": "?array",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            }
+        ],
+        "properties": [
+            {
+                "name": "logsTail",
+                "type": "?array",
+                "readonly": true
+            },
+            {
+                "name": "currentNode",
+                "type": "int",
+                "readonly": true
+            },
+            {
+                "name": "nodeStatus",
+                "type": "?string",
+                "readonly": true
+            }
+        ],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\DTO\\TerminalPayloadDTO",
+        "interface": false,
+        "source": "Application/sdk/php/src/DTO/TerminalPayloadDTO.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "nodeId",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "outputs",
+                        "type": "array",
+                        "optional": false
+                    },
+                    {
+                        "name": "title",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "subtitle",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "description",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "extras",
+                        "type": "?array",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            }
+        ],
+        "properties": [
+            {
+                "name": "outputs",
+                "type": "array",
+                "readonly": true
+            },
+            {
+                "name": "extras",
+                "type": "?array",
+                "readonly": true
+            },
+            {
+                "name": "nodeId",
+                "type": "int",
+                "readonly": true
+            },
+            {
+                "name": "title",
+                "type": "?string",
+                "readonly": true
+            },
+            {
+                "name": "subtitle",
+                "type": "?string",
+                "readonly": true
+            },
+            {
+                "name": "description",
+                "type": "?string",
+                "readonly": true
+            }
+        ],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Exceptions\\ExecKernelConnectionException",
+        "interface": false,
+        "source": "Application/sdk/php/src/Exceptions/ExecKernelConnectionException.php",
+        "methods": [],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Exceptions\\ExecKernelException",
+        "interface": false,
+        "source": "Application/sdk/php/src/Exceptions/ExecKernelException.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "ekCode",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "message",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "details",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    },
+                    {
+                        "name": "severity",
+                        "type": "string",
+                        "optional": true,
+                        "default": "error"
+                    },
+                    {
+                        "name": "hint",
+                        "type": "?string",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "previous",
+                        "type": "?Throwable",
+                        "optional": true,
+                        "default": null
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "details",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "severity",
+                "static": false,
+                "parameters": [],
+                "returns": "string",
+                "internal": false
+            },
+            {
+                "name": "context",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            },
+            {
+                "name": "hint",
+                "static": false,
+                "parameters": [],
+                "returns": "?string",
+                "internal": false
+            },
+            {
+                "name": "code",
+                "static": false,
+                "parameters": [],
+                "returns": "string",
+                "internal": false
+            },
+            {
+                "name": "isCode",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "prefix",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "toArray",
+                "static": false,
+                "parameters": [],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Exceptions\\ExecKernelInvalidStateException",
+        "interface": false,
+        "source": "Application/sdk/php/src/Exceptions/ExecKernelInvalidStateException.php",
+        "methods": [],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Exceptions\\ExecKernelRemoteErrorException",
+        "interface": false,
+        "source": "Application/sdk/php/src/Exceptions/ExecKernelRemoteErrorException.php",
+        "methods": [],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Exceptions\\ExecKernelTimeoutException",
+        "interface": false,
+        "source": "Application/sdk/php/src/Exceptions/ExecKernelTimeoutException.php",
+        "methods": [],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Serializer\\PayloadHydrator",
+        "interface": false,
+        "source": "Application/sdk/php/src/Serializer/PayloadHydrator.php",
+        "methods": [
+            {
+                "name": "hydrateSessionState",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            },
+            {
+                "name": "hydrateInspection",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\GraphInspectionDTO",
+                "internal": false
+            },
+            {
+                "name": "hydrateStatus",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStatusDTO",
+                "internal": false
+            },
+            {
+                "name": "hydrateError",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\ErrorDTO",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Serializer\\StateSerializer",
+        "interface": false,
+        "source": "Application/sdk/php/src/Serializer/StateSerializer.php",
+        "methods": [
+            {
+                "name": "toArray",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "ExecKernel\\DTO\\SessionStateDTO",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": true
+            },
+            {
+                "name": "encode",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "ExecKernel\\DTO\\SessionStateDTO",
+                        "optional": false
+                    }
+                ],
+                "returns": "string",
+                "internal": false
+            },
+            {
+                "name": "decode",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "string",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\DTO\\SessionStateDTO",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Utils\\ExecKernelErrorMapper",
+        "interface": false,
+        "source": "Application/sdk/php/src/Utils/ExecKernelErrorMapper.php",
+        "methods": [
+            {
+                "name": "fromThrowable",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "throwable",
+                        "type": "Throwable",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\Exceptions\\ExecKernelException",
+                "internal": false
+            },
+            {
+                "name": "fromErrorDto",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "error",
+                        "type": "ExecKernel\\DTO\\ErrorDTO",
+                        "optional": false
+                    }
+                ],
+                "returns": "ExecKernel\\Exceptions\\ExecKernelException",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Utils\\RetryPolicy",
+        "interface": false,
+        "source": "Application/sdk/php/src/Utils/RetryPolicy.php",
+        "methods": [
+            {
+                "name": "__construct",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "retries",
+                        "type": "int",
+                        "optional": true,
+                        "default": 0
+                    },
+                    {
+                        "name": "backoffMs",
+                        "type": "int",
+                        "optional": true,
+                        "default": 0
+                    }
+                ],
+                "returns": "",
+                "internal": false
+            },
+            {
+                "name": "noRetries",
+                "static": true,
+                "parameters": [],
+                "returns": "self",
+                "internal": false
+            },
+            {
+                "name": "retries",
+                "static": false,
+                "parameters": [],
+                "returns": "int",
+                "internal": false
+            },
+            {
+                "name": "backoffMs",
+                "static": false,
+                "parameters": [],
+                "returns": "int",
+                "internal": false
+            },
+            {
+                "name": "shouldRetry",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "attempt",
+                        "type": "int",
+                        "optional": false
+                    },
+                    {
+                        "name": "exception",
+                        "type": "?Throwable",
+                        "optional": true,
+                        "default": null
+                    },
+                    {
+                        "name": "readOnly",
+                        "type": "bool",
+                        "optional": true,
+                        "default": false
+                    }
+                ],
+                "returns": "bool",
+                "internal": false
+            },
+            {
+                "name": "wait",
+                "static": false,
+                "parameters": [],
+                "returns": "void",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Utils\\SdkDiagnostic",
+        "interface": false,
+        "source": "Application/sdk/php/src/Utils/SdkDiagnostic.php",
+        "methods": [
+            {
+                "name": "trace",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "mixed",
+                        "optional": false
+                    }
+                ],
+                "returns": "?string",
+                "internal": false
+            },
+            {
+                "name": "code",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "mixed",
+                        "optional": false
+                    }
+                ],
+                "returns": "string",
+                "internal": false
+            },
+            {
+                "name": "endpoint",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "url",
+                        "type": "mixed",
+                        "optional": false
+                    }
+                ],
+                "returns": "string",
+                "internal": false
+            },
+            {
+                "name": "project",
+                "static": true,
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "payload",
+                        "type": "array",
+                        "optional": false
+                    }
+                ],
+                "returns": "array",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": []
+    },
+    {
+        "class": "ExecKernel\\Utils\\SdkEventDispatcher",
+        "interface": false,
+        "source": "Application/sdk/php/src/Utils/SdkEventDispatcher.php",
+        "methods": [
+            {
+                "name": "on",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "listener",
+                        "type": "callable",
+                        "optional": false
+                    }
+                ],
+                "returns": "void",
+                "internal": false
+            },
+            {
+                "name": "emit",
+                "static": false,
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "string",
+                        "optional": false
+                    },
+                    {
+                        "name": "payload",
+                        "type": "array",
+                        "optional": true,
+                        "default": []
+                    }
+                ],
+                "returns": "void",
+                "internal": false
+            }
+        ],
+        "properties": [],
+        "constants": {
+            "EVENT_SESSION_START": "session:start",
+            "EVENT_SESSION_NODE": "session:node",
+            "EVENT_SESSION_TERMINAL": "session:terminal",
+            "EVENT_SESSION_ERROR": "session:error",
+            "EVENT_HTTP_REQUEST": "http:request",
+            "EVENT_HTTP_RESPONSE": "http:response"
+        }
+    }
+]

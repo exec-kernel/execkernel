@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0-mig.001",
+  "description": "Clarify the request prompt in both supported languages",
+  "source_snapshot_hash": "aca9a760e8d895ef1e62bcc283e2f169e9bbf4fdfe1681b2843549714d1a543e",
+  "actions": [
+    {
+      "type": "RENAME_NODE",
+      "nodeId": 10,
+      "lang": "en",
+      "title": "Describe your request"
+    },
+    {
+      "type": "RENAME_NODE",
+      "nodeId": 10,
+      "lang": "es",
+      "title": "Describe tu solicitud"
+    }
+  ]
+}

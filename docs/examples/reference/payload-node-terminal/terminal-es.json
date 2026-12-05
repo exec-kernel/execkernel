@@ -1,0 +1,26 @@
+{
+    "type": "terminal",
+    "node_id": 8,
+    "title": "Confirmado",
+    "subtitle": null,
+    "description": null,
+    "extras": null,
+    "outputs": [
+        {
+            "type": "content",
+            "url": null,
+            "label": null,
+            "open_behavior": null,
+            "lang": "es",
+            "content": "Tu confirmación está lista."
+        },
+        {
+            "type": "url",
+            "url": "https://example.org/confirmation",
+            "label": "Open / Abrir",
+            "open_behavior": "same_tab",
+            "lang": null,
+            "content": null
+        }
+    ]
+}

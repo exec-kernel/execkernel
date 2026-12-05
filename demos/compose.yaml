@@ -1,0 +1,148 @@
+name: execkernel-showcase
+
+# Release v0.2.0 — exactly four services, twelve approved demos.
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:mode=1777
+  init: true
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "2"
+
+services:
+  showcase-web:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+    ports:
+      - "${SHOWCASE_BIND:-127.0.0.1}:${SHOWCASE_PORT:-4330}:8080"
+    volumes:
+      - token:/run/showcase
+    networks:
+      ingress:
+      php-app:
+        aliases: [showcase-webhook-http]
+      node-app:
+      engine-http:
+        aliases: [showcase-engine-http]
+      engine-fpm:
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  showcase-php:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: infrastructure/docker/php.Dockerfile
+      args:
+        SHOWCASE_CORE_SHA256: ${SHOWCASE_CORE_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+    environment:
+      SHOWCASE_SECURE_COOKIES: "${SHOWCASE_SECURE_COOKIES:-0}"
+      SHOWCASE_QR_ORIGIN: "${SHOWCASE_QR_ORIGIN:-http://127.0.0.1:${SHOWCASE_PORT:-4330}}"
+    volumes:
+      - returns-center-state:/var/lib/showcase/returns-center
+      - product-configurator-state:/var/lib/showcase/product-configurator
+      - graph-basics-state:/var/lib/showcase/graph-basics
+      - labels-metadata-state:/var/lib/showcase/labels-metadata
+      - terminal-outputs-state:/var/lib/showcase/terminal-outputs
+      - context-conditions-state:/var/lib/showcase/context-conditions
+      - custom-rules-state:/var/lib/showcase/custom-rules
+      - chart-lab-state:/var/lib/showcase/chart-lab
+      - webhook-lab-state:/var/lib/showcase/webhook-lab
+      - qr-pass-state:/var/lib/showcase/qr-pass
+    networks: [php-app]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1',9000) === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  showcase-node:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+      args:
+        SHOWCASE_SDK_SHA256: ${SHOWCASE_SDK_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+    environment:
+      SHOWCASE_SECURE_COOKIES: "${SHOWCASE_SECURE_COOKIES:-0}"
+    volumes:
+      - technical-support-state:/var/lib/showcase/technical-support
+      - booking-assistant-state:/var/lib/showcase/booking-assistant
+      - token:/run/showcase:ro
+    depends_on:
+      showcase-web:
+        condition: service_healthy
+      execkernel-api:
+        condition: service_healthy
+    networks: [node-app, engine-http]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "node", "-e", "Promise.all(['/support/','/booking/'].map(p=>fetch('http://127.0.0.1:8080'+p+'api/healthz'))).then(rs=>process.exit(rs.every(r=>r.ok)?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  execkernel-api:
+    <<: *hardened
+    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}
+    pull_policy: never
+    depends_on:
+      showcase-web:
+        condition: service_healthy
+    environment:
+      EXECKERNEL_SQLITE_PATH: /var/lib/execkernel/sessions.sqlite
+      EXECKERNEL_GRAPH_DIR: /showcase/graphs
+      EXECKERNEL_SESSION_TTL_SECONDS: "3600"
+      EXECKERNEL_API_TOKEN_FILE: /run/showcase/api-token
+    volumes:
+      - token:/run/showcase:ro
+      - api-sessions:/var/lib/execkernel
+      - ./infrastructure/smoke/graphs/smoke.json:/showcase/graphs/smoke.json:ro
+      - ./technical-support/graphs/technical-support.v1.json:/showcase/graphs/technical-support.v1.json:ro
+      - ./booking-assistant/graphs/booking-assistant.v1.json:/showcase/graphs/booking-assistant.v1.json:ro
+    networks: [engine-fpm]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1',9000) === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+networks:
+  ingress:
+  php-app:
+    internal: true
+  node-app:
+    internal: true
+  engine-http:
+    internal: true
+  engine-fpm:
+    internal: true
+
+volumes:
+  token:
+  api-sessions:
+  returns-center-state:
+  product-configurator-state:
+  graph-basics-state:
+  labels-metadata-state:
+  terminal-outputs-state:
+  context-conditions-state:
+  custom-rules-state:
+  chart-lab-state:
+  webhook-lab-state:
+  qr-pass-state:
+  technical-support-state:
+  booking-assistant-state:

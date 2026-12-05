@@ -1,0 +1,175 @@
+{
+  "graph_code": "labels-metadata",
+  "graph_id": 62102,
+  "root_node_id": 10,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "strict_validation": true,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 20,
+      "is_terminal": false
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 102,
+      "from": 10,
+      "to": 90
+    },
+    {
+      "id": 201,
+      "from": 20,
+      "to": 90
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Read the introduction",
+      "description": "Discover what this tour is about.",
+      "extras": {
+        "icon": "book-open"
+      }
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Ver introducción",
+      "description": "Descubre en qué consiste esta visita.",
+      "extras": {
+        "icon": "book-open"
+      }
+    },
+    {
+      "edge_id": 102,
+      "lang": "en",
+      "text": "Skip the introduction",
+      "description": "Go straight to the end of the tour.",
+      "extras": {
+        "icon": "skip-forward"
+      }
+    },
+    {
+      "edge_id": 102,
+      "lang": "es",
+      "text": "Omitir introducción",
+      "description": "Ve directamente al final de la visita.",
+      "extras": {
+        "icon": "skip-forward"
+      }
+    },
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Finish the tour",
+      "description": "Complete the tour after reading the introduction.",
+      "extras": {
+        "icon": "check-circle"
+      }
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Finalizar visita",
+      "description": "Completa la visita después de leer la introducción.",
+      "extras": {
+        "icon": "check-circle"
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "id": 101,
+      "node_id": 10,
+      "lang": "en",
+      "title": "Welcome",
+      "subtitle": "Choose how to continue",
+      "description": "You can read a short introduction before finishing the tour or go straight to the end.",
+      "extras": {
+        "icon": "compass",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": 102,
+      "node_id": 10,
+      "lang": "es",
+      "title": "Bienvenida",
+      "subtitle": "Elige cómo continuar",
+      "description": "Puedes leer una breve introducción antes de finalizar la visita o ir directamente al final.",
+      "extras": {
+        "icon": "compass",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": 201,
+      "node_id": 20,
+      "lang": "en",
+      "title": "Introduction",
+      "subtitle": "A tour at your own pace",
+      "description": "Each step of this tour contains information and actions that let you move forward.",
+      "extras": {
+        "icon": "book-open",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": 202,
+      "node_id": 20,
+      "lang": "es",
+      "title": "Introducción",
+      "subtitle": "Una visita a tu ritmo",
+      "description": "Cada paso de esta visita contiene información y acciones que te permiten avanzar.",
+      "extras": {
+        "icon": "book-open",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": 901,
+      "node_id": 90,
+      "lang": "en",
+      "title": "Tour complete",
+      "subtitle": "You have reached the end",
+      "description": "Thank you for completing the tour. You can reset it and try another path.",
+      "extras": {
+        "icon": "check-circle",
+        "tone": "green"
+      }
+    },
+    {
+      "id": 902,
+      "node_id": 90,
+      "lang": "es",
+      "title": "Visita completada",
+      "subtitle": "Has llegado al final",
+      "description": "Gracias por completar la visita. Puedes reiniciarla y probar otro recorrido.",
+      "extras": {
+        "icon": "check-circle",
+        "tone": "green"
+      }
+    }
+  ]
+}

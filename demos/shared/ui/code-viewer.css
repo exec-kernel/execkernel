@@ -1,0 +1,16 @@
+.ek-panel:has(.ek-code-viewer){box-sizing:border-box;width:min(820px,100vw)}
+.ek-code-viewer{min-width:0;position:relative}
+.ek-code-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#53667f;font-size:12px;font-weight:650;margin-bottom:10px}
+.ek-code-feedback{font-size:13px;color:#334155;margin:6px 0 10px}
+.ek-code-error{display:grid;gap:10px;justify-items:start}
+.ek-code-pre{box-sizing:border-box;max-width:100%;overflow:auto;max-height:calc(100dvh - 165px);min-height:100px;overscroll-behavior:contain;margin:0;border:1px solid #d9e2ef;border-radius:9px;background:#f7faff;color:#263b58;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre}
+.ek-code-pre:focus-visible{outline:3px solid #2662dc;outline-offset:2px}
+.ek-code-pre code{font:inherit}
+.ek-code-key,.ek-code-keyword{color:#1746ae;font-weight:650}
+.ek-code-string{color:#17643a}
+.ek-code-number,.ek-code-literal{color:#91430a}
+.ek-code-operator{color:#53667f}
+.ek-code-copy-buffer{position:fixed;left:0;top:0;opacity:0;width:1px;height:1px;padding:0;border:0}
+@media(max-width:540px){.ek-code-pre{padding:10px;font-size:12px}}
+
+.ek-code-files{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ek-code-files .ek-button{font:12px ui-monospace,monospace;overflow-wrap:anywhere;white-space:normal}.ek-code-files .ek-button[aria-pressed=true]{background:#e5edff;color:#1746ae;border-color:#94b1ed}

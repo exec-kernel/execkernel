@@ -1,0 +1,25 @@
+{
+  "graph_id": 1001,
+  "graph_code": "wizard-demo",
+  "root_node_id": 1,
+  "default_lang": "es",
+  "allowed_langs": ["es"],
+  "nodes": [
+    { "id": 1, "is_terminal": false },
+    { "id": 2, "is_terminal": true }
+  ],
+  "edges": [
+    { "id": 10, "from": 1, "to": 2 }
+  ],
+  "labels": [
+    { "edge_id": 10, "lang": "es", "text": "Continuar" }
+  ],
+  "metadata": [
+    { "id": 1, "node_id": 1, "lang": "es", "title": "Inicio", "subtitle": null, "description": null },
+    { "id": 2, "node_id": 2, "lang": "es", "title": "Fin", "subtitle": null, "description": null }
+  ],
+  "outputs": [
+    { "node_id": 2, "type": "content", "label": "Final", "content": "Ok", "lang": "es" }
+  ],
+  "conditions": []
+}

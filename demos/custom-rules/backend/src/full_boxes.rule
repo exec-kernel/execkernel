@@ -1,0 +1,2 @@
+return $api->context->get('quantity') >= $args['box_size']
+    && $api->context->get('quantity') % $args['box_size'] === 0;

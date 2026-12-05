@@ -1,0 +1,104 @@
+{
+  "graph_code": "expense-approval",
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "root_node_id": 10,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10
+    },
+    {
+      "id": 20
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 201,
+      "from": 20,
+      "to": 90
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 10,
+      "lang": "en",
+      "title": "Prepare the request"
+    },
+    {
+      "node_id": 10,
+      "lang": "es",
+      "title": "Preparar la solicitud"
+    },
+    {
+      "node_id": 20,
+      "lang": "en",
+      "title": "Review the request"
+    },
+    {
+      "node_id": 20,
+      "lang": "es",
+      "title": "Revisar la solicitud"
+    },
+    {
+      "node_id": 90,
+      "lang": "en",
+      "title": "Request approved"
+    },
+    {
+      "node_id": 90,
+      "lang": "es",
+      "title": "Solicitud aprobada"
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Submit for review"
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Enviar a revisión"
+    },
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Approve"
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Aprobar"
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 90,
+      "type": "content",
+      "lang": "en",
+      "content": "The application can now show the approved request."
+    },
+    {
+      "node_id": 90,
+      "type": "content",
+      "lang": "es",
+      "content": "La aplicación ya puede mostrar la solicitud aprobada."
+    }
+  ]
+}

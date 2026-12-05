@@ -1,0 +1,73 @@
+{
+  "kind": "historical_targets",
+  "note": "Historical planning targets only; not a measured reference or a comparable regression baseline.",
+  "version": 1,
+  "throughput_degradation_pct": 10,
+  "scenarios": {
+    "S1": {
+      "latency_ms": {
+        "p50": 5,
+        "p95": 100,
+        "p99": 120
+      },
+      "throughput": {
+        "nodes_per_second": 20000
+      },
+      "memory_mb": {
+        "peak": 32
+      }
+    },
+    "S2": {
+      "latency_ms": {
+        "p50": 8,
+        "p95": 100,
+        "p99": 130
+      },
+      "throughput": {
+        "nodes_per_second": 15000
+      },
+      "memory_mb": {
+        "peak": 40
+      }
+    },
+    "S3": {
+      "latency_ms": {
+        "p50": 15,
+        "p95": 120,
+        "p99": 150
+      },
+      "throughput": {
+        "nodes_per_second": 8000
+      },
+      "memory_mb": {
+        "peak": 64
+      }
+    },
+    "S4": {
+      "latency_ms": {
+        "p50": 20,
+        "p95": 130,
+        "p99": 150
+      },
+      "throughput": {
+        "nodes_per_second": 6000
+      },
+      "memory_mb": {
+        "peak": 80
+      }
+    },
+    "S5": {
+      "latency_ms": {
+        "p50": 25,
+        "p95": 130,
+        "p99": 150
+      },
+      "throughput": {
+        "nodes_per_second": 5000
+      },
+      "memory_mb": {
+        "peak": 96
+      }
+    }
+  }
+}

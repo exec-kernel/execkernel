@@ -1,0 +1,58 @@
+{
+  "graphCode": "decision_tree_issue_triage_v1",
+  "rootNodeId": 1,
+  "defaultLang": "es",
+  "allowedLangs": [
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "isTerminal": false
+    },
+    {
+      "id": 2,
+      "isTerminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 1,
+      "fromNode": 1,
+      "toNode": 2
+    }
+  ],
+  "labels": [
+    {
+      "edgeId": 1,
+      "lang": "es",
+      "text": "Continuar",
+      "description": "Avanza al resultado."
+    }
+  ],
+  "conditions": [],
+  "metadata": [
+    {
+      "nodeId": 1,
+      "lang": "es",
+      "title": "Triaje de incidencia",
+      "subtitle": "Paso inicial",
+      "description": "Selecciona continuar para avanzar."
+    },
+    {
+      "nodeId": 2,
+      "lang": "es",
+      "title": "Resultado de triaje",
+      "subtitle": "Resultado final",
+      "description": "Fin del flujo base."
+    }
+  ],
+  "outputs": [
+    {
+      "nodeId": 2,
+      "type": "content",
+      "content": "Se ha determinado una ruta de resolución básica.",
+      "lang": "es"
+    }
+  ]
+}

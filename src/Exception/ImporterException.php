@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ExecKernel\Exception;
+
+class ImporterException extends ExecKernelException
+{
+}

@@ -1,0 +1,27 @@
+{
+  "metrics": {
+    "http_req_duration": {
+      "values": {
+        "p(50)": 10.5,
+        "p(95)": 25.1,
+        "p(99)": 40.2,
+        "max": 55.0
+      }
+    },
+    "http_reqs": {
+      "values": {
+        "rate": 5200.5
+      }
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0.01
+      }
+    },
+    "vus": {
+      "values": {
+        "value": 200
+      }
+    }
+  }
+}

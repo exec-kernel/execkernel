@@ -1,0 +1,250 @@
+{
+  "graph_code": "webhook-lab",
+  "graph_id": 62107,
+  "root_node_id": 10,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "strict_validation": true,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 20,
+      "is_terminal": false
+    },
+    {
+      "id": 90,
+      "is_terminal": true,
+      "webhooks": [
+        {
+          "url": "http://showcase-webhook-http:8082/webhook/receive",
+          "events": [
+            "execkernel.node.terminal"
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 201,
+      "from": 20,
+      "to": 90
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Confirm product"
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Confirmar producto"
+    },
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Confirm dispatch"
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Confirmar expedición"
+    }
+  ],
+  "metadata": [
+    {
+      "id": 101,
+      "node_id": 10,
+      "lang": "en",
+      "title": "Product details",
+      "extras": {
+        "inputs": [
+          {
+            "key": "product",
+            "type": "select",
+            "label": "Product",
+            "options": [
+              {
+                "value": "monitor-27",
+                "label": "27-inch monitor"
+              },
+              {
+                "value": "keyboard",
+                "label": "Keyboard"
+              },
+              {
+                "value": "mouse",
+                "label": "Mouse"
+              }
+            ]
+          },
+          {
+            "key": "quantity",
+            "type": "number",
+            "label": "Quantity",
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "node_id": 10,
+      "lang": "es",
+      "title": "Datos del producto",
+      "extras": {
+        "inputs": [
+          {
+            "key": "product",
+            "type": "select",
+            "label": "Producto",
+            "options": [
+              {
+                "value": "monitor-27",
+                "label": "Monitor de 27 pulgadas"
+              },
+              {
+                "value": "keyboard",
+                "label": "Teclado"
+              },
+              {
+                "value": "mouse",
+                "label": "Ratón"
+              }
+            ]
+          },
+          {
+            "key": "quantity",
+            "type": "number",
+            "label": "Cantidad",
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 201,
+      "node_id": 20,
+      "lang": "en",
+      "title": "Dispatch details",
+      "extras": {
+        "inputs": [
+          {
+            "key": "warehouse",
+            "type": "select",
+            "label": "Destination warehouse",
+            "options": [
+              {
+                "value": "valencia",
+                "label": "Valencia"
+              },
+              {
+                "value": "madrid",
+                "label": "Madrid"
+              },
+              {
+                "value": "barcelona",
+                "label": "Barcelona"
+              }
+            ]
+          },
+          {
+            "key": "priority",
+            "type": "select",
+            "label": "Priority",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard"
+              },
+              {
+                "value": "urgent",
+                "label": "Urgent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 202,
+      "node_id": 20,
+      "lang": "es",
+      "title": "Datos de expedición",
+      "extras": {
+        "inputs": [
+          {
+            "key": "warehouse",
+            "type": "select",
+            "label": "Almacén de destino",
+            "options": [
+              {
+                "value": "valencia",
+                "label": "Valencia"
+              },
+              {
+                "value": "madrid",
+                "label": "Madrid"
+              },
+              {
+                "value": "barcelona",
+                "label": "Barcelona"
+              }
+            ]
+          },
+          {
+            "key": "priority",
+            "type": "select",
+            "label": "Prioridad",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Normal"
+              },
+              {
+                "value": "urgent",
+                "label": "Urgente"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 901,
+      "node_id": 90,
+      "lang": "en",
+      "title": "Dispatch confirmed",
+      "description": "The graph is complete. Delivery status is independent."
+    },
+    {
+      "id": 902,
+      "node_id": 90,
+      "lang": "es",
+      "title": "Expedición confirmada",
+      "description": "El grafo ha terminado. El estado de entrega es independiente."
+    }
+  ],
+  "outputs": [],
+  "conditions": []
+}

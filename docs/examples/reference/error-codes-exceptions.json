@@ -1,0 +1,1599 @@
+{
+  "scope": "Core ErrorCatalog entries plus exception class index. Context keys are illustrative constructor fields, not a closed schema. Generic exceptions and producers may add keys or custom codes.",
+  "catalog": {
+    "EK-API-001": {
+      "message": "Request inválida.",
+      "severity": "BLOCKER"
+    },
+    "EK-API-002": {
+      "message": "Falta un parámetro requerido.",
+      "severity": "BLOCKER"
+    },
+    "EK-API-003": {
+      "message": "No autorizado.",
+      "severity": "BLOCKER"
+    },
+    "EK-API-004": {
+      "message": "Flow no encontrado.",
+      "severity": "BLOCKER"
+    },
+    "EK-REPLAY-001": {
+      "message": "Datos de sesión incompletos o inconsistentes para replay.",
+      "severity": "BLOCKER"
+    },
+    "EK-REPLAY-002": {
+      "message": "Versión de motor incompatible para replay.",
+      "severity": "BLOCKER"
+    },
+    "EK-REPLAY-003": {
+      "message": "Regla no determinista detectada durante replay.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-VERSION-100": {
+      "message": "Versión SDK/API incompatible.",
+      "severity": "BLOCKER"
+    },
+    "EK-VALID-001": {
+      "message": "Error general de validación.",
+      "severity": "FATAL"
+    },
+    "EK-VALID-002": {
+      "message": "Estructura del grafo incoherente.",
+      "severity": "FATAL"
+    },
+    "EK-VALID-003": {
+      "message": "Validación estricta no cumplida.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-001": {
+      "message": "El grafo no contiene un nodo raíz.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-002": {
+      "message": "El grafo contiene múltiples nodos raíz.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-003": {
+      "message": "Nodo duplicado en el grafo.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-004": {
+      "message": "Edge duplicado en el grafo.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-005": {
+      "message": "Edge duplicado entre nodos.",
+      "severity": "FATAL"
+    },
+    "EK-CYCLE-002": {
+      "message": "Self-loop directo detectado en el grafo.",
+      "severity": "BLOCKER"
+    },
+    "EK-CYCLE-003": {
+      "message": "Riesgo de bucle infinito detectado.",
+      "severity": "BLOCKER"
+    },
+    "EK-GRAPH-006": {
+      "message": "Edge apunta a un nodo inexistente.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-007": {
+      "message": "Nodo terminal con edges salientes.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-008": {
+      "message": "Nodo inaccesible desde el root.",
+      "severity": "FATAL"
+    },
+    "EK-GRAPH-060": {
+      "message": "Versión de grafo o DSL incompatible con el motor.",
+      "severity": "FATAL"
+    },
+    "EK-SELECT-001": {
+      "message": "Selección de edge inválida para el estado actual.",
+      "severity": "BLOCKER"
+    },
+    "EK-SELECT-002": {
+      "message": "Nodo destino no corresponde.",
+      "severity": "BLOCKER"
+    },
+    "EK-SELECT-003": {
+      "message": "No se seleccionó un edge.",
+      "severity": "BLOCKER"
+    },
+    "EK-RULE-001": {
+      "message": "Tipo de regla desconocido.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-RULE-002": {
+      "message": "Regla mal formada.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-RULE-003": {
+      "message": "Condiciones del edge no satisfechas.",
+      "severity": "BLOCKER"
+    },
+    "EK-RULE-004": {
+      "message": "Condición asociada a un edge inexistente.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-RULE-006": {
+      "message": "Circuit breaker abierto para reglas.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-RULE-021": {
+      "message": "Error en la ejecución del sandbox.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-RULE-022": {
+      "message": "El sandbox devolvió un valor inválido.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-FATAL-003": {
+      "message": "Sandbox no disponible.",
+      "severity": "FATAL"
+    },
+    "EK-CYCLE-001": {
+      "message": "Este edge ya fue utilizado en la sesión.",
+      "severity": "BLOCKER"
+    },
+    "EK-META-001": {
+      "message": "Metadata duplicado para el nodo e idioma.",
+      "severity": "WARNING"
+    },
+    "EK-META-002": {
+      "message": "Label duplicado para el edge e idioma.",
+      "severity": "WARNING"
+    },
+    "EK-META-003": {
+      "message": "Idioma no reconocido.",
+      "severity": "WARNING"
+    },
+    "EK-META-004": {
+      "message": "Metadata requerido no disponible.",
+      "severity": "WARNING"
+    },
+    "EK-WARN-033": {
+      "message": "Elemento deprecado detectado en export/import.",
+      "severity": "WARNING"
+    },
+    "EK-OUTPUT-001": {
+      "message": "Nodo no terminal con outputs definidos.",
+      "severity": "FATAL"
+    },
+    "EK-OUTPUT-002": {
+      "message": "Output inválido o no definido.",
+      "severity": "FATAL"
+    },
+    "EK-SESSION-001": {
+      "message": "Sesión no encontrada.",
+      "severity": "BLOCKER"
+    },
+    "EK-SESSION-002": {
+      "message": "El estado de sesión está corrupto.",
+      "severity": "FATAL"
+    },
+    "EK-SESSION-003": {
+      "message": "Clave de contexto no disponible.",
+      "severity": "BLOCKER"
+    },
+    "EK-STATE-004": {
+      "message": "No se puede continuar desde un nodo terminal.",
+      "severity": "BLOCKER"
+    },
+    "EK-STATE-007": {
+      "message": "Conflicto al persistir SessionState.",
+      "severity": "BLOCKER"
+    },
+    "EK-LOADER-001": {
+      "message": "ArrayGraphLoader inválido.",
+      "severity": "FATAL"
+    },
+    "EK-LOADER-002": {
+      "message": "Error en la consulta SQL del loader.",
+      "severity": "FATAL"
+    },
+    "EK-LOADER-003": {
+      "message": "Schema SQL roto o incompatible.",
+      "severity": "FATAL"
+    },
+    "EK-LOADER-004": {
+      "message": "Error parseando importador o DSL.",
+      "severity": "FATAL"
+    },
+    "EK-DSL-001": {
+      "message": "Sintaxis Time DSL inválida.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-002": {
+      "message": "Encabezado de bloque Time DSL inválido.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-003": {
+      "message": "Bloque Time DSL sin cierre.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-004": {
+      "message": "No se puede mezclar cron con reglas de ventana temporal.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-005": {
+      "message": "Cron no admite reglas adicionales.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-006": {
+      "message": "Rango de fechas inválido en Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-007": {
+      "message": "Rango de horas inválido en Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-008": {
+      "message": "Día de la semana inválido en Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-009": {
+      "message": "Rango de edad de sesión inválido en Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-010": {
+      "message": "Expresión Time DSL desconocida.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-011": {
+      "message": "Fecha inválida en Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-012": {
+      "message": "Hora inválida en Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-DSL-013": {
+      "message": "Edge desconocido para Time DSL.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-IMPORT-001": {
+      "message": "Nodo sin ID válido en el schema.",
+      "severity": "FATAL"
+    },
+    "EK-IMPORT-002": {
+      "message": "Edge apunta a un nodo inexistente en el schema.",
+      "severity": "FATAL"
+    },
+    "EK-IMPORT-003": {
+      "message": "Tipo de regla no soportado en el schema.",
+      "severity": "FATAL"
+    },
+    "EK-IMPORT-004": {
+      "message": "Terminal output inválido en el schema.",
+      "severity": "FATAL"
+    },
+    "EK-IMPORT-005": {
+      "message": "Schema JSON malformado.",
+      "severity": "FATAL"
+    },
+    "EK-PERF-001": {
+      "message": "Tiempo de ejecución de nodo excedido.",
+      "severity": "BLOCKER"
+    },
+    "EK-PERF-002": {
+      "message": "Regla de usuario demasiado lenta.",
+      "severity": "BLOCKER"
+    },
+    "EK-PERF-003": {
+      "message": "Payload excede el tamaño permitido.",
+      "severity": "BLOCKER"
+    },
+    "EK-LOCK-001": {
+      "message": "No se pudo adquirir lock de sesión.",
+      "severity": "BLOCKER"
+    },
+    "EK-RACE-001": {
+      "message": "Doble navegación concurrente detectada.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-NAV-001": {
+      "message": "Edge inválido para el nodo actual.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-NAV-002": {
+      "message": "Edge bloqueado por condiciones de seguridad.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-CYC-001": {
+      "message": "Edge repetido en la sesión.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-CON-001": {
+      "message": "Regla inválida o fallida.",
+      "severity": "RULE_FAILURE"
+    },
+    "EK-SEC-CTX-001": {
+      "message": "Clave de contexto inválida o prohibida.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-LOD-001": {
+      "message": "Estructura del grafo inválida o corrupta.",
+      "severity": "FATAL"
+    },
+    "EK-SEC-SES-001": {
+      "message": "Fallo de integridad en la sesión.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-POL-001": {
+      "message": "Edge prohibido por la política de seguridad.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-POL-002": {
+      "message": "Se excedió la profundidad máxima permitida.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-POL-003": {
+      "message": "Se excedió el límite de transiciones permitido.",
+      "severity": "BLOCKER"
+    },
+    "EK-SEC-POL-004": {
+      "message": "El tamaño de la sesión supera el límite permitido.",
+      "severity": "BLOCKER"
+    },
+    "EK-SYS-001": {
+      "message": "Error inesperado.",
+      "severity": "FATAL"
+    },
+    "EK-SYS-002": {
+      "message": "Fallo en dependencia externa.",
+      "severity": "FATAL"
+    },
+    "EK-SYS-003": {
+      "message": "Error de serialización.",
+      "severity": "FATAL"
+    }
+  },
+  "exceptions": [
+    {
+      "class": "ApiException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/ApiException.php"
+    },
+    {
+      "class": "BrokenConditionReferenceException",
+      "parent": "ConditionException",
+      "codes": [
+        "EK-RULE-004"
+      ],
+      "context_keys": [
+        "condition_id",
+        "edge_id"
+      ],
+      "source": "src/Exception/BrokenConditionReferenceException.php"
+    },
+    {
+      "class": "BrokenReferenceException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-006"
+      ],
+      "context_keys": [
+        "edge_id",
+        "missing_node_id"
+      ],
+      "source": "src/Exception/BrokenReferenceException.php"
+    },
+    {
+      "class": "BrokenSqlSchemaException",
+      "parent": "LoaderException",
+      "codes": [
+        "EK-LOADER-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/BrokenSqlSchemaException.php"
+    },
+    {
+      "class": "ConcurrencyException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/ConcurrencyException.php"
+    },
+    {
+      "class": "ConcurrentNavigationException",
+      "parent": "ConcurrencyException",
+      "codes": [
+        "EK-RACE-001"
+      ],
+      "context_keys": [
+        "session_id"
+      ],
+      "source": "src/Exception/ConcurrentNavigationException.php"
+    },
+    {
+      "class": "ConditionEvaluationException",
+      "parent": "ConditionException",
+      "codes": [
+        "EK-RULE-003"
+      ],
+      "context_keys": [
+        "rule_type"
+      ],
+      "source": "src/Exception/ConditionEvaluationException.php"
+    },
+    {
+      "class": "ConditionException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/ConditionException.php"
+    },
+    {
+      "class": "ContextAccessException",
+      "parent": "ContextKeyMissingException",
+      "codes": [
+        "EK-SESSION-003"
+      ],
+      "context_keys": [
+        "key"
+      ],
+      "source": "src/Exception/ContextAccessException.php"
+    },
+    {
+      "class": "ContextKeyMissingException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-SESSION-003"
+      ],
+      "context_keys": [
+        "key"
+      ],
+      "source": "src/Exception/ContextKeyMissingException.php"
+    },
+    {
+      "class": "ContextLimitExceededException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-PERF-003"
+      ],
+      "context_keys": [
+        "entries",
+        "estimated_bytes",
+        "max_entries",
+        "payload_type",
+        "policy"
+      ],
+      "source": "src/Exception/ContextLimitExceededException.php"
+    },
+    {
+      "class": "DependencyFailureException",
+      "parent": "SystemException",
+      "codes": [
+        "EK-SYS-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/DependencyFailureException.php"
+    },
+    {
+      "class": "DirectCycleException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-CYCLE-002"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/DirectCycleException.php"
+    },
+    {
+      "class": "DuplicateEdgeException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-005"
+      ],
+      "context_keys": [
+        "from_node_id",
+        "to_node_id"
+      ],
+      "source": "src/Exception/DuplicateEdgeException.php"
+    },
+    {
+      "class": "DuplicateEdgeIdException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-004"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/DuplicateEdgeIdException.php"
+    },
+    {
+      "class": "DuplicateLabelException",
+      "parent": "LabelException",
+      "codes": [
+        "EK-META-002"
+      ],
+      "context_keys": [
+        "edge_id",
+        "lang"
+      ],
+      "source": "src/Exception/DuplicateLabelException.php"
+    },
+    {
+      "class": "DuplicateMetadataException",
+      "parent": "MetadataException",
+      "codes": [
+        "EK-META-001"
+      ],
+      "context_keys": [
+        "lang",
+        "node_id"
+      ],
+      "source": "src/Exception/DuplicateMetadataException.php"
+    },
+    {
+      "class": "DuplicateNodeIdException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-003"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/DuplicateNodeIdException.php"
+    },
+    {
+      "class": "EdgeConditionBlockedException",
+      "parent": "EdgeException",
+      "codes": [
+        "EK-RULE-003"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/EdgeConditionBlockedException.php"
+    },
+    {
+      "class": "EdgeException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/EdgeException.php"
+    },
+    {
+      "class": "EdgeNotAllowedException",
+      "parent": "EdgeException",
+      "codes": [
+        "EK-SELECT-001"
+      ],
+      "context_keys": [
+        "edge_id",
+        "node_id"
+      ],
+      "source": "src/Exception/EdgeNotAllowedException.php"
+    },
+    {
+      "class": "EdgeNotFoundException",
+      "parent": "EdgeException",
+      "codes": [
+        "EK-SELECT-001"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/EdgeNotFoundException.php"
+    },
+    {
+      "class": "EdgeReuseException",
+      "parent": "EdgeException",
+      "codes": [
+        "EK-CYCLE-001"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/EdgeReuseException.php"
+    },
+    {
+      "class": "EmptyGraphException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-VALID-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/EmptyGraphException.php"
+    },
+    {
+      "class": "ExceptionFactoryInterface",
+      "parent": null,
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/ExceptionFactoryInterface.php"
+    },
+    {
+      "class": "FlowConfigurationException",
+      "parent": "FlowException",
+      "codes": [
+        "EK-VALID-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/FlowConfigurationException.php"
+    },
+    {
+      "class": "FlowException",
+      "parent": "ApiException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/FlowException.php"
+    },
+    {
+      "class": "FlowNotFoundException",
+      "parent": "ApiException",
+      "codes": [
+        "EK-API-004"
+      ],
+      "context_keys": [
+        "flow_id"
+      ],
+      "source": "src/Exception/FlowNotFoundException.php"
+    },
+    {
+      "class": "ForbiddenEdgeException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-NAV-002"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/ForbiddenEdgeException.php"
+    },
+    {
+      "class": "ForbiddenEdgePolicyException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-POL-001"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/ForbiddenEdgePolicyException.php"
+    },
+    {
+      "class": "GraphException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/GraphException.php"
+    },
+    {
+      "class": "GraphValidationException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-VALID-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/GraphValidationException.php"
+    },
+    {
+      "class": "HistoryLimitExceededException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-PERF-004"
+      ],
+      "context_keys": [
+        "entries",
+        "history_type",
+        "max_entries"
+      ],
+      "source": "src/Exception/HistoryLimitExceededException.php"
+    },
+    {
+      "class": "ImporterBrokenEdgeReferenceException",
+      "parent": "ImporterException",
+      "codes": [
+        "EK-IMPORT-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/ImporterBrokenEdgeReferenceException.php"
+    },
+    {
+      "class": "ImporterException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/ImporterException.php"
+    },
+    {
+      "class": "ImporterInvalidTerminalOutputException",
+      "parent": "ImporterException",
+      "codes": [
+        "EK-IMPORT-004"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/ImporterInvalidTerminalOutputException.php"
+    },
+    {
+      "class": "ImporterMalformedSchemaException",
+      "parent": "ImporterException",
+      "codes": [
+        "EK-IMPORT-005"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/ImporterMalformedSchemaException.php"
+    },
+    {
+      "class": "ImporterMissingNodeIdException",
+      "parent": "ImporterException",
+      "codes": [
+        "EK-IMPORT-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/ImporterMissingNodeIdException.php"
+    },
+    {
+      "class": "ImporterParseException",
+      "parent": "LoaderException",
+      "codes": [
+        "EK-LOADER-004"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/ImporterParseException.php"
+    },
+    {
+      "class": "ImporterUnsupportedRuleException",
+      "parent": "ImporterException",
+      "codes": [
+        "EK-IMPORT-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/ImporterUnsupportedRuleException.php"
+    },
+    {
+      "class": "InconsistentGraphException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-VALID-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InconsistentGraphException.php"
+    },
+    {
+      "class": "InfiniteLoopRiskException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-CYCLE-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InfiniteLoopRiskException.php"
+    },
+    {
+      "class": "InvalidContextKeyException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-CTX-001"
+      ],
+      "context_keys": [
+        "invalid_keys"
+      ],
+      "source": "src/Exception/InvalidContextKeyException.php"
+    },
+    {
+      "class": "InvalidEdgeException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-NAV-001"
+      ],
+      "context_keys": [
+        "edge_id",
+        "node_id",
+        "reason"
+      ],
+      "source": "src/Exception/InvalidEdgeException.php"
+    },
+    {
+      "class": "InvalidEdgeSelectionException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-SELECT-001"
+      ],
+      "context_keys": [
+        "edge_id",
+        "node_id"
+      ],
+      "source": "src/Exception/InvalidEdgeSelectionException.php"
+    },
+    {
+      "class": "InvalidFlowIdException",
+      "parent": "MalformedRequestException",
+      "codes": [
+        "EK-API-001"
+      ],
+      "context_keys": [
+        "flow_id"
+      ],
+      "source": "src/Exception/InvalidFlowIdException.php"
+    },
+    {
+      "class": "InvalidGraphStructureException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-LOD-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidGraphStructureException.php"
+    },
+    {
+      "class": "InvalidMetadataException",
+      "parent": "MetadataException",
+      "codes": [
+        "EK-VALID-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidMetadataException.php"
+    },
+    {
+      "class": "InvalidNodeSelectionException",
+      "parent": "NodeException",
+      "codes": [
+        "EK-SELECT-002"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/InvalidNodeSelectionException.php"
+    },
+    {
+      "class": "InvalidNodeTypeException",
+      "parent": "NodeException",
+      "codes": [
+        "EK-VALID-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidNodeTypeException.php"
+    },
+    {
+      "class": "InvalidOutputException",
+      "parent": "OutputException",
+      "codes": [
+        "EK-OUTPUT-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidOutputException.php"
+    },
+    {
+      "class": "InvalidOutputFormatException",
+      "parent": "InvalidOutputException",
+      "codes": [
+        "EK-OUTPUT-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidOutputFormatException.php"
+    },
+    {
+      "class": "InvalidRuleFormatException",
+      "parent": "ConditionException",
+      "codes": [
+        "EK-RULE-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidRuleFormatException.php"
+    },
+    {
+      "class": "InvalidSessionStateException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-SESSION-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidSessionStateException.php"
+    },
+    {
+      "class": "InvalidTerminalError",
+      "parent": "MermaidImporterException",
+      "codes": [
+        "EK-IMPORT-004"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/InvalidTerminalError.php"
+    },
+    {
+      "class": "LabelException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/LabelException.php"
+    },
+    {
+      "class": "LoaderException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/LoaderException.php"
+    },
+    {
+      "class": "LoaderInvalidArrayException",
+      "parent": "LoaderException",
+      "codes": [
+        "EK-LOADER-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/LoaderInvalidArrayException.php"
+    },
+    {
+      "class": "MalformedRequestException",
+      "parent": "ApiException",
+      "codes": [
+        "EK-API-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/MalformedRequestException.php"
+    },
+    {
+      "class": "MaxDepthExceededException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-POL-002"
+      ],
+      "context_keys": [
+        "current_depth",
+        "max_depth"
+      ],
+      "source": "src/Exception/MaxDepthExceededException.php"
+    },
+    {
+      "class": "MermaidImporterException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/MermaidImporterException.php"
+    },
+    {
+      "class": "MermaidSyntaxError",
+      "parent": "MermaidImporterException",
+      "codes": [
+        "EK-LOADER-004"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/MermaidSyntaxError.php"
+    },
+    {
+      "class": "MetadataException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/MetadataException.php"
+    },
+    {
+      "class": "MissingFlowException",
+      "parent": "FlowNotFoundException",
+      "codes": [
+        "EK-API-004"
+      ],
+      "context_keys": [
+        "flow_id"
+      ],
+      "source": "src/Exception/MissingFlowException.php"
+    },
+    {
+      "class": "MissingLabelException",
+      "parent": "LabelException",
+      "codes": [
+        "EK-META-004"
+      ],
+      "context_keys": [
+        "edge_id",
+        "lang"
+      ],
+      "source": "src/Exception/MissingLabelException.php"
+    },
+    {
+      "class": "MissingMetadataException",
+      "parent": "MetadataException",
+      "codes": [
+        "EK-META-004"
+      ],
+      "context_keys": [
+        "lang",
+        "node_id"
+      ],
+      "source": "src/Exception/MissingMetadataException.php"
+    },
+    {
+      "class": "MissingOutputException",
+      "parent": "InvalidOutputException",
+      "codes": [
+        "EK-OUTPUT-002"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/MissingOutputException.php"
+    },
+    {
+      "class": "MissingParameterException",
+      "parent": "ApiException",
+      "codes": [
+        "EK-API-002"
+      ],
+      "context_keys": [
+        "parameter"
+      ],
+      "source": "src/Exception/MissingParameterException.php"
+    },
+    {
+      "class": "MissingRootError",
+      "parent": "MermaidImporterException",
+      "codes": [
+        "EK-GRAPH-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/MissingRootError.php"
+    },
+    {
+      "class": "MissingRootException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/MissingRootException.php"
+    },
+    {
+      "class": "MissingSelectionException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-SELECT-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/MissingSelectionException.php"
+    },
+    {
+      "class": "MultipleRootsException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-002"
+      ],
+      "context_keys": [
+        "root_count"
+      ],
+      "source": "src/Exception/MultipleRootsException.php"
+    },
+    {
+      "class": "NavigationTimeExceededException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-PERF-001"
+      ],
+      "context_keys": [
+        "duration_ms",
+        "max_ms",
+        "scope"
+      ],
+      "source": "src/Exception/NavigationTimeExceededException.php"
+    },
+    {
+      "class": "NodeException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/NodeException.php"
+    },
+    {
+      "class": "NodeExecutionTimeExceededException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-PERF-001"
+      ],
+      "context_keys": [
+        "duration_ms",
+        "max_ms"
+      ],
+      "source": "src/Exception/NodeExecutionTimeExceededException.php"
+    },
+    {
+      "class": "NodeMetadataMissingException",
+      "parent": "NodeException",
+      "codes": [
+        "EK-META-004"
+      ],
+      "context_keys": [
+        "lang",
+        "node_id"
+      ],
+      "source": "src/Exception/NodeMetadataMissingException.php"
+    },
+    {
+      "class": "NodeNotFoundException",
+      "parent": "InvalidNodeSelectionException",
+      "codes": [
+        "EK-SELECT-002"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/NodeNotFoundException.php"
+    },
+    {
+      "class": "NonTerminalOutputException",
+      "parent": "OutputException",
+      "codes": [
+        "EK-OUTPUT-001"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/NonTerminalOutputException.php"
+    },
+    {
+      "class": "OutputException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/OutputException.php"
+    },
+    {
+      "class": "PayloadTooLargeException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-PERF-003"
+      ],
+      "context_keys": [
+        "max_bytes",
+        "node_id",
+        "payload_type",
+        "size_bytes"
+      ],
+      "source": "src/Exception/PayloadTooLargeException.php"
+    },
+    {
+      "class": "PerformanceException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/PerformanceException.php"
+    },
+    {
+      "class": "RaulCycleException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-CYC-001"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/RaulCycleException.php"
+    },
+    {
+      "class": "ReplayException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/ReplayException.php"
+    },
+    {
+      "class": "ReplayIncompatibleEngineVersionException",
+      "parent": "ReplayException",
+      "codes": [
+        "EK-REPLAY-002"
+      ],
+      "context_keys": [
+        "actual_version",
+        "expected_version"
+      ],
+      "source": "src/Exception/ReplayIncompatibleEngineVersionException.php"
+    },
+    {
+      "class": "ReplayMissingSessionDataException",
+      "parent": "ReplayException",
+      "codes": [
+        "EK-REPLAY-001"
+      ],
+      "context_keys": [
+        "reason"
+      ],
+      "source": "src/Exception/ReplayMissingSessionDataException.php"
+    },
+    {
+      "class": "ReplayNonDeterministicRuleException",
+      "parent": "ReplayException",
+      "codes": [
+        "EK-REPLAY-003"
+      ],
+      "context_keys": [
+        "rule_type"
+      ],
+      "source": "src/Exception/ReplayNonDeterministicRuleException.php"
+    },
+    {
+      "class": "RuleCircuitOpenException",
+      "parent": "ConditionException",
+      "codes": [
+        "EK-RULE-006"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/RuleCircuitOpenException.php"
+    },
+    {
+      "class": "RuleEvaluationTimeoutException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-RULE-004"
+      ],
+      "context_keys": [
+        "duration_ms",
+        "max_ms",
+        "rule"
+      ],
+      "source": "src/Exception/RuleEvaluationTimeoutException.php"
+    },
+    {
+      "class": "RuleFailureException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-CON-001"
+      ],
+      "context_keys": [
+        "rule"
+      ],
+      "source": "src/Exception/RuleFailureException.php"
+    },
+    {
+      "class": "SandboxDriverUnavailableException",
+      "parent": "SandboxException",
+      "codes": [
+        "EK-FATAL-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/SandboxDriverUnavailableException.php"
+    },
+    {
+      "class": "SandboxException",
+      "parent": "ConditionException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/SandboxException.php"
+    },
+    {
+      "class": "SandboxInvalidReturnException",
+      "parent": "SandboxException",
+      "codes": [
+        "EK-RULE-022"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/SandboxInvalidReturnException.php"
+    },
+    {
+      "class": "SandboxRuntimeException",
+      "parent": "SandboxException",
+      "codes": [
+        "EK-RULE-021"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/SandboxRuntimeException.php"
+    },
+    {
+      "class": "SecurityException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/SecurityException.php"
+    },
+    {
+      "class": "SerializationException",
+      "parent": "SystemException",
+      "codes": [
+        "EK-SYS-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/SerializationException.php"
+    },
+    {
+      "class": "SessionException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/SessionException.php"
+    },
+    {
+      "class": "SessionExpiredException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-TIME-002"
+      ],
+      "context_keys": [
+        "hard_expiration",
+        "idle_age",
+        "idle_ttl",
+        "reason",
+        "session_age",
+        "session_start",
+        "session_ttl"
+      ],
+      "source": "src/Exception/SessionExpiredException.php"
+    },
+    {
+      "class": "SessionIntegrityException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-SES-001"
+      ],
+      "context_keys": [
+        "reason"
+      ],
+      "source": "src/Exception/SessionIntegrityException.php"
+    },
+    {
+      "class": "SessionLockNotAcquiredException",
+      "parent": "ConcurrencyException",
+      "codes": [
+        "EK-LOCK-001"
+      ],
+      "context_keys": [
+        "session_id"
+      ],
+      "source": "src/Exception/SessionLockNotAcquiredException.php"
+    },
+    {
+      "class": "SessionNotFoundException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-SESSION-001"
+      ],
+      "context_keys": [
+        "session_id"
+      ],
+      "source": "src/Exception/SessionNotFoundException.php"
+    },
+    {
+      "class": "SessionPersistenceConflictException",
+      "parent": "ConcurrencyException",
+      "codes": [
+        "EK-STATE-007"
+      ],
+      "context_keys": [
+        "session_id"
+      ],
+      "source": "src/Exception/SessionPersistenceConflictException.php"
+    },
+    {
+      "class": "SessionPersistenceTimeoutException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-PERSIST-003"
+      ],
+      "context_keys": [
+        "duration_ms",
+        "max_ms",
+        "operation",
+        "session_id"
+      ],
+      "source": "src/Exception/SessionPersistenceTimeoutException.php"
+    },
+    {
+      "class": "SessionStateCorruptedException",
+      "parent": "InvalidSessionStateException",
+      "codes": [
+        "EK-SESSION-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/SessionStateCorruptedException.php"
+    },
+    {
+      "class": "SessionStateSizeExceededException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-POL-004"
+      ],
+      "context_keys": [
+        "max_bytes",
+        "size_bytes"
+      ],
+      "source": "src/Exception/SessionStateSizeExceededException.php"
+    },
+    {
+      "class": "SqlLoaderQueryException",
+      "parent": "LoaderException",
+      "codes": [
+        "EK-LOADER-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/SqlLoaderQueryException.php"
+    },
+    {
+      "class": "StrictValidationException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-VALID-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/StrictValidationException.php"
+    },
+    {
+      "class": "SystemException",
+      "parent": "ExecKernelException",
+      "codes": [],
+      "context_keys": [],
+      "source": "src/Exception/SystemException.php"
+    },
+    {
+      "class": "TemporalValidationException",
+      "parent": "ConditionException",
+      "codes": [
+        "EK-VALIDATION-001"
+      ],
+      "context_keys": [
+        "rule_type"
+      ],
+      "source": "src/Exception/TemporalValidationException.php"
+    },
+    {
+      "class": "TerminalNodeHasEdgesException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-007"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/TerminalNodeHasEdgesException.php"
+    },
+    {
+      "class": "TerminalNodeTransitionException",
+      "parent": "SessionException",
+      "codes": [
+        "EK-STATE-004"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/TerminalNodeTransitionException.php"
+    },
+    {
+      "class": "TimeDslException",
+      "parent": "ExecKernelException",
+      "codes": [
+        "EK-DSL-001",
+        "EK-DSL-002",
+        "EK-DSL-003",
+        "EK-DSL-006",
+        "EK-DSL-007",
+        "EK-DSL-008",
+        "EK-DSL-009",
+        "EK-DSL-010",
+        "EK-DSL-011",
+        "EK-DSL-012",
+        "EK-DSL-013",
+        "EK-DSL-014",
+        "EK-DSL-015",
+        "EK-DSL-016",
+        "EK-DSL-017",
+        "EK-DSL-018",
+        "EK-DSL-019"
+      ],
+      "context_keys": [
+        "reason"
+      ],
+      "source": "src/Exception/TimeDslException.php"
+    },
+    {
+      "class": "TransitionRateLimitExceededException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-POL-003"
+      ],
+      "context_keys": [
+        "last_transition_at",
+        "max_transitions",
+        "timestamp",
+        "window_seconds"
+      ],
+      "source": "src/Exception/TransitionRateLimitExceededException.php"
+    },
+    {
+      "class": "UnauthorizedException",
+      "parent": "ApiException",
+      "codes": [
+        "EK-API-003"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/UnauthorizedException.php"
+    },
+    {
+      "class": "UnexpectedException",
+      "parent": "SystemException",
+      "codes": [
+        "EK-SYS-001"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/UnexpectedException.php"
+    },
+    {
+      "class": "UnknownLanguageException",
+      "parent": "MetadataException",
+      "codes": [
+        "EK-META-003"
+      ],
+      "context_keys": [
+        "allowed_langs",
+        "lang"
+      ],
+      "source": "src/Exception/UnknownLanguageException.php"
+    },
+    {
+      "class": "UnknownNodeError",
+      "parent": "MermaidImporterException",
+      "codes": [
+        "EK-IMPORT-002"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/UnknownNodeError.php"
+    },
+    {
+      "class": "UnknownRuleTypeException",
+      "parent": "ConditionException",
+      "codes": [
+        "EK-RULE-001"
+      ],
+      "context_keys": [
+        "rule_type"
+      ],
+      "source": "src/Exception/UnknownRuleTypeException.php"
+    },
+    {
+      "class": "UnreachableNodeException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-008"
+      ],
+      "context_keys": [
+        "node_id"
+      ],
+      "source": "src/Exception/UnreachableNodeException.php"
+    },
+    {
+      "class": "UserRuleTooSlowException",
+      "parent": "PerformanceException",
+      "codes": [
+        "EK-PERF-002"
+      ],
+      "context_keys": [
+        "duration_ms",
+        "max_ms",
+        "rule"
+      ],
+      "source": "src/Exception/UserRuleTooSlowException.php"
+    },
+    {
+      "class": "VersionCompatibilityException",
+      "parent": "GraphException",
+      "codes": [
+        "EK-GRAPH-060"
+      ],
+      "context_keys": [],
+      "source": "src/Exception/VersionCompatibilityException.php"
+    },
+    {
+      "class": "RequestInputException",
+      "parent": "ExecKernelException",
+      "codes": [
+        "EK-INPUT-400"
+      ],
+      "context_keys": [],
+      "source": "Application/api/Middleware/RequestInputException.php"
+    },
+    {
+      "class": "SdkApiCompatibilityException",
+      "parent": "ExecKernelException",
+      "codes": [
+        "EK-VERSION-100"
+      ],
+      "context_keys": [
+        "sdk_version",
+        "api_version",
+        "supported_api_versions"
+      ],
+      "source": "Application/api/Middleware/SdkApiCompatibilityException.php"
+    }
+  ]
+}

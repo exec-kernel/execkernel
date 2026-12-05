@@ -1,0 +1,27 @@
+{
+  "graph_code": "compatibility_graph",
+  "root_node_id": 1,
+  "graph_version": "1.1.0",
+  "dsl_version": "2.3",
+  "schema_version": "2.3",
+  "default_lang": "es",
+  "allowed_langs": ["es"],
+  "nodes": [
+    {"id": 1, "is_terminal": false},
+    {"id": 2, "is_terminal": true}
+  ],
+  "edges": [
+    {"id": 10, "from": 1, "to": 2}
+  ],
+  "labels": [
+    {"edge_id": 10, "lang": "es", "text": "Continuar"}
+  ],
+  "metadata": [
+    {"id": 1, "node_id": 1, "lang": "es", "title": "Inicio"},
+    {"id": 2, "node_id": 2, "lang": "es", "title": "Fin"}
+  ],
+  "outputs": [
+    {"node_id": 2, "type": "content", "label": "Finalizar", "content": "Listo"}
+  ],
+  "conditions": []
+}

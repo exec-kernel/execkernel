@@ -1,0 +1,37 @@
+{
+    "export_version": "1.0.0",
+    "graph_code": "replay-contract",
+    "flow_id": 7,
+    "current": {
+        "node_id": 30,
+        "is_terminal": true,
+        "available_edges": []
+    },
+    "history": {
+        "visited_nodes": [
+            10,
+            20,
+            30
+        ],
+        "used_edges": [
+            101,
+            102
+        ]
+    },
+    "context": {
+        "values": {
+            "reviewed": true
+        }
+    },
+    "session_id": "replay-session",
+    "versions": {
+        "engine_version": "1.0.0",
+        "graph_version": "1.0.0",
+        "dsl_version": "1.0",
+        "schema_version": "1.0"
+    },
+    "time_snapshot": {
+        "mode": "fixed",
+        "timestamp": 1767225600
+    }
+}

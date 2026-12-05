@@ -1,0 +1,14 @@
+{
+    "version": "1.0.0-mig.2",
+    "author": "Example application",
+    "description": "Rollback de 1.0.0-mig.1",
+    "source_snapshot_hash": "a09d93dcdc7198264bb264f02287e8f83dfbd21d0f04f0468d3739e780489d7f",
+    "actions": [
+        {
+            "type": "RENAME_NODE",
+            "nodeId": 10,
+            "lang": "en",
+            "title": "Review"
+        }
+    ]
+}

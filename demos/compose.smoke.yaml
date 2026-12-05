@@ -1,0 +1,89 @@
+name: execkernel-showcase-prep
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:mode=1777
+
+services:
+  init-token:
+    <<: *hardened
+    image: php:8.3-fpm-bookworm@sha256:ad13a726ec26a35fef5a1a0e0002ebf37dae4f2a9c51f9744ebc046581e1f7c3
+    user: "0:0"
+    entrypoint: ["php", "/opt/init-token.php"]
+    volumes:
+      - token:/run/showcase
+      - ./infrastructure/smoke/init-token.php:/opt/init-token.php:ro
+    network_mode: none
+
+  api:
+    <<: *hardened
+    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}
+    pull_policy: never
+    depends_on:
+      init-token:
+        condition: service_completed_successfully
+    environment:
+      EXECKERNEL_SQLITE_PATH: /var/lib/execkernel/sessions.sqlite
+      EXECKERNEL_GRAPH_DIR: /showcase/graphs
+      EXECKERNEL_SESSION_TTL_SECONDS: "3600"
+      EXECKERNEL_API_TOKEN_FILE: /run/showcase/api-token
+    volumes:
+      - token:/run/showcase:ro
+      - api-sessions:/var/lib/execkernel
+      - ./infrastructure/smoke/graphs:/showcase/graphs:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  api-web:
+    <<: *hardened
+    image: ${SHOWCASE_WEB_IMAGE:-execkernel/web:0.2.0-c07}
+    pull_policy: never
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  php-smoke:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: infrastructure/smoke/Dockerfile.php
+      args:
+        SHOWCASE_CORE_SHA256: ${SHOWCASE_CORE_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+    profiles: [smoke]
+    network_mode: none
+
+  js-smoke:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: infrastructure/smoke/Dockerfile.node
+      args:
+        SHOWCASE_SDK_SHA256: ${SHOWCASE_SDK_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+    profiles: [smoke]
+    depends_on:
+      api-web:
+        condition: service_healthy
+    volumes:
+      - token:/run/showcase:ro
+    networks: [backend]
+
+networks:
+  backend:
+    internal: true
+
+volumes:
+  token:
+  api-sessions:

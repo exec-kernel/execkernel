@@ -1,0 +1,194 @@
+{
+    "expressions": [
+        {
+            "expression": "time { between 2026-12-10 and 2026-12-12 }",
+            "compiled": [
+                {
+                    "type": "time_window",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "expression": "time { hours 08:30-12:15 }",
+            "compiled": [
+                {
+                    "type": "time_window",
+                    "start_time": "08:30",
+                    "end_time": "12:15"
+                }
+            ]
+        },
+        {
+            "expression": "time { weekdays mon,wed,fri }",
+            "compiled": [
+                {
+                    "type": "time_window",
+                    "weekdays": [
+                        "monday",
+                        "wednesday",
+                        "friday"
+                    ]
+                }
+            ]
+        },
+        {
+            "expression": "time { session.age 30-90 }",
+            "compiled": [
+                {
+                    "type": "time_window",
+                    "min_session_age": 30,
+                    "max_session_age": 90
+                }
+            ]
+        },
+        {
+            "expression": "time { after 2026-12-10T08:30:00+01:00 }",
+            "compiled": [
+                {
+                    "type": "absolute",
+                    "after": "2026-12-10T08:30:00+01:00"
+                }
+            ]
+        },
+        {
+            "expression": "time { before 2026-12-10 }",
+            "compiled": [
+                {
+                    "type": "absolute",
+                    "before": "2026-12-10"
+                }
+            ]
+        },
+        {
+            "expression": "time { only.today }",
+            "reference_date": "2026-12-10",
+            "compiled": [
+                {
+                    "type": "time_window",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-10"
+                }
+            ]
+        },
+        {
+            "expression": "time { cron \"30 2 * * *\" }",
+            "compiled": [
+                {
+                    "type": "cron",
+                    "expression": "30 2 * * *"
+                }
+            ]
+        }
+    ],
+    "compound": [
+        {
+            "type": "time_window",
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-12"
+        },
+        {
+            "type": "absolute",
+            "after": "2026-12-10T08:30:00+01:00"
+        },
+        {
+            "type": "time_window",
+            "start_time": "08:30",
+            "end_time": "12:15",
+            "weekdays": [
+                "thursday",
+                "friday"
+            ]
+        },
+        {
+            "type": "cron",
+            "expression": "*/15 * * * *"
+        },
+        {
+            "type": "time_window",
+            "min_session_age": 0,
+            "max_session_age": 90
+        }
+    ],
+    "boundaries": [
+        {
+            "expression": "time { hours 08:30-12:15 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-10T08:29:59+01:00",
+            "allowed": false
+        },
+        {
+            "expression": "time { hours 08:30-12:15 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-10T08:30:00+01:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { hours 08:30-12:15 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-10T12:15:59+01:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { hours 08:30-12:15 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-10T12:16:00+01:00",
+            "allowed": false
+        },
+        {
+            "expression": "time { hours 22:00-06:00; weekdays mon }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-07T23:00:00+01:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { hours 22:00-06:00; weekdays mon }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-08T01:00:00+01:00",
+            "allowed": false
+        },
+        {
+            "expression": "time { after 2026-12-10T08:30:00+01:00 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-10T08:30:00+01:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { before 2026-12-10 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-10T23:59:59+01:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { before 2026-12-10 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-12-11T00:00:00+01:00",
+            "allowed": false
+        },
+        {
+            "expression": "time { hours 02:15-02:45 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-10-25T02:30:00+02:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { hours 02:15-02:45 }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-10-25T02:30:00+01:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { cron \"30 2 * * *\" }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-10-25T02:30:00+02:00",
+            "allowed": true
+        },
+        {
+            "expression": "time { cron \"30 2 * * *\" }",
+            "timezone": "Europe/Madrid",
+            "instant": "2026-10-25T02:30:00+01:00",
+            "allowed": true
+        }
+    ]
+}

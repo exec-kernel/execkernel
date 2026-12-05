@@ -1,0 +1,221 @@
+{
+  "graph_code": "equipment-loan",
+  "root_node_id": 10,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10
+    },
+    {
+      "id": 20
+    },
+    {
+      "id": 30
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    },
+    {
+      "id": 91,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 102,
+      "from": 10,
+      "to": 30
+    },
+    {
+      "id": 201,
+      "from": 20,
+      "to": 90
+    },
+    {
+      "id": 202,
+      "from": 20,
+      "to": 91
+    },
+    {
+      "id": 301,
+      "from": 30,
+      "to": 90
+    },
+    {
+      "id": 302,
+      "from": 30,
+      "to": 91
+    }
+  ],
+  "conditions": [
+    {
+      "edge_id": 102,
+      "rule": "context_value",
+      "params": {
+        "key": "projector_allowed",
+        "operator": "==",
+        "value": true
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 10,
+      "lang": "en",
+      "title": "Choose equipment",
+      "description": "Choose an available option for your loan duration."
+    },
+    {
+      "node_id": 20,
+      "lang": "en",
+      "title": "Review your request",
+      "description": "Check your details before submitting."
+    },
+    {
+      "node_id": 30,
+      "lang": "en",
+      "title": "Review your request",
+      "description": "Check your details before submitting."
+    },
+    {
+      "node_id": 90,
+      "lang": "en",
+      "title": "Request submitted",
+      "description": "Your request has been recorded."
+    },
+    {
+      "node_id": 91,
+      "lang": "en",
+      "title": "Request cancelled",
+      "description": "This request is closed."
+    },
+    {
+      "node_id": 10,
+      "lang": "es",
+      "title": "Elige el material",
+      "description": "Elige una opción disponible para la duración de tu préstamo."
+    },
+    {
+      "node_id": 20,
+      "lang": "es",
+      "title": "Revisa tu solicitud",
+      "description": "Comprueba los datos antes de enviar."
+    },
+    {
+      "node_id": 30,
+      "lang": "es",
+      "title": "Revisa tu solicitud",
+      "description": "Comprueba los datos antes de enviar."
+    },
+    {
+      "node_id": 90,
+      "lang": "es",
+      "title": "Solicitud enviada",
+      "description": "Tu solicitud ha quedado registrada."
+    },
+    {
+      "node_id": 91,
+      "lang": "es",
+      "title": "Solicitud cancelada",
+      "description": "Esta solicitud está cerrada."
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Laptop"
+    },
+    {
+      "edge_id": 102,
+      "lang": "en",
+      "text": "Projector"
+    },
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Submit request"
+    },
+    {
+      "edge_id": 202,
+      "lang": "en",
+      "text": "Cancel request"
+    },
+    {
+      "edge_id": 301,
+      "lang": "en",
+      "text": "Submit request"
+    },
+    {
+      "edge_id": 302,
+      "lang": "en",
+      "text": "Cancel request"
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Portátil"
+    },
+    {
+      "edge_id": 102,
+      "lang": "es",
+      "text": "Proyector"
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Enviar solicitud"
+    },
+    {
+      "edge_id": 202,
+      "lang": "es",
+      "text": "Cancelar solicitud"
+    },
+    {
+      "edge_id": 301,
+      "lang": "es",
+      "text": "Enviar solicitud"
+    },
+    {
+      "edge_id": 302,
+      "lang": "es",
+      "text": "Cancelar solicitud"
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 90,
+      "lang": "en",
+      "type": "content",
+      "content": "Keep the reference shown here. Your application has recorded the request; equipment has not been reserved."
+    },
+    {
+      "node_id": 91,
+      "lang": "en",
+      "type": "content",
+      "content": "No handover will be arranged from this request."
+    },
+    {
+      "node_id": 90,
+      "lang": "es",
+      "type": "content",
+      "content": "Conserva la referencia que aparece aquí. La aplicación ha registrado la solicitud; el material no está reservado."
+    },
+    {
+      "node_id": 91,
+      "lang": "es",
+      "type": "content",
+      "content": "No se organizará una entrega a partir de esta solicitud."
+    }
+  ]
+}

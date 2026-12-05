@@ -1,0 +1,84 @@
+{
+  "graph_code": "support-request",
+  "graph_version": "1.0.0",
+  "engine_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "root_node_id": 10,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 20,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 100,
+      "from": 10,
+      "to": 20
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 100,
+      "lang": "en",
+      "text": "Continue"
+    },
+    {
+      "edge_id": 100,
+      "lang": "es",
+      "text": "Continuar"
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 10,
+      "lang": "en",
+      "title": "Contact support",
+      "subtitle": null,
+      "description": null
+    },
+    {
+      "node_id": 10,
+      "lang": "es",
+      "title": "Contactar con soporte",
+      "subtitle": null,
+      "description": null
+    },
+    {
+      "node_id": 20,
+      "lang": "en",
+      "title": "Request ready",
+      "subtitle": null,
+      "description": null
+    },
+    {
+      "node_id": 20,
+      "lang": "es",
+      "title": "Solicitud preparada",
+      "subtitle": null,
+      "description": null
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 20,
+      "type": "content",
+      "label": "Request ready",
+      "content": "Your application can now show the request form."
+    }
+  ],
+  "conditions": [],
+  "active_nodes": [],
+  "active_edges": [],
+  "applied_migrations": []
+}

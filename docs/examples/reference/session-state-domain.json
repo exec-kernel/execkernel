@@ -1,0 +1,23 @@
+{
+    "graph_code": "state-contract",
+    "flow_id": 7,
+    "current_node": 20,
+    "context": {
+        "reviewed": true
+    },
+    "history": {
+        "edges": [
+            101
+        ],
+        "nodes": [
+            10,
+            20
+        ],
+        "overflow_policy": "preserve"
+    },
+    "created_at": 1767225600,
+    "updated_at": 1767225601,
+    "last_transition_at": 1767225601,
+    "graph_version": "1.0.0",
+    "dsl_version": "1.0"
+}

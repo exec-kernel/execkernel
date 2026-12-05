@@ -1,0 +1,58 @@
+{
+  "graphCode": "eligibility_membership_check_v1",
+  "rootNodeId": 1,
+  "defaultLang": "es",
+  "allowedLangs": [
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "isTerminal": false
+    },
+    {
+      "id": 2,
+      "isTerminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 1,
+      "fromNode": 1,
+      "toNode": 2
+    }
+  ],
+  "labels": [
+    {
+      "edgeId": 1,
+      "lang": "es",
+      "text": "Continuar",
+      "description": "Avanza al resultado."
+    }
+  ],
+  "conditions": [],
+  "metadata": [
+    {
+      "nodeId": 1,
+      "lang": "es",
+      "title": "Chequeo de membresía",
+      "subtitle": "Paso inicial",
+      "description": "Selecciona continuar para avanzar."
+    },
+    {
+      "nodeId": 2,
+      "lang": "es",
+      "title": "Resultado de membresía",
+      "subtitle": "Resultado final",
+      "description": "Fin del flujo base."
+    }
+  ],
+  "outputs": [
+    {
+      "nodeId": 2,
+      "type": "content",
+      "content": "Se ha completado la validación básica de membresía.",
+      "lang": "es"
+    }
+  ]
+}

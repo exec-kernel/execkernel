@@ -1,0 +1,75 @@
+{
+  "graph_code": "welcome-code",
+  "root_node_id": 10,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10
+    },
+    {
+      "id": 20,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 10,
+      "lang": "en",
+      "title": "Get a reference"
+    },
+    {
+      "node_id": 10,
+      "lang": "es",
+      "title": "Obtener una referencia"
+    },
+    {
+      "node_id": 20,
+      "lang": "en",
+      "title": "Your reference"
+    },
+    {
+      "node_id": 20,
+      "lang": "es",
+      "title": "Tu referencia"
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Show reference"
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Mostrar referencia"
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 20,
+      "type": "copy-code",
+      "lang": "en",
+      "content": "REF-2026-A7",
+      "label": "Copy code"
+    },
+    {
+      "node_id": 20,
+      "type": "copy-code",
+      "lang": "es",
+      "content": "REF-2026-A7",
+      "label": "Copiar código"
+    }
+  ]
+}

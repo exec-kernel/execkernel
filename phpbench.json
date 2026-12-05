@@ -1,0 +1,4 @@
+{
+  "runner.bootstrap": "benchmarks/bootstrap.php",
+  "runner.path": ["benchmarks/micro", "benchmarks/scenarios"]
+}

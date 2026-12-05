@@ -1,0 +1,3151 @@
+{
+  "schema_version": 1,
+  "title": "ExecKernel Showcase third-party notices",
+  "scope": {
+    "description": "Union of frontend package-lock entries without dev=true for the twelve catalogue demos and the portal.",
+    "frontends": [
+      "booking-assistant",
+      "chart-lab",
+      "context-conditions",
+      "custom-rules",
+      "graph-basics",
+      "labels-metadata",
+      "product-configurator",
+      "qr-pass",
+      "returns-center",
+      "showcase",
+      "technical-support",
+      "terminal-outputs",
+      "webhook-lab"
+    ],
+    "includes": "Direct, transitive and peer dependencies, including type packages and TypeScript where the lock does not mark them dev-only. This conservative inventory does not assert that every listed package survives bundling.",
+    "excludes": "Development-only lock entries, backend dependencies, test infrastructure and container base images.",
+    "deduplication": "One entry per exact package name and version across the selected lockfiles. Original license files are kept per package even when their text is identical.",
+    "lockfiles": [
+      {
+        "path": "demos/booking-assistant/frontend/package-lock.json",
+        "sha256": "8949a32f2e187e8ca024977e36468a2ed590b10b48186891a2d9ab2360c27025"
+      },
+      {
+        "path": "demos/chart-lab/frontend/package-lock.json",
+        "sha256": "61a365811bfaf2d2728451f4d3982dbbce91ed95c34c44de3ab6f51bf7a21a06"
+      },
+      {
+        "path": "demos/context-conditions/frontend/package-lock.json",
+        "sha256": "5adf5a53a07fd90df747eed596f0ac3e6fdbb82324b757f5df50e2f5715fdd45"
+      },
+      {
+        "path": "demos/custom-rules/frontend/package-lock.json",
+        "sha256": "06fbd75665dda7b90bd4f39abad9f282ba21e08e81d149fe9532a6cc5f6025f9"
+      },
+      {
+        "path": "demos/graph-basics/frontend/package-lock.json",
+        "sha256": "2c32e20093e37c7019115a1e1f9dd3278ad41e4cfcdf93360388247f46c46685"
+      },
+      {
+        "path": "demos/labels-metadata/frontend/package-lock.json",
+        "sha256": "623018c20a8c98757a585bdf0f9de402ad2c7b573f171e276e253351220318a0"
+      },
+      {
+        "path": "demos/product-configurator/frontend/package-lock.json",
+        "sha256": "a5166d621e31e31f92a396126220bad3a26d08db3356833bb6b060fd9ddde784"
+      },
+      {
+        "path": "demos/qr-pass/frontend/package-lock.json",
+        "sha256": "5415bdbfc75efd1557540f475407306580ff8f9b756658a20fb998156bab2a48"
+      },
+      {
+        "path": "demos/returns-center/frontend/package-lock.json",
+        "sha256": "0d81f2250ffcd477e52d729a538c1be3451c15e40d3c5bc0be2d5da5b8c2c8cb"
+      },
+      {
+        "path": "demos/showcase/frontend/package-lock.json",
+        "sha256": "ddbee69e6cfca764e0eb344f42e3e43d637b770fdbb946908afbd46ae23d834e"
+      },
+      {
+        "path": "demos/technical-support/frontend/package-lock.json",
+        "sha256": "b8a367907b6a7b9d4eaec38ae4ab5b40c32ed324a65fc0ccab6aef8c52c9d3f2"
+      },
+      {
+        "path": "demos/terminal-outputs/frontend/package-lock.json",
+        "sha256": "b548757d43a70d45bdb8b06de4083bc93c0bc3a442173cf9e25309aa7c827a4c"
+      },
+      {
+        "path": "demos/webhook-lab/frontend/package-lock.json",
+        "sha256": "4fde96591ccc9495e408170462177bd652756e5273fc8249f40cb19c15d87c5d"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "name": "@floating-ui/core",
+      "version": "1.8.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+      "integrity": "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@floating-ui/core@1.8.0",
+      "directory": "floating-ui__core@1.8.0",
+      "tarball_sha256": "c86371bdb19948a71591d36f23ec33d2b54e06503bd5c2e00a2dbbfa389622fd",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/floating-ui/floating-ui.git",
+        "directory": "packages/core"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/floating-ui__core@1.8.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1089,
+          "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@floating-ui/dom",
+      "version": "1.8.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+      "integrity": "sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@floating-ui/dom@1.8.0",
+      "directory": "floating-ui__dom@1.8.0",
+      "tarball_sha256": "b9511cc8fd8898c7c67143ff8dd93a3d427108632c801a546ae72ab1df3cd6a5",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/floating-ui/floating-ui.git",
+        "directory": "packages/dom"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/floating-ui__dom@1.8.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1089,
+          "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@floating-ui/react-dom",
+      "version": "2.1.9",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+      "integrity": "sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@floating-ui/react-dom@2.1.9",
+      "directory": "floating-ui__react-dom@2.1.9",
+      "tarball_sha256": "c60ae5915affc398222f7c24350069f2e4a3a18dd2ef641bc45ad6e0d4148739",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/floating-ui/floating-ui.git",
+        "directory": "packages/react-dom"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/floating-ui__react-dom@2.1.9/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1089,
+          "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@floating-ui/utils",
+      "version": "0.2.12",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz",
+      "integrity": "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@floating-ui/utils@0.2.12",
+      "directory": "floating-ui__utils@0.2.12",
+      "tarball_sha256": "fe0800a3de3d9c819bf63e525bf26080ce692969dda400c715780141a187928f",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/floating-ui/floating-ui.git",
+        "directory": "packages/utils"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/floating-ui__utils@0.2.12/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1089,
+          "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/primitive",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.2.0.tgz",
+      "integrity": "sha512-KABY+VMIRPJL+Vyzv/335FEhXXD/xDv8BMb1kl48/aXJZMH0LtHCTx5ga5RnxaEP3nZHtmTLf1P9vanmFX46bw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/primitive@1.2.0",
+      "directory": "radix-ui__primitive@1.2.0",
+      "tarball_sha256": "3823be26054a0c47d7c73e9bb14f5477e29e7e8a6ca9237a6ae2e2ab529ddcb0",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/core/primitive"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__primitive@1.2.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-arrow",
+      "version": "1.1.17",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.17.tgz",
+      "integrity": "sha512-67jjcVvxjXCCStnTW3Z+M7jmaFMuMR7M2JgpDzH4w7JSRrikmzhjfYgP/09ECb8n7whnsgh1ifJ+Ie96qEj+pQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-arrow@1.1.17",
+      "directory": "radix-ui__react-arrow@1.1.17",
+      "tarball_sha256": "d42e4f23add43d038462aca0eaf492b2bc727de30bba99fbdd06a5e60b87f87f",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/arrow"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-arrow@1.1.17/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.17.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-compose-refs",
+      "version": "1.1.5",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.5.tgz",
+      "integrity": "sha512-+48PbAAbq3didjJxa+OaWY2ZwgAKsNiRGyeHKszblZMQ+kcpd9pAaT11cMkGEie0vsOi3QdeTE6d5Fe3Gn61kA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-compose-refs@1.1.5",
+      "directory": "radix-ui__react-compose-refs@1.1.5",
+      "tarball_sha256": "a355b15dc60311aaf0d21e3f503a75b7799950f7ff03dcdc3265ec31d6bb4797",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/compose-refs"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-compose-refs@1.1.5/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.5.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-context",
+      "version": "1.3.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.0.tgz",
+      "integrity": "sha512-v5AYEocMISkbJ+1fTXzZpiFv7NRr3D2WiYbLIKf+FkmJ8VkP6d503eV2n34MFussHXY1pcoq3yfJiQH77dc4Mg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-context@1.3.0",
+      "directory": "radix-ui__react-context@1.3.0",
+      "tarball_sha256": "f8ab7aed5352809c308ae43f561475890393644eb11a91ed877e36f58bc22410",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/context"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-context@1.3.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-dialog",
+      "version": "1.3.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.1.tgz",
+      "integrity": "sha512-+0E4qvVTwjAWra9sEhJ+9BTsvHE00zkUuNw1VGh7S+Gc13dfYk+S1PVQdchWDj+XYHhAai7Z7IpzXVDCGsDplg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-dialog@1.3.1",
+      "directory": "radix-ui__react-dialog@1.3.1",
+      "tarball_sha256": "485336a3a4118d0f7e49504a3b2752c8975ea0e5e3ad1c944ff055d2d2fc15f2",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/dialog"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-dialog@1.3.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-dismissable-layer",
+      "version": "1.2.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.1.tgz",
+      "integrity": "sha512-KIfDcAsx+oVylFZ4xryVKusJUrLLhTQmfnJW4kwk4Km5myvhHCrj04hnWWUC166+xD4DHdH8tQGylwYX1h6+Pg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-dismissable-layer@1.2.1",
+      "directory": "radix-ui__react-dismissable-layer@1.2.1",
+      "tarball_sha256": "bbd38bc1851213f6351724ffe49dad23e2fa3e814ae039c2b196cb163f204371",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/dismissable-layer"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-dismissable-layer@1.2.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-focus-guards",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.0.tgz",
+      "integrity": "sha512-MPm5R0iRGUDrDnPNxmLBkv+X7pN4XKzt+MbWJEuJQsH3NFH4omrbpXpucyYCCKTSt+na/ZxGhEWQrWTZ0285cA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-focus-guards@1.2.0",
+      "directory": "radix-ui__react-focus-guards@1.2.0",
+      "tarball_sha256": "c5830e4be57252fc0e319b5667b7d2ed4d7a7e99f033b754f80942567afdd876",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/focus-guards"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-focus-guards@1.2.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-focus-scope",
+      "version": "1.3.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.1.tgz",
+      "integrity": "sha512-ugeMhbXt4y5S2T1GnIqbWDKEN962PDwnX1fN0eKOOgf5f63Dh2mn8F1FUySlgW0iF6GiVsRF32DzuDIWTUyQJg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-focus-scope@1.3.1",
+      "directory": "radix-ui__react-focus-scope@1.3.1",
+      "tarball_sha256": "243f832e66c33ecd3f03f984259928e012d640b48399bb962e0fa3274ea1dc22",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/focus-scope"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-focus-scope@1.3.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-id",
+      "version": "1.1.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.4.tgz",
+      "integrity": "sha512-TMQp2llA+RYn7JcjnrMnz7wN4pcVttPZnRZo52PLQsoLVKzNlVwUeHmfePgTgRluXFvlD3GD5g5MOVVTJCO0qA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-id@1.1.4",
+      "directory": "radix-ui__react-id@1.1.4",
+      "tarball_sha256": "d4a52062e411906b99b152eff6320ae0da6327789a62dccefb0ae58220916570",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/id"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-id@1.1.4/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-popper",
+      "version": "1.4.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.4.0.tgz",
+      "integrity": "sha512-yCWRvLeGv9Pz3+efwHqGPp70mZ56r3kfIgQVF56Oj2aAa4uP/Tb+IE59wNcc+758rctqbCKx4LbK8II/r7Bn0Q==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-popper@1.4.0",
+      "directory": "radix-ui__react-popper@1.4.0",
+      "tarball_sha256": "d1eeb0fe0d44a127167f6d69f73e2f83e2856aff9f9781f233c4c4132bd9d833",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/popper"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-popper@1.4.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.4.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-portal",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.0.tgz",
+      "integrity": "sha512-StX7xXnaRU41VvFtMm9zlhVGz8XF6GmWWTXftkQaY+tqVkbs/R9UmAp5mLzHHapk5hM9RMZQvO/3usyIP/g42g==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-portal@1.2.0",
+      "directory": "radix-ui__react-portal@1.2.0",
+      "tarball_sha256": "5b86948812ba30c348931a9b2cde8e1d17904b9d3463a5f96b5e0cf0732e5f03",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/portal"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-portal@1.2.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-presence",
+      "version": "1.1.11",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.11.tgz",
+      "integrity": "sha512-Z7/atlkab36Z8hm+V8zYc79r0W+tiOB1o0tun1By94JyadkekLQmtEAnBSP9XKXBNQsStoStS4+gX10JpS5akA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-presence@1.1.11",
+      "directory": "radix-ui__react-presence@1.1.11",
+      "tarball_sha256": "bf46b30f7890f14c8bc791ef5ffe47ca8517939f8c78993fc450bd69a9f0ee61",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/presence"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-presence@1.1.11/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.11.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-primitive",
+      "version": "2.2.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.0.tgz",
+      "integrity": "sha512-HCTSPMNqv55Qk0IX4geJbpyXazmqulcimwuyjxTkKi29v+QZbG2Zho9BnbBq4YS2PF+KlNb2CXoLz66uUmblkg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-primitive@2.2.0",
+      "directory": "radix-ui__react-primitive@2.2.0",
+      "tarball_sha256": "4a43dee57685dc7dd8f24e4f3400f9f281cd216926405138c23a839eb40ec55b",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/primitive"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-primitive@2.2.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "version": "1.5.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.0.tgz",
+      "integrity": "sha512-tyYd9ddPXAysAbdbD9eYxgwpCSv6f3PncqVSNKQFSR5lcJVLz3cb/pANDoYrLiHBpXv7skortyUgGUWsYuPPFQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-slot@1.5.0",
+      "directory": "radix-ui__react-slot@1.5.0",
+      "tarball_sha256": "2b289e298b83f1de330e4e458fc732a1597174d605ac868839b226066ec0a575",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/slot"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-slot@1.5.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-tooltip",
+      "version": "1.4.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-tooltip/-/react-tooltip-1.4.1.tgz",
+      "integrity": "sha512-NxLFGSFtZ78zVfcoOhTwR1xwqo5qx1Jh8Pw6FMZ9McCaqfRzz7/gIRahs2Oy5XlPgQ+8QkUcKbN5B0U44J/kCg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-tooltip@1.4.1",
+      "directory": "radix-ui__react-tooltip@1.4.1",
+      "tarball_sha256": "10e8bd335801a8a6299fcf86862c674a79527bf57c7884f95b22aefca77e6a9f",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/tooltip"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-tooltip@1.4.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-tooltip/-/react-tooltip-1.4.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-use-callback-ref",
+      "version": "1.1.5",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.5.tgz",
+      "integrity": "sha512-Y5GBf4NKeADoXI1geiMlMuMoURT3k9MizzzKhGb/m55H94aGigZ01PIpkvsO6lML13BA6XYAXSJ6gza7vTn5nw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-use-callback-ref@1.1.5",
+      "directory": "radix-ui__react-use-callback-ref@1.1.5",
+      "tarball_sha256": "893fd580cc0d918f3451b00c2d78ce94ed8137e47cde2a4dbbad86182e241ff6",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/use-callback-ref"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-use-callback-ref@1.1.5/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.5.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-use-controllable-state",
+      "version": "1.3.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.0.tgz",
+      "integrity": "sha512-TAcBI7bw2ljYCbv4+zuTSd6zICu8pRt6SDN2vJ/Z06K2MXh6I9WYFe/A9ovlFDtR5HVHGm5iDxDoABm/++dbKg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-use-controllable-state@1.3.0",
+      "directory": "radix-ui__react-use-controllable-state@1.3.0",
+      "tarball_sha256": "c924178f9b420208b778f71215780a765e26b8bf86bc3cbe2740462bc00b4c8f",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/use-controllable-state"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-use-controllable-state@1.3.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-use-effect-event",
+      "version": "0.0.5",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.5.tgz",
+      "integrity": "sha512-7cshFL8HGS/7HEiHH+9kL9HBwp2sa9yX18Knwek6KYWmXwM7pegMgta2AXMQKI+rq3JnfSj9x8wYqFMTdG1Jgg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-use-effect-event@0.0.5",
+      "directory": "radix-ui__react-use-effect-event@0.0.5",
+      "tarball_sha256": "0add7f5ca8c7127902b93cfc2277e3c27d9f33bb9cf9a381741fdde361415eb2",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/use-effect-event"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-use-effect-event@0.0.5/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.5.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-use-layout-effect",
+      "version": "1.1.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.4.tgz",
+      "integrity": "sha512-K20DkRkUwDnxEYMBPcg3Y6voLkEy5p5QQmszZgLngKKiC7dzBR/aEuK3w1qlx2JWDUNH6FluahYdgR3BP+QbYw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-use-layout-effect@1.1.4",
+      "directory": "radix-ui__react-use-layout-effect@1.1.4",
+      "tarball_sha256": "7bc22fe5fb82a07133c61b640d50a9a3553b0da16ae8e6458c19053206563ed9",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/use-layout-effect"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-use-layout-effect@1.1.4/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-use-rect",
+      "version": "1.1.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-use-rect/-/react-use-rect-1.1.4.tgz",
+      "integrity": "sha512-cSOCh6JlkmfjLyNcLiu2nB4v+nm+dkZ+Q5KHWk/soo4U7ZLiEQFKHK9/YmtBHjfCEaU43IBKQOc4/uJmCaiCTQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-use-rect@1.1.4",
+      "directory": "radix-ui__react-use-rect@1.1.4",
+      "tarball_sha256": "cf7caba094c925dd58b7a175070682066a3d59b2c42b9fbc6d6baad3bbd234d9",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/use-rect"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-use-rect@1.1.4/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-use-rect/-/react-use-rect-1.1.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-use-size",
+      "version": "1.1.5",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.5.tgz",
+      "integrity": "sha512-V1McDQkMGzgivwqdu7u96APs7oi0Jvj9LTzgq3WWrDZqxWdAqU9yZnZQqk5OizGFR8badUQwZsrlao7MOlWYOA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-use-size@1.1.5",
+      "directory": "radix-ui__react-use-size@1.1.5",
+      "tarball_sha256": "10f52a210fcb97780617c84af2d7dfdbb02e7f602e0311584826dafe1aa166e8",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/use-size"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-use-size@1.1.5/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.5.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/react-visually-hidden",
+      "version": "1.2.13",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.2.13.tgz",
+      "integrity": "sha512-feijiN1oPk4rck4u9Dm9tsU4mT6Wp9oeEEhaz1WUEs1VuqLf8xzsFG+Qk+uWq6TnMH9O+WRECRg0NftyP9E4Fw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/react-visually-hidden@1.2.13",
+      "directory": "radix-ui__react-visually-hidden@1.2.13",
+      "tarball_sha256": "f07ca77f7d05d622d6bd88a021b871ae8170ece7c70f9e2915af010b64a4c106",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/react/visually-hidden"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__react-visually-hidden@1.2.13/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.2.13.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@radix-ui/rect",
+      "version": "1.1.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@radix-ui/rect/-/rect-1.1.3.tgz",
+      "integrity": "sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@radix-ui/rect@1.1.3",
+      "directory": "radix-ui__rect@1.1.3",
+      "tarball_sha256": "0dfd24afe3d0faf68408774f8c77d52a83d1188dbb38f082ddac12cce5c28953",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/radix-ui/primitives.git",
+        "directory": "packages/core/rect"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/radix-ui__rect@1.1.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1063,
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@radix-ui/rect/-/rect-1.1.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@tanstack/query-core",
+      "version": "5.108.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.108.4.tgz",
+      "integrity": "sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@tanstack/query-core@5.108.4",
+      "directory": "tanstack__query-core@5.108.4",
+      "tarball_sha256": "7660b37f747ce33f1e5456299009dbe217a08514f402c13e633ae95727e361e0",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/TanStack/query.git",
+        "directory": "packages/query-core"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/tanstack__query-core@5.108.4/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1079,
+          "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.108.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@tanstack/react-query",
+      "version": "5.108.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.108.4.tgz",
+      "integrity": "sha512-GlTa94kfEKTVsbzXe58rFA3GZ0ZE7N1aFtbZAfOS3XxMv8YNn4C+8rsz40LorHLazdm5PsqCroWaYAR+ZkMXMQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@tanstack/react-query@5.108.4",
+      "directory": "tanstack__react-query@5.108.4",
+      "tarball_sha256": "73928ec1c55576aa838adaca5f055d3c3ea03bfd86af48e4ce934697b3a8de83",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/TanStack/query.git",
+        "directory": "packages/react-query"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/tanstack__react-query@5.108.4/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1079,
+          "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.108.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/d3-color",
+      "version": "3.1.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/d3-color/-/d3-color-3.1.3.tgz",
+      "integrity": "sha512-iO90scth9WAbmgv7ogoq57O9YpKmFBbmoEoCHDB2xMBY0+/KVrqAaCDyCE16dUspeOvIxFFRI+0sEtqDqy2b4A==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/d3-color@3.1.3",
+      "directory": "types__d3-color@3.1.3",
+      "tarball_sha256": "ca73ea290f4a58c9ae961e0abb5c6a42d7c90cc720cd855758d4b1b636ff6792",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/d3-color"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__d3-color@3.1.3/LICENSE",
+          "source_path": "d3-color/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/d3-color/-/d3-color-3.1.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/d3-drag",
+      "version": "3.0.7",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/d3-drag/-/d3-drag-3.0.7.tgz",
+      "integrity": "sha512-HE3jVKlzU9AaMazNufooRJ5ZpWmLIoc90A37WU2JMmeq28w1FQqCZswHZ3xR+SuxYftzHq6WU6KJHvqxKzTxxQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/d3-drag@3.0.7",
+      "directory": "types__d3-drag@3.0.7",
+      "tarball_sha256": "4e8144e5a8b1d065aa9dbee8f7b4abb23c35fa5c957e6145f650bf00824c0244",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/d3-drag"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__d3-drag@3.0.7/LICENSE",
+          "source_path": "d3-drag/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/d3-drag/-/d3-drag-3.0.7.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/d3-interpolate",
+      "version": "3.0.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz",
+      "integrity": "sha512-mgLPETlrpVV1YRJIglr4Ez47g7Yxjl1lj7YKsiMCb27VJH9W8NVM6Bb9d8kkpG/uAQS5AmbA48q2IAolKKo1MA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/d3-interpolate@3.0.4",
+      "directory": "types__d3-interpolate@3.0.4",
+      "tarball_sha256": "1600127c3e338461c6fa93fb88f5438151041f56ec4b40cdbb07c0ab3e5c4217",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/d3-interpolate"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__d3-interpolate@3.0.4/LICENSE",
+          "source_path": "d3-interpolate/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/d3-selection",
+      "version": "3.0.13",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/d3-selection/-/d3-selection-3.0.13.tgz",
+      "integrity": "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/d3-selection@3.0.13",
+      "directory": "types__d3-selection@3.0.13",
+      "tarball_sha256": "e7a809192961d2f56e9680d16df2939fe1e8dbe4fe01d73542be2cd1fac2dd59",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/d3-selection"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__d3-selection@3.0.13/LICENSE",
+          "source_path": "d3-selection/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/d3-selection/-/d3-selection-3.0.13.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/d3-transition",
+      "version": "3.0.9",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/d3-transition/-/d3-transition-3.0.9.tgz",
+      "integrity": "sha512-uZS5shfxzO3rGlu0cC3bjmMFKsXv+SmZZcgp0KD22ts4uGXp5EVYGzu/0YdwZeKmddhcAccYtREJKkPfXkZuCg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/d3-transition@3.0.9",
+      "directory": "types__d3-transition@3.0.9",
+      "tarball_sha256": "c2bb47a6737215473c81785812e5af1c354dbc5a2e0739a554b36fdbb10c30db",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/d3-transition"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__d3-transition@3.0.9/LICENSE",
+          "source_path": "d3-transition/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/d3-transition/-/d3-transition-3.0.9.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/d3-zoom",
+      "version": "3.0.9",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/d3-zoom/-/d3-zoom-3.0.9.tgz",
+      "integrity": "sha512-0sE1406XBYJGiqD3AusTl9ZqC//2mIXix51tbom25gDCA8ri4xnSZg28CaSE8Srl6FClqABUKfsn0qghgdepMA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/d3-zoom@3.0.9",
+      "directory": "types__d3-zoom@3.0.9",
+      "tarball_sha256": "8588fda0fb1e2838eb9a59909969089d3a48f3fe21af28c48cd24ee9d3d6b830",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/d3-zoom"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__d3-zoom@3.0.9/LICENSE",
+          "source_path": "d3-zoom/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/d3-zoom/-/d3-zoom-3.0.9.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/react-dom@19.3.0",
+      "directory": "types__react-dom@19.3.0",
+      "tarball_sha256": "0782e1cd4af4a6a030843235a48e55dc690c36f9428b0b672dc53350806dcf21",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/react-dom"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__react-dom@19.3.0/LICENSE",
+          "source_path": "react-dom/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+      "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@types/react@19.3.3",
+      "directory": "types__react@19.3.3",
+      "tarball_sha256": "1d6df62163586f9794cfc73513343eed23ecf1b4267fd1d3e2e29bbf29234a5e",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/react"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/types__react@19.3.3/LICENSE",
+          "source_path": "react/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@xyflow/react",
+      "version": "13.0.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@xyflow/react/-/react-13.0.3.tgz",
+      "integrity": "sha512-deKfJUYe1aAMd2j6g/LL+5YRbqIeebOXNfwHhdu6qk4L+h7XRY9UcBgqVSYT8WyXSX+3k6ZGr/hnfx7hLfgUtA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@xyflow/react@13.0.3",
+      "directory": "xyflow__react@13.0.3",
+      "tarball_sha256": "b4f554aec3e258df466200c154f5c716e67c9dc6bf4731395d0accfc454d6952",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/xyflow/xyflow.git",
+        "directory": "packages/react"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/xyflow__react@13.0.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1073,
+          "sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@xyflow/react/-/react-13.0.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@xyflow/system",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/@xyflow/system/-/system-1.0.1.tgz",
+      "integrity": "sha512-0vMyv9EbnV9lNe15USaIbBxJVuLF2awbzZNT+foIOd59Mpc2rw04oaozoms1TaSetTa376aHl7mJ/YNKqIoqJA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "@xyflow/system@1.0.1",
+      "directory": "xyflow__system@1.0.1",
+      "tarball_sha256": "a48f693c0ec42ef3a770abfe10a1d3ce72c278716ed9ed6e475e8bc24976dd3d",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/xyflow/xyflow.git",
+        "directory": "packages/system"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/xyflow__system@1.0.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1073,
+          "sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/@xyflow/system/-/system-1.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "aria-hidden",
+      "version": "1.2.6",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.6.tgz",
+      "integrity": "sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "aria-hidden@1.2.6",
+      "directory": "aria-hidden@1.2.6",
+      "tarball_sha256": "bb3ff0d0a5b0c4a5ab5e579d79e91fbd41cd1700028ddf91ebd3154b3c13749e",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/theKashey/aria-hidden.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/aria-hidden@1.2.6/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1071,
+          "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.6.tgz"
+        }
+      ]
+    },
+    {
+      "name": "chartist",
+      "version": "2.4.0",
+      "declared_license": "MIT OR WTFPL",
+      "tarball_url": "https://registry.npmjs.org/chartist/-/chartist-2.4.0.tgz",
+      "integrity": "sha512-XC+exwQzdk3gyRyEf1nUZqfikQ89GpTDr8SvgybbtluWwwW/CwO9L4Q1jfquqCMut+I2Y40tJc/POu35xAV6ug==",
+      "used_by": [
+        "chart-lab"
+      ],
+      "id": "chartist@2.4.0",
+      "directory": "chartist@2.4.0",
+      "tarball_sha256": "7c9128847786d29e707bef46653f3b9d3b8723b04c7ba9fb0ee1c1e2054c3684",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/chartist-js/chartist.git",
+        "directory": "packages/chartist"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/chartist@2.4.0/LICENSE-MIT",
+          "source_path": "package/LICENSE-MIT",
+          "bytes": 1075,
+          "sha256": "2274fb43fd102672a092a0b4eb3c1352279eac633c2f4607de4722a22461a0d2",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/chartist/-/chartist-2.4.0.tgz"
+        },
+        {
+          "path": "packages/chartist@2.4.0/LICENSE-WTFPL",
+          "source_path": "package/LICENSE-WTFPL",
+          "bytes": 478,
+          "sha256": "641f968a520352883b685400a6a541393ed5df69aa7e34ae0d6c7c98bd8d9a24",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/chartist/-/chartist-2.4.0.tgz"
+        }
+      ],
+      "selected_license": "MIT"
+    },
+    {
+      "name": "classcat",
+      "version": "5.0.5",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/classcat/-/classcat-5.0.5.tgz",
+      "integrity": "sha512-JhZUT7JFcQy/EzW605k/ktHtncoo9vnyW/2GspNYwFlN1C/WmjuV/xtS04e9SOkL2sTdw0VAZ2UGCcQ9lR6p6w==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "classcat@5.0.5",
+      "directory": "classcat@5.0.5",
+      "tarball_sha256": "e0968992357c1ce4d0ab183986debed34971aff8a440338f0ea8a5b5ed04ed24",
+      "upstream_repository": "jorgebucaran/classcat",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/classcat@5.0.5/LICENSE.md",
+          "source_path": "package/LICENSE.md",
+          "bytes": 1080,
+          "sha256": "f101c761d255d0dddc77dd8a9327733b03d381798ec54a1bb718367207b48a8e",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/classcat/-/classcat-5.0.5.tgz"
+        }
+      ]
+    },
+    {
+      "name": "cookie",
+      "version": "1.1.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+      "integrity": "sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "cookie@1.1.1",
+      "directory": "cookie@1.1.1",
+      "tarball_sha256": "0e9342b066986722098d9b108b238033862eae90b3d53ff90581538264d91b60",
+      "upstream_repository": "jshttp/cookie",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/cookie@1.1.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1175,
+          "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+      "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "csstype@3.2.4",
+      "directory": "csstype@3.2.4",
+      "tarball_sha256": "398d2fefbbc0ccab66ae4d66b0398cc936f8c4647c06b7e6d423f0d2570e45fc",
+      "upstream_repository": "https://github.com/frenic/csstype",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/csstype@3.2.4/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1062,
+          "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-color",
+      "version": "3.1.1",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-color/-/d3-color-3.1.1.tgz",
+      "integrity": "sha512-lfab8x0Bj0UO7SNsY8dZSbNIA6ipbkE3X0NG9nqjCu6CfCHZseuDnOSJY7hidKrjpP++i1M2qT+FlAdPKYRilA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-color@3.1.1",
+      "directory": "d3-color@3.1.1",
+      "tarball_sha256": "a1a3e15ea444d7af2f54c890f24afd07f71d3804852e0cd95de3865529eff607",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-color.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-color@3.1.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-color/-/d3-color-3.1.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-dispatch",
+      "version": "3.0.2",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-dispatch/-/d3-dispatch-3.0.2.tgz",
+      "integrity": "sha512-sAzH4Y4nsLo8eSqw5jKiZt+LU2wZmL/qS+OkxQGjhwazB/D7TY34R/QK1eshfGr7cZEKymKZ/Haem7m+lu98Sg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-dispatch@3.0.2",
+      "directory": "d3-dispatch@3.0.2",
+      "tarball_sha256": "a7761dc785dd08d6b3c57c92bb245b581cfe36e6a581687142a2b6f3df104b23",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-dispatch.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-dispatch@3.0.2/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-dispatch/-/d3-dispatch-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-drag",
+      "version": "3.0.1",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-drag/-/d3-drag-3.0.1.tgz",
+      "integrity": "sha512-OWeoayCq8J69hUIjvL+Mb6Q6Oaj/fyHV5XaXByEUAG+JUjIfTGDnk3qGpcXrD3VmQ3BSV96fcbM6fqq7C0tbPA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-drag@3.0.1",
+      "directory": "d3-drag@3.0.1",
+      "tarball_sha256": "eba2676ca8fa25c2e75da5db59dafe83b7e830f8bd6729a0994b6560763f6e63",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-drag.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-drag@3.0.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-drag/-/d3-drag-3.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-ease",
+      "version": "3.0.2",
+      "declared_license": "BSD-3-Clause",
+      "tarball_url": "https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.2.tgz",
+      "integrity": "sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-ease@3.0.2",
+      "directory": "d3-ease@3.0.2",
+      "tarball_sha256": "8c9a9f83a8184a22e166eab8f50f66bcf21399fff54410c202548a15fbe44ea9",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-ease.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-ease@3.0.2/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1504,
+          "sha256": "82f2a38e51f9013690c0cea086e901b33e51b5f0c3ba837941d7a58073c72917",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-interpolate",
+      "version": "3.0.2",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.2.tgz",
+      "integrity": "sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-interpolate@3.0.2",
+      "directory": "d3-interpolate@3.0.2",
+      "tarball_sha256": "cd6a0769a2cef69ae18191750f5ea927c5aefc817e74d4d57866c98642ed0de9",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-interpolate.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-interpolate@3.0.2/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-selection",
+      "version": "3.0.1",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-selection/-/d3-selection-3.0.1.tgz",
+      "integrity": "sha512-ODSf35vqCrlCfp7hrm0eZjvOosSXSYLjqvIlhMBV9q9VOx7EBJG6pc+uXBswEZNJgCGJ+qnKYcWutbZDIxe/Xg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-selection@3.0.1",
+      "directory": "d3-selection@3.0.1",
+      "tarball_sha256": "d0662f266b67486711eed5a3dabac99b866d9bb944aebd077afddbe2be9e40bd",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-selection.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-selection@3.0.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-selection/-/d3-selection-3.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-timer",
+      "version": "3.0.2",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.2.tgz",
+      "integrity": "sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-timer@3.0.2",
+      "directory": "d3-timer@3.0.2",
+      "tarball_sha256": "94b4d053d0061bfb7a3461234a5a14d5b3200e6dbb28d148559ed91ba787661c",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-timer.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-timer@3.0.2/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-transition",
+      "version": "3.0.2",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-transition/-/d3-transition-3.0.2.tgz",
+      "integrity": "sha512-RcjCsdFgyFoDB+QXLC5m60ZkTN0k9zH+ovoLlTdJnDS1AbfbcuowiM4pCKSTOclNibS4f4J4cbv2m7O7y8NTOQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-transition@3.0.2",
+      "directory": "d3-transition@3.0.2",
+      "tarball_sha256": "64b03c10295a81208cc1c6185b1cafb4817446d94e3c945fc28b68f959d42726",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-transition.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-transition@3.0.2/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-transition/-/d3-transition-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-zoom",
+      "version": "3.0.1",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/d3-zoom/-/d3-zoom-3.0.1.tgz",
+      "integrity": "sha512-kfjD3BDQu/FOatpZ6JdMSyIoDwTxIpI29ySTI2J5ZlDaH1WbuJGQJ2Q9oJkWTEZEW98j6idezoomSD3Cn2zwiw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "d3-zoom@3.0.1",
+      "directory": "d3-zoom@3.0.1",
+      "tarball_sha256": "07d5a89d19dca1c4b996fc60865d8b0da1d8dca8e0f7fa09f49e38e02fd11982",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/d3/d3-zoom.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/d3-zoom@3.0.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 731,
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/d3-zoom/-/d3-zoom-3.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "detect-node-es",
+      "version": "1.1.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+      "integrity": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "detect-node-es@1.1.0",
+      "directory": "detect-node-es@1.1.0",
+      "tarball_sha256": "bc0bc6ee6c25bfd3db4e44dbaa210011dc5a1937a381bbbd92ad857bf5183678",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/thekashey/detect-node"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/detect-node-es@1.1.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1068,
+          "sha256": "54b32293ea560d22cd9b62af9b2cda1a030d910a48c6601d227c5ff2338d95f8",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "elkjs",
+      "version": "0.12.2",
+      "declared_license": "EPL-2.0 OR GPL-3.0-or-later",
+      "tarball_url": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.2.tgz",
+      "integrity": "sha512-YC42gyUwsOeKWB/EVTr1abEnNhDEoz+qeLshCBufNW0qrJPcxk+/s1lih4Sbke4BOgjficJGvJ2D9jL/QTC/ew==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "elkjs@0.12.2",
+      "directory": "elkjs@0.12.2",
+      "tarball_sha256": "040103d531c9c2f8565c1f7476c6658040dfaa623e0462fe3dca15c254e086e2",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/kieler/elkjs.git"
+      },
+      "upstream_git_head": "4ef2a1def157aab8a5ba6ae0807f888c982f8f7d",
+      "license_files": [
+        {
+          "path": "packages/elkjs@0.12.2/LICENSE.md",
+          "source_path": "package/LICENSE.md",
+          "bytes": 14443,
+          "sha256": "637e81f4a1b6b4079535c499fca05e238cf7605c1ff5b76d60d7da7ce96700c9",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.2.tgz"
+        },
+        {
+          "path": "packages/elkjs@0.12.2/NOTICE-embedded.txt",
+          "source_kind": "npm_tarball_comments",
+          "source_url": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.2.tgz",
+          "source_path": "package/lib/elk.bundled.js",
+          "source_sha256": "f17e0d78eb2b7262907c4503376399f75a4c6e78cfbc6ad677c94a3def5cd54c",
+          "description": "The two original copyright and license comment blocks, preserved verbatim from the distributed upstream bundle.",
+          "bytes": 1493,
+          "sha256": "f1c272b5ba8a2694a44b2daf94f867c21dce4951e5b7a49f530e010df045585d"
+        }
+      ],
+      "selected_license": "EPL-2.0",
+      "source_locations": [
+        {
+          "component": "elkjs 0.12.2",
+          "url": "https://github.com/kieler/elkjs/tree/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d",
+          "archive_url": "https://github.com/kieler/elkjs/archive/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d.tar.gz"
+        },
+        {
+          "component": "Eclipse Layout Kernel 0.12.2",
+          "url": "https://github.com/eclipse-elk/elk/tree/cd287dc28adc79628ebaaee93d4e47b9e54f4622",
+          "archive_url": "https://github.com/eclipse-elk/elk/archive/cd287dc28adc79628ebaaee93d4e47b9e54f4622.tar.gz"
+        }
+      ],
+      "source_release_url": "https://github.com/kieler/elkjs/releases/tag/0.12.2"
+    },
+    {
+      "name": "get-nonce",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+      "integrity": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "get-nonce@1.0.1",
+      "directory": "get-nonce@1.0.1",
+      "tarball_sha256": "943112eb62102f2ef56bad6eb50a3fe12bc0b386da0893614d81c735baa05897",
+      "upstream_repository": "git@github.com:theKashey/get-nonce.git",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/get-nonce@1.0.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1071,
+          "sha256": "acf3b087b348d2f2e731b9d4131af185aad694c1204ce14a46909483fd42da05",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "html-parse-stringify",
+      "version": "4.0.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-4.0.1.tgz",
+      "integrity": "sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "html-parse-stringify@4.0.1",
+      "directory": "html-parse-stringify@4.0.1",
+      "tarball_sha256": "a98cf41b2adc7750610acfe6557ef96330ed315bc2e02d9422b1007e9f4641cb",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/i18next/html-parse-stringify.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/html-parse-stringify@4.0.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1156,
+          "sha256": "3eb2802a4d0ea79f80977817451b056571dccd8373c9bf4e9be4b05f86afbf90",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-4.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "i18next",
+      "version": "27.2.9",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
+      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "i18next@27.2.9",
+      "directory": "i18next@27.2.9",
+      "tarball_sha256": "1ead25c975c00bb9bb7253980dd7798c4e1311c54857e161436d807268a6ddfb",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/i18next/i18next.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/i18next@27.2.9/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1082,
+          "sha256": "1cd0a2b02a6cc40ef8ee16310d13eeffdd7b5de4a562fd3ee7c921d8eb54f60a",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz"
+        }
+      ]
+    },
+    {
+      "name": "qrcode.react",
+      "version": "4.2.0",
+      "declared_license": "ISC",
+      "tarball_url": "https://registry.npmjs.org/qrcode.react/-/qrcode.react-4.2.0.tgz",
+      "integrity": "sha512-QpgqWi8rD9DsS9EP3z7BT+5lY5SFhsqGjpgW5DY/i3mK4M9DTBNz3ErMi8BWYEfI3L0d8GIbGmcdFAS1uIRGjA==",
+      "used_by": [
+        "qr-pass"
+      ],
+      "id": "qrcode.react@4.2.0",
+      "directory": "qrcode.react@4.2.0",
+      "tarball_sha256": "bacba8e4dfbbe704d93e26fb828ff38925ae45071c4a9e227cc1b572ef945031",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/zpao/qrcode.react.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/qrcode.react@4.2.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 877,
+          "sha256": "908a4454d01d77cd6a0ae1eea0bafaa74a2e3befdbc4b7b714de2499a22351ce",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/qrcode.react/-/qrcode.react-4.2.0.tgz"
+        },
+        {
+          "path": "packages/qrcode.react@4.2.0/qrcodegen-MIT.txt",
+          "source_kind": "preserved_project_notice",
+          "source_url": "https://www.nayuki.io/page/qr-code-generator-library",
+          "source_repository_path": "demos/qr-pass/frontend/public/licenses/qrcodegen-MIT.txt",
+          "description": "Existing notice for the Project Nayuki QR Code generator embedded in qrcode.react; preserved without changes.",
+          "bytes": 1147,
+          "sha256": "ba5a977288ff7463c51ea0cc5bf5a34372707985655c1ccc054f2a0caa3d9bff"
+        }
+      ]
+    },
+    {
+      "name": "react-compiler-runtime",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-compiler-runtime/-/react-compiler-runtime-1.0.0.tgz",
+      "integrity": "sha512-rRfjYv66HlG8896yPUDONgKzG5BxZD1nV9U6rkm+7VCuvQc903C4MjcoZR4zPw53IKSOX9wMQVpA1IAbRtzQ7w==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-compiler-runtime@1.0.0",
+      "directory": "react-compiler-runtime@1.0.0",
+      "tarball_sha256": "201d8b4b2adb6f08e006ad4cdf96fbb1703220daf07f113e3098eb6456ea9c0d",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/facebook/react.git",
+        "directory": "compiler/packages/react-compiler-runtime"
+      },
+      "upstream_git_head": "5c15c1cd3442f28044217703b5625f98c40042ee",
+      "license_files": [
+        {
+          "path": "packages/react-compiler-runtime@1.0.0/LICENSE",
+          "source_kind": "upstream_repository",
+          "source_url": "https://raw.githubusercontent.com/facebook/react/5c15c1cd3442f28044217703b5625f98c40042ee/LICENSE",
+          "source_commit": "5c15c1cd3442f28044217703b5625f98c40042ee",
+          "source_path": "LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ],
+      "provenance_note": "The npm tarball omits its LICENSE file. This is the original repository license at the publication gitHead reported by npm."
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-dom@19.3.1",
+      "directory": "react-dom@19.3.1",
+      "tarball_sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/react/react.git",
+        "directory": "packages/react-dom"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-dom@19.3.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react-hook-form",
+      "version": "7.92.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.92.0.tgz",
+      "integrity": "sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-hook-form@7.92.0",
+      "directory": "react-hook-form@7.92.0",
+      "tarball_sha256": "8af1f8eb8538a6e5ae026702c175d457e95ee59d7ba4add445885d6ee88e1a7b",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/react-hook-form/react-hook-form"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-hook-form@7.92.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1080,
+          "sha256": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.92.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react-i18next",
+      "version": "18.0.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-i18next/-/react-i18next-18.0.3.tgz",
+      "integrity": "sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-i18next@18.0.3",
+      "directory": "react-i18next@18.0.3",
+      "tarball_sha256": "f654fa00ad87d5f6cf16c79c5a62d23a872d2d40284e75dfc6177314f80afa71",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/i18next/react-i18next.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-i18next@18.0.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1083,
+          "sha256": "29b8ae456ef442e53a98df183ad088cf98c2ece73aa84c462330c43e665b8ab2",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-i18next/-/react-i18next-18.0.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react-remove-scroll-bar",
+      "version": "2.3.8",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.8.tgz",
+      "integrity": "sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-remove-scroll-bar@2.3.8",
+      "directory": "react-remove-scroll-bar@2.3.8",
+      "tarball_sha256": "ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01",
+      "upstream_repository": "https://github.com/theKashey/react-remove-scroll-bar",
+      "upstream_git_head": "b3b1287aad81def2e2ae707274b74531b61ddbaf",
+      "license_files": [
+        {
+          "path": "packages/react-remove-scroll-bar@2.3.8/LICENSE",
+          "source_kind": "upstream_repository",
+          "source_url": "https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/7301c160fda44cb8cf2b9fdfde61efad35736196/LICENSE",
+          "source_commit": "7301c160fda44cb8cf2b9fdfde61efad35736196",
+          "source_path": "LICENSE",
+          "bytes": 1093,
+          "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84"
+        }
+      ],
+      "provenance_note": "The npm tarball omits its LICENSE file. This is the original MIT license added by the upstream author at the recorded commit. The npm publication gitHead b3b1287aad81def2e2ae707274b74531b61ddbaf was not retrievable from the declared repository; this license source is recorded separately rather than represented as that publication commit."
+    },
+    {
+      "name": "react-remove-scroll",
+      "version": "2.7.2",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+      "integrity": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-remove-scroll@2.7.2",
+      "directory": "react-remove-scroll@2.7.2",
+      "tarball_sha256": "b9c7cc76fbd5cfb209e03b668228d56e14a76afc922434e5964f2d2f36ccf1cc",
+      "upstream_repository": "https://github.com/theKashey/react-remove-scroll",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-remove-scroll@2.7.2/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1071,
+          "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react-router-dom",
+      "version": "7.18.7",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz",
+      "integrity": "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-router-dom@7.18.7",
+      "directory": "react-router-dom@7.18.7",
+      "tarball_sha256": "15881a1deced535a1286e575badf2745851811b81a609d7013d1e3d1bcb5a34c",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/remix-run/react-router",
+        "directory": "packages/react-router-dom"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-router-dom@7.18.7/LICENSE.md",
+          "source_path": "package/LICENSE.md",
+          "bytes": 1161,
+          "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react-router",
+      "version": "7.18.7",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz",
+      "integrity": "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-router@7.18.7",
+      "directory": "react-router@7.18.7",
+      "tarball_sha256": "2800110cad59c672bc499673b453a9ea49f8633088138dc5b222a170a8228b6d",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/remix-run/react-router",
+        "directory": "packages/react-router"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-router@7.18.7/LICENSE.md",
+          "source_path": "package/LICENSE.md",
+          "bytes": 1161,
+          "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react-style-singleton",
+      "version": "2.2.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+      "integrity": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react-style-singleton@2.2.3",
+      "directory": "react-style-singleton@2.2.3",
+      "tarball_sha256": "8cd3380ee25e0ac80060dcee138c61433862a992fc21d665da823efbfe43ff0f",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/theKashey/react-style-singleton"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react-style-singleton@2.2.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1071,
+          "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "react@19.3.1",
+      "directory": "react@19.3.1",
+      "tarball_sha256": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/react/react.git",
+        "directory": "packages/react"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/react@19.3.1/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "scheduler@0.28.0",
+      "directory": "scheduler@0.28.0",
+      "tarball_sha256": "302995d590e3c0a11eeb40d1d0f299c1df1800135d599d85cdd5faeb614f32d6",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/react/react.git",
+        "directory": "packages/scheduler"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/scheduler@0.28.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "set-cookie-parser",
+      "version": "2.7.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+      "integrity": "sha512-irZHtTqurLna57KQG/s+fzOwv/J6XSH4cs8M/vsrY3uCaQ3S6+QJguAH0WdN47SXlk82voMZ4naWMQf8fdEoIg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "set-cookie-parser@2.7.3",
+      "directory": "set-cookie-parser@2.7.3",
+      "tarball_sha256": "f88df9011cf2c2708aa23677b32448a3b4d7c8a79533ae0d470efb3a4e938c06",
+      "upstream_repository": "nfriedly/set-cookie-parser",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/set-cookie-parser@2.7.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1126,
+          "sha256": "c5c6c5183a789d122f267c405f685037efb87e27fcde28ab1dd7378a2d2f5962",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "declared_license": "0BSD",
+      "tarball_url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "tslib@2.9.1",
+      "directory": "tslib@2.9.1",
+      "tarball_sha256": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/Microsoft/tslib.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/tslib@2.9.1/LICENSE.txt",
+          "source_path": "package/LICENSE.txt",
+          "bytes": 655,
+          "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "declared_license": "Apache-2.0",
+      "tarball_url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "typescript@5.9.3",
+      "directory": "typescript@5.9.3",
+      "tarball_sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/microsoft/TypeScript.git"
+      },
+      "upstream_git_head": "c63de15a992d37f0d6cec03ac7631872838602cb",
+      "license_files": [
+        {
+          "path": "packages/typescript@5.9.3/LICENSE.txt",
+          "source_path": "package/LICENSE.txt",
+          "bytes": 9197,
+          "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
+        },
+        {
+          "path": "packages/typescript@5.9.3/ThirdPartyNoticeText.txt",
+          "source_path": "package/ThirdPartyNoticeText.txt",
+          "bytes": 37824,
+          "sha256": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "use-callback-ref",
+      "version": "1.3.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+      "integrity": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "use-callback-ref@1.3.3",
+      "directory": "use-callback-ref@1.3.3",
+      "tarball_sha256": "f1c0efff7a48011a8ad317c555fd043ef6e427c78b00ca2d438682958d880600",
+      "upstream_repository": "https://github.com/theKashey/use-callback-ref/",
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/use-callback-ref@1.3.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1071,
+          "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "use-sidecar",
+      "version": "1.1.3",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+      "integrity": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "showcase",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "use-sidecar@1.1.3",
+      "directory": "use-sidecar@1.1.3",
+      "tarball_sha256": "06e3040fe38ac958402bbda2cd640b556786048b6bd3d97900eec1d80702c0f8",
+      "upstream_repository": {
+        "type": "git",
+        "url": "https://github.com/theKashey/use-sidecar"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/use-sidecar@1.1.3/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1071,
+          "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz"
+        }
+      ]
+    },
+    {
+      "name": "zustand",
+      "version": "5.1.0",
+      "declared_license": "MIT",
+      "tarball_url": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz",
+      "integrity": "sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==",
+      "used_by": [
+        "booking-assistant",
+        "chart-lab",
+        "context-conditions",
+        "custom-rules",
+        "graph-basics",
+        "labels-metadata",
+        "product-configurator",
+        "qr-pass",
+        "returns-center",
+        "technical-support",
+        "terminal-outputs",
+        "webhook-lab"
+      ],
+      "id": "zustand@5.1.0",
+      "directory": "zustand@5.1.0",
+      "tarball_sha256": "f3ce315f91392a416e3d4f4cc2da2db00934ed6140fbc688fadd2b5030c79c4b",
+      "upstream_repository": {
+        "type": "git",
+        "url": "git+https://github.com/pmndrs/zustand.git"
+      },
+      "upstream_git_head": null,
+      "license_files": [
+        {
+          "path": "packages/zustand@5.1.0/LICENSE",
+          "source_path": "package/LICENSE",
+          "bytes": 1070,
+          "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417",
+          "source_kind": "npm_tarball",
+          "source_url": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz"
+        }
+      ]
+    }
+  ]
+}

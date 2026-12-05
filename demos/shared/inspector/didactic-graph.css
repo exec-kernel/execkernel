@@ -1,0 +1,24 @@
+/* Opt-in didactic appearance: old inspectors retain their own styles. */
+.ek-graph-canvas[data-didactic] .react-flow__node.ek-didactic-root{border:3px double #6f89bd}
+.ek-graph-canvas[data-didactic] .react-flow__node.ek-didactic-terminal{border-radius:25px;border-color:#78b093;background:#edf8f1}
+.ek-graph-canvas[data-didactic] .react-flow__node.ek-graph-visited{border-color:#7296e8;background:#edf3ff;color:#243c68}
+.ek-graph-canvas[data-didactic] .react-flow__node.ek-graph-current{border-color:#2458d5;background:#dce8ff;color:#123eaf;box-shadow:0 0 0 2px #2458d533}
+.ek-graph-canvas[data-didactic] .react-flow__node .ek-graph-node-label{padding:3px;gap:4px}
+.ek-didactic-legend{display:grid;gap:7px;margin-top:12px;padding:10px 0 9px;border-bottom:1px solid #e5eaf2}
+.ek-didactic-legend-group{display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap;font-size:11px;line-height:1.4;color:#405a73}
+.ek-didactic-legend-group strong{font-size:11px;min-width:40px}
+.ek-didactic-legend-group span{display:inline-flex;align-items:center;gap:5px}
+.ek-didactic-legend-group i{display:inline-block;width:12px;height:10px;flex:none;border:1px solid #8296b6;border-radius:2px;background:#fff}
+.ek-didactic-legend-group .ek-legend-root{border:3px double #6f89bd}
+.ek-didactic-legend-group .ek-legend-terminal{border-radius:9px;border-color:#78b093;background:#edf8f1}
+.ek-didactic-legend-group .ek-legend-current{border:2px solid #2458d5;background:#dce8ff}
+.ek-didactic-legend-group .ek-legend-visited-node{border-color:#7296e8;background:#edf3ff}
+.ek-didactic-legend-group [class^="ek-legend-edge-"]{width:18px;height:0;border:0;border-top:2px solid;border-radius:0}
+.ek-didactic-legend-group .ek-legend-edge-available{border-color:#14835e}
+.ek-didactic-legend-group .ek-legend-edge-visited{border-color:#1d4ed8;border-width:3px}
+.ek-didactic-legend-group .ek-legend-edge-unknown{border-color:#8492a8;border-style:dashed}
+.ek-didactic-legend-group .ek-legend-edge-blocked{border-color:#be3247;border-style:dashed}
+.ek-didactic-legend-group .ek-legend-edge-pending{border-color:#a66d13;border-style:dotted}
+
+.ek-graph-canvas[data-localized] .react-flow__node .ek-graph-node-label{gap:3px;padding:3px 6px}
+.ek-graph-canvas[data-localized] .ek-graph-node-label .ek-localized-node-title{font-size:12px;font-weight:650;line-height:1.3;text-align:center;overflow-wrap:anywhere}

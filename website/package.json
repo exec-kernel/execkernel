@@ -1,0 +1,21 @@
+{
+  "name": "@execkernel/docs",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-docs.mjs && node scripts/prepare-robots.mjs && astro build --config astro.config.mjs",
+    "build:docs": "node scripts/prepare-docs.mjs && node scripts/prepare-robots.mjs && astro build --config astro.config.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.7"
+  }
+}

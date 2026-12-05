@@ -1,0 +1,12 @@
+import {createRoot} from 'react-dom/client';
+import {LocaleProvider} from '../shared/ui/locale';
+import {App} from './App';
+import '../shared/ui/primitives.css';
+import '../shared/ui/showcase-shell.css';
+import '../shared/ui/code-viewer.css';
+import '../shared/inspector/inspector.css';
+import '../shared/inspector/didactic-graph.css';
+import './styles.css';
+const root=document.getElementById('root');
+if(!root)throw new Error('Missing application root');
+createRoot(root).render(<LocaleProvider><App/></LocaleProvider>);

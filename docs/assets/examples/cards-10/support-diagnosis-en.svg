@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="804" viewBox="0 0 460 804" role="img" aria-labelledby="title description">
+<title id="title">One observation changes the result</title><desc id="description">Both cases traverse 10,20,21,50. connection_restored true permits501 to90; false permits504 to93.</desc>
+<style>
+:root{--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--blue:#1749c5;--soft:#edf4ff;--green:#176144;--good:#eaf6ef;--amber:#854700;--warning:#fff8e9}
+@media(prefers-color-scheme:dark){:root{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--blue:#9bbcff;--soft:#203350;--green:#a4e1bc;--good:#193c31;--amber:#ffca80;--warning:#30291f}}
+text{font-family:system-ui,-apple-system,sans-serif;fill:var(--text);font-size:20px}
+.head{font-size:22px;font-weight:700}.small{font-size:16px}.label{font-size:17px}.bold{font-weight:700}.muted{fill:var(--muted)}.good{fill:var(--green)}.amber{fill:var(--amber)}
+.line{fill:none;stroke:var(--blue);stroke-width:2}
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="var(--blue)"/></marker></defs>
+<rect width="460" height="804" rx="18" fill="var(--paper)"/>
+<text x="20" y="35" text-anchor="start" class="head">One observation changes the result</text>
+<text x="20" y="62" text-anchor="start" class="small muted">Technical Support · two selected routes</text>
+<rect x="65" y="88" width="330" height="62" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="230" y="126" text-anchor="middle" class="bold">10 · One device</text>
+<path d="M230 150 V196" class="line" marker-end="url(#arrow)"/>
+<rect x="74" y="164" width="312" height="23" fill="var(--paper)"/><text x="230" y="181" text-anchor="middle" class="small">101 · scope = &quot;device&quot;</text>
+<rect x="65" y="210" width="330" height="62" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="230" y="248" text-anchor="middle" class="bold">20 · Check Wi-Fi</text>
+<path d="M230 272 V318" class="line" marker-end="url(#arrow)"/>
+<rect x="74" y="286" width="312" height="23" fill="var(--paper)"/><text x="230" y="303" text-anchor="middle" class="small">201 · Wi-Fi disconnected</text>
+<rect x="65" y="332" width="330" height="62" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="230" y="370" text-anchor="middle" class="bold">21 · Reconnect</text>
+<path d="M230 394 V440" class="line" marker-end="url(#arrow)"/>
+<rect x="74" y="408" width="312" height="23" fill="var(--paper)"/><text x="230" y="425" text-anchor="middle" class="small">211 · Reconnect and test</text>
+<rect x="65" y="454" width="330" height="84" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="230" y="488" text-anchor="middle" class="bold">50 · Verify connectivity</text>
+<text x="230" y="516" text-anchor="middle" class="label muted">connection_restored</text>
+<path d="M230 538 V575 H115 V611" class="line" marker-end="url(#arrow)"/>
+<path d="M230 538 V575 H345 V611" class="line" marker-end="url(#arrow)"/>
+<rect x="15" y="615" width="200" height="130" rx="12" fill="var(--good)" stroke="var(--border)"/>
+<text x="115" y="643" text-anchor="middle" class="label good">501 · true</text>
+<text x="115" y="677" text-anchor="middle" class="bold">90 · Connection</text>
+<text x="115" y="705" text-anchor="middle" class="bold">restored</text>
+<rect x="245" y="615" width="200" height="130" rx="12" fill="var(--warning)" stroke="var(--border)"/>
+<text x="345" y="643" text-anchor="middle" class="label amber">504 · false</text>
+<text x="345" y="677" text-anchor="middle" class="bold">93 · Escalated</text>
+<text x="345" y="705" text-anchor="middle" class="bold">to support</text>
+<text x="230" y="780" text-anchor="middle" class="small muted">Subgraph: the two outcomes compared in this page.</text>
+</svg>

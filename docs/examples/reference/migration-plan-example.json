@@ -1,0 +1,14 @@
+{
+    "version": "1.0.0-mig.1",
+    "author": "Example application",
+    "description": "Clarify the review title",
+    "source_snapshot_hash": "a23cb1f12e8ca983df20e75779e9f63ac810e0139bdf9dd12e65cf8d9d64343a",
+    "actions": [
+        {
+            "type": "RENAME_NODE",
+            "nodeId": 10,
+            "lang": "en",
+            "title": "Review request"
+        }
+    ]
+}

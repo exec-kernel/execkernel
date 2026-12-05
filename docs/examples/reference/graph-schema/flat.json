@@ -1,0 +1,62 @@
+{
+  "graph_code": "reference-confirmation",
+  "root_node_id": 1,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en"
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "is_terminal": false
+    },
+    {
+      "id": 2,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 10,
+      "from": 1,
+      "to": 2
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 1,
+      "lang": "en",
+      "title": "Confirm"
+    },
+    {
+      "node_id": 2,
+      "lang": "en",
+      "title": "Confirmed"
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 10,
+      "lang": "en",
+      "text": "Confirm"
+    }
+  ],
+  "conditions": [
+    {
+      "edge_id": 10,
+      "rule": "context_value",
+      "params": {
+        "key": "ready",
+        "operator": "==",
+        "value": true
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 2,
+      "type": "content",
+      "content": "Confirmation recorded."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "templateCode": "decision_tree_issue_triage_v1",
+  "version": "v1",
+  "family": "decision_tree",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "Árbol de decisión mínimo para triaje de incidencias."
+}

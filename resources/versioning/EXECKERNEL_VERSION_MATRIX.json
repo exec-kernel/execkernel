@@ -1,0 +1,65 @@
+{
+  "engine_model": {
+    "matrix": {
+      "1": {
+        "1": "compatible",
+        "2": "warning",
+        "3": "incompatible",
+        "4": "incompatible"
+      },
+      "2": {
+        "1": "compatible",
+        "2": "compatible",
+        "3": "warning",
+        "4": "incompatible"
+      },
+      "3": {
+        "1": "warning",
+        "2": "compatible",
+        "3": "compatible",
+        "4": "warning"
+      }
+    },
+    "minor_constraints": [
+      {
+        "engine_major": 1,
+        "model_major": 2,
+        "max_minor": 3,
+        "level": "incompatible"
+      }
+    ]
+  },
+  "editor_model": {
+    "matrix": {
+      "1": {
+        "1": "compatible",
+        "2": "compatible",
+        "3": "incompatible"
+      },
+      "2": {
+        "1": "compatible",
+        "2": "compatible",
+        "3": "compatible"
+      },
+      "3": {
+        "1": "warning",
+        "2": "compatible",
+        "3": "compatible"
+      }
+    },
+    "minor_constraints": [
+      {
+        "editor_major": 1,
+        "model_major": 2,
+        "max_minor": 0,
+        "level": "incompatible"
+      }
+    ]
+  },
+  "sdk_api": {
+    "matrix": {
+      "1": ["v1"],
+      "2": ["v1", "v2"]
+    }
+  }
+}

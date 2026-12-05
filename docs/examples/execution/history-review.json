@@ -1,0 +1,249 @@
+{
+  "graph_code": "history-review",
+  "root_node_id": 10,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10
+    },
+    {
+      "id": 15
+    },
+    {
+      "id": 20
+    },
+    {
+      "id": 30,
+      "is_terminal": true
+    },
+    {
+      "id": 40,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 201,
+      "from": 10,
+      "to": 15
+    },
+    {
+      "id": 206,
+      "from": 15,
+      "to": 20
+    },
+    {
+      "id": 202,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 203,
+      "from": 20,
+      "to": 10
+    },
+    {
+      "id": 204,
+      "from": 10,
+      "to": 30
+    },
+    {
+      "id": 205,
+      "from": 10,
+      "to": 40
+    }
+  ],
+  "conditions": [
+    {
+      "edge_id": 201,
+      "rule": "selected_edge",
+      "params": {
+        "edge_id": 202,
+        "must_be_used": false
+      }
+    },
+    {
+      "edge_id": 202,
+      "rule": "selected_edge",
+      "params": {
+        "edge_id": 201,
+        "must_be_used": false
+      }
+    },
+    {
+      "edge_id": 204,
+      "rule": "context_value",
+      "params": {
+        "key": "readyToSend",
+        "operator": "==",
+        "value": true
+      }
+    },
+    {
+      "edge_id": 204,
+      "rule": "visited_node",
+      "params": {
+        "node_id": 20,
+        "must_be_visited": true
+      }
+    },
+    {
+      "edge_id": 205,
+      "rule": "selected_edge",
+      "params": {
+        "edge_id": 201,
+        "must_be_used": true
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "node_id": 10,
+      "lang": "en",
+      "title": "Prepare a support request",
+      "description": "Choose a checklist, then finish preparation or open the guidance recap."
+    },
+    {
+      "node_id": 10,
+      "lang": "es",
+      "title": "Prepara una solicitud de soporte",
+      "description": "Elige una lista de comprobación y después termina la preparación o abre el resumen guiado."
+    },
+    {
+      "node_id": 15,
+      "lang": "en",
+      "title": "Guided preparation",
+      "description": "Read the guidance, then open the shared checklist."
+    },
+    {
+      "node_id": 15,
+      "lang": "es",
+      "title": "Preparación guiada",
+      "description": "Consulta las indicaciones y después abre la lista de comprobación común."
+    },
+    {
+      "node_id": 20,
+      "lang": "en",
+      "title": "Check your details",
+      "description": "Your application validates the request data before marking it ready."
+    },
+    {
+      "node_id": 20,
+      "lang": "es",
+      "title": "Comprueba los datos",
+      "description": "Tu aplicación valida los datos de la solicitud antes de marcarla como preparada."
+    },
+    {
+      "node_id": 30,
+      "lang": "en",
+      "title": "Request ready"
+    },
+    {
+      "node_id": 30,
+      "lang": "es",
+      "title": "Solicitud preparada"
+    },
+    {
+      "node_id": 40,
+      "lang": "en",
+      "title": "Guidance recap"
+    },
+    {
+      "node_id": 40,
+      "lang": "es",
+      "title": "Resumen guiado"
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Use guided checks"
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Usar comprobaciones guiadas"
+    },
+    {
+      "edge_id": 206,
+      "lang": "en",
+      "text": "Open the checklist"
+    },
+    {
+      "edge_id": 206,
+      "lang": "es",
+      "text": "Abrir la lista de comprobación"
+    },
+    {
+      "edge_id": 202,
+      "lang": "en",
+      "text": "Use quick checks"
+    },
+    {
+      "edge_id": 202,
+      "lang": "es",
+      "text": "Usar comprobaciones rápidas"
+    },
+    {
+      "edge_id": 203,
+      "lang": "en",
+      "text": "Back to options"
+    },
+    {
+      "edge_id": 203,
+      "lang": "es",
+      "text": "Volver a las opciones"
+    },
+    {
+      "edge_id": 204,
+      "lang": "en",
+      "text": "Finish preparation"
+    },
+    {
+      "edge_id": 204,
+      "lang": "es",
+      "text": "Terminar la preparación"
+    },
+    {
+      "edge_id": 205,
+      "lang": "en",
+      "text": "Read the guidance recap"
+    },
+    {
+      "edge_id": 205,
+      "lang": "es",
+      "text": "Leer el resumen guiado"
+    }
+  ],
+  "outputs": [
+    {
+      "node_id": 30,
+      "type": "content",
+      "lang": "en",
+      "content": "Your request is ready. Your application can now offer its submission action."
+    },
+    {
+      "node_id": 30,
+      "type": "content",
+      "lang": "es",
+      "content": "La solicitud está preparada. Tu aplicación puede ofrecer ahora su acción de envío."
+    },
+    {
+      "node_id": 40,
+      "type": "content",
+      "lang": "en",
+      "content": "You used the guided checks. Your application can show their recap here."
+    },
+    {
+      "node_id": 40,
+      "type": "content",
+      "lang": "es",
+      "content": "Has utilizado las comprobaciones guiadas. Tu aplicación puede mostrar aquí su resumen."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+/* Minimal customization of native Starlight. Native components, no component overrides or community theme. */
+:root {
+  --sl-font: var(--ek-font);
+  --sl-font-mono: var(--ek-mono);
+  --sl-nav-height: 4.5rem;
+  --sl-sidebar-width: 17.5rem;
+  --sl-content-width: 47rem;
+  --sl-color-accent-high: var(--ek-accent);
+  --sl-color-accent: var(--ek-accent);
+  --sl-color-accent-low: var(--ek-soft);
+  --sl-color-bg: var(--ek-bg);
+  --sl-color-bg-nav: var(--ek-surface);
+  --sl-color-bg-sidebar: var(--ek-bg);
+  --sl-color-text: var(--ek-fg);
+  --sl-color-text-accent: var(--ek-accent);
+  --sl-color-hairline-light: var(--ek-divider);
+  --sl-color-hairline-shade: var(--ek-border);
+  --sl-color-bg-inline-code: var(--ek-soft);
+  --sl-color-bg-accent: var(--ek-cta);
+}
+:root[data-theme="light"] {
+  --sl-color-white: #182339;
+  --sl-color-gray-1: #263650;
+  --sl-color-gray-2: #3e5069;
+  --sl-color-gray-3: #53667f;
+  --sl-color-gray-4: #64758c;
+  --sl-color-gray-5: #b7c8df;
+  --sl-color-gray-6: #d9e2ef;
+  --sl-color-gray-7: #edf4ff;
+  --sl-color-black: #fff;
+  --sl-color-text-invert: #fff;
+}
+:root[data-theme="dark"] {
+  --sl-color-white: #eaf1ff;
+  --sl-color-gray-1: #d5e0f3;
+  --sl-color-gray-2: #bdcce1;
+  --sl-color-gray-3: #adbed7;
+  --sl-color-gray-4: #849bb9;
+  --sl-color-gray-5: #475e7d;
+  --sl-color-gray-6: #354965;
+  --sl-color-gray-7: #203350;
+  --sl-color-black: #111a2b;
+  --sl-color-text-invert: #fff;
+}
+.site-title { gap: 10px; color: var(--ek-fg); font-size: 1.1875rem; font-weight: 750; letter-spacing: -.025em; }
+.site-title img { height: 2rem; width: 2rem; }
+header.header { border-bottom-color: var(--ek-divider); }
+h1#_top { letter-spacing: -.035em; font-weight: 760; }
+.sl-markdown-content h2, .sl-markdown-content h3 { letter-spacing: -.022em; }
+.sl-markdown-content a { text-underline-offset: .15em; }
+.sl-markdown-content .starlight-aside { border-radius: var(--ek-radius-sm); }
+.sl-markdown-content .expressive-code { --ec-brdRad: 8px; }
+.sidebar-content a[aria-current="page"] { color: #fff; background: var(--ek-cta); border-radius: 6px; }
+:focus-visible { outline-color: var(--ek-focus); }
+@media (max-width: 799px) { :root { --sl-nav-height: 4rem; } }
+
+/* Use the Showcase card surface for the reading pane and preserve the syntax theme's code background. */
+.main-pane { background: var(--ek-surface); }
+.sl-markdown-content .expressive-code pre { background: var(--ec-codeBg); }
+:root { --sl-color-blue-low: var(--ek-soft); --sl-color-blue-high: var(--ek-accent); --sl-color-blue: var(--ek-accent); }
+
+/* Native search keeps Ctrl/Cmd+K (aria-keyshortcuts); omit its decorative keycaps to avoid a label-in-name mismatch. */
+site-search button[data-open-modal] > kbd { display: none !important; }
+
+/* Keep the on-page index compact on wide screens without widening prose.
+   Preserve Starlight's mobile TOC and left navigation. */
+@media (min-width: 72rem) {
+  :root { --ek-toc-width: clamp(13.5rem, 15vw, 15rem); }
+  .right-sidebar-container {
+    width: var(--ek-toc-width);
+    flex: 0 0 var(--ek-toc-width);
+  }
+  .right-sidebar {
+    width: var(--ek-toc-width);
+  }
+  .right-sidebar-panel > .sl-container {
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    flex: 1 1 0;
+    width: calc(100% - var(--ek-toc-width));
+    min-width: 0;
+  }
+}

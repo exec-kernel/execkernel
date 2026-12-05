@@ -1,0 +1,10 @@
+{
+  "templateCode": "funnel_signup_capture_v1",
+  "version": "v1",
+  "family": "funnel",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "Funnel básico para captura de registro con salida terminal."
+}

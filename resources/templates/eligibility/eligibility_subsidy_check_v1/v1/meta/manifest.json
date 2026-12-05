@@ -1,0 +1,10 @@
+{
+  "templateCode": "eligibility_subsidy_check_v1",
+  "version": "v1",
+  "family": "eligibility",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "Plantilla mínima para chequeo de elegibilidad de subsidio."
+}

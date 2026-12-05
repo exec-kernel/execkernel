@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/Domain/bootstrap.php" colors="true">
+    <testsuites>
+        <testsuite name="ExecKernel">
+            <directory>tests/Application</directory>
+            <directory>tests/Domain</directory>
+            <directory>tests/SessionStore</directory>
+            <directory>tests/Migration</directory>
+            <directory>tests/Importer</directory>
+            <directory>tests/Benchmarks</directory>
+            <directory>tests/Runtime</directory>
+            <directory>tests/Optimizer</directory>
+            <directory>tests/Replay</directory>
+            <directory>tests/Compatibility</directory>
+            <directory>Application/sdk/php/tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

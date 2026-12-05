@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="500" viewBox="0 0 420 500" role="img" aria-labelledby="title desc">
+<title id="title">Una acción del usuario, dos registros diferentes</title><desc id="desc">Estado ilustrativo de una revisión documental. La sesión está en el terminal Aprobado y la transición se ha guardado. El documento de la aplicación sigue como borrador, sin aprobación registrada. El código de aplicación debe coordinar los dos cambios.</desc>
+<style>svg{--bg:#f8faff;--panel:#fff;--ink:#17243b;--muted:#465b77;--line:#587291;--blue:#1e4fd4;--blue-bg:#eaf0ff;--border:#b5c5df;--amber:#765615;--amber-bg:#fff3d4;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){svg{--bg:#111a2b;--panel:#182339;--ink:#eaf1ff;--muted:#bbcae0;--line:#91b4ff;--blue:#a8c3ff;--blue-bg:#23365b;--border:#516789;--amber:#ffdc91;--amber-bg:#3e3423}}
+.bg{fill:var(--bg)}.panel{fill:var(--panel);stroke:var(--border);stroke-width:1.5}.group{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}.ink{fill:var(--ink)}.muted{fill:var(--muted)}.blue{fill:var(--blue)}.pending{fill:var(--amber-bg);stroke:var(--amber);stroke-width:1.5}.amber{fill:var(--amber)}.line{fill:none;stroke:var(--line);stroke-width:2.5}.title{font-size:23px;font-weight:650}.sub{font-size:20px}.tag{font-size:19px;font-weight:700;letter-spacing:.3px}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6" fill="none" stroke="var(--line)" stroke-width="1.5"/></marker></defs>
+<rect class="bg" width="420" height="500" rx="16"/><text class="muted tag" x="210" y="36" text-anchor="middle">UNA ACCIÓN · DOS REGISTROS</text>
+ <rect class="group" x="24" y="64" width="372" height="158" rx="12"/><text class="blue title" x="210" y="98" text-anchor="middle">Sesión del grafo</text>
+ <text class="ink" x="210" y="145" text-anchor="middle" font-size="29" font-weight="650">Aprobado</text><text class="blue sub" x="210" y="181" text-anchor="middle">Terminal alcanzado</text><text class="muted sub" x="210" y="207" text-anchor="middle">Transición guardada</text>
+ <text class="muted sub" x="210" y="256" text-anchor="middle">Estado propio de la aplicación</text>
+ <rect class="pending" x="24" y="278" width="372" height="158" rx="12"/><text class="amber title" x="210" y="312" text-anchor="middle">Documento de la aplicación</text>
+ <text class="ink" x="210" y="359" text-anchor="middle" font-size="29" font-weight="650">Borrador</text><text class="amber sub" x="210" y="395" text-anchor="middle">Aprobación aún sin registrar</text><text class="muted sub" x="210" y="421" text-anchor="middle">Requiere código de aplicación</text>
+ <text class="muted sub" x="210" y="476" text-anchor="middle">Estado ilustrativo de integración</text>
+</svg>

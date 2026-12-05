@@ -1,0 +1,10 @@
+{
+  "templateCode": "wizard_onboarding_v1",
+  "version": "v1",
+  "family": "wizard",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "Wizard básico de onboarding con paso inicial y resultado final."
+}

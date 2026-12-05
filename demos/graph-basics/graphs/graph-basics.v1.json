@@ -1,0 +1,146 @@
+{
+  "graph_code": "graph-basics",
+  "graph_id": 62101,
+  "root_node_id": 10,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "strict_validation": true,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 20,
+      "is_terminal": false
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    },
+    {
+      "id": 91,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 102,
+      "from": 10,
+      "to": 91
+    },
+    {
+      "id": 201,
+      "from": 20,
+      "to": 90
+    },
+    {
+      "id": 202,
+      "from": 20,
+      "to": 91
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Go to node 20"
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Ir al nodo 20"
+    },
+    {
+      "edge_id": 102,
+      "lang": "en",
+      "text": "Go to terminal 91"
+    },
+    {
+      "edge_id": 102,
+      "lang": "es",
+      "text": "Ir al terminal 91"
+    },
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Go to terminal 90"
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Ir al terminal 90"
+    },
+    {
+      "edge_id": 202,
+      "lang": "en",
+      "text": "Go to terminal 91"
+    },
+    {
+      "edge_id": 202,
+      "lang": "es",
+      "text": "Ir al terminal 91"
+    }
+  ],
+  "metadata": [
+    {
+      "id": 101,
+      "node_id": 10,
+      "lang": "en",
+      "title": "Root node"
+    },
+    {
+      "id": 102,
+      "node_id": 10,
+      "lang": "es",
+      "title": "Nodo raíz"
+    },
+    {
+      "id": 201,
+      "node_id": 20,
+      "lang": "en",
+      "title": "Ordinary node"
+    },
+    {
+      "id": 202,
+      "node_id": 20,
+      "lang": "es",
+      "title": "Nodo ordinario"
+    },
+    {
+      "id": 901,
+      "node_id": 90,
+      "lang": "en",
+      "title": "Terminal 90"
+    },
+    {
+      "id": 902,
+      "node_id": 90,
+      "lang": "es",
+      "title": "Terminal 90"
+    },
+    {
+      "id": 911,
+      "node_id": 91,
+      "lang": "en",
+      "title": "Terminal 91"
+    },
+    {
+      "id": 912,
+      "node_id": 91,
+      "lang": "es",
+      "title": "Terminal 91"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+    "type": "node",
+    "node_id": 7,
+    "title": "Review",
+    "subtitle": null,
+    "description": "Check the information before confirming.",
+    "extras": {
+        "screen": "review"
+    },
+    "edges": [
+        {
+            "id": 71,
+            "from": 7,
+            "to": 8,
+            "labels": [
+                {
+                    "text": "Confirm",
+                    "description": null,
+                    "extras": {
+                        "icon": "check"
+                    }
+                }
+            ],
+            "enabled": false,
+            "disabled_reason": "context_value_failed",
+            "availability": "blocked"
+        }
+    ]
+}

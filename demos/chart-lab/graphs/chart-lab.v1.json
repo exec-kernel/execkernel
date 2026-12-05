@@ -1,0 +1,268 @@
+{
+  "graph_code": "chart-lab",
+  "graph_id": 62106,
+  "root_node_id": 10,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "schema_version": "1.0",
+  "strict_validation": true,
+  "default_lang": "en",
+  "allowed_langs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 10,
+      "is_terminal": false
+    },
+    {
+      "id": 20,
+      "is_terminal": false
+    },
+    {
+      "id": 30,
+      "is_terminal": false
+    },
+    {
+      "id": 40,
+      "is_terminal": false
+    },
+    {
+      "id": 90,
+      "is_terminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 101,
+      "from": 10,
+      "to": 20
+    },
+    {
+      "id": 201,
+      "from": 20,
+      "to": 30
+    },
+    {
+      "id": 301,
+      "from": 30,
+      "to": 40
+    },
+    {
+      "id": 401,
+      "from": 40,
+      "to": 90
+    }
+  ],
+  "labels": [
+    {
+      "edge_id": 101,
+      "lang": "en",
+      "text": "Confirm and continue",
+      "description": "Commit the current department quantity."
+    },
+    {
+      "edge_id": 101,
+      "lang": "es",
+      "text": "Confirmar y continuar",
+      "description": "Confirma la cantidad del departamento actual."
+    },
+    {
+      "edge_id": 201,
+      "lang": "en",
+      "text": "Confirm and continue",
+      "description": "Commit the current department quantity."
+    },
+    {
+      "edge_id": 201,
+      "lang": "es",
+      "text": "Confirmar y continuar",
+      "description": "Confirma la cantidad del departamento actual."
+    },
+    {
+      "edge_id": 301,
+      "lang": "en",
+      "text": "Confirm and continue",
+      "description": "Commit the current department quantity."
+    },
+    {
+      "edge_id": 301,
+      "lang": "es",
+      "text": "Confirmar y continuar",
+      "description": "Confirma la cantidad del departamento actual."
+    },
+    {
+      "edge_id": 401,
+      "lang": "en",
+      "text": "Finish report",
+      "description": "Commit the current department quantity."
+    },
+    {
+      "edge_id": 401,
+      "lang": "es",
+      "text": "Finalizar informe",
+      "description": "Confirma la cantidad del departamento actual."
+    }
+  ],
+  "metadata": [
+    {
+      "id": 101,
+      "node_id": 10,
+      "lang": "en",
+      "title": "Department A",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_a",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Units produced"
+          }
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "node_id": 10,
+      "lang": "es",
+      "title": "Departamento A",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_a",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Unidades producidas"
+          }
+        ]
+      }
+    },
+    {
+      "id": 201,
+      "node_id": 20,
+      "lang": "en",
+      "title": "Department B",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_b",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Units produced"
+          }
+        ]
+      }
+    },
+    {
+      "id": 202,
+      "node_id": 20,
+      "lang": "es",
+      "title": "Departamento B",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_b",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Unidades producidas"
+          }
+        ]
+      }
+    },
+    {
+      "id": 301,
+      "node_id": 30,
+      "lang": "en",
+      "title": "Department C",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_c",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Units produced"
+          }
+        ]
+      }
+    },
+    {
+      "id": 302,
+      "node_id": 30,
+      "lang": "es",
+      "title": "Departamento C",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_c",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Unidades producidas"
+          }
+        ]
+      }
+    },
+    {
+      "id": 401,
+      "node_id": 40,
+      "lang": "en",
+      "title": "Department D",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_d",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Units produced"
+          }
+        ]
+      }
+    },
+    {
+      "id": 402,
+      "node_id": 40,
+      "lang": "es",
+      "title": "Departamento D",
+      "extras": {
+        "inputs": [
+          {
+            "key": "department_d",
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "label": "Unidades producidas"
+          }
+        ]
+      }
+    },
+    {
+      "id": 901,
+      "node_id": 90,
+      "lang": "en",
+      "title": "Production report"
+    },
+    {
+      "id": 902,
+      "node_id": 90,
+      "lang": "es",
+      "title": "Informe de producción"
+    }
+  ],
+  "outputs": [],
+  "conditions": []
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="774" viewBox="0 0 460 774" role="img" aria-labelledby="title description">
+<title id="title">El motivo determina la comprobación</title><desc id="description">Dos ramas del grafo: motivo changed_mind arista101 a20,201 a40,401 a90; defective102 a30,301 a60,602 a92.</desc>
+<style>
+:root{--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--blue:#1749c5;--soft:#edf4ff;--green:#176144;--good:#eaf6ef;--amber:#854700;--warning:#fff8e9}
+@media(prefers-color-scheme:dark){:root{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--blue:#9bbcff;--soft:#203350;--green:#a4e1bc;--good:#193c31;--amber:#ffca80;--warning:#30291f}}
+text{font-family:system-ui,-apple-system,sans-serif;fill:var(--text);font-size:20px}
+.head{font-size:22px;font-weight:700}.small{font-size:16px}.label{font-size:17px}.bold{font-weight:700}.muted{fill:var(--muted)}.good{fill:var(--green)}.amber{fill:var(--amber)}
+.line{fill:none;stroke:var(--blue);stroke-width:2}
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="var(--blue)"/></marker></defs>
+<rect width="460" height="774" rx="18" fill="var(--paper)"/>
+<text x="20" y="35" text-anchor="start" class="head">El motivo determina la comprobación</text>
+<text x="20" y="62" text-anchor="start" class="small muted">Returns Center · dos solicitudes seleccionadas</text>
+<rect x="65" y="88" width="330" height="70" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="230" y="118" text-anchor="middle" class="bold">10 · Motivo de la solicitud</text>
+<text x="230" y="143" text-anchor="middle" class="small muted">Confirmar el motivo</text>
+<path d="M230 158 V192 H115 V248" class="line" marker-end="url(#arrow)"/>
+<path d="M230 158 V192 H345 V248" class="line" marker-end="url(#arrow)"/>
+<rect x="15" y="252" width="200" height="144" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="115" y="279" text-anchor="middle" class="small">101 · changed_mind</text>
+<text x="115" y="309" text-anchor="middle" class="bold">20 · Devolución</text>
+<text x="115" y="334" text-anchor="middle" class="bold">ordinaria</text>
+<text x="115" y="361" text-anchor="middle" class="small muted">8 días · artículo admitido</text>
+<text x="115" y="384" text-anchor="middle" class="small">Dentro de 30 días</text>
+<rect x="245" y="252" width="200" height="144" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="345" y="279" text-anchor="middle" class="small">102 · defective</text>
+<text x="345" y="309" text-anchor="middle" class="bold">30 · Incidencia</text>
+<text x="345" y="334" text-anchor="middle" class="bold">del artículo</text>
+<text x="345" y="361" text-anchor="middle" class="small muted">45 días desde la entrega</text>
+<text x="345" y="384" text-anchor="middle" class="small">Dentro de 90 días</text>
+<path d="M115 396 V446" class="line" marker-end="url(#arrow)"/>
+<text x="139" y="428" text-anchor="start" class="small">201</text>
+<path d="M345 396 V446" class="line" marker-end="url(#arrow)"/>
+<text x="369" y="428" text-anchor="start" class="small">301</text>
+<rect x="15" y="450" width="200" height="92" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="115" y="482" text-anchor="middle" class="bold">40 · Soluciones</text>
+<text x="115" y="514" text-anchor="middle" class="small">Elegir devolución</text>
+<rect x="245" y="450" width="200" height="92" rx="12" fill="var(--card)" stroke="var(--border)"/>
+<text x="345" y="482" text-anchor="middle" class="bold">60 · Soluciones</text>
+<text x="345" y="514" text-anchor="middle" class="small">Reparación permitida</text>
+<path d="M115 542 V604" class="line" marker-end="url(#arrow)"/>
+<text x="139" y="578" text-anchor="start" class="small">401</text>
+<path d="M345 542 V604" class="line" marker-end="url(#arrow)"/>
+<text x="369" y="578" text-anchor="start" class="small">602</text>
+<rect x="15" y="608" width="200" height="102" rx="12" fill="var(--good)" stroke="var(--border)"/>
+<text x="115" y="643" text-anchor="middle" class="bold">90 · Devolución</text>
+<text x="115" y="674" text-anchor="middle" class="bold">aceptada</text>
+<rect x="245" y="608" width="200" height="102" rx="12" fill="var(--good)" stroke="var(--border)"/>
+<text x="345" y="643" text-anchor="middle" class="bold">92 · Reparación</text>
+<text x="345" y="674" text-anchor="middle" class="bold">aceptada</text>
+<text x="230" y="748" text-anchor="middle" class="small muted">Reloj fijo: 20 nov 2026 · 12:00 UTC</text>
+</svg>

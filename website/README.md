@@ -1,0 +1,87 @@
+# ExecKernel documentation site
+
+This site builds the English and Spanish documentation as a standalone static
+website. The canonical Markdown, figures and downloadable examples live in the
+core and API repositories. The site generates its content from those sources;
+edit the originals in `docs/en`, `docs/es`, `docs/assets` or `docs/examples`.
+
+## Build locally
+
+Use Node.js >=22.23.4 and npm. Place the core and API checkouts next to each other:
+
+```text
+execkernel/
+execkernel-api/
+```
+
+From the core repository's `website` directory:
+
+```sh
+npm ci --engine-strict
+npm run build
+```
+
+If the API checkout has another name or location, set `EXECKERNEL_API_DIR`
+to its path, relative to `website/` or absolute. The build requires matching
+documentation from both repositories and fails if a listed page is missing,
+if a page is absent from the navigation, or if resources conflict.
+
+```sh
+EXECKERNEL_API_DIR=/path/to/execkernel-api npm run build
+```
+
+The build writes the documentation site to `dist/docs`. Its default base path
+is `/docs`; serve that directory at `/docs/` on your static HTTP server. The
+English and Spanish documentation home routes redirect to their respective
+introduction pages.
+
+For a site served at the root of its own domain, build with:
+
+```sh
+DOCS_BASE_PATH=/ npm run build
+```
+
+Then serve `dist/docs` at `/`. `npm run build:docs` runs the same documentation
+build and accepts the same environment variables.
+
+The project website and Showcase are linked as external sites. `LANDING_URL`
+and `SHOWCASE_URL` override those navigation destinations; the default links
+use the official ExecKernel domains.
+
+## Navigation and generated files
+
+`docs-navigation.json` defines the section order and identifies which
+repository owns each page. Markdown links and images are resolved against
+their canonical source files during rendering. Code examples keep their
+original contents and public URLs.
+
+Generated Markdown, copied resources, dependencies and build output are
+ignored by Git. The preparation step clears only its generated directories,
+so removed pages or resources do not survive into the next build.
+
+## Visual identity and deployment
+
+Visual identity lives in `src/styles/identity.css`. Starlight provides
+documentation navigation, search, localization and the theme selector.
+The theme preference is stored in the browser for the current origin and
+can be shared with the project website when both use that origin.
+Cross-subdomain preference persistence is not implemented.
+
+By default the build is a **non-indexable review**: every page includes
+`noindex, nofollow` metadata and the generated `robots.txt` disallows crawling.
+A public release build uses `DOCS_PUBLIC=1` and `DOCS_BASE_PATH=/` together,
+which removes the review robots metadata, enables crawling, and emits
+`https://docs.execkernel.org/sitemap-index.xml` in `robots.txt`.
+
+Starlight generates canonical URLs, English/Spanish `hreflang` alternates and
+Open Graph metadata for `https://docs.execkernel.org`. Its sitemap covers all
+208 canonical pages. Cloudflare Workers Static Assets serves the files using
+`auto-trailing-slash` HTML routing, `_redirects` sends `/` and `/es/` to the
+corresponding getting-started overview, and `_headers` applies security headers
+and discourages indexing of `workers.dev` URLs.
+
+This website is **not deployed** during D03. Only after the Worker has been
+created by an authorized publication, attach the Cloudflare Custom Domain
+`docs.execkernel.org`; Cloudflare then manages the DNS record and certificate.
+See `ci/docs/README.md` for the version-locked CI deployment workflow and the
+explicit disabled-by-default publication switch.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560" role="img" aria-labelledby="title desc">
+<title id="title">Ejecución local en PHP</title><desc id="desc">El cliente local de la aplicación llama a un adaptador local. En el mismo proceso PHP, el adaptador coordina el cargador de grafos, el motor ExecKernel y el almacén de sesiones.</desc>
+<style>svg{--bg:#f8faff;--panel:#fff;--ink:#17243b;--muted:#465b77;--line:#587291;--blue:#1e4fd4;--blue-bg:#eaf0ff;--border:#b5c5df;--amber:#765615;--amber-bg:#fff3d4;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){svg{--bg:#111a2b;--panel:#182339;--ink:#eaf1ff;--muted:#bbcae0;--line:#91b4ff;--blue:#a8c3ff;--blue-bg:#23365b;--border:#516789;--amber:#ffdc91;--amber-bg:#3e3423}}
+.bg{fill:var(--bg)}.panel{fill:var(--panel);stroke:var(--border);stroke-width:1.5}.group{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}.ink{fill:var(--ink)}.muted{fill:var(--muted)}.blue{fill:var(--blue)}.pending{fill:var(--amber-bg);stroke:var(--amber);stroke-width:1.5}.amber{fill:var(--amber)}.line{fill:none;stroke:var(--line);stroke-width:2.5}.title{font-size:23px;font-weight:650}.sub{font-size:20px}.tag{font-size:19px;font-weight:700;letter-spacing:.3px}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6" fill="none" stroke="var(--line)" stroke-width="1.5"/></marker></defs>
+<rect class="bg" x="8" y="8" width="404" height="544" rx="16"/><text class="muted tag" x="210" y="40" text-anchor="middle">TU APLICACIÓN PHP</text>
+ <rect class="panel" x="30" y="62" width="360" height="95" rx="12"/><text class="ink title" x="210" y="98" text-anchor="middle">Código de aplicación</text><text class="muted sub" x="210" y="132" text-anchor="middle">Cliente PHP local</text>
+ <path class="line" d="M210 169V201" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+ <rect class="group" x="24" y="215" width="372" height="315" rx="12"/><text class="blue title" x="210" y="249" text-anchor="middle">Adaptador local</text>
+ <rect class="panel" x="42" y="270" width="336" height="66" rx="10"/><text class="ink title" x="210" y="297" text-anchor="middle">Cargador de grafos</text><text class="muted sub" x="210" y="322" text-anchor="middle">Obtiene la definición</text>
+<rect class="panel" x="42" y="350" width="336" height="66" rx="10"/><text class="ink title" x="210" y="377" text-anchor="middle">Motor ExecKernel</text><text class="muted sub" x="210" y="402" text-anchor="middle">Evalúa y navega</text>
+<rect class="panel" x="42" y="430" width="336" height="66" rx="10"/><text class="ink title" x="210" y="457" text-anchor="middle">Almacén de sesiones</text><text class="muted sub" x="210" y="482" text-anchor="middle">Conserva cada ejecución</text>
+</svg>

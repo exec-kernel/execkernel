@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="800" viewBox="0 0 400 800" role="img" aria-labelledby="title desc">
+<title id="title">Publica un candidato</title><desc id="desc">Un origen y una migración producen un candidato validado. La compensación y una ejecución acotada preceden a la escritura. La lectura exacta confirma la publicación; perder la confirmación exige reconciliar.</desc>
+<style>
+svg{--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--line:#536a88;--blue:#1749c5;--soft:#edf4ff;--amber:#854700;--proposal:#fff8e9;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){svg{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--line:#a3b6d2;--blue:#9bbcff;--soft:#203350;--amber:#ffca80;--proposal:#30291f}}
+.paper{fill:var(--paper)}.card{fill:var(--card);stroke:var(--border);stroke-width:1.5}.soft{fill:var(--soft);stroke:var(--blue);stroke-width:1.5}.uncertain{fill:var(--proposal);stroke:var(--amber);stroke-width:1.5}
+text{fill:var(--text);font-size:18px}.title{font-size:22px;font-weight:700}.heading{font-weight:650}.note{font-size:17px;fill:var(--muted)}.blue{fill:var(--blue)}.amber{fill:var(--amber)}.line{fill:none;stroke:var(--line);stroke-width:2}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--line)"/></marker></defs>
+<rect class="paper" width="400" height="800" rx="14"/>
+<text class="title" x="24" y="36">Publica un candidato</text>
+<rect class="card" x="24" y="62" width="352" height="95" rx="10"/><text class="heading" x="40" y="96">Origen 1.0.0 + plan</text><text class="note" x="40" y="130">Instantánea y cambio revisados</text>
+<path class="line" d="M200 157 V191" marker-end="url(#arrow)"/>
+<rect class="soft" x="24" y="199" width="352" height="95" rx="10"/><text class="heading blue" x="40" y="233">Candidato 1.1.0</text><text class="note" x="40" y="267">Aplicado una vez y validado</text>
+<path class="line" d="M200 294 V328" marker-end="url(#arrow)"/>
+<rect class="card" x="24" y="336" width="352" height="125" rx="10"/><text class="heading" x="40" y="370">Comprobaciones previas</text><text x="40" y="405">Compensación verificada</text><text x="40" y="435">Ejecución controlada</text>
+<path class="line" d="M200 461 V495" marker-end="url(#arrow)"/>
+<rect class="card" x="24" y="503" width="352" height="95" rx="10"/><text class="heading" x="40" y="537">Repositorio de tu aplicación</text><text class="note" x="40" y="571">Crear una revisión inmutable</text>
+<path class="line" d="M200 598 V625 H105 V665" marker-end="url(#arrow)"/><path class="line" d="M200 625 H295 V665" marker-end="url(#arrow)"/>
+<rect class="paper" x="22" y="635" width="166" height="25"/><text class="note" x="105" y="653" text-anchor="middle">Lectura exacta</text>
+<rect class="paper" x="212" y="635" width="166" height="25"/><text class="note" x="295" y="653" text-anchor="middle">Perdida o distinta</text>
+<rect class="soft" x="16" y="675" width="176" height="99" rx="10"/><text class="heading blue" x="104" y="710" text-anchor="middle">Confirmado</text><text class="note" x="104" y="744" text-anchor="middle">Usar la revisión</text>
+<rect class="uncertain" x="208" y="675" width="176" height="99" rx="10"/><text class="heading amber" x="296" y="710" text-anchor="middle">Sin confirmar</text><text class="note" x="296" y="744" text-anchor="middle">Reconciliar</text>
+</svg>

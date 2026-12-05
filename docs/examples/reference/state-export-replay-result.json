@@ -1,0 +1,154 @@
+{
+    "strict_result_properties": {
+        "finalContext": {
+            "reviewed": true
+        },
+        "steps": [
+            {
+                "availableEdges": [
+                    102
+                ],
+                "contextDiff": [],
+                "evaluatedConditions": [],
+                "stepNumber": 1,
+                "nodeBefore": 20,
+                "nodeAfter": 30,
+                "selectedEdge": 102,
+                "timestamp": 1767225602,
+                "edgeBlockReason": null
+            }
+        ],
+        "recordedFinal": {
+            "node_id": 30,
+            "context": {
+                "reviewed": true
+            },
+            "timestamp": 1767225602,
+            "is_terminal": true,
+            "outputs": []
+        },
+        "reconstructedHistory": {
+            "nodes": [
+                10,
+                20,
+                30
+            ],
+            "edges": [
+                101,
+                102
+            ]
+        },
+        "sourceMetadata": {
+            "source_kind": "debug_trace",
+            "source_hash": "a7c71a5435c98994272d0f8af627bd9c5c7bf37d5d0b9baea58b9fe2929d32d5",
+            "source_graph_code": "replay-contract",
+            "source_flow_id": 7,
+            "source_graph_version": "1.0.0",
+            "source_dsl_version": "1.0",
+            "source_engine_version": "1.0.0",
+            "window": {
+                "start_step": 1,
+                "end_step": 1
+            },
+            "source_step_count": 2,
+            "source_evidence_level": "graph_consistency",
+            "override_keys": [],
+            "comparison_scope": "recorded_reconstruction",
+            "uncompared_alternative_outcomes": 0
+        },
+        "mode": "strict",
+        "finalNodeId": 30,
+        "divergenceReport": {
+            "divergences": []
+        },
+        "evidenceLevel": "graph_consistency",
+        "terminalVerified": true,
+        "finalTimestamp": 1767225602,
+        "targetGraphCode": null,
+        "targetGraphVersion": null,
+        "targetDslVersion": null,
+        "targetEngineVersion": null,
+        "attemptedStepCount": null,
+        "timeBasis": null,
+        "historicalComparisonComplete": null,
+        "stopReason": null,
+        "completedStepCount": null
+    },
+    "comparison_result_properties": {
+        "finalContext": {
+            "reviewed": true
+        },
+        "steps": [
+            {
+                "availableEdges": [
+                    102
+                ],
+                "contextDiff": [],
+                "evaluatedConditions": [],
+                "stepNumber": 1,
+                "nodeBefore": 20,
+                "nodeAfter": 30,
+                "selectedEdge": 102,
+                "timestamp": 1767225602,
+                "edgeBlockReason": null
+            }
+        ],
+        "recordedFinal": null,
+        "reconstructedHistory": {
+            "nodes": [
+                10,
+                20,
+                40
+            ],
+            "edges": [
+                101,
+                102
+            ]
+        },
+        "sourceMetadata": {
+            "source_kind": "debug_trace",
+            "source_hash": "a7c71a5435c98994272d0f8af627bd9c5c7bf37d5d0b9baea58b9fe2929d32d5",
+            "source_graph_code": "replay-contract",
+            "source_flow_id": 7,
+            "source_graph_version": "1.0.0",
+            "source_dsl_version": "1.0",
+            "source_engine_version": "1.0.0",
+            "window": {
+                "start_step": 1,
+                "end_step": 1
+            },
+            "source_step_count": 2,
+            "source_evidence_level": "trace_consistency",
+            "override_keys": [],
+            "comparison_scope": "selected_edges_and_boundary",
+            "uncompared_alternative_outcomes": 0
+        },
+        "mode": "reeval",
+        "finalNodeId": 40,
+        "divergenceReport": {
+            "divergences": [
+                {
+                    "expected": 30,
+                    "actual": 40,
+                    "details": {
+                        "edge_id": 102
+                    },
+                    "stepNumber": 1,
+                    "type": "node_after_mismatch"
+                }
+            ]
+        },
+        "evidenceLevel": "counterfactual",
+        "terminalVerified": true,
+        "finalTimestamp": 1767225602,
+        "targetGraphCode": "replay-contract",
+        "targetGraphVersion": "1.1.0",
+        "targetDslVersion": "1.0",
+        "targetEngineVersion": "1.0.0",
+        "attemptedStepCount": 1,
+        "timeBasis": "explicit_steps",
+        "historicalComparisonComplete": false,
+        "stopReason": "node_after_mismatch",
+        "completedStepCount": 1
+    }
+}

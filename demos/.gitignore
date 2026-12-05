@@ -1,0 +1,15 @@
+/.artifacts/
+/.smoke-state/
+**/vendor/
+**/node_modules/
+**/dist/
+**/.phpunit.cache/
+**/coverage/
+**/playwright-report/
+**/test-results/
+**/.secrets/
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+
+/*/frontend/shared/

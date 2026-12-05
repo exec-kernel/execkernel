@@ -1,0 +1,40 @@
+import type {Definition,Run,Workspace} from './api';
+
+export type Before={workspaceId:string;runId:string;revision:string;nodes:number[];edges:number[]};
+export type Intent={kind:'choose';edgeId:number;target:number;before:Before}|{kind:'reset';before:Before};
+export type Journal={w:Workspace;checksum:string;intent:Intent};
+const key='execkernel-showcase-labels-metadata-journal-v1';
+const fail=():never=>{throw new Error('Invalid recovery journal');};
+const obj=(x:unknown):Record<string,unknown>=>x!==null&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:fail();
+const hex=(x:unknown,n:number):string=>typeof x==='string'&&x.length===n&&/^[a-f0-9]+$/.test(x)?x:fail();
+const int=(x:unknown):number=>typeof x==='number'&&Number.isSafeInteger(x)?x:fail();
+const ints=(x:unknown):number[]=>Array.isArray(x)&&x.length<=32?x.map(int):fail();
+const equal=(a:number[],b:number[])=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+export function parseJournal(value:unknown):Journal{
+ const v=obj(value),w=obj(v.w),i=obj(v.intent),b=obj(i.before);
+ const workspaceId=hex(w.workspaceId,32),before:Before={workspaceId:hex(b.workspaceId,32),runId:hex(b.runId,32),revision:hex(b.revision,64),nodes:ints(b.nodes),edges:ints(b.edges)};
+ if(before.workspaceId!==workspaceId||before.nodes.length!==before.edges.length+1||before.nodes.length===0)return fail();
+ const intent:Intent=i.kind==='choose'?{kind:'choose',edgeId:int(i.edgeId),target:int(i.target),before}:i.kind==='reset'?{kind:'reset',before}:fail();
+ return {w:{workspaceId,expiresAt:int(w.expiresAt)},checksum:hex(v.checksum,64),intent};
+}
+export function loadJournal():Journal|null{
+ const raw=sessionStorage.getItem(key);
+ return raw===null?null:parseJournal(JSON.parse(raw));
+}
+export function saveJournal(j:Journal){sessionStorage.setItem(key,JSON.stringify(j));}
+export function clearJournal(){sessionStorage.removeItem(key);}
+export function makeIntent(r:Run,kind:'reset'|'choose',edgeId?:number):Intent{
+ const before={workspaceId:r.workspaceId,runId:r.runId,revision:r.revision,nodes:[...r.state.history.nodes],edges:[...r.state.history.edges]};
+ if(kind==='reset')return {kind,before};
+ const e=r.edges.find(e=>e.id===edgeId);
+ if(!e)return fail();
+ return {kind,edgeId:e.id,target:e.to,before};
+}
+/** A read describes observed state, not proof of which tab committed a write. */
+export function outcome(i:Intent,r:Run,d:Definition):'unchanged'|'expected'|'diverged'{
+ const b=i.before,h=r.state.history;
+ if(r.workspaceId!==b.workspaceId)return 'diverged';
+ if(r.runId===b.runId&&r.revision===b.revision&&equal(h.nodes,b.nodes)&&equal(h.edges,b.edges))return 'unchanged';
+ if(i.kind==='reset')return r.runId!==b.runId&&r.revision!==b.revision&&r.state.nodeId===d.rootNodeId&&equal(h.nodes,[d.rootNodeId])&&h.edges.length===0?'expected':'diverged';
+ return r.runId===b.runId&&r.revision!==b.revision&&r.state.nodeId===i.target&&equal(h.nodes,[...b.nodes,i.target])&&equal(h.edges,[...b.edges,i.edgeId])?'expected':'diverged';
+}

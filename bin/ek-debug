@@ -1,0 +1,144 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__.'/bootstrap.php';
+require_once __DIR__.'/graph_cli_helpers.php';
+
+use ExecKernel\Domain\Engine\{ConditionEvaluator,CycleBreaker,EdgeAvailability,FixedTimeProvider,FlowEventsDispatcher,Navigator};
+use ExecKernel\Domain\Session\SessionState;
+use ExecKernel\Exception\{ExecKernelException,EdgeNotFoundException,NodeNotFoundException};
+
+const EXIT_USAGE=1;
+const EXIT_FAILURE=2;
+
+function debugJson(array $payload): void
+{
+    echo json_encode($payload,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION|JSON_INVALID_UTF8_SUBSTITUTE).PHP_EOL;
+}
+
+/** Only this local tool's options; do not reuse permissive legacy CLI parser. */
+function debugOptions(array $args): array
+{
+    $out=[];
+    for ($i=0;$i<count($args);++$i) {
+        $arg=$args[$i];
+        if (!str_starts_with($arg,'--')) throw new InvalidArgumentException('Unexpected positional argument.');
+        $parts=explode('=',substr($arg,2),2);
+        $key=$parts[0];
+        if (!in_array($key,['graph','state','edge','timestamp','session-id','include-context'],true)
+            || array_key_exists($key,$out)) throw new InvalidArgumentException('Unknown or repeated option.');
+        if ($key==='include-context') {
+            if (count($parts)!==1) throw new InvalidArgumentException('--include-context is a flag.');
+            $out[$key]=true;
+            continue;
+        }
+        $value=$parts[1]??null;
+        if ($value===null) {
+            $value=$args[++$i]??null;
+            if ($value!==null && str_starts_with($value,'--')) $value=null;
+        }
+        if ($value===null || $value==='') throw new InvalidArgumentException('Missing option value.');
+        $out[$key]=$value;
+    }
+    foreach (['graph','state','edge'] as $key) {
+        if (!isset($out[$key])) throw new InvalidArgumentException('Missing required option.');
+    }
+    if ($out['graph']==='-' && $out['state']==='-') throw new InvalidArgumentException('Only one input can use stdin.');
+    return $out;
+}
+
+function debugInteger(string $value): int
+{
+    if (preg_match('/^(?:0|-?[1-9][0-9]*)$/D',$value)!==1
+        || ($number=filter_var($value,FILTER_VALIDATE_INT))===false) {
+        throw new InvalidArgumentException('Expected a canonical signed integer.');
+    }
+    return $number;
+}
+
+/** Remove context payloads rather than guessing which business keys are sensitive. */
+function debugRedact(array $data,bool $includeContext,bool &$redacted): array
+{
+    if ($includeContext) return $data;
+    foreach ($data as $key=>$value) {
+        if ($key==='context' && is_array($value)) {
+            if ($value!==[]) $redacted=true;
+            unset($data[$key]);
+        } elseif (is_array($value)) {
+            $data[$key]=debugRedact($value,false,$redacted);
+        }
+    }
+    return $data;
+}
+
+$argv=$_SERVER['argv']??[];
+$command=$argv[1]??null;
+if ($command!=='condition') {
+    fwrite(STDERR,"Usage: php bin/ek-debug condition --graph=<graph.json> --state=<state.json> --edge=<edgeId> [--timestamp=<unix>] [--session-id=<id>] [--include-context]\n");
+    exit(EXIT_USAGE);
+}
+try {
+    $options=debugOptions(array_slice($argv,2));
+    $edgeId=debugInteger($options['edge']);
+    $timestamp=isset($options['timestamp'])?debugInteger($options['timestamp']):null;
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR,$e->getMessage().PHP_EOL);
+    exit(EXIT_USAGE);
+}
+$includeContext=$options['include-context']??false;
+try {
+    $loaded=loadCliGraph($options['graph']);
+    $graph=$loaded['graph'];
+    $state=SessionState::fromArray(parseGraphDocument(readGraphContents($options['state']),'json'));
+    $state->assertGraphRevision($graph);
+    $node=$graph->nodesById[$state->currentNodeId]??throw new NodeNotFoundException($state->currentNodeId);
+    $edge=$graph->edgesById[$edgeId]??throw new EdgeNotFoundException($edgeId);
+    $at=$timestamp??$state->updatedAt;
+    // No event bridge, custom registry, plugin registry, store or sandbox.
+    // All calls below use explicit logical time and the read-only path.
+    $dispatcher=new FlowEventsDispatcher();
+    $evaluator=new ConditionEvaluator([],$dispatcher,FixedTimeProvider::fromTimestamp($at));
+    $navigator=new Navigator($evaluator,new CycleBreaker($dispatcher),$dispatcher);
+    $condition=$evaluator->previewEdge($graph,$edge,$state,$at);
+    if ($node->isTerminal) {
+        $nav=EdgeAvailability::blocked('navigation','terminal_node','EK-STATE-004');
+    } elseif ($edge->fromNode!==$state->currentNodeId) {
+        $nav=EdgeAvailability::blocked('navigation','edge_not_in_node','EK-SEC-NAV-001');
+    } else {
+        $nav=$navigator->previewEdges($graph,$state,$at)[$edgeId];
+    }
+    $payload=[
+        'edge_id'=>$edgeId,
+        'allowed'=>match($condition->status){'available'=>true,'blocked'=>false,default=>null},
+        'rule'=>$condition->rule,
+        'reason'=>$condition->reason,
+        'ek_code'=>$condition->ekCode,
+        'availability'=>$condition->status,
+        'conditions'=>$condition->conditions,
+        'navigation'=>$nav->toDebug($edgeId),
+        'timestamp'=>$at,
+        'timestamp_source'=>$timestamp===null?'state.updated_at':'explicit',
+        'scope'=>'isolated_read_only_preview',
+        'effects_executed'=>false,
+        'warnings'=>$loaded['warnings'],
+    ];
+    if (isset($options['session-id'])) $payload['session_id']=$options['session-id'];
+    if ($condition->context!==[]) $payload['context']=$condition->context;
+    $redacted=false;
+    $payload=debugRedact($payload,$includeContext,$redacted);
+    $payload['context_redacted']=$redacted;
+    debugJson($payload);
+    exit(0);
+} catch (ExecKernelException $e) {
+    $payload=['status'=>'error','ek_code'=>$e->ekCode,'message'=>$e->getMessage()];
+    if ($includeContext) $payload['context']=$e->context;
+    else $payload['context_redacted']=$e->context!==[];
+    try {debugJson($payload);} catch (JsonException) {
+        debugJson(['status'=>'error','ek_code'=>$e->ekCode,'message'=>'Invalid input or non-serializable diagnostic.']);
+    }
+    exit(EXIT_FAILURE);
+} catch (Throwable $e) {
+    debugJson(['status'=>'error','ek_code'=>'EK-SYS-001','message'=>'Debugger could not produce a valid observation.']);
+    exit(EXIT_FAILURE);
+}

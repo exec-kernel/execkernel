@@ -1,0 +1,62 @@
+import {test,expect} from '@playwright/test';
+import {mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+const evidence=process.env.SHOWCASE_SCREENSHOT_DIR;
+function shot(name:string){if(evidence){mkdirSync(evidence,{recursive:true});return join(evidence,name);}return undefined;}
+const paths=['/graph-basics/','/labels-metadata/','/terminal-outputs/','/context-conditions/','/custom-rules/','/chart-lab/','/webhook-lab/','/qr-pass/','/support/','/returns/','/booking/','/configurator/'];
+
+test('portal exposes twelve selected demos in three sections without provisional entries',async({page})=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Explore ExecKernel');
+  await expect(page.locator('[data-catalog]')).toHaveCount(3);
+  for(const category of ['basic','advanced','app'])await expect(page.locator('[data-catalog="'+category+'"] .demo-card')).toHaveCount(4);
+  await expect(page.locator('a[data-demo]')).toHaveCount(12);
+  await expect(page.locator('[data-demo="B01"] .ready-label')).toHaveText('Pilot · available');
+  await expect(page.locator('[data-demo="B02"] .ready-label')).toHaveText('Available');
+  await expect(page.locator('[data-demo="returns-center"] .ready-label')).toHaveText('Ready to explore');
+  await expect(page.locator('[data-demo="technical-support"] .ready-label')).toHaveText('Ready to explore');
+  await expect(page.locator('[data-demo="booking-assistant"] .ready-label')).toHaveText('Ready to explore');
+  await expect(page.locator('[data-planned]')).toHaveCount(0);
+  await expect(page.locator('[data-planned] a')).toHaveCount(0);
+  await expect(page.locator('[data-slot=APP04]')).toHaveAttribute('href','/configurator/');
+  expect(await page.locator('a[data-demo]').evaluateAll(es=>es.map(e=>e.getAttribute('href')))).toEqual(paths);
+  await expect(page.locator('.review-links, .portal-note, [data-review]')).toHaveCount(0);
+  await expect(page.locator('[data-catalog=app] a[data-demo]')).toHaveCount(4);
+  await expect(page.locator('[data-slot=APP04]')).toHaveAttribute('data-demo','product-configurator');
+  await expect(page.locator('[data-slot=APP04]')).toContainText('Product Configurator');
+  await expect(page.locator('a[href="/expenses/"], a[href="/playground/"]')).toHaveCount(0);
+  await page.screenshot({path:shot('portal-en-desktop.png'),fullPage:true});
+  await page.getByRole('button',{name:'ES',exact:true}).click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Explora ExecKernel');
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await expect(page.locator('[data-demo="booking-assistant"] .ready-label')).toHaveText('Lista para explorar');
+  await expect(page.locator('[data-slot=APP04]')).toHaveAttribute('href','/configurator/');
+  await expect(page.locator('.review-links, .portal-note, [data-review]')).toHaveCount(0);
+  await expect(page.locator('[data-slot=APP04]')).toContainText('Configurador de producto');
+  await page.screenshot({path:shot('portal-es-desktop.png'),fullPage:true});
+  await page.locator('[data-slot=APP04]').click();
+  await expect(page).toHaveURL(/\/configurator\/$/);
+  await expect(page.locator('header a[href="/"]')).toBeVisible();
+  await page.locator('header a[href="/"]').click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Explora ExecKernel');
+  await page.locator('[data-demo="returns-center"]').click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Centro de devoluciones');
+  await page.getByRole('link',{name:'Volver al Showcase'}).click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Explora ExecKernel');
+});
+
+test('remote inspector shows real structure without inventing session or evaluations',async({page})=>{
+  await page.goto('/booking/');
+  await page.getByRole('button',{name:'Open technical preview'}).click();
+  const dialog=page.getByRole('dialog');
+  await expect(dialog.locator('[data-provenance]')).toHaveAttribute('data-provenance','sdk-inspect');
+  await expect(dialog.getByTestId('graph-canvas')).toBeVisible({timeout:20000});
+  await expect(dialog.locator('.react-flow__node')).toHaveCount(7);
+  await expect(dialog.locator('tbody')).toContainText('Not reported');
+  await expect(dialog.getByRole('button',{name:'After selection'})).toHaveCount(0);
+  await expect(dialog.locator('[data-tab="state"]')).toHaveCount(0);
+  await expect(dialog).toContainText('No active business session.');
+  await dialog.locator('[data-tab="diagnostics"]').click();
+  await expect(dialog).toContainText('Rule evaluations, events and replay are not included');
+  await page.screenshot({path:shot('inspector-remote-diagnostics.png'),fullPage:true});
+});

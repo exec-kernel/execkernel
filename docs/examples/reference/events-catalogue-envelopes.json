@@ -1,0 +1,144 @@
+{
+    "runtime_listener_payload": {
+        "session": {
+            "graph_code": "event-contract",
+            "flow_id": 7,
+            "current_node": 10,
+            "context": {
+                "reviewed": false
+            },
+            "history": {
+                "edges": [],
+                "nodes": [
+                    10
+                ],
+                "overflow_policy": "preserve"
+            },
+            "created_at": 1767225600,
+            "updated_at": 1767225600,
+            "last_transition_at": 1767225600,
+            "graph_version": "1.0.0",
+            "dsl_version": "1.0"
+        },
+        "node": 10,
+        "payload_type": "node",
+        "available_edges": [
+            101
+        ],
+        "lang": "en",
+        "flow_id": 7,
+        "session_id": "event-session",
+        "timestamp": 1767225600,
+        "graph_code": "event-contract",
+        "graph_version": "1.0.0",
+        "operation_id": "event-start",
+        "operation_kind": "start",
+        "event_sequence": 5,
+        "runtime_event_id": "95e33ad44199d13692bbb4041455e5605766c1bbe5d9ee3ce6f9d3ecbe570428",
+        "event_phase": "result",
+        "canonical_event": "runtime.session_started"
+    },
+    "capture_row": {
+        "event": "runtime.session_started",
+        "payload": {
+            "session": {
+                "graph_code": "event-contract",
+                "flow_id": 7,
+                "current_node": 10,
+                "context": {
+                    "reviewed": false
+                },
+                "history": {
+                    "edges": [],
+                    "nodes": [
+                        10
+                    ],
+                    "overflow_policy": "preserve"
+                },
+                "created_at": 1767225600,
+                "updated_at": 1767225600,
+                "last_transition_at": 1767225600,
+                "graph_version": "1.0.0",
+                "dsl_version": "1.0"
+            },
+            "node": 10,
+            "payload_type": "node",
+            "available_edges": [
+                101
+            ],
+            "lang": "en",
+            "flow_id": 7,
+            "session_id": "event-session",
+            "timestamp": 1767225600,
+            "graph_code": "event-contract",
+            "graph_version": "1.0.0",
+            "operation_id": "event-start",
+            "operation_kind": "start",
+            "event_sequence": 5,
+            "runtime_event_id": "95e33ad44199d13692bbb4041455e5605766c1bbe5d9ee3ce6f9d3ecbe570428",
+            "event_phase": "result",
+            "canonical_event": "runtime.session_started"
+        },
+        "flow_id": 7,
+        "session_id": "event-session",
+        "timestamp": 1767225600
+    },
+    "bridge_object_properties": {
+        "type": "node.enter",
+        "data": {
+            "node_id": 10,
+            "available_edges": [
+                101
+            ]
+        },
+        "timestamp": 1767225600,
+        "sessionId": "event-session",
+        "graphCode": "event-contract",
+        "flowId": 7,
+        "operationId": "event-start",
+        "eventId": "95e33ad44199d13692bbb4041455e5605766c1bbe5d9ee3ce6f9d3ecbe570428:node.enter",
+        "phase": "result",
+        "sequence": 5
+    },
+    "scheduler_to_array": {
+        "event_type": "SCHED.TASK.COMPLETED",
+        "event_id": "sched-event-1",
+        "occurred_at": "2026-01-01T00:00:02Z",
+        "scheduler_instance_id": "worker-a",
+        "severity": "info",
+        "context": {
+            "task_id": "task-1",
+            "duration_ms": 15,
+            "result": "accepted"
+        }
+    },
+    "scheduler_listener_payload": {
+        "event_type": "SCHED.TASK.COMPLETED",
+        "event_id": "sched-event-1",
+        "occurred_at": "2026-01-01T00:00:02Z",
+        "scheduler_instance_id": "worker-a",
+        "severity": "info",
+        "context": {
+            "task_id": "task-1",
+            "duration_ms": 15,
+            "result": "accepted"
+        },
+        "event_source": "scheduler",
+        "event_phase": "external",
+        "canonical_event": "SCHED.TASK.COMPLETED",
+        "session_id": "event-session",
+        "timestamp": 1767225602
+    },
+    "fae_to_array": {
+        "sessionId": "event-session",
+        "flowId": 7,
+        "eventType": "node_view",
+        "nodeId": 10,
+        "edgeId": null,
+        "context": {},
+        "metadata": {
+            "graphCode": "event-contract"
+        },
+        "timestamp": "2026-01-01T00:00:00+00:00"
+    }
+}

@@ -1,0 +1,91 @@
+{
+    "name": "execkernel/execkernel",
+    "description": "A deterministic, graph-based workflow engine for PHP.",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "ExecKernel\\": [
+                "src/",
+                "Application/sdk/php/src/",
+                "Application/api/",
+                "Infrastructure/"
+            ]
+        },
+        "classmap": [
+            "Application/api/",
+            "Infrastructure/"
+        ]
+    },
+    "require": {
+        "php": "^8.2",
+        "dragonmantank/cron-expression": "^3.3",
+        "symfony/yaml": "^7.3",
+        "psr/log": "^3.0",
+        "promphp/prometheus_client_php": "^2.6",
+        "open-telemetry/api": "^1.0",
+        "guzzlehttp/guzzle": "^7.10",
+        "psr/http-client": "^1.0",
+        "psr/http-message": "^2.0",
+        "psr/http-factory": "^1.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpbench/phpbench": "^1.2"
+    },
+    "bin": [
+        "bin/execkernel"
+    ],
+    "scripts": {
+        "bench": "vendor/bin/phpbench run --report=aggregate"
+    },
+    "license": "MIT",
+    "keywords": [
+        "workflow",
+        "graph",
+        "state-machine",
+        "rules",
+        "php"
+    ],
+    "archive": {
+        "exclude": [
+            "/.git",
+            "/.git/**",
+            "/demos",
+            "/demos/**",
+            "/website",
+            "/website/**",
+            "/.github",
+            "/.github/**",
+            "/ci",
+            "/ci/**",
+            "/vendor",
+            "/vendor/**",
+            "/node_modules",
+            "/node_modules/**",
+            "/**/node_modules",
+            "/**/node_modules/**",
+            "/Application/sdk/js/node_modules",
+            "/Application/sdk/js/node_modules/**",
+            "/.secrets",
+            "/.secrets/**",
+            "/auth.json",
+            "/.npmrc",
+            "/.env",
+            "/.env.*",
+            "!/.env.example",
+            "/.phpunit.result.cache",
+            "/.phpunit.cache",
+            "/.idea",
+            "/.idea/**",
+            "/release",
+            "/release/**",
+            "/tools/release",
+            "/tools/release/**"
+        ]
+    },
+    "homepage": "https://execkernel.org/",
+    "support": {
+        "issues": "https://github.com/exec-kernel/execkernel/issues",
+        "source": "https://github.com/exec-kernel/execkernel"
+    }
+}

@@ -1,0 +1,192 @@
+[
+    {
+        "context": {},
+        "params": {
+            "key": "x",
+            "operator": "exists"
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-SESSION-003"
+    },
+    {
+        "context": {},
+        "params": {
+            "key": "x",
+            "operator": "not_exists"
+        },
+        "allowed": true,
+        "reason": null,
+        "ek_code": null
+    },
+    {
+        "context": {},
+        "params": {
+            "key": "x",
+            "operator": "!=",
+            "value": true
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-SESSION-003"
+    },
+    {
+        "context": {
+            "x": true
+        },
+        "params": {
+            "key": "x",
+            "operator": "==",
+            "value": true
+        },
+        "allowed": true,
+        "reason": null,
+        "ek_code": null
+    },
+    {
+        "context": {
+            "x": "true"
+        },
+        "params": {
+            "key": "x",
+            "operator": "==",
+            "value": true
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-RULE-003"
+    },
+    {
+        "context": {},
+        "params": {
+            "key": "x",
+            "operator": "==",
+            "value": null
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-SESSION-003"
+    },
+    {
+        "context": {
+            "x": "12"
+        },
+        "params": {
+            "key": "x",
+            "operator": ">",
+            "value": 10
+        },
+        "allowed": true,
+        "reason": null,
+        "ek_code": null
+    },
+    {
+        "context": {
+            "x": "twelve"
+        },
+        "params": {
+            "key": "x",
+            "operator": ">",
+            "value": 10
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-RULE-003"
+    },
+    {
+        "context": {
+            "x": 1
+        },
+        "params": {
+            "key": "x",
+            "operator": "in",
+            "value": [
+                "1"
+            ]
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-RULE-003"
+    },
+    {
+        "context": {
+            "x": [
+                "red",
+                "blue"
+            ]
+        },
+        "params": {
+            "key": "x",
+            "operator": "contains",
+            "value": "blue"
+        },
+        "allowed": true,
+        "reason": null,
+        "ek_code": null
+    },
+    {
+        "context": {
+            "x": "blue sky"
+        },
+        "params": {
+            "key": "x",
+            "operator": "contains",
+            "value": "sky"
+        },
+        "allowed": true,
+        "reason": null,
+        "ek_code": null
+    },
+    {
+        "context": {
+            "x": 7
+        },
+        "params": {
+            "key": "x",
+            "operator": "contains",
+            "value": "7"
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-RULE-003"
+    },
+    {
+        "context": {
+            "x": 7
+        },
+        "params": {
+            "key": "x",
+            "operator": "not_contains",
+            "value": "7"
+        },
+        "allowed": true,
+        "reason": null,
+        "ek_code": null
+    },
+    {
+        "context": {},
+        "params": {
+            "key": "x",
+            "operator": "not_contains",
+            "value": "7"
+        },
+        "allowed": false,
+        "reason": "context_value_failed",
+        "ek_code": "EK-SESSION-003"
+    },
+    {
+        "context": {
+            "x": null
+        },
+        "result": "rejected_before_rule_evaluation",
+        "diagnostic": {
+            "class": "ExecKernel\\Exception\\InvalidSessionStateException",
+            "ek_code": "EK-SESSION-002",
+            "context": {
+                "reason": "context_invalid_value",
+                "key": "x",
+                "value_type": "null"
+            }
+        }
+    }
+]

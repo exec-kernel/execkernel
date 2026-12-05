@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/graph_cli_helpers.php';
+
+use ExecKernel\Exception\ExecKernelException;
+use ExecKernel\Exception\ImporterParseException;
+const EXIT_USAGE=1;
+const EXIT_FAILURE=2;
+
+$args=array_slice($_SERVER['argv']??[],1);
+if ($args===[] || in_array('--help',$args,true) || in_array('-h',$args,true)) {
+    fwrite(STDERR,"Usage: php bin/ek-validate-graph [--allowed-custom-handlers=handler1,handler2] [--allow-custom-handler=name] <graph.json|->\n");
+    exit(EXIT_USAGE);
+}
+try {
+    $parsed=parseGraphCliArgs($args,['allowed-custom-handlers','allow-custom-handler']);
+} catch (ImporterParseException $e) {
+    fwrite(STDERR,$e->getMessage().' '.json_encode($e->context,JSON_THROW_ON_ERROR).PHP_EOL);
+    exit(EXIT_USAGE);
+}
+try {
+    $loaded=loadCliGraph($parsed['input'],true,$parsed['allowlist']);
+    echo json_encode(['status'=>'ok','graph_code'=>$loaded['graph']->graphCode,'warnings'=>$loaded['warnings']],
+        JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION).PHP_EOL;
+    exit(0);
+} catch (ExecKernelException $e) {
+    echo json_encode(['status'=>'error','message'=>$e->getMessage(),'ek_code'=>$e->ekCode,'context'=>$e->context],
+        JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE|JSON_PRESERVE_ZERO_FRACTION).PHP_EOL;
+    exit(EXIT_FAILURE);
+} catch (Throwable $e) {
+    fwrite(STDERR,$e->getMessage().PHP_EOL);
+    exit(EXIT_FAILURE);
+}

@@ -1,0 +1,10 @@
+node_modules
+.astro/
+.cloudflare/
+.cache/
+dist/
+src/content/docs/
+public/docs-assets/
+public/examples/
+# Generated per build: preview disallows indexing; release enables sitemap.
+public/robots.txt

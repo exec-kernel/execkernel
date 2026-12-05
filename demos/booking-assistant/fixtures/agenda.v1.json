@@ -1,0 +1,154 @@
+{
+  "version": "1.0.0",
+  "timezone": "UTC",
+  "anchor": "UTC calendar date of workspace booking start",
+  "services": [
+    {
+      "id": "oil-service",
+      "name": {
+        "en": "Oil & filter service",
+        "es": "Aceite y filtros"
+      },
+      "description": {
+        "en": "Routine oil and filter maintenance",
+        "es": "Mantenimiento de aceite y filtros"
+      },
+      "duration_minutes": 45
+    },
+    {
+      "id": "vehicle-check",
+      "name": {
+        "en": "Vehicle inspection",
+        "es": "Revisión del vehículo"
+      },
+      "description": {
+        "en": "General workshop inspection (not an official roadworthiness test)",
+        "es": "Revisión general de taller (no es una ITV oficial)"
+      },
+      "duration_minutes": 60
+    },
+    {
+      "id": "diagnostics",
+      "name": {
+        "en": "Fault diagnostics",
+        "es": "Diagnóstico de averías"
+      },
+      "description": {
+        "en": "Initial diagnostic assessment",
+        "es": "Evaluación inicial de diagnóstico"
+      },
+      "duration_minutes": 90
+    }
+  ],
+  "slots": [
+    {
+      "id": "D0-0900",
+      "day_offset": 0,
+      "time_utc": "09:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D0-1100",
+      "day_offset": 0,
+      "time_utc": "11:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check"
+      ]
+    },
+    {
+      "id": "D0-1500",
+      "day_offset": 0,
+      "time_utc": "15:00",
+      "available_services": [
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D1-0900",
+      "day_offset": 1,
+      "time_utc": "09:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D1-1100",
+      "day_offset": 1,
+      "time_utc": "11:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check"
+      ]
+    },
+    {
+      "id": "D1-1500",
+      "day_offset": 1,
+      "time_utc": "15:00",
+      "available_services": [
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D2-0900",
+      "day_offset": 2,
+      "time_utc": "09:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D2-1100",
+      "day_offset": 2,
+      "time_utc": "11:00",
+      "available_services": []
+    },
+    {
+      "id": "D2-1500",
+      "day_offset": 2,
+      "time_utc": "15:00",
+      "available_services": [
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D3-0900",
+      "day_offset": 3,
+      "time_utc": "09:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "D3-1100",
+      "day_offset": 3,
+      "time_utc": "11:00",
+      "available_services": [
+        "oil-service",
+        "vehicle-check"
+      ]
+    },
+    {
+      "id": "D3-1500",
+      "day_offset": 3,
+      "time_utc": "15:00",
+      "available_services": [
+        "vehicle-check",
+        "diagnostics"
+      ]
+    }
+  ]
+}

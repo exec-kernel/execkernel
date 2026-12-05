@@ -1,0 +1,127 @@
+name: Documentation Workers
+
+# The API is a separate repository. Scheduled checks detect API-only changes
+# without granting an API workflow a cross-repository write token.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/docs-workers.yml'
+      - 'ci/docs/**'
+      - 'website/**'
+      - 'docs/**'
+      - 'release/versions.json'
+      - 'Application/sdk/js/package.json'
+      - 'Application/sdk/js/package-lock.json'
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: execkernel-docs-workers-production
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    # Default OFF. Do not deploy to workers.dev before PUB-08.E approval.
+    if: vars.EXECKERNEL_DOCS_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout approved Core
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: engine
+          persist-credentials: false
+          clean: true
+      - name: Checkout latest approved API
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: exec-kernel/execkernel-api
+          ref: main
+          path: api
+          persist-credentials: false
+          clean: true
+      - name: Check that API locks this precise Core revision
+        id: pair
+        run: |
+          python3 engine/ci/docs/resolve_release.py \
+            --core-root engine --api-root api --github-output "$GITHUB_OUTPUT"
+      - name: Defer when API has not yet pinned new Core
+        if: steps.pair.outputs.ready != 'true'
+        run: |
+          echo "Documentation deployment deferred: API must pin Core ${{ steps.pair.outputs.core_sha }}." \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Find a previously published compatible pair
+        if: steps.pair.outputs.ready == 'true'
+        id: cache
+        uses: actions/cache/restore@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: .cache/execkernel-docs-published
+          key: docs-${{ steps.pair.outputs.core_sha }}-${{ steps.pair.outputs.api_sha }}-v1
+      - name: Set up locked Node
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - name: Validate release metadata, source versions and canonical docs
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        run: |
+          python3 engine/tools/release/sync_versions.py \
+            --core-root engine --api-root api --check
+          python3 -m unittest discover -s engine/ci/docs/tests -p 'test_*.py' -v
+      - name: Build Starlight from the compatible Core/API pair
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        working-directory: engine/website
+        env:
+          EXECKERNEL_API_DIR: ${{ github.workspace }}/api
+          DOCS_BASE_PATH: /
+          DOCS_PUBLIC: '1'
+        run: |
+          npm ci --engine-strict --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Verify all generated pages/resources and stamp the deployed pair
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        run: |
+          python3 engine/ci/docs/verify_output.py \
+            --core-root engine --api-root api --output engine/website/dist/docs \
+            --require-indexable
+      - name: Validate assets-only Worker without deploying
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        working-directory: engine/website
+        run: ./node_modules/.bin/cf deploy ./dist/docs --dry-run
+      - name: Deploy coherent docs to Cloudflare Workers Static Assets
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        working-directory: engine/website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Missing Workers CI token}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
+          ./node_modules/.bin/cf deploy ./dist/docs
+      - name: Attach official documentation Custom Domain after authorized deploy
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DOCS_DEPLOY_AUTHORIZED: ${{ vars.EXECKERNEL_DOCS_DEPLOY_ENABLED }}
+        run: python3 engine/ci/docs/ensure_domain.py --apply
+      - name: Mark successfully deployed source pair
+        if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        run: |
+          mkdir -p .cache/execkernel-docs-published
+          printf '%s\n' "${{ steps.pair.outputs.core_sha }}" "${{ steps.pair.outputs.api_sha }}" \
+            > .cache/execkernel-docs-published/source-pair
+          echo "Workers Static Assets deployed from compatible Core/API pair." \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Cache successful release to avoid hourly redeployment
+        if: steps.pair.outputs.ready == 'true' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: .cache/execkernel-docs-published
+          key: docs-${{ steps.pair.outputs.core_sha }}-${{ steps.pair.outputs.api_sha }}-v1

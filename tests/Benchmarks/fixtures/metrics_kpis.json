@@ -1,0 +1,5 @@
+{
+  "condition_eval_latency_ms": 1.5,
+  "loader_latency_ms": 3.2,
+  "cpu_usage_pct": 75.4
+}

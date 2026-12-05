@@ -1,0 +1,498 @@
+[
+  {
+    "label": "Getting started",
+    "translations": {
+      "es": "Primeros pasos"
+    },
+    "pages": [
+      {
+        "slug": "getting-started/overview",
+        "owner": "core"
+      },
+      {
+        "slug": "getting-started/when-to-use",
+        "owner": "core"
+      },
+      {
+        "slug": "getting-started/installation",
+        "owner": "core"
+      },
+      {
+        "slug": "getting-started/first-graph",
+        "owner": "core"
+      },
+      {
+        "slug": "getting-started/local-php-quickstart",
+        "owner": "core"
+      },
+      {
+        "slug": "getting-started/http-api-quickstart",
+        "owner": "api"
+      },
+      {
+        "slug": "getting-started/remote-php-quickstart",
+        "owner": "core"
+      },
+      {
+        "slug": "getting-started/javascript-typescript-quickstart",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Core concepts",
+    "translations": {
+      "es": "Conceptos"
+    },
+    "pages": [
+      {
+        "slug": "concepts/architecture",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/graph-execution",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/nodes-edges-terminals",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/context-state-history",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/execution-lifecycle",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/deterministic-execution",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/payloads-presentation",
+        "owner": "core"
+      },
+      {
+        "slug": "concepts/application-responsibilities",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Working with graphs",
+    "translations": {
+      "es": "Trabajar con grafos"
+    },
+    "pages": [
+      {
+        "slug": "graphs/anatomy",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/programmatic-php",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/json-yaml",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/flowdsl",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/labels-metadata-languages",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/terminal-outputs",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/loaders-repositories",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/sql-backed-graphs",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/validation-diagnostics",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/import-export-mermaid",
+        "owner": "core"
+      },
+      {
+        "slug": "graphs/templates-scaffolding",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Execution and rules",
+    "translations": {
+      "es": "Ejecución y reglas"
+    },
+    "pages": [
+      {
+        "slug": "execution/session-navigation",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/context-updates",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/condition-evaluation",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/context-history-rules",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/temporal-conditions",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/custom-rule-evaluation",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/cycle-protection",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/budgets-circuit-breakers",
+        "owner": "core"
+      },
+      {
+        "slug": "execution/rejections-recovery",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Extending ExecKernel",
+    "translations": {
+      "es": "Extender ExecKernel"
+    },
+    "pages": [
+      {
+        "slug": "extending/events-listeners",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/plugin-lifecycle",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/custom-rules",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/custom-validators-loaders",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/payload-output-hooks",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/custom-terminal-outputs",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/configure-webhooks",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/webhook-delivery",
+        "owner": "core"
+      },
+      {
+        "slug": "extending/scheduler-event-bridges",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "State and lifecycle",
+    "translations": {
+      "es": "Estado y ciclo de vida"
+    },
+    "pages": [
+      {
+        "slug": "state/session-stores",
+        "owner": "core"
+      },
+      {
+        "slug": "state/expiration-history-retention",
+        "owner": "core"
+      },
+      {
+        "slug": "state/concurrency-revisions",
+        "owner": "core"
+      },
+      {
+        "slug": "state/serialization-integrity",
+        "owner": "core"
+      },
+      {
+        "slug": "state/export-historical-evidence",
+        "owner": "core"
+      },
+      {
+        "slug": "state/graph-identity-versioning",
+        "owner": "core"
+      },
+      {
+        "slug": "state/version-compatibility-upgrades",
+        "owner": "core"
+      },
+      {
+        "slug": "state/migrations-rollback",
+        "owner": "core"
+      },
+      {
+        "slug": "state/upgrade-publication-pipeline",
+        "owner": "core"
+      },
+      {
+        "slug": "state/replay",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Integration",
+    "translations": {
+      "es": "Integración"
+    },
+    "pages": [
+      {
+        "slug": "integration/engine-factory-facade",
+        "owner": "core"
+      },
+      {
+        "slug": "integration/local-php-sdk",
+        "owner": "core"
+      },
+      {
+        "slug": "integration/remote-php-sdk",
+        "owner": "core"
+      },
+      {
+        "slug": "integration/javascript-typescript-sdk",
+        "owner": "core"
+      },
+      {
+        "slug": "integration/builders-payloads-snapshots",
+        "owner": "core"
+      },
+      {
+        "slug": "integration/http-api",
+        "owner": "api"
+      },
+      {
+        "slug": "integration/client-errors-transport-diagnostics",
+        "owner": "core"
+      },
+      {
+        "slug": "integration/command-line-workflows",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Production",
+    "translations": {
+      "es": "Producción"
+    },
+    "pages": [
+      {
+        "slug": "production/logging-audit",
+        "owner": "core"
+      },
+      {
+        "slug": "production/metrics-monitoring",
+        "owner": "core"
+      },
+      {
+        "slug": "production/tracing-error-telemetry",
+        "owner": "core"
+      },
+      {
+        "slug": "production/flow-analytics-events",
+        "owner": "core"
+      },
+      {
+        "slug": "production/security-credentials",
+        "owner": "core"
+      },
+      {
+        "slug": "production/rule-sandboxing",
+        "owner": "core"
+      },
+      {
+        "slug": "production/docker-deployment",
+        "owner": "api"
+      },
+      {
+        "slug": "production/api-config-access-rate-limits",
+        "owner": "api"
+      },
+      {
+        "slug": "production/sqlite-backup-recovery-health",
+        "owner": "api"
+      },
+      {
+        "slug": "production/graph-analysis-optimization",
+        "owner": "core"
+      },
+      {
+        "slug": "production/performance-benchmarking",
+        "owner": "core"
+      },
+      {
+        "slug": "production/debugging-troubleshooting",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Technical reference",
+    "translations": {
+      "es": "Referencia técnica"
+    },
+    "pages": [
+      {
+        "slug": "reference/core-php-interfaces",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/graph-schema",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/flowdsl-syntax",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/timedsl-syntax",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/rules-condition-parameters",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/node-terminal-payloads",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/plugin-extension-contracts",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/events-catalogue",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/webhook-contracts-signatures",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/session-state-serialization",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/state-export-replay",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/migration-plan",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/template-manifest-schema",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/php-sdk",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/javascript-sdk",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/http-api-endpoints",
+        "owner": "api"
+      },
+      {
+        "slug": "reference/core-http-replay-middleware",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/cli-commands",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/error-codes-exceptions",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/configuration-defaults-limits",
+        "owner": "core"
+      },
+      {
+        "slug": "reference/version-compatibility",
+        "owner": "core"
+      }
+    ]
+  },
+  {
+    "label": "Examples and Showcase",
+    "translations": {
+      "es": "Ejemplos y Showcase"
+    },
+    "pages": [
+      {
+        "slug": "examples/showcase-overview",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/guided-multi-step-process",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/basic-demos",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/advanced-demos",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/technical-support",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/returns-center",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/booking-assistant",
+        "owner": "core"
+      },
+      {
+        "slug": "examples/product-configurator",
+        "owner": "core"
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="845" viewBox="0 0 400 845" role="img" aria-labelledby="title desc" lang="en" xml:lang="en">
+<title id="title">Where the rule runs</title><desc id="desc">Fiber evaluates in the application process. PHP supervises a separate PHP child. The command mode delegates worker or container isolation and cleanup to your launcher.</desc>
+<style>
+:root{color-scheme:light dark;--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--line:#536a88;--blue:#1749c5;--soft:#edf4ff}
+@media(prefers-color-scheme:dark){:root{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--line:#a3b6d2;--blue:#9bbcff;--soft:#203350}}
+text{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--text);font-size:16px}.heading{font-size:22px;font-weight:700}.strong{font-size:18px;font-weight:650}.muted{fill:var(--muted)}.small{font-size:14px}.card{fill:var(--card);stroke:var(--border);stroke-width:1.5}.soft{fill:var(--soft);stroke:var(--border);stroke-width:1.5}.boundary{fill:var(--soft);stroke:var(--blue);stroke-width:1.6;stroke-dasharray:6 4}.line{fill:none;stroke:var(--line);stroke-width:2}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="var(--line)"/></marker></defs>
+<rect width="400" height="845" rx="16" fill="var(--paper)"/>
+<text x="20" y="34" class="heading">Where the rule runs</text>
+<text x="20" y="60" class="small muted">The boundary changes the guarantee</text>
+<rect x="16" y="78" width="368" height="150" rx="12" class="card"/>
+<text x="30" y="108" class="strong">Fiber · same process</text>
+<rect x="30" y="123" width="340" height="86" rx="10" class="soft"/>
+<rect x="42" y="137" width="135" height="58" rx="8" class="card"/>
+<rect x="220" y="137" width="135" height="58" rx="8" class="card"/>
+<text x="109.5" y="160" text-anchor="middle">Application</text>
+<text x="109.5" y="181" text-anchor="middle" class="small muted">driver</text>
+<text x="287.5" y="172" text-anchor="middle">PHP rule</text>
+<path d="M177 166 H214" class="line" marker-end="url(#arrow)"/>
+<rect x="16" y="248" width="368" height="222" rx="12" class="card"/>
+<text x="30" y="278" class="strong">PHP · supervised child</text>
+<rect x="30" y="294" width="340" height="50" rx="8" class="soft"/>
+<text x="200" y="325" text-anchor="middle">Application + supervisor</text>
+<path d="M200 344 V389" class="line" marker-end="url(#arrow)"/>
+<text x="216" y="373" class="small muted">pipes</text>
+<rect x="30" y="397" width="340" height="56" rx="8" class="boundary"/>
+<text x="200" y="420" text-anchor="middle">Separate PHP process</text>
+<text x="200" y="441" text-anchor="middle" class="small muted">memory_limit · open_basedir</text>
+<rect x="16" y="490" width="368" height="285" rx="12" class="card"/>
+<text x="30" y="520" class="strong">Command · trusted launcher</text>
+<rect x="30" y="537" width="340" height="50" rx="8" class="soft"/>
+<text x="200" y="568" text-anchor="middle">DockerIsolatedDriver · command</text>
+<path d="M200 587 V634" class="line" marker-end="url(#arrow)"/>
+<text x="216" y="617" class="small muted">JSON</text>
+<rect x="30" y="642" width="340" height="104" rx="8" class="boundary"/>
+<text x="200" y="666" text-anchor="middle">Your launcher's worker boundary</text>
+<text x="200" y="691" text-anchor="middle" class="small muted">Process / container + OS controls</text>
+<text x="200" y="716" text-anchor="middle" class="small muted">Launcher owns cleanup</text>
+<text x="200" y="765" text-anchor="middle" class="small muted">executor callable → application process</text>
+<text x="20" y="803" class="small">A reported timeout can arrive</text>
+<text x="20" y="826" class="small">after the rule has finished.</text>
+</svg>

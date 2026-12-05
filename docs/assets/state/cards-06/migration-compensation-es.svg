@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="640" viewBox="0 0 400 640" role="img" aria-labelledby="title desc">
+<title id="title">Contenido e historial</title><desc id="desc">La compensación devuelve los títulos a sus valores originales y el registro conserva ambos cambios.</desc>
+<style>
+svg{--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--line:#536a88;--blue:#1749c5;--soft:#edf4ff;--amber:#854700;--proposal:#fff8e9;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){svg{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--line:#a3b6d2;--blue:#9bbcff;--soft:#203350;--amber:#ffca80;--proposal:#30291f}}
+.paper{fill:var(--paper)}.card{fill:var(--card);stroke:var(--border);stroke-width:1.5}.soft{fill:var(--soft);stroke:var(--blue);stroke-width:1.5}.uncertain{fill:var(--proposal);stroke:var(--amber);stroke-width:1.5}
+text{fill:var(--text);font-size:18px}.title{font-size:22px;font-weight:700}.heading{font-weight:650}.note{font-size:17px;fill:var(--muted)}.blue{fill:var(--blue)}.amber{fill:var(--amber)}.line{fill:none;stroke:var(--line);stroke-width:2}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--line)"/></marker></defs>
+<rect class="paper" width="400" height="640" rx="14"/>
+<text class="title" x="24" y="36">Contenido e historial</text>
+<rect class="card" x="24" y="62" width="352" height="128" rx="10"/>
+<text class="heading" x="40" y="93">Origen</text><text x="40" y="128">Contactar con soporte</text><text class="note" x="40" y="163">Sin migraciones aplicadas</text>
+<path class="line" d="M200 190 V238" marker-end="url(#arrow)"/><rect class="paper" x="48" y="201" width="304" height="25"/><text class="note" x="200" y="220" text-anchor="middle">Aplicar migración .001</text>
+<rect class="soft" x="24" y="246" width="352" height="128" rx="10"/>
+<text class="heading blue" x="40" y="277">Candidato</text><text x="40" y="312">Describe tu solicitud</text><text class="note" x="40" y="347">1.0.0-mig.001</text>
+<path class="line" d="M200 374 V422" marker-end="url(#arrow)"/><rect class="paper" x="40" y="385" width="320" height="25"/><text class="note" x="200" y="404" text-anchor="middle">Aplicar compensación .002</text>
+<rect class="card" x="24" y="430" width="352" height="182" rx="10"/>
+<text class="heading" x="40" y="461">Contenido restaurado</text><text x="40" y="496">Contactar con soporte</text>
+<text class="note" x="40" y="536">1.0.0-mig.001</text><text class="note" x="40" y="566">1.0.0-mig.002</text>
+<text class="note" x="40" y="593">Se conservan ambos cambios.</text>
+</svg>

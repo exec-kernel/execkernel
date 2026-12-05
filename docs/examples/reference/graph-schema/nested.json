@@ -1,0 +1,57 @@
+{
+  "graph": {
+    "code": "reference-confirmation",
+    "startNode": 1,
+    "defaultLang": "en",
+    "allowedLangs": [
+      "en"
+    ]
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "type": "decision",
+      "metadata": {
+        "title": {
+          "en": "Confirm"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "terminal",
+      "metadata": {
+        "title": {
+          "en": "Confirmed"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": 10,
+      "from": 1,
+      "to": 2,
+      "labels": [
+        {
+          "lang": "en",
+          "text": "Confirm"
+        }
+      ],
+      "rules": [
+        {
+          "type": "contextEquals",
+          "key": "ready",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "nodeId": 2,
+      "type": "content",
+      "content": "Confirmation recorded."
+    }
+  ]
+}

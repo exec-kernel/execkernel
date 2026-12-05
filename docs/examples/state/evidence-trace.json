@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "engine_version": "0.2.0",
+  "graph_code": "expense-review",
+  "flow_id": 610,
+  "graph_version": "1.0.0",
+  "dsl_version": "1.0",
+  "session": {
+    "session_id": "expense-example",
+    "initial_min_state": {
+      "node_id": 10,
+      "context": {
+        "amount": 0
+      },
+      "timestamp": 1700000000
+    },
+    "steps": [
+      {
+        "step_number": 0,
+        "node_before": 10,
+        "node_after": 20,
+        "selected_edge": 101,
+        "available_edges": [
+          101
+        ],
+        "context_diff": {
+          "amount": 180
+        },
+        "timestamp": 1700000005,
+        "evaluated_conditions": []
+      },
+      {
+        "step_number": 1,
+        "node_before": 20,
+        "node_after": 30,
+        "selected_edge": 102,
+        "available_edges": [
+          102
+        ],
+        "context_diff": {
+          "amount": 120
+        },
+        "timestamp": 1700000010,
+        "evaluated_conditions": [
+          {
+            "edge_id": 102,
+            "rule": "context_value",
+            "result": true,
+            "details": {
+              "input": {
+                "key": "amount",
+                "operator": "<=",
+                "value": 150
+              },
+              "actual": 120,
+              "reason": null,
+              "ek_code": null,
+              "context": []
+            }
+          }
+        ]
+      }
+    ],
+    "final": {
+      "node_id": 30,
+      "context": {
+        "amount": 120
+      },
+      "timestamp": 1700000010,
+      "is_terminal": true
+    },
+    "graph_code": "expense-review",
+    "flow_id": 610
+  },
+  "export_scope": "full_trace"
+}

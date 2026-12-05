@@ -1,0 +1,58 @@
+{
+    "version": "1.0",
+    "engine_version": "1.0.0",
+    "graph_code": "replay-contract",
+    "flow_id": 7,
+    "graph_version": "1.0.0",
+    "dsl_version": "1.0",
+    "session": {
+        "session_id": "replay-session",
+        "graph_code": "replay-contract",
+        "flow_id": 7,
+        "initial_min_state": {
+            "node_id": 10,
+            "context": {
+                "reviewed": false
+            },
+            "timestamp": 1767225600
+        },
+        "steps": [
+            {
+                "step_number": 0,
+                "node_before": 10,
+                "node_after": 20,
+                "selected_edge": 101,
+                "available_edges": [
+                    101
+                ],
+                "context_diff": {
+                    "reviewed": true
+                },
+                "timestamp": 1767225601,
+                "evaluated_conditions": []
+            },
+            {
+                "step_number": 1,
+                "node_before": 20,
+                "node_after": 30,
+                "selected_edge": 102,
+                "available_edges": [
+                    102
+                ],
+                "context_diff": [],
+                "timestamp": 1767225602,
+                "evaluated_conditions": []
+            }
+        ],
+        "final": {
+            "node_id": 30,
+            "context": {
+                "reviewed": true
+            },
+            "timestamp": 1767225602,
+            "is_terminal": true,
+            "outputs": []
+        }
+    },
+    "export_scope": "full_trace"
+}

@@ -1,0 +1,16 @@
+/.phpunit.result.cache
+/vendor/
+/.idea/
+/.phpunit.cache/
+/node_modules/
+.env
+.env.*
+!.env.example
+/auth.json
+**/node_modules/
+/demos/**/sessions/*
+!/demos/**/sessions/.gitkeep
+
+# Release sync Python tool / test caches
+**/__pycache__/
+*.py[cod]

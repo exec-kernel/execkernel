@@ -1,0 +1,12 @@
+{
+  "name": "showcase-chart-lab",
+  "version": "1.0.0",
+  "requires": {
+    "execkernel": ">=1.0.0 <=1.0.0"
+  },
+  "provides": {
+    "outputs": [
+      "Showcase\\ChartLab\\ChartPayloadHook"
+    ]
+  }
+}
