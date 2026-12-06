@@ -198,7 +198,7 @@ The transport reads and validates a JSON object and rejects duplicate keys when 
 | HTTP 3xx–5xx or non-false/non-null `error` | Normalized remote error; status and valid trace header are attached to context. |
 | Explicit `persisted: false` | `EK-SYS-002`, type `PersistenceError`. |
 
-Remote code aliases `ek_code/ekCode/code` must agree; absent or conflicting codes fall back to `EK-EXTERNAL-000`. The independent API's missing-session response is HTTP 400 / `EK-INPUT-400`, rather than a synthesized domain session code. See [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/).
+Remote code aliases `ek_code/ekCode/code` must agree; absent or conflicting codes fall back to `EK-EXTERNAL-000`. The independent API's missing-session response is HTTP 404 / `EK-SESSION-001`, rather than a synthesized domain session code. See [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/).
 
 `EventEmitter.on(event: string, handler): () => void` returns an unsubscribe function; `off(event, handler): void` removes a handler; `emit(event, payload?): void` invokes observers. Handlers may return promises, but operation completion does not await them; thrown/rejected listener errors are contained.
 

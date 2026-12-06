@@ -162,8 +162,7 @@ final class ExecKernelHttpMiddlewareTest extends TestCase
         $loader = new class implements GraphLoaderInterface {
             public function load(string|int $graphCode): \ExecKernel\Domain\Graph\Graph
             {
-                throw new class('EK-FLOW-404', 'Flow no encontrado') extends ExecKernelException {
-                };
+                throw new \ExecKernel\Exception\FlowNotFoundException((string) $graphCode);
             }
         };
 
@@ -173,7 +172,7 @@ final class ExecKernelHttpMiddlewareTest extends TestCase
         ]));
 
         self::assertSame(404, $response->getStatus());
-        self::assertSame('EK-FLOW-404', $response->getBody()['error']['ek_code']);
+        self::assertSame('EK-API-004', $response->getBody()['error']['ek_code']);
         self::assertSame(404, $response->getBody()['error']['http']);
     }
 

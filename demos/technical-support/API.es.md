@@ -28,7 +28,7 @@ SQLite en volumen existente, mapping y fase de operación durable. Una solicitud
 - Destroy: intención deleting previa, conservar ownership hasta confirmación SDK. Borrado incierto: case:null y recovery:delete_uncertain; reset explícito puede repetir borrado idempotente, nunca una transición. Estado remoto ausente/no disponible: 503, no crear otra sesión automáticamente.
 - Workspace vencido no autoriza mutación. Limpieza oportunista en apertura/inicio: hasta un mapping vencido por operación; fallo conserva ownership y puede requerir mantenimiento. TTL real workspace una hora y TTL API separado.
 
-Errores: 400 validación, 403 origen, 404 escenario/caso ajeno o inexistente, 409 workspace_required/case_exists/start_uncertain/stale_revision/case_terminal/transition_uncertain/delete_uncertain, 415 JSON requerido, 422 transition_rejected (EK-RULE-403, EK-CYCLE-001 o EK-EDGE-404 tras verificar estado intacto), 503 workspace_busy/workspace_unavailable/case_reconciliation_required/start_uncertain/start_capacity_reached. ekCode observado cuando procede; sin ID interno ni detalle crudo. Recuperar por GET case, no repetir automáticamente.
+Errores: 400 validación, 403 origen, 404 escenario/caso ajeno o inexistente, 409 workspace_required/case_exists/start_uncertain/stale_revision/case_terminal/transition_uncertain/delete_uncertain, 415 JSON requerido, 422 transition_rejected (EK-SEC-NAV-002, EK-SEC-CYC-001 o EK-SEC-NAV-001 tras verificar estado intacto), 503 workspace_busy/workspace_unavailable/case_reconciliation_required/start_uncertain/start_capacity_reached. ekCode observado cuando procede; sin ID interno ni detalle crudo. Recuperar por GET case, no repetir automáticamente.
 
 ## Pruebas
 

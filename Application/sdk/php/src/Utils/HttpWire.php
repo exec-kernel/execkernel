@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ExecKernel\Utils;
 
 use ExecKernel\Exceptions\ExecKernelInvalidStateException;
-use ExecKernel\Exceptions\ExecKernelRemoteErrorException;
+use ExecKernel\Exceptions\ExecKernelExecutionException;
 use ExecKernel\Infrastructure\Loader\GraphJsonRootGuard;
 
 /** @internal Shared native/PSR-18 transport wire contract. */
@@ -54,7 +54,7 @@ final class HttpWire
     {
         $headers=self::normalizeHeaders($headers);
         if ($status<200||$status>599) {
-            throw new ExecKernelRemoteErrorException('EK-SYS-003','Invalid HTTP response status');
+            throw new ExecKernelExecutionException('EK-SYS-003','Invalid HTTP response status');
         }
         try {
             if (!str_starts_with(ltrim($raw),'{')) throw new \JsonException('Expected JSON object');
@@ -64,7 +64,7 @@ final class HttpWire
             $decoded=SdkData::snapshot($decoded,'response');
         } catch (\Throwable $e) {
             $success=$status<300;
-            throw new ExecKernelRemoteErrorException(
+            throw new ExecKernelExecutionException(
                 $success?'EK-SYS-003':'EK-EXTERNAL-000',
                 $success?'Invalid JSON response':'HTTP error without valid JSON envelope',
                 self::metadata($status,$headers),previous:$e);
@@ -85,7 +85,7 @@ final class HttpWire
                 $headers[strtolower(trim($name))][]=trim($value);
             }
         }
-        if ($status===null) throw new ExecKernelRemoteErrorException('EK-SYS-003','Missing HTTP response status');
+        if ($status===null) throw new ExecKernelExecutionException('EK-SYS-003','Missing HTTP response status');
         return [$status,$headers];
     }
 }

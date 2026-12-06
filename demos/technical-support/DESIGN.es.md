@@ -41,7 +41,7 @@ graphs/technical-support.v1.json: graph_code technical-support, graph_id 62001, 
 | 50 Verificación | 501 éxito →90; 502 repetir dispositivo →20; 503 repetir red →30; 504 derivar →93 |
 | 90/92/93 | Terminales: conexión restablecida, incidencia identificada, soporte técnico |
 
-Cycle Breaker: se permite volver a un nodo, pero no atravesar una arista que ya se utilizó durante la sesión. En los casos persistentes se vuelve a 20 o 30 y se recibe availability=blocked con disabledReason=cycle_blocked para 201 o 302. La arista de derivación queda disponible; la UI explica el bloqueo y conserva el detalle técnico en el inspector. La prueba negativa intenta una segunda selección directamente con SDK real, comprueba EK-CYCLE-001 (HTTP 409), restaura y verifica que no cambió el estado. No confundir con un botón Atrás, un límite de número de visitas o una regla de la aplicación. El grafo proporciona una salida; Cycle Breaker por sí solo no garantiza alcanzar un terminal.
+Cycle Breaker: se permite volver a un nodo, pero no atravesar una arista que ya se utilizó durante la sesión. En los casos persistentes se vuelve a 20 o 30 y se recibe availability=blocked con disabledReason=cycle_blocked para 201 o 302. La arista de derivación queda disponible; la UI explica el bloqueo y conserva el detalle técnico en el inspector. La prueba negativa intenta una segunda selección directamente con SDK real, comprueba EK-SEC-CYC-001 (HTTP 409), restaura y verifica que no cambió el estado. No confundir con un botón Atrás, un límite de número de visitas o una regla de la aplicación. El grafo proporciona una salida; Cycle Breaker por sí solo no garantiza alcanzar un terminal.
 
 ## UX
 

@@ -17,7 +17,7 @@ Northline Connect es una operadora ficticia. Las observaciones son de fixtures, 
 | DNS responde correctamente | 102,303,402,501 | Conexión restablecida |
 | Incidencia persistente de dispositivo (alternativa) | 101,201,211,504 | Escalado directo |
 
-La tabla describe escenarios de prueba, no autoridad de elegibilidad. La interfaz selecciona solo las aristas disponibles del payload; el Cycle Breaker se comprueba también intentando reutilizar la arista directamente con el SDK (EK-CYCLE-001, estado intacto). El inspector muestra datos reales y el panel de diagnóstico deriva únicamente observaciones confirmadas de las aristas recorridas; no presenta estado en directo. En móvil el panel se puede desplegar.
+La tabla describe escenarios de prueba, no autoridad de elegibilidad. La interfaz selecciona solo las aristas disponibles del payload; el Cycle Breaker se comprueba también intentando reutilizar la arista directamente con el SDK (EK-SEC-CYC-001, estado intacto). El inspector muestra datos reales y el panel de diagnóstico deriva únicamente observaciones confirmadas de las aristas recorridas; no presenta estado en directo. En móvil el panel se puede desplegar.
 
 ## Recuperación
 

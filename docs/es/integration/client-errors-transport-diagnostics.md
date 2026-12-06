@@ -19,7 +19,7 @@ Un estado HTTP de error, por sí solo, no demuestra que se haya revertido cualqu
 
 ## Lee el error del SDK y decide el mensaje de la aplicación
 
-El SDK PHP lanza excepciones derivadas de `ExecKernel\Exceptions\ExecKernelException`. Su método `code()` devuelve el código de ExecKernel; `details()` contiene los metadatos disponibles, como `http` y `trace_id`. Los fallos de transporte utilizan `ExecKernelConnectionException` o `ExecKernelTimeoutException`. Una respuesta remota puede dar lugar a una excepción de estado o a `ExecKernelRemoteErrorException`, según su código.
+El SDK PHP lanza excepciones derivadas de `ExecKernel\Exceptions\ExecKernelException`. Su método `code()` devuelve el código de ExecKernel; `details()` contiene los metadatos disponibles, como `http` y `trace_id`. Los fallos de transporte utilizan `ExecKernelConnectionException` o `ExecKernelTimeoutException`. Una respuesta remota puede dar lugar a una excepción de estado o a `ExecKernelExecutionException`, según su código.
 
 El código resulta útil junto a la clase de excepción y los metadatos de la respuesta. Por ejemplo, `EK-SYS-002` puede aparecer en un fallo de transporte o cuando no se ha confirmado la persistencia. Comprobar únicamente esa cadena no permite distinguir todos los resultados.
 
@@ -37,7 +37,7 @@ try {
     $outcome = ['kind' => 'check-session', 'session_id' => $state->sessionId];
 } catch (ExecKernelException $error) {
     $outcome = [
-        'kind' => $error->code() === 'EK-RULE-403' ? 'rejected' : 'error',
+        'kind' => $error->code() === 'EK-SEC-NAV-002' ? 'rejected' : 'error',
         'code' => $error->code(),
         'http' => $error->details()['http'] ?? null,
         'trace_id' => $error->details()['trace_id'] ?? null,
@@ -61,7 +61,7 @@ async function submitChoice(session, edgeId) {
   } catch (error) {
     if (!(error instanceof ExecKernelError)) throw error;
     return {
-      kind: error.ekCode === 'EK-RULE-403' ? 'rejected' : 'check-session',
+      kind: error.ekCode === 'EK-SEC-NAV-002' ? 'rejected' : 'check-session',
       code: error.ekCode,
       http: error.context.http ?? null,
       traceId: error.context.trace_id ?? null,
@@ -76,7 +76,7 @@ Estos ejemplos utilizan el código que devuelve la API independiente para una el
 
 Retomamos el grafo `learning-path` de [Anatomía de un grafo](https://docs.execkernel.org/es/graphs/anatomy/) y su adaptación al catálogo de la API de [Integración con la API HTTP](https://docs.execkernel.org/es/integration/http-api/). En el nodo `10`, la arista `101` selecciona una guía y llega al terminal `20`; la `102` selecciona la práctica y llega al terminal `30` cuando `practiceEnabled` es verdadero.
 
-Empieza con la práctica deshabilitada. Elegir `102` produce HTTP `403` y `EK-RULE-403`. Reanudar esa sesión devuelve el nodo `10`. La aplicación puede mostrar las opciones actuales y explicar el rechazo.
+Empieza con la práctica deshabilitada. Elegir `102` produce HTTP `403` y `EK-SEC-NAV-002`. Reanudar esa sesión devuelve el nodo `10`. La aplicación puede mostrar las opciones actuales y explicar el rechazo.
 
 Ahora envía la misma elección con `practiceEnabled: true`, pero pierde la respuesta después de que la API la procese. El DTO PHP local sigue describiendo el nodo `10`, mientras que la API ya ha guardado el nodo `30`:
 
@@ -98,7 +98,7 @@ El ejemplo completo [diagnostics-recovery.php](https://docs.execkernel.org/examp
 
 ```json
 {
-  "rejected_choice": { "code": "EK-RULE-403", "http": 403 },
+  "rejected_choice": { "code": "EK-SEC-NAV-002", "http": 403 },
   "node_after_rejection": 10,
   "uncertain_code": "EK-SYS-002",
   "choice_requests_after_rejection": 1,

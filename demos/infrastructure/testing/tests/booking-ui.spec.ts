@@ -56,7 +56,7 @@ test('Milepost server rejects insufficient lead and unavailable slot without opt
  const before=(await read(page)).case;
  for(const id of ['D0-0900','D2-1100','D3-1500']){
   await choose(page,id);await pace();await page.getByTestId('edge-101').click();
-  await expect(page.getByTestId('booking-feedback')).toContainText('EK-RULE-403');
+  await expect(page.getByTestId('booking-feedback')).toContainText('EK-SEC-NAV-002');
   await expect(page.getByTestId('edge-101')).toBeEnabled();
   const after=(await read(page)).case;expect(after.revision).toBe(before.revision);expect(after.state).toEqual(before.state);
  }
@@ -280,7 +280,7 @@ test('Milepost axe checks on eight representative views plus elapsed-window audi
  test.setTimeout(90000);await page.setViewportSize({width:1440,height:960});await page.goto('/booking/');
  await expect(page.getByTestId('service-oil-service')).toBeEnabled();await audit(page,'services');
  await begin(page);await choose(page,'D2-1100');await audit(page,'candidate-unoffered');
- await pace();await page.getByTestId('edge-101').click();await expect(page.getByTestId('booking-feedback')).toContainText('EK-RULE-403');await audit(page,'rejected-candidate');
+ await pace();await page.getByTestId('edge-101').click();await expect(page.getByTestId('booking-feedback')).toContainText('EK-SEC-NAV-002');await audit(page,'rejected-candidate');
  await select(page,'D3-0900');await audit(page,'review');
  await page.getByTestId('edge-203').click();await expect(page.getByRole('dialog')).toBeVisible();await audit(page,'cancel-dialog');await page.keyboard.press('Escape');
  await page.getByTestId('inspect-booking').click();await expect(page.getByRole('dialog').getByTestId('graph-canvas')).toBeVisible({timeout:20000});

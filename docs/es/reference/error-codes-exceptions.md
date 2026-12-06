@@ -228,10 +228,10 @@ La API independiente tiene un mapper explícito de excepciones. Su respuesta ord
 ```json
 {
   "error": {
-    "code": "EK-INPUT-400",
+    "code": "EK-SESSION-001",
     "message": "Session not found.",
     "details": {
-      "http": 400,
+      "http": 404,
       "trace_id": "request-ref-01"
     }
   }
@@ -242,27 +242,31 @@ El ejemplo representa una sesión ausente o caducada. La petición real aporta o
 
 | Código observado en API | Estado HTTP | Condición mapeada |
 | --- | --- | --- |
-| `EK-INPUT-400` | `400` | Petición/contexto/idioma inválidos, o sesión ausente/caducada. |
-| `EK-FLOW-404` | `404` | Flujo o ruta ausentes; determinadas discrepancias de identidad del loader. |
-| `EK-NODE-404` | `404` | `NodeNotFoundException`. |
-| `EK-EDGE-404` | `400` | Selección de arista ausente, no permitida o inválida. El sufijo no convierte la respuesta en `404`. |
-| `EK-CYCLE-001` | `409` | Arista reutilizada o fallo de ciclo mapeado. |
-| `EK-RULE-403` | `403` | Arista prohibida, condición/regla fallida o política de arista prohibida. |
-| `EK-STATE-007` | `409` | Conflicto de persistencia de sesión. |
-| `EK-SEC-SES-001` | `409` | Fallo de integridad de sesión. |
-| `EK-RATE-429` | `429` | Limitador de peticiones por sesión o de entrada del despliegue. |
-| `EK-API-003` | `401` | Fallo de autenticación bearer del despliegue incluido. |
-| `EK-ENGINE-500` | `500` | Excepción sin mapeo o fallo genérico de dependencia. |
-| `EK-ENGINE-500` | `503` | Bootstrap o backend del despliegue no disponibles. |
-| `EK-INPUT-400` | `413` | Límite de cuerpo de petición del Nginx incluido. |
+| `EK-INPUT-400`; `EK-API-001` para petición mal formada del dominio | 400 | JSON o campos de petición inválidos |
+| `EK-SEC-CTX-001`, `EK-PERF-003`, `EK-META-003` | 400 | Clave de contexto inválida, límite de contexto o idioma desconocido |
+| `EK-HTTP-404` | 404 | Ruta desconocida |
+| `EK-API-004`, `EK-SELECT-002` | 404 | Grafo desconocido o nodo destino ausente |
+| `EK-SESSION-001` | 404 | Sesión ausente (incluidas las caducadas que el almacén ya no devuelve) |
+| `EK-TIME-002` | 410 | Caducidad de sesión detectada por el motor |
+| `EK-SEC-NAV-001`, `EK-SELECT-001` | 400 | Arista o selección inválida |
+| `EK-SEC-NAV-002`, `EK-RULE-003`, `EK-SEC-CON-001`, `EK-SEC-POL-001/002/004` | 403 | Arista bloqueada, rechazo de regla o política de seguridad |
+| `EK-SEC-CYC-001`, `EK-CYCLE-001/002/003` | 409 | Arista reutilizada o ciclo |
+| `EK-STATE-004/007`, `EK-RACE-001`, `EK-LOCK-001`, `EK-SEC-SES-001`, `EK-PERF-004` | 409 | Transición terminal, conflicto de persistencia o concurrencia, integridad o límite de historial |
+| `EK-SEC-POL-003` | 429 | Límite de transiciones del motor |
+| `EK-API-003` | 401 | Rechazo de bearer del despliegue |
+| `EK-RATE-429` | 429 | Límite de peticiones |
+| `EK-HTTP-405` | 405 | Método no permitido |
+| `EK-ENGINE-500` | 500 | Fallo interno del motor/adaptador |
+| `EK-ENGINE-500` | 503 | Bootstrap/backend no disponible |
+| `EK-INPUT-400` | 413 | Límite de cuerpo de Nginx |
 
 El limitador de sesión creado por `createApp` puede añadir `session_id`, `window_seconds` y `max_requests` a `details`. El envelope de Nginx incluye `http` y `trace_id`. Son productores distintos del mismo código API.
 
-Por ejemplo, `SessionNotFoundException` del core contiene `EK-SESSION-001` y su propio estado `404`, mientras la API independiente devuelve deliberadamente `EK-INPUT-400` / `400`. [Endpoints de API HTTP](https://docs.execkernel.org/es/reference/http-api-endpoints/) especifica las operaciones; el [middleware HTTP del core](https://docs.execkernel.org/es/reference/core-http-replay-middleware/) documenta su mapeo independiente.
+El mapper de la API conserva los códigos conocidos y seguros del dominio, con mensajes públicos fijos; nunca serializa el contexto de la excepción original. Los fallos internos o desconocidos devuelven un error genérico de servidor. El middleware HTTP del core tiene un envelope distinto y comparte la correspondencia de estados conocidos.
 
 ## Representaciones SDK y fallos de transporte
 
-El namespace de excepciones del SDK PHP es `ExecKernel\Exceptions`, en plural; es distinto de `ExecKernel\Exception` del core. Consulta `code()` y `details()` en la excepción SDK. Los códigos remotos de las familias `EK-SESSION`, `EK-STATE`, `EK-CYCLE` y `EK-SELECT` se convierten en `ExecKernelInvalidStateException`; los demás usan `ExecKernelRemoteErrorException`. Se utiliza el código recibido: una sesión ausente `EK-INPUT-400` de la API independiente sigue la rama de error remoto.
+El SDK PHP utiliza el namespace `ExecKernel\Exceptions`, distinto de `ExecKernel\Exception` del core. Tanto el cliente local como el HTTP mapean el código EK original. Las familias `SESSION`, `STATE`, `CYCLE` y `SELECT`, además de `EK-SEC-NAV-001`, `EK-SEC-CYC-001`, `EK-TIME-002`, `EK-SEC-SES-001`, `EK-RACE-001` y `EK-LOCK-001`, se convierten en `ExecKernelInvalidStateException`. Los demás errores mapeados utilizan la clase neutral `ExecKernelExecutionException`. Por ejemplo, una sesión ausente es `EK-SESSION-001` en ambos clientes. Las respuestas HTTP aportan además estado y traza.
 
 Los fallos de conexión y timeout utilizan `ExecKernelConnectionException` y `ExecKernelTimeoutException`. `details.retryable_transport` registra la elegibilidad del transporte; la mutabilidad de la operación y la `RetryPolicy` configurada siguen controlando si se repite la petición. Un throwable local inesperado se envuelve con `EK-SYS-001`. Un fallo genérico de transporte puede utilizar `EK-SYS-002` con reintento desactivado.
 

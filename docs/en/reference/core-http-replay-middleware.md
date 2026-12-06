@@ -220,7 +220,7 @@ Core responses preserve the domain code as `error.ek_code`. They also return a c
 
 `ErrorHttpMapper` uses its explicit map, then the domain exception's valid HTTP status; `EK-SYS-*` and `EK-INT-*` are server errors. Other throwables map to 500. Live errors use the engine's error conversion with filtered public data. Replay errors use catalog-only responses and do not dispatch errors through live engine observers.
 
-Replay generates a fresh trace ID rather than adopting incoming trace headers. The independent API uses a different envelope, `error.code/message/details`, and remaps several domain codes. Use [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/) when interpreting failures across surfaces.
+Replay generates a fresh trace ID rather than adopting incoming trace headers. The independent API uses a different envelope, `error.code/message/details`, and preserves known functional domain codes with fixed public messages. Use [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/) when interpreting failures across surfaces.
 
 ## Scenario controller retained in the core
 

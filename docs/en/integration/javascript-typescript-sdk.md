@@ -106,7 +106,7 @@ Your application can replace the selection form with “Guide selected”, the m
 
 ## Keep a rejected choice understandable
 
-The API can reject a submitted choice even if the request reached it correctly. In the standalone API, submitting the blocked practice edge in this example returns HTTP `403` with code `EK-RULE-403`. The SDK rejects the promise with an `ExecKernelError`.
+The API can reject a submitted choice even if the request reached it correctly. In the standalone API, submitting the blocked practice edge in this example returns HTTP `403` with code `EK-SEC-NAV-002`. The SDK rejects the promise with an `ExecKernelError`.
 
 The application service in the complete example handles that known case by retrieving the current payload and returning a rejected result with the refreshed view. This is its `choose()` method; `this.session` and `this.client` are application-owned fields:
 
@@ -117,7 +117,7 @@ async choose(edgeId, context = {}) {
     await this.session.selectEdge(edgeId, context);
     return { accepted: true, view: this.view };
   } catch (error) {
-    if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-RULE-403') {
+    if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-SEC-NAV-002') {
       throw error;
     }
     const view = await this.resume(this.sessionId);
@@ -191,7 +191,7 @@ With the SDK and API connection variables already configured, run:
 node js-session-service.cjs
 ```
 
-The output's `initial` and `rejected.view` contain the choices at node `10`. `rejected.accepted` is `false` with `EK-RULE-403`. Both `selected.view` and `resumed` show the guide result at node `20`. A real request obtains the edge ID from the person's selection instead of following the demonstration's fixed sequence.
+The output's `initial` and `rejected.view` contain the choices at node `10`. `rejected.accepted` is `false` with `EK-SEC-NAV-002`. Both `selected.view` and `resumed` show the guide result at node `20`. A real request obtains the edge ID from the person's selection instead of following the demonstration's fixed sequence.
 
 <details>
 <summary>Complete JavaScript service and demonstration</summary>
@@ -271,7 +271,7 @@ class SessionService {
       await this.session.selectEdge(edgeId, context);
       return { accepted: true, view: this.view };
     } catch (error) {
-      if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-RULE-403') {
+      if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-SEC-NAV-002') {
         throw error;
       }
       // A known rejection: refresh the view; do not repeat the rejected choice.

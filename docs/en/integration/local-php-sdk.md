@@ -208,7 +208,7 @@ try {
 
 For this graph's blocked practice choice, recovery returns node `10` with the guide still available. Your application shows the notice beside the refreshed choices. It does not silently select the guide or turn the rejected context into saved state.
 
-The base class is `ExecKernel\Exceptions\ExecKernelException`, with plural `Exceptions`. It differs from the core's `ExecKernel\Exception\ExecKernelException`. The local SDK mapper can use `ExecKernelRemoteErrorException` for this security rejection; that class name does not mean an HTTP request occurred. Read `code()`, `context()` and `hint()` to decide what happened, and keep diagnostic details separate from the message shown to the person.
+The base class is `ExecKernel\Exceptions\ExecKernelException`, with plural `Exceptions`. It differs from the core's `ExecKernel\Exception\ExecKernelException`. The local SDK mapper can use `ExecKernelExecutionException` for this security rejection; that class name does not mean an HTTP request occurred. Read `code()`, `context()` and `hint()` to decide what happened, and keep diagnostic details separate from the message shown to the person.
 
 Input rejection is a different case. For example, sending `['practiceEnabled' => null]` during navigation produces `EK-SESSION-002` under the standard runtime policy and leaves the saved state unchanged. Correct the application data before trying again.
 

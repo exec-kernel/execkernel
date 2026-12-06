@@ -12,7 +12,7 @@ Seven bilingual scenarios in fixtures/scenarios.v1.json: Wi-Fi reconnection, fai
 
 Graph technical-support, id 62001, revision 1.0.0, strict validation, 12 nodes, 19 edges, three terminal results: restored (90), operator incident (92), escalated (93). Start 10 -> 20 device or 30 network; 20 -> 21 reconnect, 40 DNS or 93 escalation; 30 -> 31 incident, 32 restart, 40 DNS or 93 escalation; 21/32 -> 50 verify; 31 -> 92; 40 -> 41 refresh or 50; 41 -> 50; 50 -> 90, 20, 30 or 93. Context conditions are engine-owned. The user confirms actual available edges.
 
-Cycle Breaker: in persistent-device/network scenarios verification allows revisiting 20/30. Previously used 201/302 cannot be reused; the motor reports blocked/cycle_blocked, and a direct retry is rejected with public HTTP EK-CYCLE-001. The alternate escalation edge remains available. Revisiting a node is not forbidden; the engine does not itself guarantee termination. UI must not duplicate this rule or fake history.
+Cycle Breaker: in persistent-device/network scenarios verification allows revisiting 20/30. Previously used 201/302 cannot be reused; the motor reports blocked/cycle_blocked, and a direct retry is rejected with public HTTP EK-SEC-CYC-001. The alternate escalation edge remains available. Revisiting a node is not forbidden; the engine does not itself guarantee termination. UI must not duplicate this rule or fake history.
 
 ## UX
 

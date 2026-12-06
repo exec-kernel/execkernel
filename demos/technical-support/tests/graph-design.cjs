@@ -34,7 +34,7 @@ async function main(){
   try{
    const initial=stable(session);
    const wrong=scenario.steps[0][2]===101?102:101;
-   await assert.rejects(call(()=>session.selectEdge(wrong)),e=>e instanceof ExecKernelError&&e.ekCode==='EK-RULE-403');
+   await assert.rejects(call(()=>session.selectEdge(wrong)),e=>e instanceof ExecKernelError&&e.ekCode==='EK-SEC-NAV-002');
    session=await call(()=>client.restoreSession(id));
    assert.deepEqual(stable(session),initial);
    const traversed=[];
@@ -45,7 +45,7 @@ async function main(){
      const blocked=session.currentNode.edges.find(e=>e.id===scenario.cycle);
      assert.equal(blocked.availability,'blocked');assert.equal(blocked.disabledReason,'cycle_blocked');
      const before=stable(session);
-     await assert.rejects(call(()=>session.selectEdge(scenario.cycle)),e=>e instanceof ExecKernelError&&e.ekCode==='EK-CYCLE-001');
+     await assert.rejects(call(()=>session.selectEdge(scenario.cycle)),e=>e instanceof ExecKernelError&&e.ekCode==='EK-SEC-CYC-001');
      session=await call(()=>client.restoreSession(id));assert.deepEqual(stable(session),before);
      assert.equal(session.currentNode.nodeId,node);assert.equal(session.currentNode.edges.find(e=>e.id===scenario.cycle).disabledReason,'cycle_blocked');
      console.log('CYCLE_REUSE_REJECTED',scenario.id,scenario.cycle);

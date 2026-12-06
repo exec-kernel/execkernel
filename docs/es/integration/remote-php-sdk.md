@@ -162,7 +162,7 @@ Para consultar sólo la posición, utiliza `$client->status($sessionId)`: devuel
 
 ## Resolver una llamada rechazada o incierta
 
-Las operaciones del SDK comunican los fallos mediante subclases de `ExecKernelException`. Utiliza `code()` para decidir el comportamiento de tu aplicación y `details()` para acceder a la información HTTP y de trazas disponible. La API convierte el bloqueo de una arista en `EK-RULE-403`; tu aplicación puede recuperar la pregunta y explicar que esa opción no está disponible.
+Las operaciones del SDK comunican los fallos mediante subclases de `ExecKernelException`. Utiliza `code()` para decidir el comportamiento de tu aplicación y `details()` para acceder a la información HTTP y de trazas disponible. La API convierte el bloqueo de una arista en `EK-SEC-NAV-002`; tu aplicación puede recuperar la pregunta y explicar que esa opción no está disponible.
 
 Si la conexión falla después de enviar una elección, la API puede haberla guardado ya. Conserva el identificador de sesión conocido y recupera la sesión antes de decidir si hace falta otra transición. Un `start()` correcto devuelve un identificador nuevo generado por el servidor, por lo que perder esa respuesta es un caso distinto: esta API no admite un identificador de inicio proporcionado por el cliente ni una clave de idempotencia. La [guía de diagnóstico](https://docs.execkernel.org/es/integration/client-errors-transport-diagnostics/) desarrolla estas decisiones de recuperación.
 

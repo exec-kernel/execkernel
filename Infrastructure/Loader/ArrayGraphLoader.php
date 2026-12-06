@@ -127,11 +127,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             : (string) $payloadGraphId === $requestedGraphCode;
 
         if (!$matchesGraphCode && !$matchesGraphId) {
-            throw new LoaderInvalidArrayException([
-                'graph_code' => $graphCode,
-                'payload_graph_code' => $payloadGraphCode,
-                'payload_graph_id' => $payloadGraphId,
-            ]);
+            throw new \ExecKernel\Exception\FlowNotFoundException($requestedGraphCode);
         }
 
         $nodes = $this->payload['nodes'] ?? null;

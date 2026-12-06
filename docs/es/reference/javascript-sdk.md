@@ -198,7 +198,7 @@ El transporte lee y valida un objeto JSON y rechaza claves duplicadas cuando dis
 | HTTP 3xx–5xx o `error` distinto de false y null | Error remoto normalizado; añade estado y cabecera válida de traza al contexto. |
 | `persisted: false` explícito | `EK-SYS-002`, tipo `PersistenceError`. |
 
-Los alias remotos `ek_code/ekCode/code` deben coincidir; códigos ausentes o contradictorios se convierten en `EK-EXTERNAL-000`. La API independiente responde a una sesión ausente con HTTP 400 / `EK-INPUT-400`, sin sintetizar un código de sesión del dominio. Consulta [Códigos de error y excepciones](https://docs.execkernel.org/es/reference/error-codes-exceptions/).
+Los alias remotos `ek_code/ekCode/code` deben coincidir; códigos ausentes o contradictorios se convierten en `EK-EXTERNAL-000`. La API independiente responde a una sesión ausente con HTTP 404 / `EK-SESSION-001`, sin sintetizar un código de sesión del dominio. Consulta [Códigos de error y excepciones](https://docs.execkernel.org/es/reference/error-codes-exceptions/).
 
 `EventEmitter.on(event: string, handler): () => void` devuelve una función para cancelar la suscripción; `off(event, handler): void` elimina el handler; `emit(event, payload?): void` invoca los observadores. Los handlers pueden devolver promesas, pero la operación no espera a que terminen; sus excepciones/rechazos quedan contenidos.
 

@@ -30,9 +30,9 @@ function remoteProblem(e:unknown):Problem{
 }
 function knownRejection(e:unknown):boolean{
  return e instanceof ExecKernelError&&(
-  (e.ekCode==='EK-CYCLE-001'&&e.context.http===409)||
-  (e.ekCode==='EK-RULE-403'&&e.context.http===403)||
-  (e.ekCode==='EK-EDGE-404'&&e.context.http===400)
+  (e.ekCode==='EK-SEC-CYC-001'&&e.context.http===409)||
+  (e.ekCode==='EK-SEC-NAV-002'&&e.context.http===403)||
+  (e.ekCode==='EK-SEC-NAV-001'&&e.context.http===400)
  );
 }
 export class CaseService{

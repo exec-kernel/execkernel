@@ -67,14 +67,14 @@ async function main(){
  // Exact lead boundary with a controlled BFF observation; engine wall clock is untouched.
  let c=await start(t);const slot=getSlot(c,'D3-0900');
  factNow=slot.startEpoch-86399;
- await problem(()=>next(t,c,101,slot.id),422,'transition_rejected','EK-RULE-403');
+ await problem(()=>next(t,c,101,slot.id),422,'transition_rejected','EK-SEC-NAV-002');
  assert.equal((await read(t)).case.revision,c.revision);
  factNow=slot.startEpoch-86400;
  c=await next(t,c,101,slot.id);assert.equal(c.state.context.lead_seconds,86400);
  assert.ok(available(c).includes(201));
  factNow++;
  const before=c;
- await problem(()=>next(t,c,201),422,'transition_rejected','EK-RULE-403');
+ await problem(()=>next(t,c,201),422,'transition_rejected','EK-SEC-NAV-002');
  assert.deepEqual((await read(t)).case,before);
  assert.equal((await read(t)).serverNow,factNow);
  factNow=null;t=await reset(t);
@@ -139,7 +139,7 @@ async function main(){
   await sleep(1000);
  }
  assert.ok(!available(exp).includes(201));
- await problem(()=>next(expiryToken,exp,201),422,'transition_rejected','EK-RULE-403');
+ await problem(()=>next(expiryToken,exp,201),422,'transition_rejected','EK-SEC-NAV-002');
  assert.equal((await read(expiryToken)).case.revision,exp.revision);
  exp=await next(expiryToken,exp,204);assert.equal(exp.state.nodeId,91);
  const still=await read(ambiguousToken);

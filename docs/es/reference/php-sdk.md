@@ -162,7 +162,7 @@ $choice = (new EdgeChoiceBuilder())
 | `HttpTransport` | `__construct(Config $config, ?SdkEventDispatcher $dispatcher = null)`. Utiliza streams PHP, aplica `timeoutSeconds`, desactiva redirecciones, lee cuerpos de error y comprueba respuestas incompletas. Un fallo al abrir el stream produce una excepción de conexión; un timeout observado durante la lectura produce una excepción de timeout. |
 | `GuzzleTransport` | `__construct(Config $config, Psr\Http\Client\ClientInterface $client, Psr\Http\Message\RequestFactoryInterface $requestFactory, Psr\Http\Message\StreamFactoryInterface $streamFactory, ?SdkEventDispatcher $dispatcher = null)`. Utiliza el cliente PSR-18 proporcionado. Configura su plazo y su política de transporte en ese cliente: este adaptador no aplica `Config::timeoutSeconds()`. |
 
-Los dos transportes integrados requieren un objeto JSON de respuesta y rechazan claves duplicadas. Un JSON inválido con estado 2xx produce `ExecKernelRemoteErrorException` con `EK-SYS-003`; en un error HTTP produce `EK-EXTERNAL-000`. El cliente trata como errores los estados 3xx–5xx y un campo `error` distinto de false y null. Un transporte propio debe devolver datos ya decodificados y válidos con la forma de metadatos indicada.
+Los dos transportes integrados requieren un objeto JSON de respuesta y rechazan claves duplicadas. Un JSON inválido con estado 2xx produce `ExecKernelExecutionException` con `EK-SYS-003`; en un error HTTP produce `EK-EXTERNAL-000`. El cliente trata como errores los estados 3xx–5xx y un campo `error` distinto de false y null. Un transporte propio debe devolver datos ya decodificados y válidos con la forma de metadatos indicada.
 
 `RetryPolicy::__construct(int $retries = 0, int $backoffMs = 0)` rechaza valores negativos y un backoff demasiado grande para convertirlo a microsegundos. Sus métodos son `noRetries(): self` estático, `retries(): int`, `backoffMs(): int`, `shouldRetry(int $attempt, ?Throwable $exception = null, bool $readOnly = false): bool` y `wait(): void`.
 
@@ -176,8 +176,8 @@ Las excepciones del SDK pertenecen a `ExecKernel\Exceptions`, un namespace disti
 
 | Excepción | Origen habitual |
 | --- | --- |
-| `ExecKernelInvalidStateException` | Datos inválidos del SDK; familias de códigos `SESSION`, `STATE`, `CYCLE` y `SELECT` mapeadas. |
-| `ExecKernelRemoteErrorException` | Otros errores del motor/servidor mapeados, respuestas mal formadas, persistencia sin confirmar o fallos inesperados del adaptador. También puede proceder de un adaptador local. |
+| `ExecKernelInvalidStateException` | Datos inválidos del SDK; códigos de estado mapeados (consulta la referencia de códigos de error). |
+| `ExecKernelExecutionException` | Otros errores del motor/servidor mapeados, respuestas mal formadas, persistencia sin confirmar o fallos inesperados del adaptador. También puede proceder de un adaptador local. |
 | `ExecKernelConnectionException` | Entrega fallida o incompleta del transporte. |
 | `ExecKernelTimeoutException` | Timeout reconocido por un transporte integrado. |
 

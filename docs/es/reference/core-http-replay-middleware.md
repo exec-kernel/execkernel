@@ -220,7 +220,7 @@ Las respuestas del core conservan el código del dominio en `error.ek_code`. Tam
 
 `ErrorHttpMapper` aplica su mapa explícito y después el estado HTTP válido de la excepción del dominio; `EK-SYS-*` y `EK-INT-*` son errores de servidor. Otros throwables se convierten en 500. Los errores de sesiones utilizan la conversión del motor con datos públicos filtrados. Los errores de replay se construyen sólo desde el catálogo y no se despachan mediante observadores del motor activo.
 
-Replay genera una traza nueva en lugar de adoptar cabeceras de entrada. La API independiente utiliza otro envelope, `error.code/message/details`, y remapea varios códigos del dominio. Consulta [Códigos de error y excepciones](https://docs.execkernel.org/es/reference/error-codes-exceptions/) para interpretar fallos entre superficies.
+Replay genera una traza nueva en lugar de adoptar cabeceras de entrada. La API independiente utiliza otro envelope, `error.code/message/details`, y conserva códigos funcionales conocidos del dominio con mensajes públicos fijos. Consulta [Códigos de error y excepciones](https://docs.execkernel.org/es/reference/error-codes-exceptions/) para interpretar fallos entre superficies.
 
 ## Controlador de escenarios conservado en el core
 

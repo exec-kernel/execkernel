@@ -27,7 +27,7 @@ CaseView: caseId, revision, graphCode, service, createdAt (remote created_at, Un
 
 slotId required only for 101/301. BFF resolves catalog facts and computes lead_seconds = startEpoch - current server time for the explicit candidate attempt via selectEdge. For 201/401 update only committed slot lead, no alternate slot. Engine evaluates threshold, roster, age and navigation; BFF checks identity/integrity, not duplicate approval predicates. No remote preview: candidate edges 101/301 may be blocked on committed facts until the explicit candidate attempt. Committed lead can become stale; previous payload does not prove confirmation eligibility. 202 preserves old selection, not an inventory hold. Cancel/close/202 no context patch. Confirm does not reserve inventory. Terminal immutable.
 
-Real API session_age: through 120 seconds inclusive; from 121 explicit expired close is available. Reads can change availability at the same revision and node. UI reads real state, no automatic advancement, renewal or locally evaluated edge eligibility. Separate candidate from committed facts. EK-RULE-403 is generic; do not assert which particular rule failed without evidence.
+Real API session_age: through 120 seconds inclusive; from 121 explicit expired close is available. Reads can change availability at the same revision and node. UI reads real state, no automatic advancement, renewal or locally evaluated edge eligibility. Separate candidate from committed facts. EK-SEC-NAV-002 is generic; do not assert which particular rule failed without evidence.
 
 ## Persistence and recovery
 

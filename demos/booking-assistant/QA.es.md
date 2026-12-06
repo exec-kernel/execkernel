@@ -34,4 +34,4 @@ Las pruebas de cobertura escriben sólo mediante la UI; las lecturas BFF son or�
 
 ## Límites
 
-Agenda ficticia, sin reservas reales, pagos, datos personales ni exclusión de inventario. Sin preview/replay remoto ni atomicidad distribuida. No se deduce un predicado concreto de EK-RULE-403. Protección de pestaña y backend durable, no lock distribuido. El TTL de store, la edad de sesión y el requisito de antelación son conceptos distintos. La aceptación no autoriza publicación ni despliegue.
+Agenda ficticia, sin reservas reales, pagos, datos personales ni exclusión de inventario. Sin preview/replay remoto ni atomicidad distribuida. No se deduce un predicado concreto de EK-SEC-NAV-002. Protección de pestaña y backend durable, no lock distribuido. El TTL de store, la edad de sesión y el requisito de antelación son conceptos distintos. La aceptación no autoriza publicación ni despliegue.

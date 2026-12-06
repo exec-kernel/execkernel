@@ -100,7 +100,7 @@ export class SessionService {
       await this.session.selectEdge(edgeId, context);
       return { accepted: true, view: this.view };
     } catch (error) {
-      if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-RULE-403') {
+      if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-SEC-NAV-002') {
         throw error;
       }
       // A known rejection: refresh the view; do not repeat the rejected choice.

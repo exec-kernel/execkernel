@@ -106,7 +106,7 @@ Tu aplicación puede sustituir el formulario por «Guía seleccionada», el mens
 
 ## Haz comprensible una elección rechazada
 
-La API puede rechazar una elección aunque la petición le haya llegado correctamente. En la API independiente, enviar la arista de práctica bloqueada de este ejemplo devuelve HTTP `403` con el código `EK-RULE-403`. El SDK rechaza la promesa con un `ExecKernelError`.
+La API puede rechazar una elección aunque la petición le haya llegado correctamente. En la API independiente, enviar la arista de práctica bloqueada de este ejemplo devuelve HTTP `403` con el código `EK-SEC-NAV-002`. El SDK rechaza la promesa con un `ExecKernelError`.
 
 El servicio de aplicación del ejemplo completo trata ese caso conocido recuperando el payload actual y devolviendo un resultado rechazado con la vista actualizada. Este es su método `choose()`; `this.session` y `this.client` son campos del código de tu aplicación:
 
@@ -117,7 +117,7 @@ async choose(edgeId, context = {}) {
     await this.session.selectEdge(edgeId, context);
     return { accepted: true, view: this.view };
   } catch (error) {
-    if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-RULE-403') {
+    if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-SEC-NAV-002') {
       throw error;
     }
     const view = await this.resume(this.sessionId);
@@ -191,7 +191,7 @@ Con el SDK y las variables de conexión a la API ya configurados, ejecuta:
 EXECKERNEL_LANG=es node js-session-service.cjs
 ```
 
-En la salida, `initial` y `rejected.view` contienen las opciones del nodo `10`. `rejected.accepted` vale `false` y lleva `EK-RULE-403`. Tanto `selected.view` como `resumed` muestran el resultado de la guía en el nodo `20`. Una petición real obtiene la arista de la elección de la persona en lugar de seguir la secuencia fija de la demostración.
+En la salida, `initial` y `rejected.view` contienen las opciones del nodo `10`. `rejected.accepted` vale `false` y lleva `EK-SEC-NAV-002`. Tanto `selected.view` como `resumed` muestran el resultado de la guía en el nodo `20`. Una petición real obtiene la arista de la elección de la persona en lugar de seguir la secuencia fija de la demostración.
 
 <details>
 <summary>Servicio de aplicación y demostración completos en JavaScript</summary>
@@ -271,7 +271,7 @@ class SessionService {
       await this.session.selectEdge(edgeId, context);
       return { accepted: true, view: this.view };
     } catch (error) {
-      if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-RULE-403') {
+      if (!(error instanceof ExecKernelError) || error.ekCode !== 'EK-SEC-NAV-002') {
         throw error;
       }
       // A known rejection: refresh the view; do not repeat the rejected choice.

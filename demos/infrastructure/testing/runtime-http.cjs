@@ -20,7 +20,7 @@ async function main() {
     try {
       assert.equal(session.currentNode.edges.find(e=>e.id===allowed).availability,'available');
       assert.equal(session.currentNode.edges.find(e=>e.id===blocked).availability,'blocked');
-      await assert.rejects(session.selectEdge(blocked),error=>error instanceof ExecKernelError && error.ekCode==='EK-RULE-403');
+      await assert.rejects(session.selectEdge(blocked),error=>error instanceof ExecKernelError && error.ekCode==='EK-SEC-NAV-002');
       const restored = await client.restoreSession(id);
       assert.equal(restored.currentNode.nodeId,1);
       const end = await restored.selectEdge(allowed);

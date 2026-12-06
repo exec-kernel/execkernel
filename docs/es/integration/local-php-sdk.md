@@ -208,7 +208,7 @@ try {
 
 Para la elección de práctica bloqueada de este grafo, la recuperación devuelve el nodo `10` con la guía todavía disponible. Tu aplicación muestra el aviso junto a las opciones actualizadas. No selecciona la guía silenciosamente ni convierte el contexto rechazado en estado guardado.
 
-La clase base es `ExecKernel\Exceptions\ExecKernelException`, con `Exceptions` en plural. Es distinta de `ExecKernel\Exception\ExecKernelException`, la del core. El mapeador del SDK local puede utilizar `ExecKernelRemoteErrorException` para este rechazo de seguridad; ese nombre de clase no significa que se haya realizado una petición HTTP. Consulta `code()`, `context()` y `hint()` para determinar qué ha ocurrido, y separa los detalles de diagnóstico del mensaje que muestras a la persona.
+La clase base es `ExecKernel\Exceptions\ExecKernelException`, con `Exceptions` en plural. Es distinta de `ExecKernel\Exception\ExecKernelException`, la del core. El mapeador del SDK local puede utilizar `ExecKernelExecutionException` para este rechazo de seguridad; ese nombre de clase no significa que se haya realizado una petición HTTP. Consulta `code()`, `context()` y `hint()` para determinar qué ha ocurrido, y separa los detalles de diagnóstico del mensaje que muestras a la persona.
 
 El rechazo de la entrada es otro caso. Por ejemplo, enviar `['practiceEnabled' => null]` durante la navegación produce `EK-SESSION-002` con la política estándar del motor y conserva el estado guardado. Corrige los datos de la aplicación antes de volver a intentarlo.
 

@@ -228,10 +228,10 @@ The standalone API has an explicit exception mapper. Its ordinary mapped respons
 ```json
 {
   "error": {
-    "code": "EK-INPUT-400",
+    "code": "EK-SESSION-001",
     "message": "Session not found.",
     "details": {
-      "http": 400,
+      "http": 404,
       "trace_id": "request-ref-01"
     }
   }
@@ -242,27 +242,31 @@ This illustrates a missing or expired session. The actual request supplies or re
 
 | Observed API code | HTTP status | Mapped condition |
 | --- | --- | --- |
-| `EK-INPUT-400` | `400` | Invalid request/context/language, or missing/expired session. |
-| `EK-FLOW-404` | `404` | Missing flow or route; selected loader identity mismatch. |
-| `EK-NODE-404` | `404` | `NodeNotFoundException`. |
-| `EK-EDGE-404` | `400` | Missing, disallowed or invalid edge selection. The code's suffix does not make this a `404` response. |
-| `EK-CYCLE-001` | `409` | Reused edge or mapped cycle failure. |
-| `EK-RULE-403` | `403` | Forbidden edge, failed condition/rule or prohibited edge policy. |
-| `EK-STATE-007` | `409` | Session persistence conflict. |
-| `EK-SEC-SES-001` | `409` | Session integrity failure. |
-| `EK-RATE-429` | `429` | Session-request limiter or deployment ingress limiter. |
-| `EK-API-003` | `401` | Bundled deployment bearer authentication failure. |
-| `EK-ENGINE-500` | `500` | Unmapped exception or generic dependency failure. |
-| `EK-ENGINE-500` | `503` | Deployment bootstrap/backend unavailable. |
-| `EK-INPUT-400` | `413` | Bundled Nginx request body limit. |
+| `EK-INPUT-400`; `EK-API-001` for domain malformed request | 400 | Invalid JSON or request fields |
+| `EK-SEC-CTX-001`, `EK-PERF-003`, `EK-META-003` | 400 | Invalid context key, context limit or unknown language |
+| `EK-HTTP-404` | 404 | Unknown route |
+| `EK-API-004`, `EK-SELECT-002` | 404 | Unknown graph or missing target node |
+| `EK-SESSION-001` | 404 | Missing session (including expired entries no longer returned by the store) |
+| `EK-TIME-002` | 410 | Explicit engine session expiration |
+| `EK-SEC-NAV-001`, `EK-SELECT-001` | 400 | Invalid edge or selection |
+| `EK-SEC-NAV-002`, `EK-RULE-003`, `EK-SEC-CON-001`, `EK-SEC-POL-001/002/004` | 403 | Blocked edge, rule rejection or security policy |
+| `EK-SEC-CYC-001`, `EK-CYCLE-001/002/003` | 409 | Reused edge or cycle |
+| `EK-STATE-004/007`, `EK-RACE-001`, `EK-LOCK-001`, `EK-SEC-SES-001`, `EK-PERF-004` | 409 | Terminal transition, persistence or concurrency conflict, integrity or history limit |
+| `EK-SEC-POL-003` | 429 | Engine transition limit |
+| `EK-API-003` | 401 | Deployment bearer rejection |
+| `EK-RATE-429` | 429 | Request rate limit |
+| `EK-HTTP-405` | 405 | Method not allowed |
+| `EK-ENGINE-500` | 500 | Unhandled engine/adapter fault |
+| `EK-ENGINE-500` | 503 | Deployment bootstrap/backend unavailable |
+| `EK-INPUT-400` | 413 | Nginx request body limit |
 
 The session limiter created by `createApp` can add `session_id`, `window_seconds` and `max_requests` to `details`. Nginx's rate-limit envelope includes `http` and `trace_id`. These are different producers of the same API code.
 
-For example, core `SessionNotFoundException` carries `EK-SESSION-001` and its own `404` status, while the standalone API deliberately returns `EK-INPUT-400` / `400`. [HTTP API endpoints](https://docs.execkernel.org/reference/http-api-endpoints/) specifies the operations; [core HTTP middleware](https://docs.execkernel.org/reference/core-http-replay-middleware/) documents its separate mapping.
+The standalone mapper preserves known safe domain codes and uses fixed public messages; it never serializes the underlying exception context. Unknown or internal failures return a generic server error. The Core HTTP middleware has a separate response envelope and shares the known status mapping.
 
 ## SDK representations and transport failures
 
-The PHP SDK exception namespace is `ExecKernel\Exceptions`, plural; it is distinct from the core's `ExecKernel\Exception`. Read `code()` and `details()` on the SDK exception. Remote codes in the `EK-SESSION`, `EK-STATE`, `EK-CYCLE` and `EK-SELECT` families map to `ExecKernelInvalidStateException`; other remote codes use `ExecKernelRemoteErrorException`. This mapping uses the received code, so a standalone-API `EK-INPUT-400` missing-session error follows the remote-error branch.
+The PHP SDK uses the namespace `ExecKernel\Exceptions`, distinct from `ExecKernel\Exception` in Core. Both the local and HTTP clients map the original EK code. The `SESSION`, `STATE`, `CYCLE` and `SELECT` families, plus `EK-SEC-NAV-001`, `EK-SEC-CYC-001`, `EK-TIME-002`, `EK-SEC-SES-001`, `EK-RACE-001` and `EK-LOCK-001`, map to `ExecKernelInvalidStateException`. Other mapped errors use the neutral `ExecKernelExecutionException`. For example, an absent session is `EK-SESSION-001` in either client. HTTP responses additionally carry status and trace metadata.
 
 Connection and timeout failures use `ExecKernelConnectionException` and `ExecKernelTimeoutException`. Transport eligibility is recorded by `details.retryable_transport`; operation mutability and configured `RetryPolicy` still control whether a request repeats. A generic unexpected local throwable is wrapped with `EK-SYS-001`. A generic transport failure can use `EK-SYS-002` with retry disabled.
 

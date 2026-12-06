@@ -45,7 +45,7 @@ test('Support real cycle rejection, state recovery, language and terminal',async
  expect(c.caseId).toMatch(/^[a-f0-9]{32}$/);expect(c.revision).toMatch(/^[a-f0-9]{64}$/);
  expect(JSON.stringify(c)).not.toMatch(/sessionId|session_id|engine_id|token_hash|api-token/);
  const first=c;
- expect(await post(request,'case/next',{...identity(c),edgeId:102},h,422)).toEqual({error:'transition_rejected',ekCode:'EK-RULE-403'});
+ expect(await post(request,'case/next',{...identity(c),edgeId:102},h,422)).toEqual({error:'transition_rejected',ekCode:'EK-SEC-NAV-002'});
  expect((await get(request,'case')).case).toEqual(first);
  c=await next(request,c,101,h,'es');
  expect(c.payload.title).toBe('Comprobar el dispositivo y el Wi-Fi');
@@ -58,7 +58,7 @@ test('Support real cycle rejection, state recovery, language and terminal',async
  expect(c.state.nodeId).toBe(20);expect(allowed(c)).toEqual([203]);
  expect(c.payload.edges.find((e:any)=>e.id===201)).toMatchObject({availability:'blocked',disabledReason:'cycle_blocked'});
  const before=c;
- expect(await post(request,'case/next',{...identity(c),edgeId:201},h,422)).toEqual({error:'transition_rejected',ekCode:'EK-CYCLE-001'});
+ expect(await post(request,'case/next',{...identity(c),edgeId:201},h,422)).toEqual({error:'transition_rejected',ekCode:'EK-SEC-CYC-001'});
  expect((await get(request,'case')).case).toEqual(before);
  const ins=await get(request,'inspection');
  expect(ins.provenance).toBe('active-session');expect(ins.state).toEqual(c.state);expect(ins.payload).toEqual(c.payload);

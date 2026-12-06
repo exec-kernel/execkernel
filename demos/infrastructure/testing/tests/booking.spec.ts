@@ -42,7 +42,7 @@ test('Booking actual UTC agenda, unavailable slots, candidate/committed facts, c
  expect(allowed(c)).toEqual([102]);
  const initial=c;
  for(const id of ['D0-0900','D2-1100','D3-1500']){
-  expect(await post(request,'case/next',action(c,101,{slotId:id}),h,422)).toEqual({error:'transition_rejected',ekCode:'EK-RULE-403'});
+  expect(await post(request,'case/next',action(c,101,{slotId:id}),h,422)).toEqual({error:'transition_rejected',ekCode:'EK-SEC-NAV-002'});
   expect((await read(request)).case).toEqual(initial);
  }
  await post(request,'case/next',action(c,101),h,400);
@@ -73,7 +73,7 @@ test('Booking bounded reselection, cancellation and same-slot independent worksp
   c=await next(a,c,202,h);expect(c.state.nodeId).toBe(30);expect(c.state.context.slot_id).toBe('D2-0900');
   c=await next(a,c,301,h,{slotId:'D3-1500'});
   expect(c.state.nodeId).toBe(40);expect(c.state.context.slot_reselected).toBe(true);
-  expect(await post(a,'case/next',action(c,202),h,422)).toEqual({error:'transition_rejected',ekCode:'EK-EDGE-404'});
+  expect(await post(a,'case/next',action(c,202),h,422)).toEqual({error:'transition_rejected',ekCode:'EK-SEC-NAV-001'});
   c=await next(a,c,401,h);expect(c.state.nodeId).toBe(90);
   expect((await read(b)).case).toEqual(d);
   d=await next(b,d,203,h);expect(d.state.nodeId).toBe(92);

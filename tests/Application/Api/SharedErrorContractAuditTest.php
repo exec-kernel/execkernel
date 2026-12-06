@@ -73,6 +73,35 @@ final class SharedErrorContractAuditTest extends TestCase
         self::assertSame(1,$e->details()['a']);self::assertSame(2,$e->details()['b']);
     }
 
+    public function testNeutralSdkExecutionClassAndCanonicalStateCodes():void {
+        $mapper=new ExecKernelErrorMapper();
+        self::assertFalse(class_exists('ExecKernel\\Exceptions\\ExecKernelRemoteErrorException'));
+        $cases=[
+            [new \ExecKernel\Exception\FlowNotFoundException('missing'), 'EK-API-004', 404, \ExecKernel\Exceptions\ExecKernelExecutionException::class],
+            [new \ExecKernel\Exception\SessionNotFoundException('missing'), 'EK-SESSION-001', 404, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
+            [new \ExecKernel\Exception\InvalidEdgeException(99,1), 'EK-SEC-NAV-001', 400, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
+            [new \ExecKernel\Exception\RaulCycleException(5), 'EK-SEC-CYC-001', 409, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
+            [new \ExecKernel\Exception\ForbiddenEdgeException(9), 'EK-SEC-NAV-002', 403, \ExecKernel\Exceptions\ExecKernelExecutionException::class],
+            [new \ExecKernel\Exception\SessionExpiredException(1,2,1), 'EK-TIME-002', 410, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
+        ];
+        foreach ($cases as [$domain,$code,$status,$class]) {
+            $local=$mapper->fromThrowable($domain);
+            self::assertInstanceOf($class,$local);
+            self::assertSame($code,$local->code());
+            self::assertSame($status,(new ErrorHttpMapper())->resolveStatus($domain));
+            $remote=$mapper->fromErrorDto((new PayloadHydrator())->hydrateError([
+                'error'=>['code'=>$code,'message'=>'Public diagnostic','details'=>['http'=>$status,'trace_id'=>'trace-parity']]
+            ]));
+            self::assertInstanceOf($class,$remote);
+            self::assertSame($code,$remote->code());
+            self::assertSame(['http'=>$status,'trace_id'=>'trace-parity'],$remote->details());
+        }
+        $unexpected=$mapper->fromThrowable(new RuntimeException('synthetic private'));
+        self::assertInstanceOf(\ExecKernel\Exceptions\ExecKernelExecutionException::class,$unexpected);
+        self::assertSame('EK-SYS-001',$unexpected->code());
+        self::assertSame('Unexpected SDK adapter error',$unexpected->getMessage());
+    }
+
     public function testMiddlewareFaultsAre5xxAndTraceIsStable():void {
         $factory=new FlowHttpResponseFactory((new ExecKernelFactory())->build(timeProvider:FixedTimeProvider::fromTimestamp(0)));
         foreach ([new DependencyFailureException(['reason'=>'io']),new SerializationException(),new GenericExecKernelException('EK-SYS-001','bad',httpStatus:200)] as $e) {

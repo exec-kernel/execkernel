@@ -27,7 +27,7 @@ const same=(a:unknown,b:unknown)=>JSON.stringify(canonical(a))===JSON.stringify(
 const ek=(e:unknown)=>e instanceof ExecKernelError?e.ekCode:undefined;
 const uncertain=(e?:unknown)=>new Problem(503,'case_reconciliation_required',ek(e));
 function knownRejection(e:unknown){
- return e instanceof ExecKernelError&&((e.ekCode==='EK-RULE-403'&&e.context.http===403)||(e.ekCode==='EK-EDGE-404'&&e.context.http===400)||(e.ekCode==='EK-CYCLE-001'&&e.context.http===409));
+ return e instanceof ExecKernelError&&((e.ekCode==='EK-SEC-NAV-002'&&e.context.http===403)||(e.ekCode==='EK-SEC-NAV-001'&&e.context.http===400)||(e.ekCode==='EK-SEC-CYC-001'&&e.context.http===409));
 }
 const selectRows=`SELECT o.handle,o.owner_hash,o.engine_id,o.expires_at,c.service_id,c.phase,c.confirmed_revision,c.intent
  FROM owned_sessions o JOIN booking_cases c ON c.handle=o.handle WHERE o.graph_code=?`;

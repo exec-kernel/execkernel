@@ -19,7 +19,7 @@ An HTTP error status alone does not establish that every write was rolled back. 
 
 ## Read the SDK error, then choose the application message
 
-The PHP SDK throws exceptions derived from `ExecKernel\Exceptions\ExecKernelException`. Its `code()` is the ExecKernel code; `details()` contains available metadata such as `http` and `trace_id`. Transport failures use `ExecKernelConnectionException` or `ExecKernelTimeoutException`. A remote response can instead produce a mapped state exception or `ExecKernelRemoteErrorException`.
+The PHP SDK throws exceptions derived from `ExecKernel\Exceptions\ExecKernelException`. Its `code()` is the ExecKernel code; `details()` contains available metadata such as `http` and `trace_id`. Transport failures use `ExecKernelConnectionException` or `ExecKernelTimeoutException`. A remote response can instead produce a mapped state exception or `ExecKernelExecutionException`.
 
 A code is useful together with the exception class and response metadata. For example, `EK-SYS-002` can occur in a transport failure or when persistence was not confirmed. Testing only that string cannot distinguish all outcomes.
 
@@ -37,7 +37,7 @@ try {
     $outcome = ['kind' => 'check-session', 'session_id' => $state->sessionId];
 } catch (ExecKernelException $error) {
     $outcome = [
-        'kind' => $error->code() === 'EK-RULE-403' ? 'rejected' : 'error',
+        'kind' => $error->code() === 'EK-SEC-NAV-002' ? 'rejected' : 'error',
         'code' => $error->code(),
         'http' => $error->details()['http'] ?? null,
         'trace_id' => $error->details()['trace_id'] ?? null,
@@ -61,7 +61,7 @@ async function submitChoice(session, edgeId) {
   } catch (error) {
     if (!(error instanceof ExecKernelError)) throw error;
     return {
-      kind: error.ekCode === 'EK-RULE-403' ? 'rejected' : 'check-session',
+      kind: error.ekCode === 'EK-SEC-NAV-002' ? 'rejected' : 'check-session',
       code: error.ekCode,
       http: error.context.http ?? null,
       traceId: error.context.trace_id ?? null,
@@ -76,7 +76,7 @@ These examples use the code returned by the standalone API for the blocked choic
 
 We reuse the `learning-path` graph from [Anatomy of a graph](https://docs.execkernel.org/graphs/anatomy/) and its API catalogue adaptation from [HTTP API integration](https://docs.execkernel.org/integration/http-api/). At node `10`, edge `101` selects a guide and reaches terminal `20`; edge `102` selects practice and reaches terminal `30` when `practiceEnabled` is true.
 
-Start with practice disabled. Choosing `102` produces HTTP `403` and `EK-RULE-403`. Resuming that session returns node `10`. The application can show the current options and explain the rejection.
+Start with practice disabled. Choosing `102` produces HTTP `403` and `EK-SEC-NAV-002`. Resuming that session returns node `10`. The application can show the current options and explain the rejection.
 
 Now send the same choice with `practiceEnabled: true`, but lose the reply after the API processes it. The local PHP DTO still describes node `10`, while the API has saved node `30`:
 
@@ -98,7 +98,7 @@ The complete [diagnostics-recovery.php example](https://docs.execkernel.org/exam
 
 ```json
 {
-  "rejected_choice": { "code": "EK-RULE-403", "http": 403 },
+  "rejected_choice": { "code": "EK-SEC-NAV-002", "http": 403 },
   "node_after_rejection": 10,
   "uncertain_code": "EK-SYS-002",
   "choice_requests_after_rejection": 1,

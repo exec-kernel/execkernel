@@ -30,7 +30,7 @@ async function restore(s,lang=open.get(s.sessionId)){
  const t=await call(()=>make(lang).restoreSession(s.sessionId));resumes++;
  assert.equal(t.sessionId,s.sessionId);return t;
 }
-async function reject(s,edge,updates={},code='EK-RULE-403'){
+async function reject(s,edge,updates={},code='EK-SEC-NAV-002'){
  const before=stable(s);
  await assert.rejects(call(()=>s.selectEdge(edge,updates)),e=>e instanceof ExecKernelError&&e.ekCode===code,`expected ${code} on edge ${edge}`);
  const restored=await restore(s);assert.deepEqual(stable(restored),before);rejections++;return restored;
@@ -89,7 +89,7 @@ async function main(){
  s=await move(s,202);assert.deepEqual(allowed(s),[302]);
  s=await reject(s,301,candidate(s,'D3-0900',false));
  s=await selected(s,'D3-0900',true);assert.deepEqual(allowed(s),[401,402]);
- s=await reject(s,202,{},'EK-EDGE-404');
+ s=await reject(s,202,{},'EK-SEC-NAV-001');
  s=await move(s,401,{lead_seconds:s.context.slot_start_epoch-now()});await end(s,90);
  console.log('BOOKING_RESELECT_AND_RESUME_PASS');
  for(const [node,edge] of [[10,102],[20,203],[30,302],[40,402]]){

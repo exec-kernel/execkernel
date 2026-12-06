@@ -2038,9 +2038,9 @@
         "constants": []
     },
     {
-        "class": "ExecKernel\\Exceptions\\ExecKernelRemoteErrorException",
+        "class": "ExecKernel\\Exceptions\\ExecKernelExecutionException",
         "interface": false,
-        "source": "Application/sdk/php/src/Exceptions/ExecKernelRemoteErrorException.php",
+        "source": "Application/sdk/php/src/Exceptions/ExecKernelExecutionException.php",
         "methods": [],
         "properties": [],
         "constants": []

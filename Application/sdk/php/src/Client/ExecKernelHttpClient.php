@@ -14,7 +14,7 @@ use ExecKernel\DTO\SessionStatusDTO;
 use ExecKernel\Exceptions\ExecKernelException;
 use ExecKernel\Exceptions\ExecKernelInvalidStateException;
 use ExecKernel\Exceptions\ExecKernelConnectionException;
-use ExecKernel\Exceptions\ExecKernelRemoteErrorException;
+use ExecKernel\Exceptions\ExecKernelExecutionException;
 use ExecKernel\Utils\SdkData;
 use ExecKernel\Utils\HttpWire;
 use ExecKernel\Serializer\PayloadHydrator;
@@ -120,7 +120,7 @@ final class ExecKernelHttpClient implements ExecKernelClientInterface
         $body=$response['body'];
         if (array_key_exists('persisted',$body)) {
             if (!is_bool($body['persisted'])) SdkData::invalid('persisted');
-            if (!$body['persisted']) throw new ExecKernelRemoteErrorException('EK-SYS-002','Session persistence not confirmed',HttpWire::metadata($response['status'],$response['headers']??[]));
+            if (!$body['persisted']) throw new ExecKernelExecutionException('EK-SYS-002','Session persistence not confirmed',HttpWire::metadata($response['status'],$response['headers']??[]));
         }
         if (array_key_exists('state',$body)) {
             if (!is_array($body['state'])) SdkData::invalid('state');
@@ -148,7 +148,7 @@ final class ExecKernelHttpClient implements ExecKernelClientInterface
             $this->emitSessionError($e,$payload);
             throw $e;
         } catch (\Throwable $e) {
-            $error=new ExecKernelRemoteErrorException('EK-SYS-002','SDK operation failed',previous:$e);
+            $error=new ExecKernelExecutionException('EK-SYS-002','SDK operation failed',previous:$e);
             $this->emitSessionError($error,$payload);
             throw $error;
         }

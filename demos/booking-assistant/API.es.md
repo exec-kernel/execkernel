@@ -27,7 +27,7 @@ CaseView: caseId, revision, graphCode, service, createdAt (created_at remoto, se
 
 slotId obligatorio sólo para 101/301. BFF resuelve slot del catálogo y hechos escalares, calcula lead_seconds = startEpoch - serverNow en el intento y envía selectEdge con candidato. En 201/401 actualiza sólo lead_seconds de franja consolidada, no admite otra franja. El motor decide umbral, oferta, sesión temporal y navegación; BFF valida identidad/integridad, no replica predicados. No preview remoto: 101/301 pueden figurar bloqueadas con contexto consolidado hasta un intento explícito con candidato. El lead consolidado puede quedar obsoleto antes de confirmar; no inferir elegibilidad de una lectura anterior. 202 conserva selección anterior, no hold. Cancel/cierre/reelección 202 sin patch. Confirmar no reserva inventario. Terminal no mutable.
 
-La edad de sesión se evalúa con reloj real API: hasta 120 segundos inclusive; desde 121 el motor ofrece cierre explícito caducado. Lectura puede cambiar availability con misma revisión y sin cambiar nodo. UI debe leer estado real, no autoavanzar, renovar ni habilitar aristas por contador local. Candidato vs consolidado diferenciados. El error remoto EK-RULE-403 puede corresponder a varias reglas; no atribuir causa específica sin evidencia.
+La edad de sesión se evalúa con reloj real API: hasta 120 segundos inclusive; desde 121 el motor ofrece cierre explícito caducado. Lectura puede cambiar availability con misma revisión y sin cambiar nodo. UI debe leer estado real, no autoavanzar, renovar ni habilitar aristas por contador local. Candidato vs consolidado diferenciados. El error remoto EK-SEC-NAV-002 puede corresponder a varias reglas; no atribuir causa específica sin evidencia.
 
 ## Persistencia y recuperación
 

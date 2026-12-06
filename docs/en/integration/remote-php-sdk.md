@@ -162,7 +162,7 @@ For a small position check, use `$client->status($sessionId)`: it returns a `Ses
 
 ## Handle a rejected or uncertain call
 
-SDK operations report failures through `ExecKernelException` subclasses. Use `code()` to choose application behavior and `details()` for available HTTP and trace information. The API maps a blocked edge to `EK-RULE-403`; your application can recover the question and explain that the option is unavailable.
+SDK operations report failures through `ExecKernelException` subclasses. Use `code()` to choose application behavior and `details()` for available HTTP and trace information. The API maps a blocked edge to `EK-SEC-NAV-002`; your application can recover the question and explain that the option is unavailable.
 
 If a connection fails after a choice was sent, the API may already have saved it. Keep the known session identifier and recover the session before deciding whether another transition is needed. A successful `start()` supplies a new server-generated identifier, so losing that response is a different case: this API does not provide a client-supplied start identifier or an idempotency key. The [diagnostics guide](https://docs.execkernel.org/integration/client-errors-transport-diagnostics/) develops these recovery decisions.
 

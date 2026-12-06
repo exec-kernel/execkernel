@@ -7,7 +7,7 @@ use ExecKernel\Client\ExecKernelHttpClient;
 use ExecKernel\Config\Config;
 use ExecKernel\Exceptions\ExecKernelException;
 use ExecKernel\Exceptions\ExecKernelInvalidStateException;
-use ExecKernel\Exceptions\ExecKernelRemoteErrorException;
+use ExecKernel\Exceptions\ExecKernelExecutionException;
 use PHPUnit\Framework\TestCase;
 
 final class ExecKernelHttpClientErrorMappingTest extends TestCase
@@ -33,7 +33,7 @@ final class ExecKernelHttpClientErrorMappingTest extends TestCase
             $client->start('flow');
             $this->fail('Expected exception was not thrown.');
         } catch (ExecKernelException $exception) {
-            $this->assertInstanceOf(ExecKernelRemoteErrorException::class, $exception);
+            $this->assertInstanceOf(ExecKernelExecutionException::class, $exception);
             $this->assertSame('EK-EDGE-400', $exception->code());
             $this->assertSame(['http' => 400, 'edge_id' => 12, 'hint' => 'Use another edge'], $exception->details());
             $this->assertSame('Use another edge', $exception->hint());
@@ -105,7 +105,7 @@ final class ExecKernelHttpClientErrorMappingTest extends TestCase
             $client->start('flow');
             $this->fail('Expected exception was not thrown.');
         } catch (ExecKernelException $exception) {
-            $this->assertInstanceOf(ExecKernelRemoteErrorException::class, $exception);
+            $this->assertInstanceOf(ExecKernelExecutionException::class, $exception);
             $this->assertSame('EK-EXTERNAL-000', $exception->code());
         }
     }

@@ -162,7 +162,7 @@ $choice = (new EdgeChoiceBuilder())
 | `HttpTransport` | `__construct(Config $config, ?SdkEventDispatcher $dispatcher = null)`. Uses PHP streams, applies `timeoutSeconds`, disables redirects, reads error bodies and checks incomplete replies. Failure opening the stream becomes a connection exception; an observed read timeout becomes a timeout exception. |
 | `GuzzleTransport` | `__construct(Config $config, Psr\Http\Client\ClientInterface $client, Psr\Http\Message\RequestFactoryInterface $requestFactory, Psr\Http\Message\StreamFactoryInterface $streamFactory, ?SdkEventDispatcher $dispatcher = null)`. Uses the supplied PSR-18 client. Configure its deadline and transport policy on that client: this adapter does not apply `Config::timeoutSeconds()`. |
 
-Both built-in transports require a JSON object response and reject duplicate keys. Invalid JSON on a 2xx reply becomes `ExecKernelRemoteErrorException` with `EK-SYS-003`; on an HTTP error it becomes `EK-EXTERNAL-000`. The client treats 3xx–5xx statuses, or a non-false/non-null `error` field, as errors. A custom transport must return already decoded valid data with the stated metadata shape.
+Both built-in transports require a JSON object response and reject duplicate keys. Invalid JSON on a 2xx reply becomes `ExecKernelExecutionException` with `EK-SYS-003`; on an HTTP error it becomes `EK-EXTERNAL-000`. The client treats 3xx–5xx statuses, or a non-false/non-null `error` field, as errors. A custom transport must return already decoded valid data with the stated metadata shape.
 
 `RetryPolicy::__construct(int $retries = 0, int $backoffMs = 0)` rejects negative values and a backoff too large to convert to microseconds. The static factory is `noRetries(): self`. Instance methods are `retries(): int`, `backoffMs(): int`, `shouldRetry(int $attempt, ?Throwable $exception = null, bool $readOnly = false): bool` and `wait(): void`.
 
@@ -176,8 +176,8 @@ SDK exceptions live in `ExecKernel\Exceptions`, distinct from core `ExecKernel\E
 
 | Exception | Typical source |
 | --- | --- |
-| `ExecKernelInvalidStateException` | Invalid SDK data; mapped `SESSION`, `STATE`, `CYCLE` and `SELECT` error-code families. |
-| `ExecKernelRemoteErrorException` | Other mapped engine/server errors, malformed replies, unconfirmed persistence or unexpected adapter failures. It can also come from a local adapter. |
+| `ExecKernelInvalidStateException` | Invalid SDK data; mapped state-related codes (see the error-code reference). |
+| `ExecKernelExecutionException` | Other mapped engine/server errors, malformed replies, unconfirmed persistence or unexpected adapter failures. It can also come from a local adapter. |
 | `ExecKernelConnectionException` | Failed or incomplete transport delivery. |
 | `ExecKernelTimeoutException` | Timeout recognized by a built-in transport. |
 

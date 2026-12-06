@@ -15,7 +15,7 @@ Northline Connect is fictional. The installed RC2 JS SDK calls the private API; 
 | DNS responds normally | 102,303,402,501 | Restored |
 | Persistent device (alternate) | 101,201,211,504 | Direct escalation |
 
-Only actual payload availability authorizes selections. SDK tests attempt both reused edges and confirm EK-CYCLE-001 without mutation. Diagnostic observations derive from confirmed history, never live device status. The mobile diagnostic panel is expandable.
+Only actual payload availability authorizes selections. SDK tests attempt both reused edges and confirm EK-SEC-CYC-001 without mutation. Diagnostic observations derive from confirmed history, never live device status. The mobile diagnostic panel is expandable.
 
 ## Recovery
 

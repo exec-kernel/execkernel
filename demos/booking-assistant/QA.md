@@ -34,4 +34,4 @@ Coverage writes only via UI; BFF reads serve as persisted-state oracle. Controll
 
 ## Limits
 
-Synthetic agenda, no actual bookings, payment, personal data or inventory exclusion. No remote preview/replay or distributed atomicity. EK-RULE-403 does not identify a specific failed predicate. Tab interlock and durable backend, not a distributed lock. Store TTL, session age and lead requirement are distinct. Acceptance is not publication/deployment authorization.
+Synthetic agenda, no actual bookings, payment, personal data or inventory exclusion. No remote preview/replay or distributed atomicity. EK-SEC-NAV-002 does not identify a specific failed predicate. Tab interlock and durable backend, not a distributed lock. Store TTL, session age and lead requirement are distinct. Acceptance is not publication/deployment authorization.
