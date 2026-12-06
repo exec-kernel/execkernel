@@ -13,15 +13,15 @@ ExecKernel utiliza un `StopwatchInterface` para medir milisegundos transcurridos
 
 Es un mecanismo separado del `TimeProvider` utilizado para condiciones de calendario y timestamps de sesión. Como explica [Condiciones temporales y TimeDSL](https://docs.execkernel.org/es/execution/temporal-conditions/), ese proveedor determina qué instante se está evaluando. Fijarlo permite repetir decisiones temporales; no congela el cronómetro ni desactiva los límites de duración.
 
-Los siguientes valores son las constantes de `PerformanceBudget` en esta versión. Son umbrales de aceptación, no una promesa de que cualquier aplicación o servidor pueda completar su trabajo dentro de ellos.
+Configura los umbrales de aceptación temporales de cada runtime mediante `PerformanceBudget`. Los cuatro están desactivados por defecto; el cronómetro sigue midiendo duraciones reales. No son plazos de interrupción de código.
 
-| Trabajo medido | Límite | Momento de la comprobación | Error al superarlo |
+| Trabajo medido | Opción | Momento de la comprobación | Error al superarlo |
 |---|---:|---|---|
-| Cálculo de `start()`, `choose()`, `resume()` o `getPayload()`, incluida la construcción del payload y los hooks de salida | 20 ms | Después de completar el cálculo, antes de publicar los eventos de éxito de la operación | `NodeExecutionTimeExceededException`, `EK-PERF-001`; `scope` identifica `start`, `choose`, `resume` o `preview`. |
-| Navegación dentro de una elección | 5 ms de navegación; 20 ms de nodo | Después de calcular el siguiente estado | Por encima de 20 ms: `NodeExecutionTimeExceededException`; si no, por encima de 5 ms: `NavigationTimeExceededException`. Ambas utilizan `EK-PERF-001`. |
-| Una condición evaluada | 50 ms | Después de que su regla devuelva un resultado o lance una excepción | `RuleEvaluationTimeoutException`, `EK-RULE-004`. |
-| Una condición `custom_rule` | 2 ms | En la misma comprobación de condición, después de comprobar los 50 ms | `UserRuleTooSlowException`, `EK-PERF-002`. Por encima de 50 ms prevalece la comprobación anterior, `EK-RULE-004`. |
-| Una operación de almacenamiento envuelta por `TimeoutAwareSessionStore` | 20 ms | Antes de llamar al almacén y después de su retorno, con las reglas de confirmación explicadas más abajo | `SessionPersistenceTimeoutException`, `EK-PERSIST-003`, si la operación comprobada todavía no ha confirmado una modificación. |
+| Cálculo de `start()`, `choose()`, `resume()` o `getPayload()`, incluida la construcción del payload y los hooks de salida | `operationMaxMs` | Después de completar el cálculo, antes de publicar los eventos de éxito de la operación | `NodeExecutionTimeExceededException`, `EK-PERF-001`; `scope` identifica `start`, `choose`, `resume` o `preview`. |
+| Navegación dentro de una elección | `navigationMaxMs`, `operationMaxMs` | Después de calcular el siguiente estado | Se comprueba primero el límite de operación y después el de navegación: `NodeExecutionTimeExceededException` o `NavigationTimeExceededException`. Ambas utilizan `EK-PERF-001`. |
+| Una condición evaluada | `ruleMaxMs` | Después de que su regla devuelva un resultado o lance una excepción | `RuleEvaluationTimeoutException`, `EK-RULE-004`. |
+| Una condición `custom_rule` | `customRuleMaxMs` | En la misma comprobación de condición, después del límite general | `UserRuleTooSlowException`, `EK-PERF-002`. Si se superan ambos límites de regla configurados, prevalece el general. |
+| Una operación de almacenamiento envuelta por `TimeoutAwareSessionStore` | `maxDurationMs` (20 ms por defecto) | Antes de llamar al almacén y después de su retorno, con las reglas de confirmación explicadas más abajo | `SessionPersistenceTimeoutException`, `EK-PERSIST-003`, si la operación comprobada todavía no ha confirmado una modificación. |
 
 Estos ámbitos se solapan: una elección incluye la navegación, la navegación evalúa condiciones y el motor prepara después el payload final. Una comprobación interna puede rechazar el trabajo antes de que se alcance una comprobación exterior. Superar la comprobación de una condición no garantiza, por tanto, que la elección completa entre en su presupuesto.
 
@@ -33,20 +33,25 @@ Son comprobaciones en puntos de la ejecución. Si un código PHP se queda bloque
 
 ## Utiliza los puntos de configuración reales
 
-La factoría activa la medición monotónica normal de forma predeterminada. Esta construcción explícita utiliza la misma elección de cronómetro:
+La factoría activa la medición monotónica por defecto. Configura un presupuesto apropiado para tu aplicación; estas cifras son ilustrativas, no límites universales recomendados:
 
 ```php
-use ExecKernel\Domain\Engine\MonotonicStopwatch;
+use ExecKernel\Domain\Engine\PerformanceBudget;
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 
 $engine = (new ExecKernelFactory())->build(
-    stopwatch: new MonotonicStopwatch(),
+    performanceBudget: new PerformanceBudget(
+        customRuleMaxMs: 250,
+        ruleMaxMs: 300,
+        navigationMaxMs: 500,
+        operationMaxMs: 1000,
+    ),
 );
 ```
 
 La factoría comparte ese cronómetro con el motor, el navegador, el evaluador de condiciones y el constructor de payloads. No necesitas añadir un monitor de rendimiento para activar estas comprobaciones. Un monitor observa la actividad; las comprobaciones de presupuesto son las que rechazan los excesos.
 
-Los límites de milisegundos y bytes de `PerformanceBudget` son constantes de clase. Esta API no expone una opción `maxRuleMs` o `maxNavigationMs` en la factoría. Proporcionar otro `StopwatchInterface` cambia la fuente de las mediciones, no esos umbrales. `NullStopwatch` devuelve cero y, por tanto, permite renunciar a las comprobaciones de duración; no configura un presupuesto mayor.
+Cada valor debe ser un número positivo y finito de milisegundos o `null` (sin umbral para ese ámbito). Incluye el arranque y la comunicación del sandbox en el presupuesto de regla, y las múltiples evaluaciones en los de navegación y operación. La factoría comparte el mismo presupuesto inmutable entre las capas del runtime; si las construyes manualmente, pasa el mismo presupuesto a cada una. Los límites estructurales no cambian. Conserva el cronómetro monotónico para mantener las mediciones; no necesitas `NullStopwatch` para desactivar un umbral.
 
 La protección de persistencia se aplica por separado al almacén que utiliza tu aplicación. Si ya tienes un `$sessionStore` que implementa `SessionStoreInterface`, envuélvelo y utiliza el wrapper en las operaciones posteriores:
 
@@ -56,7 +61,7 @@ use ExecKernel\SessionStore\TimeoutAwareSessionStore;
 $protectedStore = new TimeoutAwareSessionStore($sessionStore);
 ```
 
-El valor predeterminado de `statelessOnFailure` es `false`. Por ello, una lectura lenta o un guardado sin confirmar pueden lanzar `EK-PERSIST-003`. Un guardado que el almacén interno ya haya confirmado como persistido sigue siendo un guardado confirmado aunque la comprobación posterior llegue tarde; una eliminación confirmada también permanece completada. El wrapper registra la duración, pero no puede deshacer la escritura.
+El wrapper utiliza `maxDurationMs: 20.0` por defecto; admite una duración positiva y finita o `null` para desactivar su umbral. El valor predeterminado de `statelessOnFailure` es `false`. Por ello, una lectura lenta o un guardado sin confirmar pueden lanzar `EK-PERSIST-003`. Un guardado que el almacén interno ya haya confirmado como persistido sigue siendo un guardado confirmado aunque la comprobación posterior llegue tarde; una eliminación confirmada también permanece completada. El wrapper registra la duración, pero no puede deshacer la escritura.
 
 Si activas expresamente `statelessOnFailure: true`, determinados fallos de guardado pueden devolver un `SessionPersistenceResult` no persistido que contiene el estado candidato. Tu aplicación debe comprobar ese resultado: recibir un estado no demuestra que se haya almacenado. Los conflictos lógicos y las excepciones de timeout internas no se convierten silenciosamente en esta alternativa. [Transiciones rechazadas y recuperación de errores](https://docs.execkernel.org/es/execution/rejections-recovery/) explica cómo recuperar una interacción coherente cuando la persistencia es incierta.
 
@@ -73,6 +78,7 @@ $engine = (new ExecKernelFactory())->build(
     customRules: ['check' => 'return true;'],
     sandboxDriver: $sandbox,
     stopwatch: $stopwatch,
+    performanceBudget: new PerformanceBudget(customRuleMaxMs: 2.0),
 );
 ```
 

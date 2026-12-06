@@ -80,7 +80,7 @@ function verifyTrial(array $p,array $r,int $q,string $lang):void{
  }
 }
 check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','Wrong RC2');
-check(PerformanceBudget::CUSTOM_RULE_MAX_MS===2.0,'Pinned budget');
+check((new PerformanceBudget())->customRuleMaxMs===null,'No implicit custom rule budget');
 $dir=sys_get_temp_dir().'/a01-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);
 try{
  $s=new CustomRulesService($dir,$root);$d=$s->definition();

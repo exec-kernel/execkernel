@@ -13,15 +13,15 @@ ExecKernel uses a `StopwatchInterface` to measure elapsed milliseconds. The defa
 
 This is separate from the `TimeProvider` used for calendar conditions and session timestamps. As explained in [Temporal conditions and TimeDSL](https://docs.execkernel.org/execution/temporal-conditions/), that provider answers which instant is being evaluated. Freezing it makes temporal decisions repeatable; it does not freeze the stopwatch or disable duration limits.
 
-The following values are the constants in `PerformanceBudget` for this version. They are acceptance thresholds, not a promise that an arbitrary application or server can complete its work within them.
+Configure elapsed-time acceptance thresholds per runtime with `PerformanceBudget`. All four are disabled by default; the stopwatch still measures actual durations. They are not deadlines for interrupting code.
 
-| Measured work | Limit | When the limit is checked | Error on overrun |
+| Measured work | Setting | When the limit is checked | Error on overrun |
 |---|---:|---|---|
-| Calculation for `start()`, `choose()`, `resume()` or `getPayload()`, including payload construction and output hooks | 20 ms | After successful calculation, before publishing the operation's success events | `NodeExecutionTimeExceededException`, `EK-PERF-001`; `scope` identifies `start`, `choose`, `resume` or `preview`. |
-| Navigation inside a choice | 5 ms navigation limit; 20 ms node limit | After calculating the next state | Above 20 ms: `NodeExecutionTimeExceededException`; otherwise above 5 ms: `NavigationTimeExceededException`. Both use `EK-PERF-001`. |
-| One evaluated condition | 50 ms | After its rule returns or throws | `RuleEvaluationTimeoutException`, `EK-RULE-004`. |
-| One `custom_rule` condition | 2 ms | At the same condition check, after the 50 ms check | `UserRuleTooSlowException`, `EK-PERF-002`. Above 50 ms, the preceding `EK-RULE-004` check wins. |
-| A store operation wrapped by `TimeoutAwareSessionStore` | 20 ms | Before the store call and after it returns, with the confirmation rules described below | `SessionPersistenceTimeoutException`, `EK-PERSIST-003`, when the checked operation has not already confirmed a mutation. |
+| Calculation for `start()`, `choose()`, `resume()` or `getPayload()`, including payload construction and output hooks | `operationMaxMs` | After successful calculation, before publishing the operation's success events | `NodeExecutionTimeExceededException`, `EK-PERF-001`; `scope` identifies `start`, `choose`, `resume` or `preview`. |
+| Navigation inside a choice | `navigationMaxMs`, `operationMaxMs` | After calculating the next state | The operation limit is checked first, then the navigation limit: `NodeExecutionTimeExceededException` or `NavigationTimeExceededException`. Both use `EK-PERF-001`. |
+| One evaluated condition | `ruleMaxMs` | After its rule returns or throws | `RuleEvaluationTimeoutException`, `EK-RULE-004`. |
+| One `custom_rule` condition | `customRuleMaxMs` | At the same condition check, after the general rule check | `UserRuleTooSlowException`, `EK-PERF-002`. If both configured rule limits are exceeded, the general rule check wins. |
+| A store operation wrapped by `TimeoutAwareSessionStore` | `maxDurationMs` (default 20 ms) | Before the store call and after it returns, with the confirmation rules described below | `SessionPersistenceTimeoutException`, `EK-PERSIST-003`, when the checked operation has not already confirmed a mutation. |
 
 These scopes overlap: a choice includes navigation, navigation evaluates conditions, and the engine then prepares the final payload. An inner check can reject the work before an outer check is reached. Passing the condition budget therefore does not guarantee that the complete choice fits its budget.
 
@@ -33,20 +33,25 @@ These are checks at execution boundaries. If PHP code blocks inside a call, the 
 
 ## Use the real configuration points
 
-The factory enables the normal monotonic measurement by default. This explicit construction has the same stopwatch choice:
+The factory enables monotonic measurement by default. Supply a budget that fits your application; these numbers are illustrative, not recommended universal limits:
 
 ```php
-use ExecKernel\Domain\Engine\MonotonicStopwatch;
+use ExecKernel\Domain\Engine\PerformanceBudget;
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 
 $engine = (new ExecKernelFactory())->build(
-    stopwatch: new MonotonicStopwatch(),
+    performanceBudget: new PerformanceBudget(
+        customRuleMaxMs: 250,
+        ruleMaxMs: 300,
+        navigationMaxMs: 500,
+        operationMaxMs: 1000,
+    ),
 );
 ```
 
 The factory shares that stopwatch with the engine, navigator, condition evaluator and payload builder. You do not need to add a performance monitor to enable these checks. A monitor observes activity; the budget checks themselves reject overruns.
 
-The millisecond and byte limits in `PerformanceBudget` are class constants. This API does not expose a `maxRuleMs` or `maxNavigationMs` factory setting. Supplying another `StopwatchInterface` changes the measurement source, not those thresholds. `NullStopwatch` returns zero and therefore opts out of duration checks; it is not a higher-budget configuration.
+Each value must be a positive finite number of milliseconds or `null` (no threshold for that scope). Include sandbox startup and communication in the rule budget, and account for multiple evaluations in the navigation and operation budgets. The factory shares the same immutable budget across runtime layers; when constructing them manually, pass the same budget to each. Structural limits remain unchanged. Keep the monotonic stopwatch to retain measurements; `NullStopwatch` is not necessary to disable a threshold.
 
 Persistence protection is applied separately to the store your application uses. Given an existing `$sessionStore` implementing `SessionStoreInterface`, wrap it and use the wrapper for subsequent operations:
 
@@ -56,7 +61,7 @@ use ExecKernel\SessionStore\TimeoutAwareSessionStore;
 $protectedStore = new TimeoutAwareSessionStore($sessionStore);
 ```
 
-The default `statelessOnFailure` is `false`. A slow read or an unconfirmed save can therefore raise `EK-PERSIST-003`. A save that the inner store has already acknowledged as persisted remains a confirmed save even if the post-check is late; an acknowledged delete also remains completed. The wrapper records the duration but cannot undo the write.
+The wrapper defaults to `maxDurationMs: 20.0`; supply a positive finite duration or `null` to disable its threshold. The default `statelessOnFailure` is `false`. A slow read or an unconfirmed save can therefore raise `EK-PERSIST-003`. A save that the inner store has already acknowledged as persisted remains a confirmed save even if the post-check is late; an acknowledged delete also remains completed. The wrapper records the duration but cannot undo the write.
 
 If you explicitly enable `statelessOnFailure: true`, supported save failures may instead return a non-persisted `SessionPersistenceResult` containing the candidate state. Your application must inspect that result; receiving a state does not establish that it was stored. Logical conflicts and inner timeout exceptions are not silently converted to this fallback. [Rejected transitions and error recovery](https://docs.execkernel.org/execution/rejections-recovery/) explains how to recover a coherent interaction when persistence is uncertain.
 
@@ -73,6 +78,7 @@ $engine = (new ExecKernelFactory())->build(
     customRules: ['check' => 'return true;'],
     sandboxDriver: $sandbox,
     stopwatch: $stopwatch,
+    performanceBudget: new PerformanceBudget(customRuleMaxMs: 2.0),
 );
 ```
 

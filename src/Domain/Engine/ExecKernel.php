@@ -105,6 +105,7 @@ final class ExecKernel
         ?SessionVersionUpgradePolicyInterface $versionUpgradePolicy = null,
         ?TimeProvider $timeProvider = null,
         ?StopwatchInterface $stopwatch = null,
+        private readonly PerformanceBudget $performanceBudget = new PerformanceBudget(),
     ) {
         if (!$navigator->usesDispatcher($dispatcher)) {
             throw new \InvalidArgumentException('Runtime components must share one event dispatcher.');
@@ -191,8 +192,8 @@ final class ExecKernel
         ?string $sessionId,int $timestamp):void
     {
         $duration=BudgetDuration::elapsed($timer);
-        if ($duration<=PerformanceBudget::NODE_EXECUTION_MAX_MS) { return; }
-        $exception=new NodeExecutionTimeExceededException($duration,PerformanceBudget::NODE_EXECUTION_MAX_MS,
+        if ($this->performanceBudget->operationMaxMs === null || $duration <= $this->performanceBudget->operationMaxMs) { return; }
+        $exception=new NodeExecutionTimeExceededException($duration,$this->performanceBudget->operationMaxMs,
             nodeId:$state->currentNodeId,scope:$kind);
         $this->safeLog('warning','Runtime calculation exceeded budget',$exception->context,
             $exception->ekCode,$state->flowId,$sessionId,$state->currentNodeId,null,$timestamp);

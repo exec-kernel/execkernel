@@ -97,6 +97,7 @@ final class ConditionEvaluator
         ?MetricsAdapterInterface $metricsCollector = null,
         ?RuleCircuitBreaker $ruleCircuitBreaker = null,
         ?SandboxDriverInterface $sandboxDriver = null,
+        private readonly PerformanceBudget $performanceBudget = new PerformanceBudget(),
     )
     {
         foreach ($customRules as $name => $rule) {
@@ -674,6 +675,7 @@ final class ConditionEvaluator
             $this->dateTimeEvaluator,
             new NullStopwatch(),
             sessionExpirationPolicy: $this->sessionExpirationPolicy,
+            performanceBudget: $this->performanceBudget,
         );
     }
 
@@ -882,10 +884,10 @@ final class ConditionEvaluator
 
         $duration = (float) $durationMs;
 
-        if ($duration > PerformanceBudget::MAX_RULE_TIME_MS) {
+        if ($this->performanceBudget->ruleMaxMs !== null && $duration > $this->performanceBudget->ruleMaxMs) {
             $exception = new RuleEvaluationTimeoutException(
                 $duration,
-                PerformanceBudget::MAX_RULE_TIME_MS,
+                $this->performanceBudget->ruleMaxMs,
                 $rule,
                 $edge->id,
             );
@@ -895,7 +897,7 @@ final class ConditionEvaluator
                 'Rule evaluation exceeded resilience budget',
                 [
                     'duration_ms' => $duration,
-                    'max_ms' => PerformanceBudget::MAX_RULE_TIME_MS,
+                    'max_ms' => $this->performanceBudget->ruleMaxMs,
                     'rule_type' => $rule,
                 ],
                 $exception->ekCode,
@@ -911,11 +913,12 @@ final class ConditionEvaluator
             throw $exception;
         }
 
-        if ($rule === 'custom_rule' && $duration > PerformanceBudget::CUSTOM_RULE_MAX_MS) {
+        if ($rule === 'custom_rule' && $this->performanceBudget->customRuleMaxMs !== null
+            && $duration > $this->performanceBudget->customRuleMaxMs) {
             $handler = $this->resolveStringParam($params, 'handler');
             $exception = new UserRuleTooSlowException(
                 $duration,
-                PerformanceBudget::CUSTOM_RULE_MAX_MS,
+                $this->performanceBudget->customRuleMaxMs,
                 $handler,
                 $edge->id,
             );
@@ -925,7 +928,7 @@ final class ConditionEvaluator
                 'Custom rule exceeded performance budget',
                 [
                     'duration_ms' => $duration,
-                    'max_ms' => PerformanceBudget::CUSTOM_RULE_MAX_MS,
+                    'max_ms' => $this->performanceBudget->customRuleMaxMs,
                     'handler' => $handler,
                 ],
                 $exception->ekCode,

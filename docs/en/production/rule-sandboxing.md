@@ -102,45 +102,16 @@ The handler reads `reviewCount` from candidate context and `minimum` from its ar
 
 ## Account for the engine's separate performance budget
 
-A driver that completes within its own deadline has not necessarily satisfied the engine. As explained in [Execution budgets and circuit breakers](https://docs.execkernel.org/execution/budgets-circuit-breakers/), the engine measures evaluation and navigation independently. In this version, `PerformanceBudget::CUSTOM_RULE_MAX_MS` is fixed at **2 ms**; the general rule evaluation budget is **50 ms**.
+The engine measures evaluation and navigation independently of driver timeouts. Its optional `PerformanceBudget` thresholds include process startup and communication, not just the handler instructions. All four engine thresholds default to `null`; the stopwatch and the driver's timeout remain active.
 
-Process startup and communication are part of the time the engine sees. Changing the driver's timeout from 50 to 200 ms does not raise those engine budgets. Factory has no parameter for increasing the fixed custom-rule budget.
-
-The complete [sandbox-engine.php](https://docs.execkernel.org/examples/production/sandbox-engine.php) runs the review example with the normal engine stopwatch. It accepts `fiber` or `php` as its mode:
+Run [sandbox-engine.php](https://docs.execkernel.org/examples/production/sandbox-engine.php) with either driver:
 
 ```sh
 php sandbox-engine.php fiber
 php sandbox-engine.php php
 ```
 
-The Fiber run with `reviewCount: 2` produced:
-
-```json
-{
-    "mode": "fiber",
-    "preview": "pending",
-    "current_node": 2,
-    "result_type": "terminal"
-}
-```
-
-The preview is pending because a normal view defers execution of a custom handler. Choosing the edge runs the handler and, in this run, produces the terminal result.
-
-The PHP-process run produced:
-
-```json
-{
-    "mode": "php",
-    "preview": "pending",
-    "error_code": "EK-PERF-002",
-    "exception": "UserRuleTooSlowException",
-    "state_changed": false
-}
-```
-
-Here the subprocess completed, but the measured evaluation exceeded 2 ms. The engine rejected the operation and the original state stayed unchanged. This is `EK-PERF-002`, not the driver's `SANDBOX_TIMEOUT`.
-
-That consequence belongs in the choice of integration. Measure the actual driver path in the environment where the application runs. If a necessary process boundary cannot meet the fixed budget, increasing the driver timeout does not make this `custom_rule` path viable. Your application can instead obtain an external decision through a trusted service before calling the engine, validate that result and supply the resulting fact as context for a built-in condition. That changes where and when the decision is made; it requires the application to control the fact's authority and freshness. A plugin rule also needs its own execution design and remains subject to applicable engine budgets.
+With a successful sandbox execution, both can reach terminal node `2` after choosing the pending edge. The PHP process normally takes longer than the in-process Fiber path. Measure your own environment before setting `customRuleMaxMs`, `ruleMaxMs`, `navigationMaxMs` or `operationMaxMs`; increasing a sandbox timeout does not change those thresholds. See [Execution budgets and circuit breakers](https://docs.execkernel.org/execution/budgets-circuit-breakers/) for the configuration and rejection example.
 
 ## Define the external launcher's contract
 

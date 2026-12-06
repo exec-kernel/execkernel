@@ -75,17 +75,22 @@ Las claves superiores deben ser strings. `_execkernel`, `_history`, `_integrity`
 
 La política de frecuencia de transición exige un intervalo mínimo de `ceil(windowSeconds / maxTransitions)` segundos enteros entre transiciones. No es la ventana de recuento de peticiones de API ni el limitador por IP de Nginx. [Políticas de seguridad y credenciales](https://docs.execkernel.org/es/production/security-credentials/) explica las responsabilidades de la aplicación.
 
-## Presupuestos fijos del runtime
+## Presupuestos del runtime
 
-Son constantes de `ExecKernel\Domain\Engine\PerformanceBudget`. No son opciones de la fábrica ni variables de entorno.
+Los umbrales de aceptación temporales se configuran mediante `ExecKernelFactory::build(performanceBudget: new PerformanceBudget(...))` o en el wrapper de persistencia. Los valores son milisegundos positivos y finitos o `null` para desactivar cada umbral.
+
+| Opción | Valor por defecto | Aplicación |
+| --- | --- | --- |
+| `operationMaxMs` | `null` | Cálculo de la operación del motor. |
+| `customRuleMaxMs` | `null` | Duración de regla personalizada. |
+| `ruleMaxMs` | `null` | Evaluación de reglas. |
+| `navigationMaxMs` | `null` | Cálculo de navegación. |
+| `TimeoutAwareSessionStore::maxDurationMs` | `20.0 ms` | Duración de persistencia instrumentada. |
+
+Los siguientes límites estructurales siguen siendo constantes de `ExecKernel\Domain\Engine\PerformanceBudget`.
 
 | Constante | Valor | Aplicación |
 | --- | --- | --- |
-| `NODE_EXECUTION_MAX_MS` | `20.0 ms` | Cálculo de la operación del motor. |
-| `CUSTOM_RULE_MAX_MS` | `2.0 ms` | Duración de regla personalizada. |
-| `MAX_RULE_TIME_MS` | `50.0 ms` | Presupuesto de evaluación de reglas. |
-| `MAX_NAVIGATION_TIME_MS` | `5.0 ms` | Cálculo de navegación. |
-| `MAX_PERSIST_TIME_MS` | `20.0 ms` | Duración de persistencia instrumentada. |
 | `MAX_CONDITIONS_PER_EDGE` | `32` | Condiciones asociadas a una arista. |
 | `NODE_PAYLOAD_MAX_BYTES` | `65536 bytes` | Payload de nodo de decisión. |
 | `TERMINAL_PAYLOAD_MAX_BYTES` | `131072 bytes` | Payload terminal. |
@@ -95,7 +100,7 @@ Son constantes de `ExecKernel\Domain\Engine\PerformanceBudget`. No son opciones 
 
 El historial `PRESERVE` no se trunca en `256`. `REJECT` rechaza añadir por encima de ese límite. La restauración del antiguo `TRUNCATE` añade comprobaciones de posible pérdida de datos; las nuevas incorporaciones lo normalizan a conservación. Consulta el [contrato de serialización](https://docs.execkernel.org/es/reference/session-state-serialization/).
 
-El timeout de sandbox y el presupuesto de regla personalizada del runtime son independientes. Aumentar el timeout del driver no aumenta `CUSTOM_RULE_MAX_MS`. Las comprobaciones de duración tampoco crean por sí mismas un mecanismo de interrupción del sistema operativo.
+El timeout de sandbox y el presupuesto de regla personalizada del runtime son independientes. Aumentar el timeout del driver no aumenta los umbrales temporales configurados. Las comprobaciones de duración tampoco crean por sí mismas un mecanismo de interrupción del sistema operativo.
 
 ## Loaders, importación y plugins
 

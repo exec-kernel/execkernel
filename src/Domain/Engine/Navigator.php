@@ -62,6 +62,7 @@ final class Navigator
         ?AuditLoggerInterface $auditLogger = null,
         ?MetricsAdapterInterface $metricsCollector = null,
         ?FlowSecurityPolicy $securityPolicy = null,
+        private readonly PerformanceBudget $performanceBudget = new PerformanceBudget(),
     ) {
         if (!$conditionEvaluator->usesDispatcher($dispatcher) || !$cycleBreaker->usesDispatcher($dispatcher)) {
             throw new \InvalidArgumentException('Runtime components must share one event dispatcher.');
@@ -118,6 +119,7 @@ final class Navigator
             $dispatcher,
             new NullStopwatch(),
             securityPolicy: $this->securityPolicy,
+            performanceBudget: $this->performanceBudget,
         );
     }
 
@@ -899,10 +901,10 @@ final class Navigator
             return;
         }
 
-        if ($navigationLatencyMs > PerformanceBudget::NODE_EXECUTION_MAX_MS) {
+        if ($this->performanceBudget->operationMaxMs !== null && $navigationLatencyMs > $this->performanceBudget->operationMaxMs) {
             $exception = new NodeExecutionTimeExceededException(
                 (float) $navigationLatencyMs,
-                PerformanceBudget::NODE_EXECUTION_MAX_MS,
+                $this->performanceBudget->operationMaxMs,
                 $edge->id,
                 $nodeId,
             );
@@ -911,7 +913,7 @@ final class Navigator
                 'Node execution exceeded performance budget',
                 [
                     'duration_ms' => $navigationLatencyMs,
-                    'max_ms' => PerformanceBudget::NODE_EXECUTION_MAX_MS,
+                    'max_ms' => $this->performanceBudget->operationMaxMs,
                 ],
                 $exception->ekCode,
                 $flowId,
@@ -924,10 +926,10 @@ final class Navigator
             throw $exception;
         }
 
-        if ($navigationLatencyMs > PerformanceBudget::MAX_NAVIGATION_TIME_MS) {
+        if ($this->performanceBudget->navigationMaxMs !== null && $navigationLatencyMs > $this->performanceBudget->navigationMaxMs) {
             $exception = new NavigationTimeExceededException(
                 (float) $navigationLatencyMs,
-                PerformanceBudget::MAX_NAVIGATION_TIME_MS,
+                $this->performanceBudget->navigationMaxMs,
                 $edge->id,
                 $nodeId,
             );
@@ -936,7 +938,7 @@ final class Navigator
                 'Navigation exceeded resilience budget',
                 [
                     'duration_ms' => $navigationLatencyMs,
-                    'max_ms' => PerformanceBudget::MAX_NAVIGATION_TIME_MS,
+                    'max_ms' => $this->performanceBudget->navigationMaxMs,
                 ],
                 $exception->ekCode,
                 $flowId,

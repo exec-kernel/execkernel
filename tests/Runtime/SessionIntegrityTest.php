@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use ExecKernel\Domain\Engine\PerformanceBudget;
 use ExecKernel\Domain\Engine\StopwatchInterface;
 use ExecKernel\Domain\Engine\StopwatchRunningInterface;
 use ExecKernel\Domain\Session\Context;
@@ -122,7 +121,7 @@ final class SessionIntegrityTest extends TestCase
     {
         $state = $this->buildState();
         $store = new SessionIntegritySessionStore($state);
-        $stopwatch = new SessionIntegrityFixedStopwatch(PerformanceBudget::MAX_PERSIST_TIME_MS + 1.0);
+        $stopwatch = new SessionIntegrityFixedStopwatch(21.0);
         $timeoutStore = new TimeoutAwareSessionStore($store, $stopwatch);
 
         $this->expectException(SessionPersistenceTimeoutException::class);

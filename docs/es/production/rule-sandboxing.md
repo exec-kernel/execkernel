@@ -102,45 +102,16 @@ El handler lee `reviewCount` del contexto candidato y `minimum` de sus argumento
 
 ## Ten en cuenta el presupuesto de rendimiento del motor
 
-Que un driver termine dentro de su plazo no significa que haya satisfecho los límites del motor. Como se explica en [Presupuestos de ejecución y circuit breakers](https://docs.execkernel.org/es/execution/budgets-circuit-breakers/), el motor mide por separado la evaluación y la navegación. En esta versión, `PerformanceBudget::CUSTOM_RULE_MAX_MS` tiene un valor fijo de **2 ms**; el presupuesto general de evaluación de una regla es de **50 ms**.
+El motor mide la evaluación y la navegación independientemente de los timeouts de los drivers. Los umbrales opcionales de `PerformanceBudget` incluyen el arranque del proceso y la comunicación, no sólo las instrucciones del handler. Los cuatro umbrales del motor son `null` por defecto; el cronómetro y el timeout del driver siguen activos.
 
-El arranque del proceso y la comunicación forman parte del tiempo que observa el motor. Cambiar el timeout del driver de 50 a 200 ms no aumenta esos presupuestos. Factory no tiene un parámetro para ampliar el presupuesto fijo de una regla personalizada.
-
-El programa completo [sandbox-engine.php](https://docs.execkernel.org/examples/production/sandbox-engine.php) ejecuta el ejemplo de revisión con el cronómetro habitual del motor. Acepta `fiber` o `php` como modalidad:
+Ejecuta [sandbox-engine.php](https://docs.execkernel.org/examples/production/sandbox-engine.php) con cualquiera de los dos drivers:
 
 ```sh
 php sandbox-engine.php fiber
 php sandbox-engine.php php
 ```
 
-La ejecución Fiber con `reviewCount: 2` produjo:
-
-```json
-{
-    "mode": "fiber",
-    "preview": "pending",
-    "current_node": 2,
-    "result_type": "terminal"
-}
-```
-
-La vista previa está pendiente porque una consulta normal aplaza la ejecución de un handler personalizado. Elegir la arista ejecuta el handler y, en esta medición, produce el resultado terminal.
-
-La ejecución con proceso PHP produjo:
-
-```json
-{
-    "mode": "php",
-    "preview": "pending",
-    "error_code": "EK-PERF-002",
-    "exception": "UserRuleTooSlowException",
-    "state_changed": false
-}
-```
-
-El subproceso terminó, pero la evaluación medida superó los 2 ms. El motor rechazó la operación y el estado original no cambió. El error es `EK-PERF-002`, no el `SANDBOX_TIMEOUT` del driver.
-
-Esta consecuencia forma parte de la elección de integración. Mide la ejecución real del driver en el entorno donde funcione la aplicación. Si una frontera de proceso necesaria no puede cumplir el presupuesto fijo, aumentar el timeout del driver no hace viable esta vía de `custom_rule`. Tu aplicación puede obtener una decisión externa mediante un servicio de confianza antes de llamar al motor, validar ese resultado y aportar el hecho resultante como contexto para una condición incorporada. Eso cambia dónde y cuándo se toma la decisión; exige que tu aplicación controle la autoridad y la vigencia de ese dato. Una regla de plugin también necesita su propio diseño de ejecución y sigue sujeta a los presupuestos del motor que le correspondan.
+Si la ejecución en sandbox tiene éxito, ambos pueden alcanzar el nodo terminal `2` al elegir la arista pendiente. El proceso PHP normalmente tarda más que Fiber dentro del proceso. Mide tu entorno antes de fijar `customRuleMaxMs`, `ruleMaxMs`, `navigationMaxMs` u `operationMaxMs`; aumentar el timeout del sandbox no cambia esos umbrales. Consulta [Presupuestos de ejecución y circuit breakers](https://docs.execkernel.org/es/execution/budgets-circuit-breakers/) para ver la configuración y el ejemplo de rechazo.
 
 ## Define el contrato del lanzador externo
 

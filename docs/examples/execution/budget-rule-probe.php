@@ -4,6 +4,7 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use ExecKernel\Domain\Engine\FixedTimeProvider;
+use ExecKernel\Domain\Engine\PerformanceBudget;
 use ExecKernel\Domain\Engine\StopwatchInterface;
 use ExecKernel\Domain\Engine\StopwatchRunningInterface;
 use ExecKernel\Domain\Security\SandboxDriverInterface;
@@ -80,6 +81,7 @@ foreach ([1.5, 2.5] as $durationMs) {
         customRules: ['check' => 'return true;'],
         sandboxDriver: $sandbox,
         stopwatch: $stopwatch,
+        performanceBudget: new PerformanceBudget(customRuleMaxMs: 2.0),
         timeProvider: FixedTimeProvider::fromTimestamp(1_800_000_000),
     );
     $state = $engine->start($graph, 'en')->state;

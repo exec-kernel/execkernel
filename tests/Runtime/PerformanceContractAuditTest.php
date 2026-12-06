@@ -32,7 +32,8 @@ final class PerformanceContractAuditTest extends TestCase
         $registry->addOutputHook(PerformanceAuditHook::class);
         $audit=new ArrayAuditLogger();$log=new ArrayExecKernelLogger();
         $engine=(new ExecKernelFactory())->build(pluginRegistry:$registry,stopwatch:$clock,
-            auditLogger:$audit,logger:$log,timeProvider:FixedTimeProvider::fromTimestamp(0));
+            auditLogger:$audit,logger:$log,timeProvider:FixedTimeProvider::fromTimestamp(0),
+            performanceBudget: new PerformanceBudget(operationMaxMs: 20.0));
         return [$engine,$audit,$log];
     }
 
@@ -61,7 +62,7 @@ final class PerformanceContractAuditTest extends TestCase
         }
         $auditCount=count($audit->events());
         PerformanceAuditHook::$action=function(array $p)use($clock):array {
-            $clock->ms+=PerformanceBudget::NODE_EXECUTION_MAX_MS+0.125;
+            $clock->ms+=20.0+0.125;
             return $p;
         };
         $call=match($kind) {
@@ -94,7 +95,7 @@ final class PerformanceContractAuditTest extends TestCase
         $durations=[];
         $engine->on('payload.build',function(array $p)use(&$durations){$durations[]=$p['duration_ms'];});
         PerformanceAuditHook::$action=function(array $p)use($clock):array {
-            $clock->ms+=PerformanceBudget::NODE_EXECUTION_MAX_MS;return $p;
+            $clock->ms+=20.0;return $p;
         };
         $s=$engine->start($g,'es',new Context(['age'=>20]),sessionId:'s',deferEvents:true);
         self::assertSame([],$durations);
@@ -103,7 +104,7 @@ final class PerformanceContractAuditTest extends TestCase
         self::assertSame(-7,$s->state->currentNodeId);
     }
 
-    public function testRealDefaultClockDetectsSlowHookAndNullClockRequiresExplicitOptOut():void
+    public function testRealClockDetectsSlowHookWhenBudgetConfigured():void
     {
         $g=self::graph();
         PerformanceAuditHook::$action=static function(array $p):array {usleep(30_000);return $p;};

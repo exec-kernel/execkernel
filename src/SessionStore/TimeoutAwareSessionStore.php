@@ -6,7 +6,6 @@ namespace ExecKernel\SessionStore;
 
 use ExecKernel\Domain\Engine\BudgetDuration;
 use ExecKernel\Domain\Engine\MonotonicStopwatch;
-use ExecKernel\Domain\Engine\PerformanceBudget;
 use ExecKernel\Domain\Engine\StopwatchInterface;
 use ExecKernel\Domain\Engine\StopwatchRunningInterface;
 use ExecKernel\Domain\Session\NullStateVersioning;
@@ -31,7 +30,11 @@ final class TimeoutAwareSessionStore implements ConditionalSessionStoreInterface
         private readonly StateVersioningInterface $versioning = new NullStateVersioning(),
         private readonly bool $statelessOnFailure = false,
         ?MetricsAdapterInterface $metricsCollector = null,
+        private readonly ?float $maxDurationMs = 20.0,
     ) {
+        if ($maxDurationMs !== null && (!is_finite($maxDurationMs) || $maxDurationMs <= 0.0)) {
+            throw new \InvalidArgumentException('maxDurationMs must be a positive finite duration in milliseconds or null.');
+        }
         $this->metricsCollector = $metricsCollector ?? new NullRuntimeMetricsCollector();
     }
 
@@ -95,7 +98,7 @@ final class TimeoutAwareSessionStore implements ConditionalSessionStoreInterface
         $timer = $this->stopwatch->start();
         $initialElapsed = BudgetDuration::elapsed($timer);
 
-        if ($initialElapsed > PerformanceBudget::MAX_PERSIST_TIME_MS) {
+        if ($this->maxDurationMs !== null && $initialElapsed > $this->maxDurationMs) {
             $this->recordPersistenceLatency($operation, $initialElapsed);
             return $this->handleTimeout($operation, $sessionId, $state, $initialElapsed);
         }
@@ -129,7 +132,7 @@ final class TimeoutAwareSessionStore implements ConditionalSessionStoreInterface
             : BudgetDuration::elapsed($timer);
         $this->recordPersistenceLatency($operation, $durationMs);
 
-        if (!$confirmedMutation && $durationMs !== null && $durationMs > PerformanceBudget::MAX_PERSIST_TIME_MS) {
+        if (!$confirmedMutation && $this->maxDurationMs !== null && $durationMs !== null && $durationMs > $this->maxDurationMs) {
             return $this->handleTimeout($operation, $sessionId, $state, $durationMs);
         }
 
@@ -184,7 +187,7 @@ final class TimeoutAwareSessionStore implements ConditionalSessionStoreInterface
         throw new SessionPersistenceTimeoutException(
             $operation,
             $durationMs,
-            PerformanceBudget::MAX_PERSIST_TIME_MS,
+            $this->maxDurationMs,
             $sessionId,
         );
     }

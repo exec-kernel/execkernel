@@ -76,7 +76,7 @@ final class ObservedTransport implements WebhookTransportInterface
 $dir=sys_get_temp_dir().'/webhook-lab-'.bin2hex(random_bytes(6));mkdir($dir,0700);
 try{
     check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','RC2');
-    check(PerformanceBudget::CUSTOM_RULE_MAX_MS===2.0,'Budget');
+    check((new PerformanceBudget())->customRuleMaxMs===null,'Budget');
     $db=new PDO('sqlite:'.$dir.'/workspace.sqlite');
     $transport=new ObservedTransport($db);
     $s=new WebhookLabService($dir,$root,newDelivery:fn()=>new Delivery($transport));

@@ -55,7 +55,7 @@ function verify(array $r,string $mode,array $values,string $lang):void{
 $dir=sys_get_temp_dir().'/chart-lab-'.bin2hex(random_bytes(6));mkdir($dir,0700);
 try{
  check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','RC2');
- check(PerformanceBudget::CUSTOM_RULE_MAX_MS===2.0,'Budget unchanged');
+ check((new PerformanceBudget())->customRuleMaxMs===null,'No implicit custom rule budget');
  $s=new ChartLabService($dir,$root);$db=new PDO('sqlite:'.$dir.'/workspace.sqlite');
  $d=$s->definition();$source=$s->source();
  check($d['graphCode']==='chart-lab'&&$d['rootNodeId']===10&&$d['conditions']===[],'Definition');

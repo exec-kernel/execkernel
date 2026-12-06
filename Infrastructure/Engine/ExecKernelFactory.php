@@ -13,6 +13,7 @@ use ExecKernel\Domain\Engine\ExecKernel;
 use ExecKernel\Domain\Engine\FlowEventsDispatcher;
 use ExecKernel\Domain\Engine\Navigator;
 use ExecKernel\Domain\Engine\PayloadBuilder;
+use ExecKernel\Domain\Engine\PerformanceBudget;
 use ExecKernel\Domain\Engine\PayloadSanitizerInterface;
 use ExecKernel\Domain\Engine\PluginRegistry;
 use ExecKernel\Domain\Engine\MonotonicStopwatch;
@@ -62,6 +63,7 @@ final class ExecKernelFactory
         ?FlowSecurityPolicy $securityPolicy = null,
         ?PayloadSanitizerInterface $payloadSanitizer = null,
         ?SessionVersionUpgradePolicyInterface $versionUpgradePolicy = null,
+        PerformanceBudget $performanceBudget = new PerformanceBudget(),
     ): ExecKernel {
         $dispatcher = new FlowEventsDispatcher($eventBridge);
         $telemetryEmitter = RateLimitedErrorTelemetryEmitter::wrap($errorTelemetryEmitter);
@@ -81,6 +83,7 @@ final class ExecKernelFactory
             $metricsCollector,
             null,
             $sandboxDriver,
+            $performanceBudget,
         );
 
         $cycleBreaker = new CycleBreaker($dispatcher, $telemetryEmitter, $metricsCollector);
@@ -94,6 +97,7 @@ final class ExecKernelFactory
             $telemetryEmitter,
             $auditLogger,
             $metricsCollector,
+            performanceBudget: $performanceBudget,
         );
 
         return new ExecKernel(
@@ -115,6 +119,7 @@ final class ExecKernelFactory
             versionUpgradePolicy: $versionUpgradePolicy,
             timeProvider: $timeProvider,
             stopwatch: $stopwatch,
+            performanceBudget: $performanceBudget,
         );
     }
 }

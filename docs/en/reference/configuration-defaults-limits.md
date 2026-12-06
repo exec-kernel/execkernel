@@ -75,17 +75,22 @@ Top-level keys must be strings. `_execkernel`, `_history`, `_integrity` and `_se
 
 The transition rate policy enforces a minimum interval of `ceil(windowSeconds / maxTransitions)` whole seconds between transitions. It is not the API's request-counting window or Nginx's per-IP limiter. [Security policies and credentials](https://docs.execkernel.org/production/security-credentials/) explains the application's remaining responsibilities.
 
-## Fixed runtime budgets
+## Runtime budgets
 
-These are constants in `ExecKernel\Domain\Engine\PerformanceBudget`. They are not factory options or environment variables.
+Elapsed-time acceptance thresholds are configured with `ExecKernelFactory::build(performanceBudget: new PerformanceBudget(...))` or on the persistence wrapper. All values are positive finite milliseconds or `null` to disable the individual threshold.
+
+| Setting | Default | Applies to |
+| --- | --- | --- |
+| `operationMaxMs` | `null` | Engine operation calculation. |
+| `customRuleMaxMs` | `null` | Custom rule duration. |
+| `ruleMaxMs` | `null` | Rule evaluation. |
+| `navigationMaxMs` | `null` | Navigation calculation. |
+| `TimeoutAwareSessionStore::maxDurationMs` | `20.0 ms` | Instrumented persistence duration. |
+
+The following structural limits remain constants in `ExecKernel\Domain\Engine\PerformanceBudget`.
 
 | Constant | Value | Applies to |
 | --- | --- | --- |
-| `NODE_EXECUTION_MAX_MS` | `20.0 ms` | Engine operation calculation. |
-| `CUSTOM_RULE_MAX_MS` | `2.0 ms` | Custom rule duration. |
-| `MAX_RULE_TIME_MS` | `50.0 ms` | Rule evaluation budget. |
-| `MAX_NAVIGATION_TIME_MS` | `5.0 ms` | Navigation calculation. |
-| `MAX_PERSIST_TIME_MS` | `20.0 ms` | Instrumented persistence duration. |
 | `MAX_CONDITIONS_PER_EDGE` | `32` | Conditions attached to one edge. |
 | `NODE_PAYLOAD_MAX_BYTES` | `65536 bytes` | Decision-node payload. |
 | `TERMINAL_PAYLOAD_MAX_BYTES` | `131072 bytes` | Terminal payload. |
@@ -95,7 +100,7 @@ These are constants in `ExecKernel\Domain\Engine\PerformanceBudget`. They are no
 
 `PRESERVE` history does not truncate at `256`. `REJECT` rejects an append beyond that boundary. Legacy `TRUNCATE` restoration has additional checks for potentially lost data; new appends normalize it to preservation. See the [serialization contract](https://docs.execkernel.org/reference/session-state-serialization/).
 
-A sandbox timeout and the runtime custom-rule budget are independent. Increasing a driver's timeout does not increase `CUSTOM_RULE_MAX_MS`. Duration checks also do not create an operating-system interruption mechanism.
+A sandbox timeout and the runtime custom-rule budget are independent. Increasing a driver's timeout does not increase any configured elapsed-time threshold. Duration checks also do not create an operating-system interruption mechanism.
 
 ## Loaders, import and plugins
 

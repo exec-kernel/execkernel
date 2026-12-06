@@ -45,7 +45,8 @@ final class PerformanceBudgetTest extends TestCase
             $evaluator,
             new CycleBreaker($dispatcher),
             $dispatcher,
-            new FixedStopwatch(PerformanceBudget::NODE_EXECUTION_MAX_MS + 1.0),
+            new FixedStopwatch(21.0),
+            performanceBudget: new PerformanceBudget(operationMaxMs: 20.0),
         );
 
         $graph = $this->buildGraph();
@@ -64,7 +65,7 @@ final class PerformanceBudgetTest extends TestCase
             $dispatcher,
             $timeProvider,
             null,
-            new FixedStopwatch(PerformanceBudget::CUSTOM_RULE_MAX_MS + 0.5),
+            new FixedStopwatch(2.0 + 0.5),
             null,
             null,
             null,
@@ -73,6 +74,7 @@ final class PerformanceBudgetTest extends TestCase
             null,
             null,
             new PHPDisabledFunctionsDriver(),
+            new PerformanceBudget(customRuleMaxMs: 2.0),
         );
 
         $graph = $this->buildGraph([
@@ -98,17 +100,10 @@ final class PerformanceBudgetTest extends TestCase
             ['slow_handler' => 'return true;'],
             $dispatcher,
             $timeProvider,
-            null,
-            new FixedStopwatch(PerformanceBudget::CUSTOM_RULE_MAX_MS + 1.0),
-            5,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            new PHPDisabledFunctionsDriver(),
+            stopwatch: new FixedStopwatch(3.0),
+            sessionTtlSeconds: 5,
+            sandboxDriver: new PHPDisabledFunctionsDriver(),
+            performanceBudget: new PerformanceBudget(customRuleMaxMs: 2.0),
         );
 
         $graph = $this->buildGraph([
@@ -131,8 +126,8 @@ final class PerformanceBudgetTest extends TestCase
     {
         $dispatcher = new FlowEventsDispatcher();
         $timeProvider = FixedTimeProvider::fromTimestamp(1700000000);
-        $stopwatch = new FixedStopwatch(PerformanceBudget::MAX_RULE_TIME_MS + 5.0);
-        $evaluator = new ConditionEvaluator([], $dispatcher, $timeProvider, null, $stopwatch);
+        $stopwatch = new FixedStopwatch(50.0 + 5.0);
+        $evaluator = new ConditionEvaluator([], $dispatcher, $timeProvider, null, $stopwatch, performanceBudget: new PerformanceBudget(ruleMaxMs: 50.0));
 
         $graph = $this->buildGraph([
             [
@@ -161,12 +156,13 @@ final class PerformanceBudgetTest extends TestCase
         $dispatcher = new FlowEventsDispatcher();
         $timeProvider = FixedTimeProvider::fromTimestamp(1700000000);
         $evaluator = new ConditionEvaluator([], $dispatcher, $timeProvider);
-        $stopwatch = new FixedStopwatch(PerformanceBudget::MAX_NAVIGATION_TIME_MS + 0.1);
+        $stopwatch = new FixedStopwatch(5.0 + 0.1);
         $navigator = new Navigator(
             $evaluator,
             new CycleBreaker($dispatcher),
             $dispatcher,
             $stopwatch,
+            performanceBudget: new PerformanceBudget(navigationMaxMs: 5.0),
         );
 
         $graph = $this->buildGraph();
@@ -240,7 +236,7 @@ final class PerformanceBudgetTest extends TestCase
         $innerStore = new InMemorySessionStore($originalState, 'sess-persist-1');
         $store = new TimeoutAwareSessionStore(
             $innerStore,
-            new FixedStopwatch(PerformanceBudget::MAX_PERSIST_TIME_MS + 1.0),
+            new FixedStopwatch(20.0 + 1.0),
         );
 
         try {
@@ -262,7 +258,7 @@ final class PerformanceBudgetTest extends TestCase
         $innerStore = new InMemorySessionStore($originalState, 'sess-persist-2');
         $store = new TimeoutAwareSessionStore(
             $innerStore,
-            new FixedStopwatch(PerformanceBudget::MAX_PERSIST_TIME_MS + 1.0),
+            new FixedStopwatch(20.0 + 1.0),
             new HashingStateVersioning('signed-hash'),
             true,
         );
@@ -275,6 +271,30 @@ final class PerformanceBudgetTest extends TestCase
         self::assertSame('signed-hash', $result->stateHash);
         self::assertSame($originalState, $innerStore->load('sess-persist-2'));
         self::assertSame(0, $innerStore->saveCalls);
+    }
+
+    public function testPersistenceBudgetCanBeConfiguredOrDisabled(): void
+    {
+        $state = new SessionState('1', 1, new Context(), new History([], [1]), 1700000000, 1700000000, 1700000000, flowId: 1);
+        $inner = new InMemorySessionStore($state, 'configured');
+        foreach ([null, 100.0] as $limit) {
+            $store = new TimeoutAwareSessionStore($inner, new FixedStopwatch(100.0), maxDurationMs: $limit);
+            self::assertSame($state, $store->load('configured'));
+        }
+        $store = new TimeoutAwareSessionStore($inner, new FixedStopwatch(100.0), maxDurationMs: 99.0);
+        try {
+            $store->load('configured');
+            self::fail('Expected configured persistence budget rejection');
+        } catch (SessionPersistenceTimeoutException $error) {
+            self::assertSame('EK-PERSIST-003', $error->ekCode);
+            self::assertSame(99.0, $error->context['max_ms']);
+        }
+    }
+
+    public function testInvalidPersistenceBudgetIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new TimeoutAwareSessionStore(new InMemorySessionStore(), maxDurationMs: INF);
     }
 
     public function testPersistenceHardFailureUsesDependencyEkCode(): void
