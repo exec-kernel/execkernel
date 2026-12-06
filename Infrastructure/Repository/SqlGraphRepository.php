@@ -44,18 +44,18 @@ final class SqlGraphRepository implements GraphRepositoryInterface
 
             $row = $this->findGraph($graphCode);
             if ($row === null) {
-                throw new GraphValidationException('Grafo no encontrado.', ['graph_code' => $graphCode]);
+                throw new GraphValidationException('Graph not found.', ['graph_code' => $graphCode]);
             }
             $graphId = $this->integer($row['id'], 'graph_id');
             if (!is_string($row['code']) || trim($row['code']) === '') {
-                throw new InvalidGraphStructureException('Código de grafo SQL inválido.');
+                throw new InvalidGraphStructureException('Invalid SQL graph code.');
             }
             $nodes = $this->rows('graph_nodes', 'id, is_terminal', $graphId);
             $edges = $this->rows('graph_edges', 'id, from_node_id, to_node_id', $graphId);
             foreach ($nodes as &$node) {
                 $flag = $node['is_terminal'];
                 if ($flag !== 0 && $flag !== 1) {
-                    throw new InvalidGraphStructureException('Flag terminal SQL inválido.');
+                    throw new InvalidGraphStructureException('Invalid SQL terminal flag.');
                 }
                 $node['is_terminal'] = $flag === 1;
             }
@@ -127,7 +127,7 @@ final class SqlGraphRepository implements GraphRepositoryInterface
             $row = $this->statement("SELECT $columns FROM graphs WHERE code = :code", ':code', $graphCode)->fetch(PDO::FETCH_ASSOC);
             if ($row !== false) {
                 if ($row['code'] !== $graphCode) {
-                    throw new InvalidGraphStructureException('Identidad SQL incoherente; code requiere comparación exacta.');
+                    throw new InvalidGraphStructureException('Inconsistent SQL identity; code requires an exact match.');
                 }
                 return $row;
             }
@@ -158,7 +158,7 @@ final class SqlGraphRepository implements GraphRepositoryInterface
                 }
             }
             if ($row['sort_order'] <= $lastPosition) {
-                throw new InvalidGraphStructureException('Orden SQL inválido o duplicado.', ['table' => $table]);
+                throw new InvalidGraphStructureException('Invalid or duplicate SQL order.', ['table' => $table]);
             }
             $lastPosition = $row['sort_order'];
             unset($row['sort_order']);
@@ -184,7 +184,7 @@ final class SqlGraphRepository implements GraphRepositoryInterface
             $value = filter_var($value, FILTER_VALIDATE_INT);
         }
         if (!is_int($value)) {
-            throw new InvalidGraphStructureException('Valor entero SQL inválido.', ['field' => $field]);
+            throw new InvalidGraphStructureException('Invalid SQL integer value.', ['field' => $field]);
         }
         return $value;
     }
@@ -198,11 +198,11 @@ final class SqlGraphRepository implements GraphRepositoryInterface
             try {
                 $value = json_decode($value, true, 512, JSON_THROW_ON_ERROR);
             } catch (\JsonException) {
-                throw new InvalidGraphStructureException('JSON SQL inválido.', ['field' => $field]);
+                throw new InvalidGraphStructureException('Invalid SQL JSON.', ['field' => $field]);
             }
         }
         if (!is_array($value) || ($list && !array_is_list($value))) {
-            throw new InvalidGraphStructureException('Estructura JSON SQL inválida.', ['field' => $field]);
+            throw new InvalidGraphStructureException('Invalid SQL JSON structure.', ['field' => $field]);
         }
         return $value;
     }
@@ -215,7 +215,7 @@ final class SqlGraphRepository implements GraphRepositoryInterface
             $events = $this->jsonArray($row['events'], 'webhook.events', list: true);
             foreach ($events as $event) {
                 if (!is_string($event) || $event === '') {
-                    throw new InvalidGraphStructureException('Evento webhook SQL inválido.');
+                    throw new InvalidGraphStructureException('Invalid SQL webhook event.');
                 }
             }
             $entry = ['url' => $row['url'], 'events' => $events, 'secret' => $row['secret']];
@@ -238,7 +238,7 @@ final class SqlGraphRepository implements GraphRepositoryInterface
         }
         unset($row);
         if ($indexed !== []) {
-            throw new InvalidGraphStructureException('Webhook SQL con propietario inexistente.', ['field' => $owner]);
+            throw new InvalidGraphStructureException('SQL webhook references a nonexistent owner.', ['field' => $owner]);
         }
         return $rows;
     }

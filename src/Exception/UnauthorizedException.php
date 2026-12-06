@@ -9,7 +9,7 @@ final class UnauthorizedException extends ApiException
     /**
      * @param array<string, mixed> $context
      */
-    public function __construct(string $message = 'No autorizado.', array $context = [])
+    public function __construct(string $message = 'Unauthorized.', array $context = [])
     {
         parent::__construct(
             ekCode: 'EK-API-003',

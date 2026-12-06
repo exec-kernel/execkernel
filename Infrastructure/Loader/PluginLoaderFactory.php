@@ -69,13 +69,13 @@ final class PluginLoaderFactory
             return $loaderClass;
         }
 
-        throw new \InvalidArgumentException(sprintf('Loader no registrado: %s.', $identifier));
+        throw new \InvalidArgumentException(sprintf('Loader not registered: %s.', $identifier));
     }
 
     private function assertLoaderRegistered(string $loaderClass): void
     {
         if (!in_array($loaderClass, $this->registry->loaders(), true)) {
-            throw new \InvalidArgumentException(sprintf('Loader no registrado: %s.', $loaderClass));
+            throw new \InvalidArgumentException(sprintf('Loader not registered: %s.', $loaderClass));
         }
     }
 }

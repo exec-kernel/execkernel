@@ -74,7 +74,7 @@ DSL;
         self::assertCount(1, $events);
         self::assertSame('demo', $events[0]['graph_code']);
         self::assertSame('EK-SEC-LOD-001', $events[0]['ek_code']);
-        self::assertSame('El grafo no contiene un nodo raíz.', $events[0]['reason']);
+        self::assertSame('The graph has no root node.', $events[0]['reason']);
     }
 
     public function testStrictCompatibilityRejectsIncompatibleGraphVersion(): void
@@ -96,7 +96,7 @@ DSL;
         );
 
         $this->expectException(InvalidGraphStructureException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $loader->load($dsl);
     }

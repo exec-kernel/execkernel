@@ -24,7 +24,7 @@ final class OutputValidationRule implements GraphValidationRuleInterface
         foreach ($data->outputs() as $output) {
             $nodeId = $output['node_id'] ?? null;
             if (!is_int($nodeId) || !array_key_exists($nodeId, $nodesById)) {
-                throw new InvalidOutputFormatException('Output con nodo inválido.', ['output' => $output]);
+                throw new InvalidOutputFormatException('Output has an invalid node.', ['output' => $output]);
             }
 
             $node = $nodesById[$nodeId];
@@ -35,28 +35,38 @@ final class OutputValidationRule implements GraphValidationRuleInterface
 
             $type = $output['type'] ?? null;
             if (!is_string($type) || $type === '') {
-                throw new InvalidOutputFormatException('Output sin tipo válido.', ['output' => $output]);
+                throw new InvalidOutputFormatException('Output has no valid type.', ['output' => $output]);
             }
 
             $label = $output['label'] ?? null;
             if ($label !== null && (!is_string($label) || trim($label) === '')) {
-                throw new InvalidOutputFormatException('Label de output inválido.', ['output' => $output]);
+                throw new InvalidOutputFormatException('Invalid output label.', ['output' => $output]);
             }
 
             foreach (['url', 'content', 'open_behavior', 'lang'] as $field) {
                 if (isset($output[$field]) && !is_string($output[$field])) {
-                    throw new InvalidOutputFormatException('Campo de output inválido.', ['node_id' => $nodeId, 'field' => $field]);
+                    throw new InvalidOutputFormatException('Invalid output field.', ['node_id' => $nodeId, 'field' => $field]);
                 }
             }
             if (in_array($type, ['redirect', 'url', 'mixed'], true)) {
                 $url = $output['url'] ?? null;
                 if (!is_string($url) || $url === '') {
-                    throw new InvalidOutputFormatException('Output sin url válida.', ['output' => $output]);
+                    throw new InvalidOutputFormatException('Output has no valid URL.', ['output' => $output]);
                 }
             }
 
+            if (!$registry->hasType($type)) {
+                throw new InvalidOutputFormatException('Unknown output type.', [
+                    'node_id' => $nodeId,
+                    'output_type' => $type,
+                ]);
+            }
+
             if (!$registry->validate($output)) {
-                throw new InvalidOutputFormatException('Output con tipo inválido.', ['output' => $output]);
+                throw new InvalidOutputFormatException('Output rejected by its type validator.', [
+                    'node_id' => $nodeId,
+                    'output_type' => $type,
+                ]);
             }
         }
     }

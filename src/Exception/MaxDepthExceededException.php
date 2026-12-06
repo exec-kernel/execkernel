@@ -10,7 +10,7 @@ final class MaxDepthExceededException extends SecurityException
     {
         parent::__construct(
             ekCode: 'EK-SEC-POL-002',
-            message: 'Se excedió la profundidad máxima permitida.',
+            message: 'Maximum allowed depth exceeded.',
             context: [
                 'max_depth' => $maxDepth,
                 'current_depth' => $currentDepth,

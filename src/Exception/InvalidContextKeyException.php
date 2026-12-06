@@ -13,7 +13,7 @@ final class InvalidContextKeyException extends SecurityException
     {
         parent::__construct(
             ekCode: 'EK-SEC-CTX-001',
-            message: 'Clave de contexto inválida o prohibida.',
+            message: 'Invalid or forbidden context key.',
             context: ['invalid_keys' => self::sanitizeKeys($invalidKeys)],
         );
     }

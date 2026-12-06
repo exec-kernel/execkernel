@@ -11,11 +11,11 @@ final class RuleCircuitBreakerConfig
         public readonly int $windowMs,
     ) {
         if ($this->failureThreshold < 1) {
-            throw new \InvalidArgumentException('Circuit breaker requiere failureThreshold >= 1.');
+            throw new \InvalidArgumentException('Circuit breaker requires failureThreshold >= 1.');
         }
 
         if ($this->windowMs < 0) {
-            throw new \InvalidArgumentException('Circuit breaker requiere windowMs >= 0.');
+            throw new \InvalidArgumentException('Circuit breaker requires windowMs >= 0.');
         }
     }
 }

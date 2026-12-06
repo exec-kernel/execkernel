@@ -19,7 +19,7 @@ final class InvalidEdgeException extends SecurityException
 
         parent::__construct(
             ekCode: 'EK-SEC-NAV-001',
-            message: 'Edge inválido para el nodo actual.',
+            message: 'Invalid edge for the current node.',
             context: $context,
         );
     }

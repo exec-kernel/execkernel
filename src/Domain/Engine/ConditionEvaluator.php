@@ -102,7 +102,7 @@ final class ConditionEvaluator
     {
         foreach ($customRules as $name => $rule) {
             if (!is_string($name) || $name === '' || !is_string($rule) || $rule === '') {
-                throw new InvalidRuleFormatException('Registro de custom_rule inválido.', [
+                throw new InvalidRuleFormatException('Invalid custom_rule registry.', [
                     'rule' => $name,
                 ]);
             }
@@ -175,7 +175,7 @@ final class ConditionEvaluator
         foreach (array_values($conditions) as $ruleIndex => $condition) {
             $conditionStart = $this->stopwatch->start();
             if (!$condition instanceof Condition) {
-                throw new InvalidRuleFormatException('Condición inválida en el edge.', [
+                throw new InvalidRuleFormatException('Invalid condition on the edge.', [
                     'edge_id' => $edge->id,
                 ]);
             }
@@ -400,7 +400,7 @@ final class ConditionEvaluator
 
             foreach ($conditions as $condition) {
                 if (!$condition instanceof Condition) {
-                    throw new InvalidRuleFormatException('Condición inválida en el edge.', ['edge_id' => $edge->id]);
+                    throw new InvalidRuleFormatException('Invalid condition on the edge.', ['edge_id' => $edge->id]);
                 }
                 // The registry cannot replace built-ins. Unknown rule types
                 // are errors; registered external rules are deferred.
@@ -595,13 +595,13 @@ final class ConditionEvaluator
         ] as $rule) {
             $ruleType = $rule->getType();
             if ($ruleType === '' || !in_array($ruleType, self::DEFAULT_RULE_TYPES, true)) {
-                throw new InvalidRuleFormatException('Tipo de regla no registrado.', [
+                throw new InvalidRuleFormatException('Rule type is not registered.', [
                     'rule' => $ruleType,
                 ]);
             }
 
             if (array_key_exists($ruleType, $this->rules)) {
-                throw new InvalidRuleFormatException('Tipo de regla duplicado.', [
+                throw new InvalidRuleFormatException('Duplicate rule type.', [
                     'rule' => $ruleType,
                 ]);
             }
@@ -617,13 +617,13 @@ final class ConditionEvaluator
         }
         $ruleType = $rule->getType();
         if (trim($ruleType)==='' || trim($ruleType)!==$ruleType) {
-            throw new InvalidRuleFormatException('Tipo de regla inválido.', [
+            throw new InvalidRuleFormatException('Invalid rule type.', [
                 'rule' => $ruleType,
             ]);
         }
 
         if (array_key_exists($ruleType, $this->rules)) {
-            throw new InvalidRuleFormatException('Regla duplicada.', [
+            throw new InvalidRuleFormatException('Duplicate rule.', [
                 'rule' => $ruleType,
             ]);
         }
@@ -639,7 +639,7 @@ final class ConditionEvaluator
         $this->registerRulesTransaction(function () use ($rules): void {
             foreach ($rules as $rule) {
                 if (!$rule instanceof RuleInterface) {
-                    throw new InvalidRuleFormatException('Registro de regla inválido.');
+                    throw new InvalidRuleFormatException('Invalid rule registration.');
                 }
                 $this->registerRule($rule);
             }
@@ -718,7 +718,7 @@ final class ConditionEvaluator
     ): void {
         foreach ($conditions as $condition) {
             if (!$condition instanceof Condition) {
-                throw new InvalidRuleFormatException('Condición inválida en el edge.', ['edge_id'=>$edgeId]);
+                throw new InvalidRuleFormatException('Invalid condition on the edge.', ['edge_id'=>$edgeId]);
             }
             $registeredRule = $this->getRule($condition->rule); // registration, never execution
             try {

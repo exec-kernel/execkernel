@@ -13,7 +13,7 @@ final class SandboxInvalidReturnException extends SandboxException
     {
         parent::__construct(
             ekCode: 'EK-RULE-022',
-            message: 'El sandbox devolvió un valor inválido.',
+            message: 'Sandbox returned an invalid value.',
             context: $context,
         );
     }

@@ -33,7 +33,7 @@ final class ExceptionFactory implements ExceptionFactoryInterface
     /** A concrete class is useful only when it can faithfully represent the error. */
     private function build(string $code,array $normalized,bool $fromWire):ExecKernelException
     {
-        $definition=ErrorCatalog::get()[$code]??['message'=>'Error inesperado.','severity'=>'FATAL'];
+        $definition=ErrorCatalog::get()[$code]??['message'=>'Unexpected error.','severity'=>'FATAL'];
         $factory=$this->exceptionMap()[$code]??null;
         $context=$normalized['context'];
         if ($factory!==null) {

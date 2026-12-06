@@ -10,7 +10,7 @@ final class EdgeReuseException extends EdgeException
     {
         parent::__construct(
             ekCode: 'EK-CYCLE-001',
-            message: 'Este edge ya fue utilizado en la sesión.',
+            message: 'This edge has already been used in the session.',
             context: ['edge_id' => $edgeId],
             httpStatus: 409,
         );

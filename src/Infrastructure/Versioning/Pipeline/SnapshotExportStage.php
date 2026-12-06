@@ -28,18 +28,18 @@ final class SnapshotExportStage implements ExportStageInterface
         $snapshot = $this->snapshot ?? $this->provider?->snapshot($request->graphCode, $request->graphVersion);
 
         if ($snapshot === null) {
-            throw new InvalidArgumentException('No hay snapshot disponible para exportar el grafo.');
+            throw new InvalidArgumentException('No snapshot available to export the graph.');
         }
 
         $graphCode = $this->requireString($snapshot, 'graph_code');
         if ($graphCode !== $request->graphCode) {
-            throw new InvalidArgumentException(sprintf('El snapshot pertenece a otro grafo (%s).', $graphCode));
+            throw new InvalidArgumentException(sprintf('Snapshot belongs to another graph (%s).', $graphCode));
         }
 
         $graphVersion = $this->requireString($snapshot, 'graph_version');
         if ($request->graphVersion !== null && $request->graphVersion !== $graphVersion) {
             throw new InvalidArgumentException(sprintf(
-                'La versión solicitada (%s) no coincide con el snapshot (%s).',
+                'Requested version (%s) does not match the snapshot (%s).',
                 $request->graphVersion,
                 $graphVersion
             ));
@@ -69,7 +69,7 @@ final class SnapshotExportStage implements ExportStageInterface
     {
         $value = $snapshot[$key] ?? null;
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('El snapshot requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Snapshot requires a valid %s.', $key));
         }
 
         return $value;
@@ -86,7 +86,7 @@ final class SnapshotExportStage implements ExportStageInterface
 
         $value = $snapshot[$key];
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('El snapshot requiere %s válido cuando está presente.', $key));
+            throw new InvalidArgumentException(sprintf('Snapshot requires a valid %s when present.', $key));
         }
 
         return $value;

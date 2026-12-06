@@ -34,7 +34,7 @@ final class TimeRangeRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para time_range.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for time_range.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -44,7 +44,7 @@ final class TimeRangeRule implements RuleInterface
         $endTime = $this->parseTimeValue($params['end_time'] ?? null, 'end_time', $edge->id);
 
         if ($startTime === null && $endTime === null) {
-            throw new InvalidRuleFormatException('Regla time_range sin límites definidos.', [
+            throw new InvalidRuleFormatException('time_range has no defined bounds.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -75,7 +75,7 @@ final class TimeRangeRule implements RuleInterface
         }
 
         if (!is_string($value) || $value === '') {
-            throw new InvalidRuleFormatException('Hora inválida en time_range.', [
+            throw new InvalidRuleFormatException('Invalid time in time_range.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'key' => $key,
@@ -83,7 +83,7 @@ final class TimeRangeRule implements RuleInterface
         }
 
         if (!DateTimeEvaluator::isValidClockTime($value)) {
-            throw new InvalidRuleFormatException('Hora inválida en time_range.', [
+            throw new InvalidRuleFormatException('Invalid time in time_range.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'key' => $key,

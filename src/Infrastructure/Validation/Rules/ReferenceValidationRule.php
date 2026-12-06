@@ -21,7 +21,7 @@ final class ReferenceValidationRule implements GraphValidationRuleInterface
             $to = $edge['to'] ?? null;
             if (!is_int($from) || !is_int($to) || !array_key_exists($from, $nodesById) || !array_key_exists($to, $nodesById)) {
                 throw new GraphValidationException(
-                    'Edge con referencias inválidas.',
+                    'Edge has invalid references.',
                     ['edge_id' => $edgeId, 'from' => $from, 'to' => $to],
                     'EK-GRAPH-010'
                 );
@@ -32,7 +32,7 @@ final class ReferenceValidationRule implements GraphValidationRuleInterface
             $nodeId = $metadata['node_id'] ?? null;
             if (!is_int($nodeId) || !array_key_exists($nodeId, $nodesById)) {
                 throw new GraphValidationException(
-                    'Metadata huérfano.',
+                    'Orphaned metadata.',
                     ['metadata' => $metadata],
                     'EK-GRAPH-011'
                 );
@@ -43,7 +43,7 @@ final class ReferenceValidationRule implements GraphValidationRuleInterface
             $nodeId = $output['node_id'] ?? null;
             if (!is_int($nodeId) || !array_key_exists($nodeId, $nodesById)) {
                 throw new GraphValidationException(
-                    'Output con nodo inválido.',
+                    'Output has an invalid node.',
                     ['output' => $output],
                     'EK-GRAPH-011'
                 );
@@ -54,7 +54,7 @@ final class ReferenceValidationRule implements GraphValidationRuleInterface
             $edgeId = $condition['edge_id'] ?? null;
             if (!is_int($edgeId) || !array_key_exists($edgeId, $edgesById)) {
                 throw new GraphValidationException(
-                    'Condición con edge_id inválido.',
+                    'Condition has an invalid edge_id.',
                     ['condition' => $condition],
                     'EK-GRAPH-010'
                 );

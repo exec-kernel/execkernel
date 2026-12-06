@@ -18,14 +18,14 @@ final class EdgeValidationRule implements GraphValidationRuleInterface
             $to = $edge['to'] ?? null;
             if (!is_int($from) || !is_int($to)) {
                 throw new GraphValidationException(
-                    'Edge con nodos inválidos.',
+                    'Edge has invalid nodes.',
                     ['edge' => $edge],
                     'EK-GRAPH-030'
                 );
             }
             if ($from === $to) {
                 throw new GraphValidationException(
-                    'Self-loop directo no permitido.',
+                    'Direct self-loop is not allowed.',
                     ['edge' => $edge],
                     'EK-GRAPH-031'
                 );
@@ -34,7 +34,7 @@ final class EdgeValidationRule implements GraphValidationRuleInterface
             $key = $from . '-' . $to;
             if (array_key_exists($key, $seenConnections)) {
                 throw new GraphValidationException(
-                    'Edge duplicado entre nodos.',
+                    'Duplicate edge between nodes.',
                     ['from' => $from, 'to' => $to],
                     'EK-GRAPH-032'
                 );

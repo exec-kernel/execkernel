@@ -32,7 +32,7 @@ final class MetadataValidationRule implements GraphValidationRuleInterface
                 || (isset($metadata['subtitle']) && !is_string($metadata['subtitle']))
                 || (isset($metadata['description']) && !is_string($metadata['description']))
                 || (isset($metadata['extras']) && !is_array($metadata['extras']))) {
-                throw new InvalidMetadataException('Metadata con formato inválido.', ['metadata' => $metadata]);
+                throw new InvalidMetadataException('Invalid metadata format.', ['metadata' => $metadata]);
             }
 
             if ($this->strict && $allowedLangs !== [] && !in_array($lang, $allowedLangs, true)) {
@@ -54,14 +54,14 @@ final class MetadataValidationRule implements GraphValidationRuleInterface
 
         $defaultLang = $data->defaultLang();
         if (!is_string($defaultLang) || $defaultLang === '') {
-            throw new StrictValidationException('Idioma principal requerido para metadata.', [
+            throw new StrictValidationException('Default language is required for metadata.', [
                 'graph' => $data->graphCode(),
             ]);
         }
 
         foreach ($data->nodesById() as $nodeId => $node) {
             if (!isset($metadataByNode[$nodeId][$defaultLang])) {
-                throw new StrictValidationException('Metadata requerida no disponible en idioma principal.', [
+                throw new StrictValidationException('Required metadata unavailable in the default language.', [
                     'node_id' => $nodeId,
                     'lang' => $defaultLang,
                 ]);

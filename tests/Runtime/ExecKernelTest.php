@@ -123,7 +123,7 @@ final class ExecKernelTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con la sesión.');
+        $this->expectExceptionMessage('Graph version is incompatible with the session.');
 
         $engine->choose($graph, $state, 10, 'es');
     }
@@ -148,7 +148,7 @@ final class ExecKernelTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con la sesión.');
+        $this->expectExceptionMessage('DSL version is incompatible with the session.');
 
         $engine->resume($graph, $state, 'es');
     }

@@ -77,10 +77,10 @@ final class Graph
             throw new EmptyGraphException();
         }
         if (!isset($indexedNodes[$rootNodeId])) {
-            throw new GraphValidationException('El nodo raíz no existe.', ['node_id' => $rootNodeId], 'EK-GRAPH-001');
+            throw new GraphValidationException('Root node does not exist.', ['node_id' => $rootNodeId], 'EK-GRAPH-001');
         }
         if ($indexedNodes[$rootNodeId]->isTerminal) {
-            throw new GraphValidationException('El nodo raíz no puede ser terminal.', ['node_id' => $rootNodeId], 'EK-GRAPH-020');
+            throw new GraphValidationException('Root node cannot be terminal.', ['node_id' => $rootNodeId], 'EK-GRAPH-020');
         }
         $indexedEdgesFrom = $this->indexEdges($edgesFrom, $indexedNodes);
         $terminalById = [];
@@ -118,7 +118,7 @@ final class Graph
         $languages = [];
         foreach ($allowedLangs as $key => $lang) {
             if (!is_string($lang)) {
-                throw new GraphValidationException('Idioma permitido inválido.', ['reason' => 'invalid_allowed_language']);
+                throw new GraphValidationException('Invalid allowed language.', ['reason' => 'invalid_allowed_language']);
             }
             $languages[$key] = $lang;
         }
@@ -198,7 +198,7 @@ final class Graph
 
         foreach ($nodesById as $key => $node) {
             if (!($node instanceof Node)) {
-                throw new GraphValidationException('Nodo inválido en la definición del grafo.', [
+                throw new GraphValidationException('Invalid node in the graph definition.', [
                     'node' => $node,
                 ]);
             }
@@ -225,24 +225,24 @@ final class Graph
 
         foreach ($edgesFrom as $fromId => $edges) {
             if (!array_key_exists($fromId, $nodesById)) {
-                throw new GraphValidationException('Edge con referencia a nodo inexistente.', [
+                throw new GraphValidationException('Edge references a nonexistent node.', [
                     'from_node' => $fromId,
                 ]);
             }
 
             if (!is_array($edges)) {
-                throw new GraphValidationException('Grupo de edges inválido.', ['from_node' => $fromId]);
+                throw new GraphValidationException('Invalid edge group.', ['from_node' => $fromId]);
             }
 
             foreach ($edges as $edge) {
                 if (!($edge instanceof Edge)) {
-                    throw new GraphValidationException('Edge inválido en la definición del grafo.', [
+                    throw new GraphValidationException('Invalid edge in the graph definition.', [
                         'edge' => $edge,
                     ]);
                 }
 
                 if ($edge->fromNode !== $fromId) {
-                    throw new GraphValidationException('Edge con origen incoherente con su índice.', [
+                    throw new GraphValidationException('Edge source does not match its index.', [
                         'edge_id' => $edge->id,
                         'from_node' => $edge->fromNode,
                         'index_node_id' => $fromId,
@@ -250,11 +250,11 @@ final class Graph
                 }
 
                 if ($edge->fromNode === $edge->toNode) {
-                    throw new GraphValidationException('Self-loop directo no permitido.', ['edge_id' => $edge->id], 'EK-GRAPH-031');
+                    throw new GraphValidationException('Direct self-loop is not allowed.', ['edge_id' => $edge->id], 'EK-GRAPH-031');
                 }
 
                 if (!array_key_exists($edge->toNode, $nodesById)) {
-                    throw new GraphValidationException('Edge con destino inexistente.', [
+                    throw new GraphValidationException('Edge references a nonexistent target node.', [
                         'edge_id' => $edge->id,
                         'to_node' => $edge->toNode,
                     ]);
@@ -305,24 +305,24 @@ final class Graph
 
         foreach ($labelsByEdge as $edgeId => $labels) {
             if (!array_key_exists($edgeId, $edgesById)) {
-                throw new GraphValidationException('Label asociado a un edge inexistente.', [
+                throw new GraphValidationException('Label references a nonexistent edge.', [
                     'edge_id' => $edgeId,
                 ]);
             }
 
             if (!is_array($labels)) {
-                throw new GraphValidationException('Grupo de labels inválido.', ['edge_id' => $edgeId]);
+                throw new GraphValidationException('Invalid label group.', ['edge_id' => $edgeId]);
             }
 
             foreach ($labels as $lang => $label) {
                 if (!($label instanceof EdgeLabel)) {
-                    throw new GraphValidationException('Label inválido en el grafo.', [
+                    throw new GraphValidationException('Invalid label in the graph.', [
                         'label' => $label,
                     ]);
                 }
 
                 if ($label->edgeId !== $edgeId || $label->lang !== $lang) {
-                    throw new GraphValidationException('Label incoherente con su índice.', [
+                    throw new GraphValidationException('Label does not match its index.', [
                         'edge_id' => $edgeId,
                         'lang' => $lang,
                     ]);
@@ -350,24 +350,24 @@ final class Graph
 
         foreach ($metadataByNode as $nodeId => $metadataList) {
             if (!array_key_exists($nodeId, $nodesById)) {
-                throw new GraphValidationException('Metadata referenciando un nodo inexistente.', [
+                throw new GraphValidationException('Metadata references a nonexistent node.', [
                     'node_id' => $nodeId,
                 ]);
             }
 
             if (!is_array($metadataList)) {
-                throw new GraphValidationException('Grupo de metadata inválido.', ['node_id' => $nodeId]);
+                throw new GraphValidationException('Invalid metadata group.', ['node_id' => $nodeId]);
             }
 
             foreach ($metadataList as $lang => $metadata) {
                 if (!($metadata instanceof Metadata)) {
-                    throw new GraphValidationException('Metadata inválido en el grafo.', [
+                    throw new GraphValidationException('Invalid metadata in the graph.', [
                         'metadata' => $metadata,
                     ]);
                 }
 
                 if ($metadata->nodeId !== $nodeId || $metadata->lang !== $lang) {
-                    throw new GraphValidationException('Metadata incoherente con su índice.', [
+                    throw new GraphValidationException('Metadata does not match its index.', [
                         'node_id' => $nodeId,
                         'lang' => $lang,
                     ]);
@@ -395,13 +395,13 @@ final class Graph
 
         foreach ($outputsByNode as $nodeId => $outputs) {
             if (!array_key_exists($nodeId, $nodesById)) {
-                throw new GraphValidationException('Salida terminal referenciando nodo inexistente.', [
+                throw new GraphValidationException('Terminal output references a nonexistent node.', [
                     'node_id' => $nodeId,
                 ]);
             }
 
             if (!is_array($outputs)) {
-                throw new GraphValidationException('Grupo de outputs inválido.', ['node_id' => $nodeId]);
+                throw new GraphValidationException('Invalid output group.', ['node_id' => $nodeId]);
             }
             if ($outputs !== [] && !$nodesById[$nodeId]->isTerminal) {
                 throw new NonTerminalOutputException($nodeId);
@@ -409,14 +409,14 @@ final class Graph
 
             foreach ($outputs as $output) {
                 if (!($output instanceof TerminalOutput)) {
-                    throw new GraphValidationException('TerminalOutput inválido en el grafo.', [
+                    throw new GraphValidationException('Invalid terminal output in the graph.', [
                         'output' => $output,
                     ]);
                 }
 
                 // Null nodeId is the historical adapter form: the index binds the output.
                 if ($output->nodeId !== null && $output->nodeId !== $nodeId) {
-                    throw new GraphValidationException('TerminalOutput incoherente con su índice.', [
+                    throw new GraphValidationException('Terminal output does not match its index.', [
                         'node_id' => $nodeId,
                         'output_node_id' => $output->nodeId,
                     ]);
@@ -440,17 +440,17 @@ final class Graph
 
         foreach ($conditionsByEdge as $edgeId => $conditions) {
             if (!array_key_exists($edgeId, $edgesById)) {
-                throw new GraphValidationException('Condición asociada a un edge inexistente.', [
+                throw new GraphValidationException('Condition references a nonexistent edge.', [
                     'edge_id' => $edgeId,
                 ]);
             }
 
             if (!is_array($conditions)) {
-                throw new GraphValidationException('Grupo de condiciones inválido.', ['edge_id' => $edgeId]);
+                throw new GraphValidationException('Invalid condition group.', ['edge_id' => $edgeId]);
             }
 
             if (count($conditions) > PerformanceBudget::MAX_CONDITIONS_PER_EDGE) {
-                throw new GraphValidationException('Edge supera el máximo de condiciones permitidas.', [
+                throw new GraphValidationException('Edge exceeds the maximum number of allowed conditions.', [
                     'edge_id' => $edgeId,
                     'conditions_count' => count($conditions),
                     'max_conditions' => PerformanceBudget::MAX_CONDITIONS_PER_EDGE,
@@ -464,7 +464,7 @@ final class Graph
                 }
 
                 if (!is_array($condition)) {
-                    throw new GraphValidationException('Condición inválida en el grafo.', [
+                    throw new GraphValidationException('Invalid condition in the graph.', [
                         'condition' => $condition,
                     ]);
                 }
@@ -486,7 +486,7 @@ final class Graph
 
         foreach ($webhooks as $webhook) {
             if (!is_array($webhook)) {
-                throw new GraphValidationException('Webhook inválido en el grafo.', [
+                throw new GraphValidationException('Invalid webhook in the graph.', [
                     'webhook' => $webhook,
                 ]);
             }
@@ -508,13 +508,13 @@ final class Graph
 
         foreach ($webhooksByNode as $nodeId => $webhooks) {
             if (!array_key_exists($nodeId, $nodesById)) {
-                throw new GraphValidationException('Webhook asociado a nodo inexistente.', [
+                throw new GraphValidationException('Webhook references a nonexistent node.', [
                     'node_id' => $nodeId,
                 ]);
             }
 
             if (!is_array($webhooks)) {
-                throw new GraphValidationException('Grupo de webhooks de nodo inválido.', ['node_id' => $nodeId]);
+                throw new GraphValidationException('Invalid node webhook group.', ['node_id' => $nodeId]);
             }
             $indexed[$nodeId] = $this->indexWebhookList($webhooks);
         }
@@ -533,13 +533,13 @@ final class Graph
 
         foreach ($webhooksByEdge as $edgeId => $webhooks) {
             if (!array_key_exists($edgeId, $edgesById)) {
-                throw new GraphValidationException('Webhook asociado a edge inexistente.', [
+                throw new GraphValidationException('Webhook references a nonexistent edge.', [
                     'edge_id' => $edgeId,
                 ]);
             }
 
             if (!is_array($webhooks)) {
-                throw new GraphValidationException('Grupo de webhooks de edge inválido.', ['edge_id' => $edgeId]);
+                throw new GraphValidationException('Invalid edge webhook group.', ['edge_id' => $edgeId]);
             }
             $indexed[$edgeId] = $this->indexWebhookList($webhooks);
         }

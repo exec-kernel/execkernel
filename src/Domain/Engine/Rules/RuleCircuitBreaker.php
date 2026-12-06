@@ -30,7 +30,7 @@ final class RuleCircuitBreaker
         }
 
         if ($state->openedAtMs === null) {
-            return new RuleCircuitOpenException('Circuit breaker abierto sin timestamp.', [
+            return new RuleCircuitOpenException('Circuit breaker is open without a timestamp.', [
                 'rule_key' => $key,
                 ...$context,
             ]);
@@ -38,7 +38,7 @@ final class RuleCircuitBreaker
 
         $elapsed = $nowMs - $state->openedAtMs;
         if ($elapsed < $this->config->windowMs) {
-            return new RuleCircuitOpenException('Circuit breaker abierto para reglas.', [
+            return new RuleCircuitOpenException('Rule circuit breaker is open.', [
                 'rule_key' => $key,
                 'remaining_ms' => $this->config->windowMs - $elapsed,
                 ...$context,

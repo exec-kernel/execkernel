@@ -29,7 +29,7 @@ final class MigrationValidationStage implements ValidationStageInterface
     public function validate(UpgradeGraphExport $export, ?MigrationPlan $plan = null): void
     {
         if ($plan === null) {
-            if($export->appliedMigration===null)throw new InvalidArgumentException('Se requiere un plan de migración para validar el upgrade.');
+            if($export->appliedMigration===null)throw new InvalidArgumentException('A migration plan is required to validate the upgrade.');
             $export->assertEnvelope();
             (new \ExecKernel\Infrastructure\Migration\MigrationValidator())->validateSnapshot($export->graphSnapshot,$this->mode);
             return;

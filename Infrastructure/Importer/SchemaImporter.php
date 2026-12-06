@@ -497,7 +497,7 @@ final class SchemaImporter
 
         if (array_key_exists('status', $graph)) {
             $this->recordDeprecationWarning(
-                'Campo deprecado detectado en schema JSON.',
+                'Deprecated field detected in JSON schema.',
                 [
                     'source' => 'schema_import',
                     'field' => 'graph.status',
@@ -505,7 +505,7 @@ final class SchemaImporter
                     'graph_code' => $graphCode,
                     'value' => $graph['status'],
                 ],
-                'Usa graph.tags o graph.versionTags para declarar estados del grafo.',
+                'Use graph.tags or graph.versionTags to declare graph states.',
             );
         }
 
@@ -1062,14 +1062,14 @@ final class SchemaImporter
         }
 
         $this->recordDeprecationWarning(
-            'Versión marcada como deprecated en el schema.',
+            'Version marked as deprecated in the schema.',
             [
                 'source' => $source,
                 'graph_code' => $graphCode,
                 'graph_version' => $graphVersion,
                 'version_tags' => $tags,
             ],
-            'Programa la migración del grafo a una versión activa.',
+            'Schedule migration of the graph to an active version.',
         );
     }
 
@@ -1090,7 +1090,7 @@ final class SchemaImporter
 
         if ($compatibility->isWarning() && !$this->compatibilityMode->isStrict()) {
             $this->recordDeprecationWarning(
-                'Versión DSL con compatibilidad deprecated detectada.',
+                'Deprecated DSL version detected.',
                 [
                     'source' => $source,
                     'graph_code' => $graphCode,
@@ -1100,7 +1100,7 @@ final class SchemaImporter
                     'model_minor' => $modelMinor,
                     'compatibility' => $compatibility->value,
                 ],
-                'Actualiza el DSL para mantener compatibilidad completa.',
+                'Update the DSL to maintain full compatibility.',
             );
         }
     }
@@ -1122,7 +1122,7 @@ final class SchemaImporter
 
         if ($compatibility->isWarning() && !$this->compatibilityMode->isStrict()) {
             $this->recordDeprecationWarning(
-                'Versión schema con compatibilidad deprecated detectada.',
+                'Deprecated schema version detected.',
                 [
                     'source' => $source,
                     'graph_code' => $graphCode,
@@ -1132,7 +1132,7 @@ final class SchemaImporter
                     'schema_minor' => $modelMinor,
                     'compatibility' => $compatibility->value,
                 ],
-                'Actualiza el schema para mantener compatibilidad completa.',
+                'Update the schema to maintain full compatibility.',
             );
         }
     }
@@ -1217,19 +1217,19 @@ final class SchemaImporter
         ];
 
         if ($graphVersion === null) {
-            throw new VersionCompatibilityException('Versión de grafo requerida en modo estricto.', $context + [
+            throw new VersionCompatibilityException('Graph version is required in strict mode.', $context + [
                 'graph_version' => $graphVersion,
             ]);
         }
 
         if ($dslVersion === null) {
-            throw new VersionCompatibilityException('Versión DSL requerida en modo estricto.', $context + [
+            throw new VersionCompatibilityException('DSL version is required in strict mode.', $context + [
                 'dsl_version' => $dslVersion,
             ]);
         }
 
         if ($schemaVersion === null) {
-            throw new VersionCompatibilityException('Versión schema requerida en modo estricto.', $context + [
+            throw new VersionCompatibilityException('Schema version is required in strict mode.', $context + [
                 'schema_version' => $schemaVersion,
             ]);
         }

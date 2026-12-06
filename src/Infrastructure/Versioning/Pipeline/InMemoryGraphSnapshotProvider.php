@@ -43,17 +43,17 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
     {
         $rawGraph = $this->graphsByCode[$graphCode] ?? null;
         if (!$rawGraph instanceof RawGraphData) {
-            throw new InvalidArgumentException(sprintf('No hay datos disponibles para el grafo %s.', $graphCode));
+            throw new InvalidArgumentException(sprintf('No data available for graph %s.', $graphCode));
         }
 
         if ($rawGraph->graphCode() !== $graphCode) {
-            throw new InvalidArgumentException(sprintf('El snapshot pertenece a otro grafo (%s).', $rawGraph->graphCode()));
+            throw new InvalidArgumentException(sprintf('Snapshot belongs to another graph (%s).', $rawGraph->graphCode()));
         }
 
         $resolvedGraphVersion = $this->requireString($rawGraph->graphVersion(), 'graph_version');
         if ($graphVersion !== null && $graphVersion !== $resolvedGraphVersion) {
             throw new InvalidArgumentException(sprintf(
-                'La versión solicitada (%s) no coincide con el grafo (%s).',
+                'Requested version (%s) does not match the graph (%s).',
                 $graphVersion,
                 $resolvedGraphVersion,
             ));
@@ -122,14 +122,14 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
 
         if (in_array('deprecated', $versionTags, true)) {
             $warnings[] = $this->recordDeprecationWarning(
-                'Versión marcada como deprecated en el schema.',
+                'Version marked as deprecated in the schema.',
                 [
                     'source' => 'snapshot_export',
                     'graph_code' => $graphCode,
                     'graph_version' => $graphVersion,
                     'version_tags' => $versionTags,
                 ],
-                'Programa la migración del grafo a una versión activa.',
+                'Schedule migration of the graph to an active version.',
             );
         }
 
@@ -140,7 +140,7 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
             $compatibility = $this->compatibilityMatrix->modelCompatibility($engineMajor, $modelMajor, $modelMinor);
             if ($compatibility->isWarning() && !$this->compatibilityMode->isStrict()) {
                 $warnings[] = $this->recordDeprecationWarning(
-                    'Versión DSL con compatibilidad deprecated detectada.',
+                    'Deprecated DSL version detected.',
                     [
                         'source' => 'snapshot_export',
                         'graph_code' => $graphCode,
@@ -150,7 +150,7 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
                         'model_minor' => $modelMinor,
                         'compatibility' => $compatibility->value,
                     ],
-                    'Actualiza el DSL para mantener compatibilidad completa.',
+                    'Update the DSL to maintain full compatibility.',
                 );
             }
         }
@@ -161,7 +161,7 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
             $compatibility = $this->compatibilityMatrix->modelCompatibility($engineMajor, $modelMajor, $modelMinor);
             if ($compatibility->isWarning() && !$this->compatibilityMode->isStrict()) {
                 $warnings[] = $this->recordDeprecationWarning(
-                    'Versión schema con compatibilidad deprecated detectada.',
+                    'Deprecated schema version detected.',
                     [
                         'source' => 'snapshot_export',
                         'graph_code' => $graphCode,
@@ -171,7 +171,7 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
                         'schema_minor' => $modelMinor,
                         'compatibility' => $compatibility->value,
                     ],
-                    'Actualiza el schema para mantener compatibilidad completa.',
+                    'Update the schema to maintain full compatibility.',
                 );
             }
         }
@@ -182,7 +182,7 @@ final class InMemoryGraphSnapshotProvider implements GraphSnapshotProviderInterf
     private function requireString(?string $value, string $key): string
     {
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('El snapshot requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Snapshot requires a valid %s.', $key));
         }
 
         return $value;

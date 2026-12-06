@@ -41,7 +41,7 @@ final class EdgeConditionBlockedException extends EdgeException
 
         parent::__construct(
             ekCode: $ekCode ?? 'EK-RULE-003',
-            message: 'Condiciones del edge no satisfechas.',
+            message: 'Edge conditions not satisfied.',
             context: $context,
         );
     }

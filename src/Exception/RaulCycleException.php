@@ -10,7 +10,7 @@ final class RaulCycleException extends SecurityException
     {
         parent::__construct(
             ekCode: 'EK-SEC-CYC-001',
-            message: 'Edge repetido en la sesión.',
+            message: 'Edge repeated in the session.',
             context: ['edge_id' => $edgeId],
             httpStatus: 409,
         );

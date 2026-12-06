@@ -394,7 +394,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             return new InvalidGraphStructureException($exception->getMessage(), $exception->context + ['validation_ek_code'=>$exception->ekCode]);
         }
 
-        return new InvalidGraphStructureException('Estructura de grafo inválida.', [
+        return new InvalidGraphStructureException('Invalid graph structure.', [
             'reason' => $exception->getMessage(),
         ]);
     }
@@ -403,11 +403,11 @@ final class ArrayGraphLoader implements GraphLoaderInterface
     {
         foreach ($nodes as $key => $node) {
             if (!is_array($node)) {
-                throw new InvalidGraphStructureException('Nodo con formato inválido.');
+                throw new InvalidGraphStructureException('Invalid node format.');
             }
             $flag = $node['is_terminal'] ?? false;
             if (!is_bool($flag) && $flag !== 0 && $flag !== 1) {
-                throw new InvalidGraphStructureException('Flag is_terminal inválido.', ['node_id' => $node['id'] ?? null]);
+                throw new InvalidGraphStructureException('Invalid is_terminal flag.', ['node_id' => $node['id'] ?? null]);
             }
             $node['is_terminal'] = (bool) $flag;
             $nodes[$key] = $node;
@@ -420,12 +420,12 @@ final class ArrayGraphLoader implements GraphLoaderInterface
     {
         foreach ($conditions as $key => $condition) {
             if (!is_array($condition)) {
-                throw new InvalidGraphStructureException('Condición con formato inválido.');
+                throw new InvalidGraphStructureException('Invalid condition format.');
             }
             if (is_string($condition['params'] ?? null)) {
                 $decoded = json_decode($condition['params'], true);
                 if (!is_array($decoded)) {
-                    throw new InvalidGraphStructureException('Condición con params inválidos.', ['edge_id' => $condition['edge_id'] ?? null]);
+                    throw new InvalidGraphStructureException('Invalid condition parameters.', ['edge_id' => $condition['edge_id'] ?? null]);
                 }
                 $condition['params'] = $decoded;
                 $conditions[$key] = $condition;
@@ -445,14 +445,14 @@ final class ArrayGraphLoader implements GraphLoaderInterface
         $missing = [];
         foreach ($metadata as $key => $entry) {
             if (!is_array($entry)) {
-                throw new InvalidGraphStructureException('Metadata con formato inválido.');
+                throw new InvalidGraphStructureException('Invalid metadata format.');
             }
             if (!array_key_exists('id', $entry)) {
                 $missing[] = $key;
             } elseif (is_int($entry['id'])) {
                 $used[$entry['id']] = true;
             } else {
-                throw new InvalidGraphStructureException('Metadata con id inválido.');
+                throw new InvalidGraphStructureException('Invalid metadata ID.');
             }
         }
         usort($missing, static function ($left, $right) use ($metadata): int {
@@ -517,7 +517,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             }
 
             if (!array_key_exists($from, $nodesById) || !array_key_exists($to, $nodesById)) {
-                throw new GraphValidationException('Edge con referencias a nodos inexistentes.', [
+                throw new GraphValidationException('Edge references nonexistent nodes.', [
                     'edge_id' => $id,
                 ]);
             }
@@ -564,7 +564,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             }
 
             if (!array_key_exists($edgeId, $edgesById)) {
-                throw new GraphValidationException('Label con edge_id inexistente.', [
+                throw new GraphValidationException('Label references a nonexistent edge_id.', [
                     'edge_id' => $edgeId,
                 ]);
             }
@@ -601,7 +601,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             }
 
             if (!array_key_exists($nodeId, $nodesById)) {
-                throw new GraphValidationException('Metadata asociado a nodo inexistente.', [
+                throw new GraphValidationException('Metadata references a nonexistent node.', [
                     'node_id' => $nodeId,
                 ]);
             }
@@ -638,7 +638,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             }
 
             if (!array_key_exists($nodeId, $nodesById)) {
-                throw new GraphValidationException('TerminalOutput con nodo inexistente.', [
+                throw new GraphValidationException('Terminal output references a nonexistent node.', [
                     'node_id' => $nodeId,
                 ]);
             }
@@ -677,7 +677,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             }
 
             if (!array_key_exists($edgeId, $edgesById)) {
-                throw new GraphValidationException('Condición con edge_id inexistente.', [
+                throw new GraphValidationException('Condition references a nonexistent edge_id.', [
                     'edge_id' => $edgeId,
                 ]);
             }
@@ -685,7 +685,7 @@ final class ArrayGraphLoader implements GraphLoaderInterface
             if (is_string($params)) {
                 $decoded = json_decode($params, true);
                 if (!is_array($decoded)) {
-                    throw new GraphValidationException('Condición con params inválidos.', [
+                    throw new GraphValidationException('Invalid condition parameters.', [
                         'edge_id' => $edgeId,
                     ]);
                 }

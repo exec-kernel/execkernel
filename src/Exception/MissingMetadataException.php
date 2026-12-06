@@ -10,7 +10,7 @@ final class MissingMetadataException extends MetadataException
     {
         parent::__construct(
             ekCode: 'EK-META-004',
-            message: 'Metadata requerido no disponible.',
+            message: 'Required metadata unavailable.',
             context: ['node_id' => $nodeId, 'lang' => $lang],
         );
     }

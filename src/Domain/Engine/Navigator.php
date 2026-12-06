@@ -205,7 +205,7 @@ final class Navigator
 
                 $target = $graph->nodesById[$edge->toNode] ?? null;
                 if (!$target instanceof Node) {
-                    throw new InvalidGraphStructureException('Nodo destino inexistente en el grafo.', ['edge_id' => $edge->id]);
+                    throw new InvalidGraphStructureException('Target node does not exist in the graph.', ['edge_id' => $edge->id]);
                 }
                 $this->assertNodeIntegrity($target, $edge->toNode, 'target');
                 $this->assertTerminalOutputsConsistent($graph, $target);
@@ -265,7 +265,7 @@ final class Navigator
         $currentNodeId = $state->currentNodeId;
         $currentNode = $graph->nodesById[$currentNodeId] ?? null;
         if (!$currentNode instanceof Node) {
-            $exception = new InvalidGraphStructureException('Nodo actual inexistente en el grafo.', [
+            $exception = new InvalidGraphStructureException('Current node does not exist in the graph.', [
                 'node_id' => $currentNodeId,
             ]);
             $this->emitErrorTelemetry($exception, $state->flowId, $sessionId, $timestamp);
@@ -388,7 +388,7 @@ final class Navigator
         $nextNodeId = $edge->toNode;
         $nextNode = $graph->nodesById[$nextNodeId] ?? null;
         if (!$nextNode instanceof Node) {
-            $exception = new InvalidGraphStructureException('Nodo destino inexistente en el grafo.', [
+            $exception = new InvalidGraphStructureException('Target node does not exist in the graph.', [
                 'node_id' => $nextNodeId,
                 'edge_id' => $edge->id,
             ]);
@@ -578,7 +578,7 @@ final class Navigator
     private function assertNodeIntegrity(Node $node, int $nodeId, string $context): void
     {
         if ($node->id !== $nodeId) {
-            throw new InvalidGraphStructureException('Nodo corrupto detectado.', [
+            throw new InvalidGraphStructureException('Corrupted node detected.', [
                 'node_id' => $nodeId,
                 'actual_id' => $node->id,
                 'context' => $context,
@@ -594,20 +594,20 @@ final class Navigator
 
         $outputs = $graph->outputsByNode[$node->id] ?? null;
         if (!is_array($outputs)) {
-            throw new InvalidGraphStructureException('Colección de outputs inválida.', [
+            throw new InvalidGraphStructureException('Invalid output collection.', [
                 'node_id' => $node->id,
             ]);
         }
 
         foreach ($outputs as $output) {
             if (!($output instanceof TerminalOutput)) {
-                throw new InvalidGraphStructureException('TerminalOutput inválido asociado al nodo terminal.', [
+                throw new InvalidGraphStructureException('Invalid terminal output associated with the terminal node.', [
                     'node_id' => $node->id,
                 ]);
             }
 
             if ($output->nodeId !== null && $output->nodeId !== $node->id) {
-                throw new InvalidGraphStructureException('TerminalOutput asociado a nodo incorrecto.', [
+                throw new InvalidGraphStructureException('Terminal output associated with the wrong node.', [
                     'node_id' => $node->id,
                     'output_node_id' => $output->nodeId,
                 ]);

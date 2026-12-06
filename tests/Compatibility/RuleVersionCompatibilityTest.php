@@ -40,7 +40,7 @@ final class RuleVersionCompatibilityTest extends TestCase
         ]);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de regla inválida.');
+        $this->expectExceptionMessage('Invalid rule version.');
 
         $this->validate($data);
     }
@@ -60,7 +60,7 @@ final class RuleVersionCompatibilityTest extends TestCase
             $this->validate($data);
             self::fail('Expected VersionCompatibilityException for unsupported rule major.');
         } catch (VersionCompatibilityException $exception) {
-            self::assertSame('Versión de regla incompatible.', $exception->getMessage());
+            self::assertSame('Incompatible rule version.', $exception->getMessage());
             self::assertSame(
                 [
                     'rule' => 'context_value',

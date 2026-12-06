@@ -34,7 +34,7 @@ final class WeekdayRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para weekday.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for weekday.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -43,7 +43,7 @@ final class WeekdayRule implements RuleInterface
         $weekdays = $params['weekdays'] ?? null;
 
         if (!is_array($weekdays) || $weekdays === []) {
-            throw new InvalidRuleFormatException('Lista de weekdays obligatoria.', [
+            throw new InvalidRuleFormatException('Weekdays list is required.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -51,7 +51,7 @@ final class WeekdayRule implements RuleInterface
 
         foreach ($weekdays as $weekday) {
             if (!is_string($weekday) || $weekday === '') {
-                throw new InvalidRuleFormatException('Lista de weekdays inválida.', [
+                throw new InvalidRuleFormatException('Invalid weekdays list.', [
                     'rule' => $this->getType(),
                     'edge' => $edge->id,
                 ]);

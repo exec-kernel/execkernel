@@ -13,7 +13,7 @@ final class SerializationException extends SystemException
     {
         parent::__construct(
             ekCode: 'EK-SYS-003',
-            message: 'Error de serialización.',
+            message: 'Serialization error.',
             context: $context,
         );
     }

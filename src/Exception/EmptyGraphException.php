@@ -10,7 +10,7 @@ final class EmptyGraphException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-VALID-001',
-            message: 'El grafo no contiene nodos.',
+            message: 'The graph contains no nodes.',
             context: [],
         );
     }

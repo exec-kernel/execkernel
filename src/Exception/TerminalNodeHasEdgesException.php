@@ -10,7 +10,7 @@ final class TerminalNodeHasEdgesException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-007',
-            message: 'Nodo terminal con edges salientes.',
+            message: 'Terminal node has outgoing edges.',
             context: ['node_id' => $nodeId],
         );
     }

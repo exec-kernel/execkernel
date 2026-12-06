@@ -33,7 +33,7 @@ final class VersionCompatibilityTest extends TestCase
             $this->validate($data, '1.0.0', CompatibilityMode::LOOSE);
             self::fail('Expected VersionCompatibilityException for graph version mismatch.');
         } catch (VersionCompatibilityException $exception) {
-            self::assertSame('Versión de grafo incompatible con el motor.', $exception->getMessage());
+            self::assertSame('Graph version is incompatible with the engine.', $exception->getMessage());
             self::assertSame(
                 [
                     'graph_version' => '2.0.0',
@@ -64,7 +64,7 @@ final class VersionCompatibilityTest extends TestCase
             $this->validate($data, '1.0.0', CompatibilityMode::LOOSE);
             self::fail('Expected VersionCompatibilityException for DSL version mismatch.');
         } catch (VersionCompatibilityException $exception) {
-            self::assertSame('Versión DSL incompatible con el motor.', $exception->getMessage());
+            self::assertSame('DSL version is incompatible with the engine.', $exception->getMessage());
             self::assertSame(
                 [
                     'dsl_version' => '3.0',
@@ -83,7 +83,7 @@ final class VersionCompatibilityTest extends TestCase
             $this->validate($data, '1.0.0', CompatibilityMode::LOOSE);
             self::fail('Expected VersionCompatibilityException for schema version mismatch.');
         } catch (VersionCompatibilityException $exception) {
-            self::assertSame('Versión schema incompatible con el motor.', $exception->getMessage());
+            self::assertSame('Schema version is incompatible with the engine.', $exception->getMessage());
             self::assertSame(
                 [
                     'schema_version' => '3.0',
@@ -99,7 +99,7 @@ final class VersionCompatibilityTest extends TestCase
         $data = $this->withVersions(graphVersion: '1.0.0', dslVersion: '2.1', schemaVersion: '1.0');
 
         $this->expectException(InvalidGraphStructureException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con modo estricto.');
+        $this->expectExceptionMessage('DSL version is incompatible with strict mode.');
 
         $this->validate($data, '1.0.0', CompatibilityMode::STRICT);
     }
@@ -121,7 +121,7 @@ final class VersionCompatibilityTest extends TestCase
         $warnings = $result->warnings();
 
         self::assertCount(1, $warnings);
-        self::assertSame('Versión DSL compatible con advertencia.', $warnings[0]->message);
+        self::assertSame('DSL version is compatible with a warning.', $warnings[0]->message);
         self::assertSame(
             [
                 'dsl_version' => '2.1',
@@ -138,7 +138,7 @@ final class VersionCompatibilityTest extends TestCase
         $data = $this->withVersions(graphVersion: '1.0.0', dslVersion: '1.0', schemaVersion: '2.1');
 
         $this->expectException(InvalidGraphStructureException::class);
-        $this->expectExceptionMessage('Versión schema incompatible con modo estricto.');
+        $this->expectExceptionMessage('Schema version is incompatible with strict mode.');
 
         $this->validate($data, '1.0.0', CompatibilityMode::STRICT);
     }
@@ -148,7 +148,7 @@ final class VersionCompatibilityTest extends TestCase
         $data = $this->withVersions(graphVersion: '1.0.0', dslVersion: '1.0', schemaVersion: null);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión schema requerida en modo estricto.');
+        $this->expectExceptionMessage('Schema version is required in strict mode.');
 
         $this->validate($data, '1.0.0', CompatibilityMode::STRICT);
     }
@@ -177,7 +177,7 @@ final class VersionCompatibilityTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo requerida en modo estricto.');
+        $this->expectExceptionMessage('Graph version is required in strict mode.');
 
         $this->validate($data, '1.0.0', CompatibilityMode::STRICT);
     }

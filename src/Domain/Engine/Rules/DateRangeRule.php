@@ -34,7 +34,7 @@ final class DateRangeRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para date_range.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for date_range.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -44,7 +44,7 @@ final class DateRangeRule implements RuleInterface
         $endDate = $this->parseDateValue($params['end_date'] ?? null, 'end_date', $edge->id);
 
         if ($startDate === null && $endDate === null) {
-            throw new InvalidRuleFormatException('Regla date_range sin límites definidos.', [
+            throw new InvalidRuleFormatException('date_range has no defined bounds.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -75,7 +75,7 @@ final class DateRangeRule implements RuleInterface
         }
 
         if (!is_string($value) || $value === '') {
-            throw new InvalidRuleFormatException('Fecha inválida en date_range.', [
+            throw new InvalidRuleFormatException('Invalid date in date_range.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'key' => $key,
@@ -83,7 +83,7 @@ final class DateRangeRule implements RuleInterface
         }
 
         if (!DateTimeEvaluator::isValidCalendarDate($value)) {
-            throw new InvalidRuleFormatException('Fecha inválida en date_range.', [
+            throw new InvalidRuleFormatException('Invalid date in date_range.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'key' => $key,

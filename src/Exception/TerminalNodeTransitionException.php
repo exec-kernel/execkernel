@@ -10,7 +10,7 @@ final class TerminalNodeTransitionException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-STATE-004',
-            message: 'No se puede continuar desde un nodo terminal.',
+            message: 'Cannot continue from a terminal node.',
             context: ['node_id' => $nodeId],
         );
     }

@@ -10,7 +10,7 @@ final class ReplayNonDeterministicRuleException extends ReplayException
     {
         parent::__construct(
             ekCode: 'EK-REPLAY-003',
-            message: 'Regla no determinista detectada durante replay.',
+            message: 'Non-deterministic rule detected during replay.',
             context: ['rule_type' => $ruleType],
             severity: 'RULE_FAILURE',
         );

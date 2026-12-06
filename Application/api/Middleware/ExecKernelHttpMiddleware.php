@@ -61,7 +61,7 @@ final class ExecKernelHttpMiddleware
                 'next' => $this->handleNext($this->validator->validateNext($normalized['payload']), $traceId),
                 'resume' => $this->handleResume($this->validator->validateResume($normalized['payload']), $traceId),
                 'destroy' => $this->handleDestroy($this->validator->validateDestroy($normalized['payload']), $traceId),
-                default => $this->responses->error(new MalformedRequestException('Ruta no soportada.'), $traceId),
+                default => $this->responses->error(new MalformedRequestException('Unsupported route.'), $traceId),
             };
         } catch (\Throwable $exception) {
             $response = $this->responses->error($exception, $traceId);
@@ -136,7 +136,7 @@ final class ExecKernelHttpMiddleware
 
         try {
             $normalized = $this->normalizer->normalize($request);
-            if($normalized['action']!=='destroy')throw new \ExecKernel\Exception\RequestInputException('Ruta o método de borrado inválido.');
+            if($normalized['action']!=='destroy')throw new \ExecKernel\Exception\RequestInputException('Invalid deletion route or method.');
             $payload=$normalized['payload'];
             $this->versionValidator->validate($request, $payload);
 

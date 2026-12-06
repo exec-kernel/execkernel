@@ -10,7 +10,7 @@ final class UnreachableNodeException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-008',
-            message: 'Nodo inaccesible desde el root.',
+            message: 'Node is unreachable from the root.',
             context: ['node_id' => $nodeId],
         );
     }

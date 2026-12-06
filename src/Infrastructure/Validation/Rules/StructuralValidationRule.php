@@ -22,7 +22,7 @@ final class StructuralValidationRule implements GraphValidationRuleInterface
         ] as $collection => $rows) {
             foreach ($rows as $row) {
                 if (!is_array($row)) {
-                    throw new GraphValidationException('Fila de grafo inválida.', ['collection' => $collection]);
+                    throw new GraphValidationException('Invalid graph row.', ['collection' => $collection]);
                 }
             }
         }
@@ -37,7 +37,7 @@ final class StructuralValidationRule implements GraphValidationRuleInterface
             $id = $node['id'] ?? null;
             if (!is_int($id)) {
                 throw new GraphValidationException(
-                    'Nodo sin id válido.',
+                    'Node has no valid ID.',
                     ['node' => $node],
                     'EK-GRAPH-003'
                 );
@@ -53,7 +53,7 @@ final class StructuralValidationRule implements GraphValidationRuleInterface
             $id = $edge['id'] ?? null;
             if (!is_int($id)) {
                 throw new GraphValidationException(
-                    'Edge sin id válido.',
+                    'Edge has no valid ID.',
                     ['edge' => $edge],
                     'EK-GRAPH-004'
                 );

@@ -13,7 +13,7 @@ final class SqlLoaderQueryException extends LoaderException
     {
         parent::__construct(
             ekCode: 'EK-LOADER-002',
-            message: 'Error en la consulta SQL del loader.',
+            message: 'SQL loader query failed.',
             context: $context,
         );
     }

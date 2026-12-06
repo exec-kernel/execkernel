@@ -46,7 +46,7 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
 
         $engineSemver = $this->parseSemver($versions->engineVersion);
         if ($engineSemver === null) {
-            throw new VersionCompatibilityException('Versión del motor inválida.', [
+            throw new VersionCompatibilityException('Invalid engine version.', [
                 'engine_version' => $versions->engineVersion,
             ]);
         }
@@ -54,18 +54,18 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
         $engineMajor = $engineSemver[0];
 
         if ($versions->graphVersion===null&&$this->mode->isStrict()) {
-            throw new VersionCompatibilityException('Versión de grafo requerida en modo estricto.');
+            throw new VersionCompatibilityException('Graph version is required in strict mode.');
         }
         if ($versions->graphVersion !== null) {
             $graphSemver = $this->parseSemver($versions->graphVersion);
             if ($graphSemver === null) {
-                throw new VersionCompatibilityException('Versión de grafo inválida.', [
+                throw new VersionCompatibilityException('Invalid graph version.', [
                     'graph_version' => $versions->graphVersion,
                 ]);
             }
 
             if ($graphSemver[0] !== $engineMajor) {
-                throw new VersionCompatibilityException('Versión de grafo incompatible con el motor.', [
+                throw new VersionCompatibilityException('Graph version is incompatible with the engine.', [
                     'graph_version' => $versions->graphVersion,
                     'engine_version' => $versions->engineVersion,
                 ]);
@@ -142,13 +142,13 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
         string $engineVersion,
     ): void {
         if ($version === null) {
-            if ($this->mode->isStrict()) throw new VersionCompatibilityException(sprintf('Versión %s requerida en modo estricto.',$label));
+            if ($this->mode->isStrict()) throw new VersionCompatibilityException(sprintf('%s version is required in strict mode.',ucfirst($label)));
             return;
         }
 
         $modelVersion = $this->parseModelVersion($version);
         if ($modelVersion === null) {
-            throw new VersionCompatibilityException(sprintf('Versión %s inválida.', $label), [
+            throw new VersionCompatibilityException(sprintf('Invalid %s version.', $label), [
                 $contextKey => $version,
             ]);
         }
@@ -158,14 +158,14 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
         $compatibility = $this->matrix->modelCompatibility($engineMajor, $modelMajor, $modelMinor);
 
         if ($compatibility->isIncompatible()) {
-            throw new VersionCompatibilityException(sprintf('Versión %s incompatible con el motor.', $label), [
+            throw new VersionCompatibilityException(sprintf('%s version is incompatible with the engine.', ucfirst($label)), [
                 $contextKey => $version,
                 'engine_version' => $engineVersion,
             ]);
         }
 
         if ($compatibility->isWarning() && $this->mode->isStrict()) {
-            throw new VersionCompatibilityException(sprintf('Versión %s incompatible con modo estricto.', $label), [
+            throw new VersionCompatibilityException(sprintf('%s version is incompatible with strict mode.', ucfirst($label)), [
                 $contextKey => $version,
                 'engine_version' => $engineVersion,
                 'compatibility_mode' => $this->mode->value,
@@ -174,7 +174,7 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
 
         if ($compatibility->isWarning()) {
             $this->warnings[] = new CompatibilityWarning(
-                sprintf('Versión %s compatible con advertencia.', $label),
+                sprintf('%s version is compatible with a warning.', ucfirst($label)),
                 $compatibility,
                 [
                     $contextKey => $version,
@@ -199,7 +199,7 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
 
         $editorSemver = $this->parseSemver($editorVersion);
         if ($editorSemver === null) {
-            throw new VersionCompatibilityException('Versión del editor inválida.', [
+            throw new VersionCompatibilityException('Invalid editor version.', [
                 'editor_version' => $editorVersion,
             ]);
         }
@@ -210,7 +210,7 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
 
         $modelSemver = $this->parseModelVersion($modelVersion);
         if ($modelSemver === null) {
-            throw new VersionCompatibilityException(sprintf('Versión %s inválida.', $label), [
+            throw new VersionCompatibilityException(sprintf('Invalid %s version.', $label), [
                 $contextKey => $modelVersion,
             ]);
         }
@@ -221,14 +221,14 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
         $compatibility = $this->editorMatrix->modelCompatibility($editorMajor, $modelMajor, $modelMinor);
 
         if ($compatibility->isIncompatible()) {
-            throw new VersionCompatibilityException(sprintf('Versión %s incompatible con el editor.', $label), [
+            throw new VersionCompatibilityException(sprintf('%s version is incompatible with the editor.', ucfirst($label)), [
                 $contextKey => $modelVersion,
                 'editor_version' => $editorVersion,
             ]);
         }
 
         if ($compatibility->isWarning() && $this->mode->isStrict()) {
-            throw new VersionCompatibilityException(sprintf('Versión %s incompatible con modo estricto del editor.', $label), [
+            throw new VersionCompatibilityException(sprintf('%s version is incompatible with editor strict mode.', ucfirst($label)), [
                 $contextKey => $modelVersion,
                 'editor_version' => $editorVersion,
                 'compatibility_mode' => $this->mode->value,
@@ -237,7 +237,7 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
 
         if ($compatibility->isWarning()) {
             $this->warnings[] = new CompatibilityWarning(
-                sprintf('Versión %s compatible con advertencia.', $label),
+                sprintf('%s version is compatible with a warning.', ucfirst($label)),
                 $compatibility,
                 [
                     $contextKey => $modelVersion,
@@ -254,14 +254,14 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
     {
         $normalizedApiVersion = $apiVersion===null?null:$this->sdkApiMatrix->normalizeApiVersion($apiVersion);
         if ($apiVersion!==null && $normalizedApiVersion===null) {
-            throw new VersionCompatibilityException('Versión API inválida.', [
+            throw new VersionCompatibilityException('Invalid API version.', [
                 'api_version' => $apiVersion,
             ]);
         }
 
         $sdkMajor = $sdkVersion===null?null:$this->sdkApiMatrix->parseSdkMajor($sdkVersion);
         if ($sdkVersion!==null && $sdkMajor===null) {
-            throw new VersionCompatibilityException('Versión SDK inválida.', [
+            throw new VersionCompatibilityException('Invalid SDK version.', [
                 'sdk_version' => $sdkVersion,
             ]);
         }
@@ -272,7 +272,7 @@ final class CompatibilityCheckStage implements CompatibilityCheckStageInterface,
 
         $supported = $this->sdkApiMatrix->supportedApiVersionsForSdkMajor($sdkMajor);
         if (!in_array($normalizedApiVersion, $supported, true)) {
-            throw new VersionCompatibilityException('Versión SDK/API incompatible.', [
+            throw new VersionCompatibilityException('Incompatible SDK/API version.', [
                 'sdk_version' => $sdkVersion,
                 'api_version' => $normalizedApiVersion,
                 'supported_api_versions' => $supported,

@@ -46,7 +46,7 @@ final class PluginLifecycleAuditTest extends TestCase
 
     private static function reject(callable $call,string $type): Throwable
     {
-        try { $call(); } catch (Throwable $e) { self::assertInstanceOf($type,$e);return $e; }
+        try { $call(); } catch (Throwable $e) { self::assertInstanceOf($type,$e,$e::class.": ".$e->getMessage());return $e; }
         self::fail('Expected rejection: '.$type);
     }
 
@@ -317,11 +317,51 @@ final class PluginLifecycleAuditTest extends TestCase
         self::assertTrue($r->terminalOutputRegistry()->validate(['type'=>'custom-audit','content'=>'x']));
     }
 
+    public function testOutputDiagnosticsDistinguishUnknownTypeAndRejectedPayload(): void
+    {
+        $registry = new PluginRegistry();
+        $calls = 0;
+        $registry->addTerminalOutputType('custom-audit', static function (array $output) use (&$calls): bool {
+            ++$calls;
+            return ($output['content'] ?? null) === 'Información válida';
+        });
+        $payload = self::payload();
+        $payload['outputs'] = [['node_id' => -2, 'type' => 'unknown-audit', 'content' => 'Contenido privado']];
+        $error = self::reject(
+            fn () => (new ArrayGraphLoader($payload, pluginRegistry: $registry))->load('plugin-audit'),
+            \ExecKernel\Exception\InvalidGraphStructureException::class,
+        );
+        self::assertSame('EK-SEC-LOD-001', $error->ekCode);
+        self::assertSame('Unknown output type.', $error->getMessage());
+        self::assertSame(['node_id' => -2, 'output_type' => 'unknown-audit', 'validation_ek_code' => 'EK-OUTPUT-002'], $error->context);
+        self::assertSame(0, $calls);
+
+        $payload['outputs'][0]['type'] = 'custom-audit';
+        $error = self::reject(
+            fn () => (new ArrayGraphLoader($payload, pluginRegistry: $registry))->load('plugin-audit'),
+            \ExecKernel\Exception\InvalidGraphStructureException::class,
+        );
+        self::assertSame('EK-SEC-LOD-001', $error->ekCode);
+        self::assertSame('Output rejected by its type validator.', $error->getMessage());
+        self::assertSame(['node_id' => -2, 'output_type' => 'custom-audit', 'validation_ek_code' => 'EK-OUTPUT-002'], $error->context);
+        self::assertSame(1, $calls);
+
+        $payload['outputs'][0]['content'] = 'Información válida';
+        $graph = (new ArrayGraphLoader($payload, pluginRegistry: $registry))->load('plugin-audit');
+        $engine = (new ExecKernelFactory())->build(pluginRegistry: $registry);
+        $start = $engine->start($graph, 'es');
+        self::assertSame('Inicio', $start->payload['title']);
+        $terminal = $engine->choose($graph, $start->state, -10, 'es');
+        self::assertSame('Fin', $terminal->payload['title']);
+        self::assertSame('Información válida', $terminal->payload['outputs'][0]['content']);
+    }
+
     public static function invalidHooks(): iterable
     {
         yield ['missing-url'];
         yield ['object'];
         yield ['unknown-type'];
+        yield ['custom-rejected'];
         yield ['output-map'];
     }
 
@@ -329,13 +369,22 @@ final class PluginLifecycleAuditTest extends TestCase
     public function testInvalidHookPayloadCannotPublishSuccessOrChangeState(string $kind): void
     {
         $r=new PluginRegistry();
+        $r->addTerminalOutputType('custom-audit', static fn(array $output): bool => false);
         $r->addOutputHook(LifecycleBadHook::class,fn()=>new LifecycleBadHook($kind));
         [$engine,$d]=self::runtime($r);
         $g=self::graph();
         $s=$engine->start($g,'es',sessionId:'s')->state;
         $before=$s->toArray();
         $d->startCapture();
-        self::reject(fn()=> $engine->choose($g,$s,-10,'es',sessionId:'s'),ExecKernelException::class);
+        $error = self::reject(fn()=> $engine->choose($g,$s,-10,'es',sessionId:'s'),ExecKernelException::class);
+        if ($kind === 'unknown-type' || $kind === 'custom-rejected') {
+            self::assertSame('EK-OUTPUT-002', $error->ekCode);
+            self::assertSame(
+                $kind === 'unknown-type' ? 'Output hook returned an unknown output type.' : 'Output hook payload rejected by its type validator.',
+                $error->getMessage(),
+            );
+            self::assertSame(['node_id' => -2, 'output_type' => $kind === 'unknown-type' ? 'unknown' : 'custom-audit'], $error->context);
+        }
         $rows=$d->stopCapture();
         self::assertNotContains('engine.transitioned',array_column($rows,'event'));
         self::assertNotContains('terminal.reached',array_column($rows,'event'));
@@ -410,6 +459,7 @@ final class LifecycleBadHook implements PayloadOutputHookInterface
                 'missing-url'=>[['type'=>'redirect']],
                 'object'=>[['type'=>'content','content'=>'x','extra'=>new stdClass()]],
                 'unknown-type'=>[['type'=>'unknown']],
+                'custom-rejected'=>[['type'=>'custom-audit','content'=>'Contenido privado']],
                 'output-map'=>['bad'=>['type'=>'content','content'=>'x']],
             };
         }

@@ -23,7 +23,7 @@ final class SessionPersistenceConflictException extends ConcurrencyException
 
         parent::__construct(
             ekCode: 'EK-STATE-007',
-            message: 'Conflicto al persistir SessionState.',
+            message: 'SessionState persistence conflict.',
             context: $context,
             httpStatus: 409,
         );

@@ -197,7 +197,7 @@ Core responses preserve the domain code as `error.ek_code`. They also return a c
 {
   "error": {
     "ek_code": "EK-API-001",
-    "message": "Request inválida.",
+    "message": "Invalid request.",
     "severity": "BLOCKER",
     "context": [],
     "hint": null,

@@ -31,7 +31,7 @@ final class LabelValidationRule implements GraphValidationRuleInterface
             $lang = $label['lang'] ?? null;
             if (!is_int($edgeId) || !array_key_exists($edgeId, $edgesById)) {
                 throw new GraphValidationException(
-                    'Label sin edge válido.',
+                    'Label has no valid edge.',
                     ['label' => $label],
                     'EK-GRAPH-011'
                 );
@@ -39,7 +39,7 @@ final class LabelValidationRule implements GraphValidationRuleInterface
 
             if (!is_string($lang) || $lang === '') {
                 throw new GraphValidationException(
-                    'Label sin idioma válido.',
+                    'Label has no valid language.',
                     ['label' => $label],
                     'EK-GRAPH-011'
                 );
@@ -47,7 +47,7 @@ final class LabelValidationRule implements GraphValidationRuleInterface
 
             if (!preg_match(self::LANG_REGEX, $lang)) {
                 throw new GraphValidationException(
-                    'Label con idioma inválido.',
+                    'Label has an invalid language.',
                     ['label' => $label],
                     'EK-GRAPH-011'
                 );
@@ -57,7 +57,7 @@ final class LabelValidationRule implements GraphValidationRuleInterface
             if (!is_string($text) || trim($text) === ''
                 || (isset($label['description']) && !is_string($label['description']))
                 || (isset($label['extras']) && !is_array($label['extras']))) {
-                throw new GraphValidationException('Label con formato inválido.', ['edge_id' => $edgeId, 'lang' => $lang], 'EK-GRAPH-011');
+                throw new GraphValidationException('Invalid label format.', ['edge_id' => $edgeId, 'lang' => $lang], 'EK-GRAPH-011');
             }
 
             if ($this->strict && $allowedLangs !== [] && !in_array($lang, $allowedLangs, true)) {
@@ -79,14 +79,14 @@ final class LabelValidationRule implements GraphValidationRuleInterface
 
         $defaultLang = $data->defaultLang();
         if (!is_string($defaultLang) || $defaultLang === '') {
-            throw new StrictValidationException('Idioma principal requerido para labels.', [
+            throw new StrictValidationException('Default language is required for labels.', [
                 'graph' => $data->graphCode(),
             ]);
         }
 
         foreach (array_keys($edgesById) as $edgeId) {
             if (!isset($labelsByEdge[$edgeId][$defaultLang])) {
-                throw new StrictValidationException('Label requerido no disponible en idioma principal.', [
+                throw new StrictValidationException('Required label unavailable in the default language.', [
                     'edge_id' => $edgeId,
                     'lang' => $defaultLang,
                 ]);

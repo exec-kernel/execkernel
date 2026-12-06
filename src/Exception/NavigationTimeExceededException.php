@@ -28,7 +28,7 @@ final class NavigationTimeExceededException extends PerformanceException
 
         parent::__construct(
             ekCode: 'EK-PERF-001',
-            message: 'Tiempo de navegación excedido.',
+            message: 'Navigation time exceeded.',
             context: $context,
         );
     }

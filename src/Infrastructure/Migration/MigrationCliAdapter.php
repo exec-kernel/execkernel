@@ -132,12 +132,12 @@ final class MigrationCliAdapter
     public function listPlans(string $directory): array
     {
         if (!is_dir($directory)) {
-            throw new InvalidArgumentException(sprintf('Directorio de migraciones no encontrado: %s.', $directory));
+            throw new InvalidArgumentException(sprintf('Migration directory not found: %s.', $directory));
         }
 
         $entries = scandir($directory);
         if ($entries === false) {
-            throw new InvalidArgumentException(sprintf('No se pudo listar el directorio: %s.', $directory));
+            throw new InvalidArgumentException(sprintf('Could not list directory: %s.', $directory));
         }
 
         $plans = [];
@@ -182,7 +182,7 @@ final class MigrationCliAdapter
         ?string $description = null,
     ): MigrationPlan {
         if (trim($version) === '') {
-            throw new InvalidArgumentException('La versión de la migración es obligatoria para generar diff.');
+            throw new InvalidArgumentException('Migration version is required to generate a diff.');
         }
 
         $graphBefore = $this->loadSnapshot($graphBeforePath);
@@ -191,7 +191,7 @@ final class MigrationCliAdapter
         $this->validator->validateSnapshot($graphBefore,CompatibilityMode::LOOSE);
         $this->validator->validateSnapshot($graphAfter,CompatibilityMode::LOOSE);
         if($graphBefore['graph_code']!==$graphAfter['graph_code'])
-            throw new InvalidArgumentException('No se puede generar diff entre grafos distintos.');
+            throw new InvalidArgumentException('Cannot generate a diff between different graphs.');
         $actions = $this->buildDiffActions($graphBefore, $graphAfter);
 
         $plan=new MigrationPlan(
@@ -204,7 +204,7 @@ final class MigrationCliAdapter
         $candidate=$this->applier->apply($plan,$graphBefore,CompatibilityMode::LOOSE);
         if(\ExecKernel\Domain\Migration\MigrationSnapshot::content($candidate)!==
             \ExecKernel\Domain\Migration\MigrationSnapshot::content($graphAfter)){
-            throw new InvalidArgumentException('El diff no representa todos los cambios; se requiere un plan explícito.');
+            throw new InvalidArgumentException('Diff does not represent every change; an explicit plan is required.');
         }
         return $plan;
     }
@@ -215,18 +215,18 @@ final class MigrationCliAdapter
     private function loadSnapshot(string $path): array
     {
         if (!is_file($path)) {
-            throw new InvalidArgumentException(sprintf('Snapshot no encontrado: %s.', $path));
+            throw new InvalidArgumentException(sprintf('Snapshot not found: %s.', $path));
         }
 
         $contents = file_get_contents($path);
         if ($contents === false) {
-            throw new InvalidArgumentException(sprintf('No se pudo leer el snapshot: %s.', $path));
+            throw new InvalidArgumentException(sprintf('Could not read snapshot: %s.', $path));
         }
 
         try {
             return (new \ExecKernel\SessionStore\SessionStatePersistenceSerializer())->decode($contents);
         }catch(\ExecKernel\Exception\SerializationException){
-            throw new InvalidArgumentException('Snapshot JSON inválido o ambiguo.');
+            throw new InvalidArgumentException('Invalid or ambiguous snapshot JSON.');
         }
     }
 
@@ -275,7 +275,7 @@ final class MigrationCliAdapter
                 $from = $edge['from'] ?? null;
                 $to = $edge['to'] ?? null;
                 if (!is_int($from) || !is_int($to)) {
-                    throw new InvalidArgumentException(sprintf('Edge %d inválido para diff.', $edgeId));
+                    throw new InvalidArgumentException(sprintf('Invalid edge %d for diff.', $edgeId));
                 }
                 $action = [
                     'type' => MigrationAction::ADD_EDGE,
@@ -306,7 +306,7 @@ final class MigrationCliAdapter
 
         foreach($afterEdges as $id=>$edge){
             if(!isset($beforeEdges[$id]))continue;
-            if($beforeEdges[$id]['from']!==$edge['from'])throw new InvalidArgumentException('Cambio de origen de edge requiere un plan explícito.');
+            if($beforeEdges[$id]['from']!==$edge['from'])throw new InvalidArgumentException('Changing the edge source requires an explicit plan.');
             if($beforeEdges[$id]['to']!==$edge['to'])$actions[]=['type'=>MigrationAction::REMAP_EDGE_TARGET,'edgeId'=>$id,'newTo'=>$edge['to']];
         }
 
@@ -741,7 +741,7 @@ final class MigrationCliAdapter
         $items = $snapshot[$key] ?? [];
 
         if (!is_array($items)) {
-            throw new InvalidArgumentException(sprintf('Snapshot inválido: %s debe ser una lista.', $key));
+            throw new InvalidArgumentException(sprintf('Invalid snapshot: %s must be a list.', $key));
         }
 
         return $items;

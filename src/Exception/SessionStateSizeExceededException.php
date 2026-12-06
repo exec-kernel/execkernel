@@ -10,7 +10,7 @@ final class SessionStateSizeExceededException extends SecurityException
     {
         parent::__construct(
             ekCode: 'EK-SEC-POL-004',
-            message: 'El tamaño de la sesión supera el límite permitido.',
+            message: 'Session size exceeds the allowed limit.',
             context: [
                 'size_bytes' => $sizeBytes,
                 'max_bytes' => $maxBytes,

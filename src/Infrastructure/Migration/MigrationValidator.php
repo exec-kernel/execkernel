@@ -24,13 +24,13 @@ final class MigrationValidator implements MigrationValidatorInterface
     public function validate(MigrationPlan $plan, array $graphSnapshot, CompatibilityMode $mode): void
     {
         if (!is_array($plan->actions) || $plan->actions === []) {
-            throw new InvalidArgumentException('El plan de migración debe incluir al menos una acción.');
+            throw new InvalidArgumentException('Migration plan must include at least one action.');
         }
 
         \ExecKernel\Domain\Migration\MigrationSnapshot::validateShape($graphSnapshot);
-        if(!array_is_list($plan->actions))throw new InvalidArgumentException('Las acciones deben ser una lista.');
+        if(!array_is_list($plan->actions))throw new InvalidArgumentException('Actions must be a list.');
         if($plan->sourceSnapshotHash!==null&&$plan->sourceSnapshotHash!==\ExecKernel\Domain\Migration\MigrationSnapshot::hash($graphSnapshot))
-            throw new InvalidArgumentException('El snapshot no coincide con el origen de la migración.');
+            throw new InvalidArgumentException('Snapshot does not match the migration source.');
         $this->assertStrictSnapshotHasActiveMetadata($graphSnapshot, $mode);
         $this->assertVersionIsUnique($plan, $graphSnapshot);
 
@@ -56,7 +56,7 @@ final class MigrationValidator implements MigrationValidatorInterface
 
         foreach ($plan->actions as $action) {
             if (!is_array($action)) {
-                throw new InvalidArgumentException('Cada acción de migración debe ser un array.');
+                throw new InvalidArgumentException('Each migration action must be an array.');
             }
 
             $type = $this->resolveActionType($action);
@@ -226,7 +226,7 @@ final class MigrationValidator implements MigrationValidatorInterface
                         $normalizedRule = $this->normalizeRulePayload($rulePayload, $edgeId, 'rule');
                         if ($this->conditionExists($conditions, $normalizedRule)) {
                             if ($mode->isStrict()) {
-                                throw new InvalidArgumentException('Regla duplicada en migración.');
+                                throw new InvalidArgumentException('Duplicate rule in migration.');
                             }
                             break;
                         }
@@ -249,14 +249,14 @@ final class MigrationValidator implements MigrationValidatorInterface
                             $flowVersions = $this->addFlowVersion($flowVersions, $flowVersion);
                         }
                         if ($type === MigrationAction::DEPRECATE_FLOW_VERSION) {
-                            $this->assertFlowVersionExists($flowVersion, $flowVersions, 'deprecar');
+                            $this->assertFlowVersionExists($flowVersion, $flowVersions, 'deprecate');
                             $flowVersions = $this->removeFlowVersion($flowVersions, $flowVersion);
                             if ($defaultFlowVersion === $flowVersion) {
                                 $defaultFlowVersion = null;
                             }
                         }
                         if ($type === MigrationAction::SET_DEFAULT_FLOW_VERSION) {
-                            $this->assertFlowVersionExists($flowVersion, $flowVersions, 'definir por defecto');
+                            $this->assertFlowVersionExists($flowVersion, $flowVersions, 'set as default');
                             $defaultFlowVersion = $flowVersion;
                         }
                     }
@@ -319,11 +319,11 @@ final class MigrationValidator implements MigrationValidatorInterface
         $hasActiveEdges = array_key_exists('active_edges', $graphSnapshot);
 
         if (!$hasActiveNodes || !$hasActiveEdges) {
-            throw new InvalidArgumentException('El snapshot estricto requiere active_nodes y active_edges.');
+            throw new InvalidArgumentException('Strict snapshot requires active_nodes and active_edges.');
         }
 
         if (!is_array($graphSnapshot['active_nodes']) || !is_array($graphSnapshot['active_edges'])) {
-            throw new InvalidArgumentException('El snapshot estricto requiere active_nodes y active_edges.');
+            throw new InvalidArgumentException('Strict snapshot requires active_nodes and active_edges.');
         }
     }
 
@@ -400,8 +400,8 @@ final class MigrationValidator implements MigrationValidatorInterface
             }
         }
 
-        $value = is_scalar($rawType) ? (string) $rawType : 'desconocido';
-        throw new InvalidArgumentException(sprintf('Tipo de acción inválido: %s.', $value));
+        $value = is_scalar($rawType) ? (string) $rawType : 'unknown';
+        throw new InvalidArgumentException(sprintf('Invalid action type: %s.', $value));
     }
 
     /**
@@ -412,7 +412,7 @@ final class MigrationValidator implements MigrationValidatorInterface
         $value = $action[$key] ?? null;
 
         if (!is_int($value)) {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -426,7 +426,7 @@ final class MigrationValidator implements MigrationValidatorInterface
         $value = MigrationActionContract::alias($action,[$key,...$fallbackKeys]);
 
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -439,7 +439,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function requireBool(array $action, array $keys): bool
     {
         $value=MigrationActionContract::alias($action,$keys);
-        if(!is_bool($value))throw new InvalidArgumentException('La acción requiere flag booleano válido.');
+        if(!is_bool($value))throw new InvalidArgumentException('Action requires a valid boolean flag.');
         return $value;
     }
 
@@ -458,7 +458,7 @@ final class MigrationValidator implements MigrationValidatorInterface
             return $defaultLang;
         }
 
-        throw new InvalidArgumentException('La acción requiere lang válido.');
+        throw new InvalidArgumentException('Action requires a valid lang.');
     }
 
     /**
@@ -467,7 +467,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function assertNodeExists(int $nodeId, array $nodesById): void
     {
         if (!array_key_exists($nodeId, $nodesById)) {
-            throw new InvalidArgumentException(sprintf('Nodo inexistente: %d.', $nodeId));
+            throw new InvalidArgumentException(sprintf('Nonexistent node: %d.', $nodeId));
         }
     }
 
@@ -478,7 +478,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     {
         if (array_key_exists($nodeId, $nodesById)) {
             if ($mode->isStrict()) {
-                throw new InvalidArgumentException(sprintf('Nodo duplicado en migración: %d.', $nodeId));
+                throw new InvalidArgumentException(sprintf('Duplicate node in migration: %d.', $nodeId));
             }
 
             return true;
@@ -493,7 +493,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function assertEdgeExists(int $edgeId, array $edgesById): void
     {
         if (!array_key_exists($edgeId, $edgesById)) {
-            throw new InvalidArgumentException(sprintf('Edge inexistente: %d.', $edgeId));
+            throw new InvalidArgumentException(sprintf('Nonexistent edge: %d.', $edgeId));
         }
     }
 
@@ -504,7 +504,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     {
         if (array_key_exists($edgeId, $edgesById)) {
             if ($mode->isStrict()) {
-                throw new InvalidArgumentException(sprintf('Edge duplicado en migración: %d.', $edgeId));
+                throw new InvalidArgumentException(sprintf('Duplicate edge in migration: %d.', $edgeId));
             }
 
             return true;
@@ -522,7 +522,7 @@ final class MigrationValidator implements MigrationValidatorInterface
             $from = $edge['from'] ?? null;
             $to = $edge['to'] ?? null;
             if ($from === $nodeId || $to === $nodeId) {
-                throw new InvalidArgumentException(sprintf('Nodo %d referenciado por edges existentes.', $nodeId));
+                throw new InvalidArgumentException(sprintf('Node %d is referenced by existing edges.', $nodeId));
             }
         }
     }
@@ -533,7 +533,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function assertNotActiveNode(int $nodeId, array $activeNodes, CompatibilityMode $mode): void
     {
         if ($mode->isStrict() && in_array($nodeId, $activeNodes, true)) {
-            throw new InvalidArgumentException(sprintf('No se puede eliminar un nodo activo (%d) en modo estricto.', $nodeId));
+            throw new InvalidArgumentException(sprintf('Cannot remove an active node (%d) in strict mode.', $nodeId));
         }
     }
 
@@ -543,7 +543,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function assertNotActiveEdge(int $edgeId, array $activeEdges, CompatibilityMode $mode): void
     {
         if ($mode->isStrict() && in_array($edgeId, $activeEdges, true)) {
-            throw new InvalidArgumentException(sprintf('No se puede modificar un edge activo (%d) en modo estricto.', $edgeId));
+            throw new InvalidArgumentException(sprintf('Cannot modify an active edge (%d) in strict mode.', $edgeId));
         }
     }
 
@@ -556,7 +556,7 @@ final class MigrationValidator implements MigrationValidatorInterface
         $value = $action[$key] ?? null;
 
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -696,12 +696,12 @@ final class MigrationValidator implements MigrationValidatorInterface
 
         foreach ($payload as $key => $value) {
             if ($value !== null && !is_string($value)) {
-                throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+                throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
             }
         }
 
         if ($payload['title'] === null && $payload['subtitle'] === null && $payload['description'] === null) {
-            throw new InvalidArgumentException('La traducción debe incluir al menos un campo de metadata.');
+            throw new InvalidArgumentException('Translation must include at least one metadata field.');
         }
 
         return $payload;
@@ -775,11 +775,11 @@ final class MigrationValidator implements MigrationValidatorInterface
             $normalized = [];
             foreach ($metadataPayload as $entry) {
                 if (!is_array($entry)) {
-                    throw new InvalidArgumentException('Metadata inválida en acción.');
+                    throw new InvalidArgumentException('Invalid metadata in action.');
                 }
                 $lang = $entry['lang'] ?? null;
                 if (!is_string($lang) || $lang === '') {
-                    throw new InvalidArgumentException('Metadata requiere lang válido.');
+                    throw new InvalidArgumentException('Metadata requires a valid lang.');
                 }
 
                 $normalized[] = [
@@ -811,7 +811,7 @@ final class MigrationValidator implements MigrationValidatorInterface
         $normalized = [];
         foreach ($langs as $lang) {
             if (!is_string($lang) || $lang === '') {
-                throw new InvalidArgumentException('Metadata requiere lang válido.');
+                throw new InvalidArgumentException('Metadata requires a valid lang.');
             }
             $normalized[] = [
                 'node_id' => $nodeId,
@@ -839,12 +839,12 @@ final class MigrationValidator implements MigrationValidatorInterface
             $normalized = [];
             foreach ($payload as $entry) {
                 if (!is_array($entry)) {
-                    throw new InvalidArgumentException('Labels inválidos en acción.');
+                    throw new InvalidArgumentException('Invalid labels in action.');
                 }
                 $lang = $entry['lang'] ?? null;
                 $text = $entry['text'] ?? null;
                 if (!is_string($lang) || $lang === '' || !is_string($text) || $text === '') {
-                    throw new InvalidArgumentException('Label requiere lang y text válidos.');
+                    throw new InvalidArgumentException('Label requires valid lang and text.');
                 }
                 $normalized[] = [
                     'edge_id' => $edgeId,
@@ -859,7 +859,7 @@ final class MigrationValidator implements MigrationValidatorInterface
         $normalized = [];
         foreach ($payload as $lang => $text) {
             if (!is_string($lang) || $lang === '' || !is_string($text) || $text === '') {
-                throw new InvalidArgumentException('Label requiere lang y text válidos.');
+                throw new InvalidArgumentException('Label requires valid lang and text.');
             }
             $normalized[] = [
                 'edge_id' => $edgeId,
@@ -880,7 +880,7 @@ final class MigrationValidator implements MigrationValidatorInterface
         $normalized = [];
         foreach ($rulesPayload as $rulePayload) {
             if (!is_array($rulePayload)) {
-                throw new InvalidArgumentException(sprintf('Regla inválida en %s.', $contextKey));
+                throw new InvalidArgumentException(sprintf('Invalid rule in %s.', $contextKey));
             }
             $normalized[] = $this->normalizeRulePayload($rulePayload, $edgeId, $contextKey);
         }
@@ -938,7 +938,7 @@ final class MigrationValidator implements MigrationValidatorInterface
             return null;
         }
         if (!is_string($value)) {
-            throw new InvalidArgumentException(sprintf('Metadata requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Metadata requires a valid %s.', $key));
         }
 
         return $value;
@@ -958,7 +958,7 @@ final class MigrationValidator implements MigrationValidatorInterface
             return null;
         }
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('El campo %s debe ser un string válido.', $key));
+            throw new InvalidArgumentException(sprintf('Field %s must be a valid string.', $key));
         }
 
         return $value;
@@ -970,11 +970,11 @@ final class MigrationValidator implements MigrationValidatorInterface
             return;
         }
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('Metadata requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Metadata requires a valid %s.', $key));
         }
         foreach ($value as $lang => $text) {
             if (!is_string($lang) || $lang === '' || ($text !== null && !is_string($text))) {
-                throw new InvalidArgumentException(sprintf('Metadata requiere %s válido.', $key));
+                throw new InvalidArgumentException(sprintf('Metadata requires a valid %s.', $key));
             }
         }
     }
@@ -1022,16 +1022,16 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function requireFlowVersion(array $action): string
     {
         $value=MigrationActionContract::alias($action,['value','version']);
-        if(!is_string($value)||$value==='')throw new InvalidArgumentException('La acción requiere versión válida.');
+        if(!is_string($value)||$value==='')throw new InvalidArgumentException('Action requires a valid version.');
         if(\ExecKernel\Domain\Versioning\VersionNumber::semver($value)===null)
-            throw new InvalidArgumentException('La versión del flujo debe seguir formato SemVer.');
+            throw new InvalidArgumentException('Flow version must follow SemVer.');
         return $value;
     }
 
     private function assertSemver(string $version): void
     {
         if (preg_match('/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/', $version) !== 1) {
-            throw new InvalidArgumentException('La versión del flujo debe seguir formato SemVer.');
+            throw new InvalidArgumentException('Flow version must follow SemVer.');
         }
     }
 
@@ -1061,7 +1061,7 @@ final class MigrationValidator implements MigrationValidatorInterface
     private function assertFlowVersionExists(string $version, array $versions, string $verb): void
     {
         if (!in_array($version, $versions, true)) {
-            throw new InvalidArgumentException(sprintf('No se puede %s una versión inexistente (%s).', $verb, $version));
+            throw new InvalidArgumentException(sprintf('Cannot %s a nonexistent version (%s).', $verb, $version));
         }
     }
 
@@ -1131,12 +1131,12 @@ final class MigrationValidator implements MigrationValidatorInterface
         $values = [];
         foreach ($requiredKeys as $key) {
             if (!array_key_exists($key, $graphSnapshot)) {
-                throw new InvalidArgumentException(sprintf('El snapshot de migración requiere %s.', $key));
+                throw new InvalidArgumentException(sprintf('Migration snapshot requires %s.', $key));
             }
 
             $value = $graphSnapshot[$key];
             if (!is_string($value) || $value === '') {
-                throw new InvalidArgumentException(sprintf('El snapshot de migración requiere %s válido.', $key));
+                throw new InvalidArgumentException(sprintf('Migration snapshot requires a valid %s.', $key));
             }
 
             $values[$key] = $value;

@@ -10,7 +10,7 @@ final class DuplicateNodeIdException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-003',
-            message: 'Nodo duplicado en el grafo.',
+            message: 'Duplicate node in the graph.',
             context: ['node_id' => $nodeId],
         );
     }

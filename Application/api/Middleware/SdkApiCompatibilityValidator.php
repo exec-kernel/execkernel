@@ -32,14 +32,14 @@ final class SdkApiCompatibilityValidator
         $apiVersion=null;
         foreach($api as $value){
             $normalized=is_string($value)||is_int($value)?$this->matrix->normalizeApiVersion((string)$value):null;
-            if($normalized===null||($apiVersion!==null&&$apiVersion!==$normalized))throw new RequestInputException('api_version inválida o contradictoria.');
+            if($normalized===null||($apiVersion!==null&&$apiVersion!==$normalized))throw new RequestInputException('Invalid or conflicting api_version.');
             $apiVersion=$normalized;
         }
         $sdkVersion=null;$sdkMajor=null;
         foreach($sdk as $value){
             $major=is_string($value)?$this->matrix->parseSdkMajor($value):null;
             // Prevent overflow of the matrix's integer major representation.
-            if($major===null||explode('.',$value)[0]!==((string)$major)||($sdkVersion!==null&&$sdkVersion!==$value))throw new RequestInputException('sdk_version inválida o contradictoria.');
+            if($major===null||explode('.',$value)[0]!==((string)$major)||($sdkVersion!==null&&$sdkVersion!==$value))throw new RequestInputException('Invalid or conflicting sdk_version.');
             $sdkVersion=$value;$sdkMajor=$major;
         }
         if($apiVersion===null||$sdkVersion===null)return;

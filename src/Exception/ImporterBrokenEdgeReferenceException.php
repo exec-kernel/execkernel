@@ -13,7 +13,7 @@ final class ImporterBrokenEdgeReferenceException extends ImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-002',
-            message: 'Edge apunta a un nodo inexistente en el schema.',
+            message: 'Edge points to a nonexistent node in the schema.',
             context: $context,
         );
     }

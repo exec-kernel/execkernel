@@ -211,7 +211,7 @@ final class RuntimeMetricsListenerTest extends TestCase
 
         $dispatcher->dispatch('graph_invalid', [
             'graph_code'=>'graph-44','ek_code' => 'EK-GRAPH-001',
-            'reason' => 'El grafo no contiene un nodo raíz.',
+            'reason' => 'The graph has no root node.',
             'loader' => ArrayGraphLoader::class,
         ], 44);
 

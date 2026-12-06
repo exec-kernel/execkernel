@@ -10,7 +10,7 @@ final class ContextLimitExceededException extends PerformanceException
     {
         parent::__construct(
             ekCode: 'EK-PERF-003',
-            message: 'Context excede el límite permitido.',
+            message: 'Context exceeds the allowed limit.',
             context: [
                 'payload_type' => 'context',
                 'entries' => $entries,

@@ -332,7 +332,7 @@
       "body": {
         "error": {
           "ek_code": "EK-INPUT-400",
-          "message": "Operación no disponible.",
+          "message": "Operation unavailable.",
           "severity": "BLOCKER",
           "context": [],
           "hint": null,
@@ -774,7 +774,7 @@
       "body": {
         "error": {
           "ek_code": "EK-API-001",
-          "message": "Request inválida.",
+          "message": "Invalid request.",
           "severity": "BLOCKER",
           "context": [],
           "hint": null,
@@ -805,7 +805,7 @@
       "body": {
         "error": {
           "ek_code": "EK-REPLAY-001",
-          "message": "Datos de sesión incompletos o inconsistentes para replay.",
+          "message": "Incomplete or inconsistent session data for replay.",
           "severity": "BLOCKER",
           "context": [],
           "hint": null,

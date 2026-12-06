@@ -18,7 +18,7 @@ final class ConcurrentNavigationException extends ConcurrencyException
 
         parent::__construct(
             ekCode: 'EK-RACE-001',
-            message: 'Doble navegación concurrente detectada.',
+            message: 'Concurrent navigation detected.',
             context: $context,
             httpStatus: 409,
         );

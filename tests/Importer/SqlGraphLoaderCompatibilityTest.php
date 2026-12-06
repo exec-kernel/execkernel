@@ -50,7 +50,7 @@ final class SqlGraphLoaderCompatibilityTest extends TestCase
         );
 
         $this->expectException(InvalidGraphStructureException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con modo estricto.');
+        $this->expectExceptionMessage('DSL version is incompatible with strict mode.');
 
         $loader->load(1);
     }

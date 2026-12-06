@@ -49,7 +49,7 @@ final class RuleVersionCompatibilityRule implements GraphValidationRuleInterface
             }
 
             if (!is_string($version)) {
-                throw new VersionCompatibilityException('Versión de regla inválida.', [
+                throw new VersionCompatibilityException('Invalid rule version.', [
                     'rule' => $rule,
                     'version' => $version,
                 ]);
@@ -57,7 +57,7 @@ final class RuleVersionCompatibilityRule implements GraphValidationRuleInterface
 
             $major = $this->parseSemverMajor($version);
             if ($major === null) {
-                throw new VersionCompatibilityException('Versión de regla inválida.', [
+                throw new VersionCompatibilityException('Invalid rule version.', [
                     'rule' => $rule,
                     'version' => $version,
                 ]);
@@ -65,7 +65,7 @@ final class RuleVersionCompatibilityRule implements GraphValidationRuleInterface
 
             $supportedMajors = self::SUPPORTED_RULE_MAJORS[$rule] ?? null;
             if ($supportedMajors === null || !in_array($major, $supportedMajors, true)) {
-                throw new VersionCompatibilityException('Versión de regla incompatible.', [
+                throw new VersionCompatibilityException('Incompatible rule version.', [
                     'rule' => $rule,
                     'version' => $version,
                     'supported_majors' => $supportedMajors,

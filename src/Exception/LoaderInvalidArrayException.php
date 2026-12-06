@@ -13,7 +13,7 @@ final class LoaderInvalidArrayException extends LoaderException
     {
         parent::__construct(
             ekCode: 'EK-LOADER-001',
-            message: 'ArrayGraphLoader inválido.',
+            message: 'Invalid ArrayGraphLoader.',
             context: $context,
         );
     }

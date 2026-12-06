@@ -29,11 +29,11 @@ final class GraphTopology
             $targets = $targetsBySource[$nodeId] ?? [];
             if ($isTerminal) {
                 if ($targets !== []) {
-                    throw new GraphValidationException('Nodo terminal con edges salientes.', $context + ['node_id' => $nodeId], 'EK-GRAPH-021');
+                    throw new GraphValidationException('Terminal node has outgoing edges.', $context + ['node_id' => $nodeId], 'EK-GRAPH-021');
                 }
                 $terminalIds[] = $nodeId;
             } elseif ($targets === []) {
-                throw new GraphValidationException('Nodo no terminal sin edges salientes.', $context + ['node_id' => $nodeId], 'EK-GRAPH-020');
+                throw new GraphValidationException('Non-terminal node has no outgoing edges.', $context + ['node_id' => $nodeId], 'EK-GRAPH-020');
             }
             foreach ($targets as $target) {
                 $sourcesByTarget[$target][] = $nodeId;
@@ -43,7 +43,7 @@ final class GraphTopology
         $fromRoot = self::reachable([$rootNodeId], $targetsBySource);
         foreach ($terminalById as $nodeId => $_) {
             if (!isset($fromRoot[$nodeId])) {
-                throw new GraphValidationException('Nodo inaccesible desde el root.', $context + ['node_id' => $nodeId], 'EK-GRAPH-050');
+                throw new GraphValidationException('Node is unreachable from the root.', $context + ['node_id' => $nodeId], 'EK-GRAPH-050');
             }
         }
 
@@ -53,7 +53,7 @@ final class GraphTopology
         foreach ($terminalById as $nodeId => $_) {
             if (!isset($toTerminal[$nodeId])) {
                 throw new GraphValidationException(
-                    'Nodo sin camino estructural a un terminal.',
+                    'Node has no structural path to a terminal node.',
                     $context + ['node_id' => $nodeId, 'reason' => $terminalIds === [] ? 'missing_terminal' : 'no_terminal_path'],
                     'EK-GRAPH-051',
                 );

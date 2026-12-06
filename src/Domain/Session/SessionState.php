@@ -99,12 +99,12 @@ final class SessionState
     {
         $this->assertGraphCode($graph->graphCode);
         if ($this->graphVersion !== $graph->graphVersion) {
-            throw new \ExecKernel\Exception\VersionCompatibilityException('Versión de grafo incompatible con la sesión.', [
+            throw new \ExecKernel\Exception\VersionCompatibilityException('Graph version is incompatible with the session.', [
                 'graph_version'=>$graph->graphVersion,'session_graph_version'=>$this->graphVersion,
             ]);
         }
         if ($this->dslVersion !== $graph->dslVersion) {
-            throw new \ExecKernel\Exception\VersionCompatibilityException('Versión DSL incompatible con la sesión.', [
+            throw new \ExecKernel\Exception\VersionCompatibilityException('DSL version is incompatible with the session.', [
                 'dsl_version'=>$graph->dslVersion,'session_dsl_version'=>$this->dslVersion,
             ]);
         }

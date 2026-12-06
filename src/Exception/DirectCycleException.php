@@ -10,7 +10,7 @@ final class DirectCycleException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-CYCLE-002',
-            message: 'Self-loop directo detectado en el grafo.',
+            message: 'Direct self-loop detected in the graph.',
             context: ['node_id' => $nodeId],
         );
     }

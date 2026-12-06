@@ -9,7 +9,7 @@ final class MissingOutputException extends InvalidOutputException
     public function __construct(int $nodeId)
     {
         parent::__construct(
-            'Nodo terminal sin outputs definidos.',
+            'Terminal node has no defined outputs.',
             ['node_id' => $nodeId],
         );
     }

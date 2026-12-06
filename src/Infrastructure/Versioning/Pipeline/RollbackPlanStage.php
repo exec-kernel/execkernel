@@ -34,7 +34,7 @@ final class RollbackPlanStage implements RollbackStageInterface
     private function resolveRollbackVersion(MigrationPlan $plan, array $graphSnapshot): string
     {
         if (!preg_match('/^(?<base>\\d+\\.\\d+\\.\\d+)-mig\\.(?<counter>\\d+)$/', $plan->version, $matches)) {
-            throw new InvalidArgumentException('La versión de migración debe seguir el formato X.Y.Z-mig.N.');
+            throw new InvalidArgumentException('Migration version must follow the X.Y.Z-mig.N format.');
         }
 
         $base = $matches['base'];
@@ -55,7 +55,7 @@ final class RollbackPlanStage implements RollbackStageInterface
             }
         }
 
-        if($maxCounter===PHP_INT_MAX)throw new InvalidArgumentException('Contador de rollback agotado.');
+        if($maxCounter===PHP_INT_MAX)throw new InvalidArgumentException('Rollback counter exhausted.');
         $nextCounter = $maxCounter + 1;
 
         return sprintf('%s-mig.%0' . $counterWidth . 'd', $base, $nextCounter);

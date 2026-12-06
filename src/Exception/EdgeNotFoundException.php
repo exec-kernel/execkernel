@@ -10,7 +10,7 @@ final class EdgeNotFoundException extends EdgeException
     {
         parent::__construct(
             ekCode: 'EK-SELECT-001',
-            message: 'Edge no encontrado.',
+            message: 'Edge not found.',
             context: ['edge_id' => $edgeId],
         );
     }

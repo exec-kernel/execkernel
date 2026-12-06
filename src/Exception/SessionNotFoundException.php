@@ -10,7 +10,7 @@ final class SessionNotFoundException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-SESSION-001',
-            message: 'Sesión no encontrada.',
+            message: 'Session not found.',
             context: ['session_id' => $sessionId],
             httpStatus: 404,
         );

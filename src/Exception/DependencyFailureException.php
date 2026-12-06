@@ -13,7 +13,7 @@ final class DependencyFailureException extends SystemException
     {
         parent::__construct(
             ekCode: 'EK-SYS-002',
-            message: 'Fallo en dependencia externa.',
+            message: 'External dependency failure.',
             context: $context,
         );
     }

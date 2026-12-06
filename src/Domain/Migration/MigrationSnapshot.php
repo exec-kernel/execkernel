@@ -16,10 +16,10 @@ final class MigrationSnapshot
             $copy=DeclarativeArray::snapshot($snapshot);
             $json=json_encode($copy,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);
             if(json_decode($json,true,512,JSON_THROW_ON_ERROR)!==$copy)
-                throw new InvalidArgumentException('Snapshot no representable exactamente.');
+                throw new InvalidArgumentException('Snapshot cannot be represented exactly.');
             return $copy;
         } catch(\ExecKernel\Exception\GraphValidationException|\JsonException) {
-            throw new InvalidArgumentException('Snapshot no declarativo o no representable.');
+            throw new InvalidArgumentException('Snapshot is not declarative or cannot be represented.');
         }
     }
 
@@ -34,39 +34,39 @@ final class MigrationSnapshot
         self::detached($snapshot);
         foreach(['nodes','edges','labels','metadata','outputs','conditions','active_nodes','active_edges','disabled_edges','flow_versions'] as $key){
             if(array_key_exists($key,$snapshot)&&(!is_array($snapshot[$key])||!array_is_list($snapshot[$key])))
-                throw new InvalidArgumentException('Colección de snapshot inválida: '.$key);
+                throw new InvalidArgumentException('Invalid snapshot collection: '.$key);
         }
         $ids=[];
         foreach(['nodes','edges'] as $key){
             $ids[$key]=[];
             foreach($snapshot[$key]??[] as $row){
                 if(!is_array($row)||!is_int($row['id']??null)||isset($ids[$key][$row['id']]))
-                    throw new InvalidArgumentException('Identificador inválido o duplicado en '.$key);
+                    throw new InvalidArgumentException('Invalid or duplicate identifier in '.$key);
                 $ids[$key][$row['id']]=true;
             }
         }
         foreach(['labels','metadata','outputs','conditions'] as $key){
             foreach($snapshot[$key]??[] as $row){
-                if(!is_array($row))throw new InvalidArgumentException('Fila inválida en '.$key);
+                if(!is_array($row))throw new InvalidArgumentException('Invalid row in '.$key);
             }
         }
         foreach(['active_nodes'=>'nodes','active_edges'=>'edges','disabled_edges'=>'edges'] as $key=>$collection){
             $seen=[];
             foreach($snapshot[$key]??[] as $id){
                 if(!is_int($id)||!isset($ids[$collection][$id])||isset($seen[$id]))
-                    throw new InvalidArgumentException('Identificador inválido en '.$key);
+                    throw new InvalidArgumentException('Invalid identifier in '.$key);
                 $seen[$id]=true;
             }
         }
         $versions=[];
         foreach($snapshot['flow_versions']??[] as $version){
             if(!is_string($version)||VersionNumber::semver($version)===null||isset($versions[$version]))
-                throw new InvalidArgumentException('Catálogo de versiones inválido.');
+                throw new InvalidArgumentException('Invalid version catalog.');
             $versions[$version]=true;
         }
         $default=$snapshot['default_flow_version']??null;
         if($default!==null&&(!is_string($default)||!isset($versions[$default])))
-            throw new InvalidArgumentException('Versión por defecto inexistente.');
+            throw new InvalidArgumentException('Default version does not exist.');
         MigrationVersion::assertLedger($snapshot);
     }
 

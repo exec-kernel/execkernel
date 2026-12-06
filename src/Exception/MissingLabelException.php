@@ -10,7 +10,7 @@ final class MissingLabelException extends LabelException
     {
         parent::__construct(
             ekCode: 'EK-META-004',
-            message: 'Label requerido no disponible.',
+            message: 'Required label unavailable.',
             context: ['edge_id' => $edgeId, 'lang' => $lang],
         );
     }

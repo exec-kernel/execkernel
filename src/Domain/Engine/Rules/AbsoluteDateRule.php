@@ -41,7 +41,7 @@ final class AbsoluteDateRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para absolute.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for absolute.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -52,7 +52,7 @@ final class AbsoluteDateRule implements RuleInterface
         $equals = $params['equals'] ?? null;
 
         if ($after === null && $before === null && $equals === null) {
-            throw new InvalidRuleFormatException('Regla absolute sin valores definidos.', [
+            throw new InvalidRuleFormatException('absolute has no defined values.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -73,7 +73,7 @@ final class AbsoluteDateRule implements RuleInterface
 
         foreach ($checks as $check) {
             if (!is_string($check['value']) || $check['value'] === '') {
-                throw new InvalidRuleFormatException('Fecha inválida en absolute.', [
+                throw new InvalidRuleFormatException('Invalid date in absolute.', [
                     'rule' => $this->getType(),
                     'edge' => $edge->id,
                     'constraint' => $check['type'],

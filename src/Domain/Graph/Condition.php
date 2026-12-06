@@ -24,13 +24,13 @@ final class Condition
         public readonly ?string $version = null,
     ) {
         if ($rule === '') {
-            throw new InvalidRuleFormatException('Regla de condición vacía.', [
+            throw new InvalidRuleFormatException('Condition rule is empty.', [
                 'rule' => $rule,
             ]);
         }
 
         if ($this->version !== null && trim($this->version) === '') {
-            throw new InvalidRuleFormatException('Versión de condición inválida.', [
+            throw new InvalidRuleFormatException('Invalid condition version.', [
                 'rule' => $rule,
                 'version' => $this->version,
             ]);
@@ -39,7 +39,7 @@ final class Condition
         try {
             $this->params = DeclarativeArray::snapshot($params);
         } catch (GraphValidationException $exception) {
-            throw new InvalidRuleFormatException('Parámetros de condición no declarativos.', $exception->context);
+            throw new InvalidRuleFormatException('Condition parameters are not declarative.', $exception->context);
         }
     }
 
@@ -53,13 +53,13 @@ final class Condition
         $version = $condition['version'] ?? null;
 
         if (!is_array($params)) {
-            throw new InvalidRuleFormatException('Parámetros de condición inválidos.', [
+            throw new InvalidRuleFormatException('Invalid condition parameters.', [
                 'rule' => $rule,
             ]);
         }
 
         if ($version !== null && !is_string($version)) {
-            throw new InvalidRuleFormatException('Versión de condición inválida.', [
+            throw new InvalidRuleFormatException('Invalid condition version.', [
                 'rule' => $rule,
                 'version' => $version,
             ]);

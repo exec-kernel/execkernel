@@ -13,7 +13,7 @@ final class ImporterMalformedSchemaException extends ImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-005',
-            message: 'Schema JSON malformado.',
+            message: 'Malformed JSON schema.',
             context: $context,
         );
     }

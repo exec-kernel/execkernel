@@ -54,7 +54,7 @@ final class UpgradePipelineFlowTest extends TestCase
         $runner = $this->buildRunner($snapshot);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $runner->run(new UpgradeExportRequest('flow-upgrade', '2.0.0'));
     }
@@ -73,7 +73,7 @@ final class UpgradePipelineFlowTest extends TestCase
         $runner = $this->buildRunner($snapshot);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión SDK/API incompatible.');
+        $this->expectExceptionMessage('Incompatible SDK/API version.');
 
         $runner->run(new UpgradeExportRequest('flow-upgrade', '1.0.0','1.0.1'));
     }

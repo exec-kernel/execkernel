@@ -9,7 +9,7 @@ function resolveTemplatesRootPath(): string
 {
     $path = __DIR__ . '/../resources/templates';
     if (is_link($path)) {
-        throw new GraphValidationException('Raíz de catálogo enlazada.', [], 'EK-VALID-001');
+        throw new GraphValidationException('Catalog root is a symbolic link.', [], 'EK-VALID-001');
     }
     return realpath($path) ?: $path;
 }
@@ -50,7 +50,7 @@ function validateTemplateManifestSchema(array $manifest, string $manifestPath): 
     $properties=$schema['properties']??null;
     if(!is_array($required)||!is_array($properties))throw new RuntimeException('Template manifest schema is malformed.');
     $fail=static function()use($manifestPath):never{
-        throw new GraphValidationException('Manifest JSON inválido.',['manifest'=>$manifestPath],'EK-VALID-001');
+        throw new GraphValidationException('Invalid JSON manifest.',['manifest'=>$manifestPath],'EK-VALID-001');
     };
     if(array_diff($required,array_keys($manifest))!==[]||array_diff(array_keys($manifest),array_keys($properties))!==[])$fail();
     foreach(['templateCode','version','family','status','description'] as $key){
@@ -74,9 +74,9 @@ function validateTemplateManifestSchema(array $manifest, string $manifestPath): 
 
 function scaffoldSourceFile(string $path):string
 {
-    if(is_link($path)||!is_file($path))throw new GraphValidationException('Archivo de template ausente o no regular.',['path'=>$path],'EK-VALID-001');
+    if(is_link($path)||!is_file($path))throw new GraphValidationException('Template file is missing or is not a regular file.',['path'=>$path],'EK-VALID-001');
     $contents=@file_get_contents($path);
-    if($contents===false||trim($contents)==='')throw new GraphValidationException('Archivo de template vacío o ilegible.',['path'=>$path],'EK-VALID-001');
+    if($contents===false||trim($contents)==='')throw new GraphValidationException('Template file is empty or unreadable.',['path'=>$path],'EK-VALID-001');
     return $contents;
 }
 
@@ -95,29 +95,29 @@ function loadTemplateManifests(string $templatesRoot): array
     $paths=[];$versions=[];
     foreach($iterator as $file){
         $path=$file->getPathname();
-        if($file->isLink())throw new GraphValidationException('Enlace no permitido en catálogo.',['path'=>$path],'EK-VALID-001');
+        if($file->isLink())throw new GraphValidationException('Symbolic link not allowed in the catalog.',['path'=>$path],'EK-VALID-001');
         $relative=substr($path,strlen($root)+1);
         if($file->isDir()&&substr_count($relative,DIRECTORY_SEPARATOR)===2)$versions[]=$path;
         if($file->getFilename()==='manifest.json')$paths[]=$path;
     }
     foreach($versions as $versionPath)if(!in_array($versionPath.'/meta/manifest.json',$paths,true))
-        throw new GraphValidationException('Versión de template sin manifest.',['path'=>$versionPath],'EK-VALID-001');
+        throw new GraphValidationException('Template version has no manifest.',['path'=>$versionPath],'EK-VALID-001');
     sort($paths,SORT_STRING);
     $manifests=[];$seen=[];
     foreach($paths as $manifestPath){
         $contents=scaffoldSourceFile($manifestPath);
         // Validate shape before associative decoding loses object/list distinction.
         try{$shape=json_decode($contents,false,512,JSON_THROW_ON_ERROR);}
-        catch(JsonException){throw new GraphValidationException('Manifest JSON inválido.',['manifest'=>$manifestPath],'EK-VALID-001');}
+        catch(JsonException){throw new GraphValidationException('Invalid JSON manifest.',['manifest'=>$manifestPath],'EK-VALID-001');}
         if(!$shape instanceof \stdClass||!is_array($shape->supportedFormats??null))
-            throw new GraphValidationException('Manifest JSON inválido.',['manifest'=>$manifestPath],'EK-VALID-001');
+            throw new GraphValidationException('Invalid JSON manifest.',['manifest'=>$manifestPath],'EK-VALID-001');
         \ExecKernel\Infrastructure\Loader\GraphJsonRootGuard::assertUnique($contents);
         $manifest=json_decode($contents,true,512,JSON_THROW_ON_ERROR);
         validateTemplateManifestSchema($manifest,$manifestPath);
         $versionPath=$root.'/'.$manifest['family'].'/'.$manifest['templateCode'].'/'.$manifest['version'];
         $key=$manifest['templateCode'].'|'.$manifest['version'];
         if($manifestPath!==$versionPath.'/meta/manifest.json'||isset($seen[$key]))
-            throw new GraphValidationException('Layout o identidad de template incompatible.',['manifest'=>$manifestPath],'EK-VALID-001');
+            throw new GraphValidationException('Incompatible template layout or identity.',['manifest'=>$manifestPath],'EK-VALID-001');
         $seen[$key]=true;
         scaffoldSourceFile($versionPath.'/meta/README.md');
         foreach($manifest['supportedFormats'] as $format){
@@ -137,12 +137,12 @@ function loadTemplateManifests(string $templatesRoot): array
                     }
                 }
                 if($codes===[]||array_filter($codes,fn($code)=>$code!==$manifest['templateCode'])!==[])
-                    throw new GraphValidationException('Graph code no coincide con template.',['manifest'=>$manifestPath],'EK-VALID-001');
+                    throw new GraphValidationException('Graph code does not match the template.',['manifest'=>$manifestPath],'EK-VALID-001');
             }
             if($manifest['status']==='published'&&$format!=='mermaid'){
                 $graph=loadCliGraph($path,true)['graph'];
                 if($graph->graphCode!==$manifest['templateCode'])
-                    throw new GraphValidationException('Graph code no coincide con template.',['manifest'=>$manifestPath],'EK-VALID-001');
+                    throw new GraphValidationException('Graph code does not match the template.',['manifest'=>$manifestPath],'EK-VALID-001');
             }
         }
         $manifest['manifestPath']=$manifestPath;
@@ -226,7 +226,7 @@ function validateTemplateNaming(string $templateCode, ?string $family, string $v
     $pattern = '/^(wizard|decision_tree|eligibility|funnel)_([a-z0-9]+(?:_[a-z0-9]+)*)_(v[0-9]+(?:\.[0-9]+){0,2})$/D';
     if (!preg_match($pattern, $templateCode, $matches)) {
         throw new GraphValidationException(
-            'El templateCode no cumple el formato {family}_{use_case}_{version}.',
+            'templateCode must follow the {family}_{use_case}_{version} format.',
             ['template' => $templateCode],
             'EK-VALID-001',
         );
@@ -238,7 +238,7 @@ function validateTemplateNaming(string $templateCode, ?string $family, string $v
 
     if ($family !== null && $family !== '' && $parsedFamily !== $family) {
         throw new GraphValidationException(
-            'El family no coincide con el templateCode.',
+            'family does not match templateCode.',
             ['template' => $templateCode, 'family' => $family],
             'EK-VALID-001',
         );
@@ -246,7 +246,7 @@ function validateTemplateNaming(string $templateCode, ?string $family, string $v
 
     if ($version !== $parsedVersion) {
         throw new GraphValidationException(
-            'El version no coincide con el templateCode.',
+            'version does not match templateCode.',
             ['template' => $templateCode, 'version' => $version],
             'EK-VALID-001',
         );
@@ -255,7 +255,7 @@ function validateTemplateNaming(string $templateCode, ?string $family, string $v
     $parts=explode('.',substr($parsedVersion,1));
     foreach($parts as $component){
         if(VersionNumber::component($component)===null)
-            throw new GraphValidationException('Versión de template inválida.',['version'=>$version],'EK-VALID-001');
+            throw new GraphValidationException('Invalid template version.',['version'=>$version],'EK-VALID-001');
     }
 
     return [
@@ -375,11 +375,11 @@ function scaffoldTemplateExport(
     $templates = loadTemplateManifests($templatesRoot);
     $manifest = findTemplateManifest($templates, $templateCode, $version);
     if($manifest['status']!=='published')
-        throw new GraphValidationException('Template pendiente; no exportable.',['template'=>$templateCode],'EK-VALID-001');
+        throw new GraphValidationException('Pending template cannot be exported.',['template'=>$templateCode],'EK-VALID-001');
     $normalizedFormat = normalizeTemplateFormat($format);
     if ($normalizedFormat === null) {
         throw new GraphValidationException(
-            'Formato inválido. Usa json, dsl o mermaid.',
+            'Invalid format. Use json, dsl or mermaid.',
             ['format' => $format],
             'EK-VALID-001',
         );
@@ -388,7 +388,7 @@ function scaffoldTemplateExport(
     $supportedFormats = $manifest['supportedFormats'] ?? [];
     if (!is_array($supportedFormats) || !in_array($normalizedFormat, $supportedFormats, true)) {
         throw new GraphValidationException(
-            'Formato no soportado por el template.',
+            'Format not supported by the template.',
             ['template' => $templateCode, 'format' => $normalizedFormat],
             'EK-VALID-001',
         );
@@ -396,7 +396,7 @@ function scaffoldTemplateExport(
 
     $versionPath = $manifest['versionPath'] ?? null;
     if (!is_string($versionPath) || $versionPath === '') {
-        throw new RuntimeException('No se pudo resolver la ruta del template.');
+        throw new RuntimeException('Could not resolve the template path.');
     }
 
     $extension=$normalizedFormat==='mermaid'?'mmd':$normalizedFormat;
@@ -435,7 +435,7 @@ function findTemplateManifest(array $templates, string $templateCode, string $ve
     }
 
     throw new GraphValidationException(
-        'Template no encontrado en el catálogo.',
+        'Template not found in the catalog.',
         ['template' => $templateCode, 'version' => $version],
         'EK-VALID-001',
     );

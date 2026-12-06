@@ -42,7 +42,7 @@ final class TimeConditionRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para time.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for time.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -67,7 +67,7 @@ final class TimeConditionRule implements RuleInterface
 
         $allowed = $this->dateTimeEvaluator->evaluateTimeOperator($operator, $sourceDate, $target, $now);
         if ($allowed === null) {
-            throw new InvalidRuleFormatException('Regla time con target inválido.', [
+            throw new InvalidRuleFormatException('Invalid target in time rule.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
                 'operator' => $operator,
@@ -99,7 +99,7 @@ final class TimeConditionRule implements RuleInterface
     {
         $operator = $params['operator'] ?? null;
         if (!is_string($operator) || !in_array($operator, self::ALLOWED_OPERATORS, true)) {
-            throw new InvalidRuleFormatException('Operador time inválido.', [
+            throw new InvalidRuleFormatException('Invalid time operator.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'operator' => $operator,
@@ -116,7 +116,7 @@ final class TimeConditionRule implements RuleInterface
     {
         $source = $params['source'] ?? null;
         if (!is_string($source) || $source === '') {
-            throw new InvalidRuleFormatException('Source inválido en regla time.', [
+            throw new InvalidRuleFormatException('Invalid source in time rule.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);
@@ -130,7 +130,7 @@ final class TimeConditionRule implements RuleInterface
             return $source;
         }
 
-        throw new InvalidRuleFormatException('Source inválido en regla time.', [
+        throw new InvalidRuleFormatException('Invalid source in time rule.', [
             'rule' => $this->getType(),
             'edge' => $edgeId,
             'source' => $source,
@@ -143,7 +143,7 @@ final class TimeConditionRule implements RuleInterface
     private function parseTarget(array $params, string $operator, int $edgeId): mixed
     {
         if (!array_key_exists('target', $params)) {
-            throw new InvalidRuleFormatException('Target ausente en regla time.', [
+            throw new InvalidRuleFormatException('Missing target in time rule.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'operator' => $operator,
@@ -159,7 +159,7 @@ final class TimeConditionRule implements RuleInterface
         };
 
         if (!$valid) {
-            throw new InvalidRuleFormatException('Target inválido en regla time.', [
+            throw new InvalidRuleFormatException('Invalid target in time rule.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'operator' => $operator,

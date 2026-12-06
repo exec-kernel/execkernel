@@ -15,7 +15,7 @@ final class SessionIntegrityException extends SecurityException
 
         parent::__construct(
             ekCode: 'EK-SEC-SES-001',
-            message: 'Fallo de integridad en la sesión.',
+            message: 'Session integrity check failed.',
             context: $context,
             httpStatus: 409,
         );

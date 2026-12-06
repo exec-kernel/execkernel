@@ -39,7 +39,7 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
         $this->warnings = [];
         $engineSemver = $this->parseSemver($this->engineVersion);
         if ($engineSemver === null) {
-            throw new VersionCompatibilityException('Versión del motor inválida.', [
+            throw new VersionCompatibilityException('Invalid engine version.', [
                 'engine_version' => $this->engineVersion,
             ]);
         }
@@ -48,7 +48,7 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
 
         $graphVersion = $data->graphVersion();
         if ($graphVersion === null && $this->mode->isStrict()) {
-            throw new VersionCompatibilityException('Versión de grafo requerida en modo estricto.', [
+            throw new VersionCompatibilityException('Graph version is required in strict mode.', [
                 'graph_version' => $graphVersion,
                 'engine_version' => $this->engineVersion,
                 'compatibility_mode' => $this->mode->value,
@@ -58,13 +58,13 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
             $graphSemver = $this->parseSemver($graphVersion);
             if ($graphSemver === null) {
                 if ($this->mode->isStrict()) {
-                    throw new VersionCompatibilityException('Versión de grafo inválida.', [
+                    throw new VersionCompatibilityException('Invalid graph version.', [
                         'graph_version' => $graphVersion,
                     ]);
                 }
 
                 $this->warnings[] = new GraphValidationWarning(
-                    'Versión de grafo con formato no semver. Compatibilidad no verificada.',
+                    'Graph version is not SemVer. Compatibility was not verified.',
                     [
                         'graph_version' => $graphVersion,
                         'engine_version' => $this->engineVersion,
@@ -74,7 +74,7 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
                     self::class,
                 );
             } elseif ($graphSemver[0] !== $engineMajor) {
-                throw new VersionCompatibilityException('Versión de grafo incompatible con el motor.', [
+                throw new VersionCompatibilityException('Graph version is incompatible with the engine.', [
                     'graph_version' => $graphVersion,
                     'engine_version' => $this->engineVersion,
                 ]);
@@ -124,7 +124,7 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
     {
         if ($version === null) {
             if ($this->mode->isStrict()) {
-                throw new VersionCompatibilityException(sprintf('Versión %s requerida en modo estricto.', $label), [
+                throw new VersionCompatibilityException(sprintf('%s version is required in strict mode.', ucfirst($label)), [
                     $contextKey => $version,
                     'engine_version' => $this->engineVersion,
                     'compatibility_mode' => $this->mode->value,
@@ -135,7 +135,7 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
 
         $modelVersion = $this->parseModelVersion($version);
         if ($modelVersion === null) {
-            throw new VersionCompatibilityException(sprintf('Versión %s inválida.', $label), [
+            throw new VersionCompatibilityException(sprintf('Invalid %s version.', $label), [
                 $contextKey => $version,
             ]);
         }
@@ -145,14 +145,14 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
         $compatibility = $this->matrix->modelCompatibility($engineMajor, $modelMajor, $modelMinor);
 
         if ($compatibility->isIncompatible()) {
-            throw new VersionCompatibilityException(sprintf('Versión %s incompatible con el motor.', $label), [
+            throw new VersionCompatibilityException(sprintf('%s version is incompatible with the engine.', ucfirst($label)), [
                 $contextKey => $version,
                 'engine_version' => $this->engineVersion,
             ]);
         }
 
         if ($compatibility->isWarning() && $this->mode->isStrict()) {
-            throw new InvalidGraphStructureException(sprintf('Versión %s incompatible con modo estricto.', $label), [
+            throw new InvalidGraphStructureException(sprintf('%s version is incompatible with strict mode.', ucfirst($label)), [
                 $contextKey => $version,
                 'engine_version' => $this->engineVersion,
                 'compatibility_mode' => $this->mode->value,
@@ -161,7 +161,7 @@ final class VersionCompatibilityRule implements GraphValidationRuleInterface, Gr
 
         if ($compatibility->isWarning()) {
             $this->warnings[] = new GraphValidationWarning(
-                sprintf('Versión %s compatible con advertencia.', $label),
+                sprintf('%s version is compatible with a warning.', ucfirst($label)),
                 [
                     $contextKey => $version,
                     'engine_version' => $this->engineVersion,

@@ -13,7 +13,7 @@ final class ConditionEvaluationException extends ConditionException
     {
         parent::__construct(
             ekCode: 'EK-RULE-003',
-            message: 'Error al evaluar la condición.',
+            message: 'Condition evaluation failed.',
             context: ['rule_type' => $ruleType, ...$context],
         );
     }

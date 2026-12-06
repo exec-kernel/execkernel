@@ -27,7 +27,7 @@ final class ContextValueRule implements RuleInterface
         $operator = $this->getString($params, ['operator', 'op']);
 
         if ($key === null || $operator === null) {
-            throw new InvalidRuleFormatException('Regla context_value incompleta.', [
+            throw new InvalidRuleFormatException('Incomplete context_value rule.', [
                 'rule' => $this->getType(),
             ]);
         }
@@ -71,7 +71,7 @@ final class ContextValueRule implements RuleInterface
             'not_in' => $hasKey && is_array($comparisonValue) && !in_array($current, $comparisonValue, true),
             'contains' => $hasKey && self::containsValue($current, $comparisonValue),
             'not_contains' => $hasKey && !self::containsValue($current, $comparisonValue),
-            default => throw new InvalidRuleFormatException('Operador context_value inválido.', [
+            default => throw new InvalidRuleFormatException('Invalid context_value operator.', [
                 'rule' => 'context_value',
                 'operator' => $operator,
             ]),

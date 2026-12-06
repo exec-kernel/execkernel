@@ -9,7 +9,7 @@ final class InvalidFlowIdException extends MalformedRequestException
     public function __construct(string $flowId)
     {
         parent::__construct(
-            message: 'Flow id inválido.',
+            message: 'Invalid flow ID.',
             context: ['flow_id' => $flowId],
         );
     }

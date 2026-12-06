@@ -13,7 +13,7 @@ final class InvalidTerminalError extends MermaidImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-004',
-            message: 'Terminal Mermaid inválido o inexistente.',
+            message: 'Invalid or missing Mermaid terminal node.',
             context: $context,
         );
     }

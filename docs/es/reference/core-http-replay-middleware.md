@@ -197,7 +197,7 @@ Las respuestas del core conservan el código del dominio en `error.ek_code`. Tam
 {
   "error": {
     "ek_code": "EK-API-001",
-    "message": "Request inválida.",
+    "message": "Invalid request.",
     "severity": "BLOCKER",
     "context": [],
     "hint": null,

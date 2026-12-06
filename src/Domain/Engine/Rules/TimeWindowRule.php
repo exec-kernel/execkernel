@@ -44,14 +44,14 @@ final class TimeWindowRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para regla temporal.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for temporal rule.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
         }
 
         if (!$this->hasAnyConstraint($params)) {
-            throw new InvalidRuleFormatException('Regla time_window sin restricciones definidas.', [
+            throw new InvalidRuleFormatException('time_window has no defined constraints.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -132,7 +132,7 @@ final class TimeWindowRule implements RuleInterface
 
         $value = $params[$key];
         if (!is_string($value) || $value === '') {
-            throw new InvalidRuleFormatException('Fecha inválida en time_window.', [
+            throw new InvalidRuleFormatException('Invalid date in time_window.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'field' => $key,
@@ -140,7 +140,7 @@ final class TimeWindowRule implements RuleInterface
         }
 
         if (!DateTimeEvaluator::isValidCalendarDate($value)) {
-            throw new InvalidRuleFormatException('Fecha inválida en time_window.', [
+            throw new InvalidRuleFormatException('Invalid date in time_window.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'field' => $key,
@@ -161,7 +161,7 @@ final class TimeWindowRule implements RuleInterface
 
         $value = $params[$key];
         if (!is_string($value) || $value === '') {
-            throw new InvalidRuleFormatException('Hora inválida en time_window.', [
+            throw new InvalidRuleFormatException('Invalid time in time_window.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'field' => $key,
@@ -169,7 +169,7 @@ final class TimeWindowRule implements RuleInterface
         }
 
         if (!DateTimeEvaluator::isValidClockTime($value)) {
-            throw new InvalidRuleFormatException('Hora inválida en time_window.', [
+            throw new InvalidRuleFormatException('Invalid time in time_window.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'field' => $key,
@@ -191,7 +191,7 @@ final class TimeWindowRule implements RuleInterface
 
         $weekdays = $params['weekdays'];
         if (!is_array($weekdays) || $weekdays === []) {
-            throw new InvalidRuleFormatException('Lista de weekdays inválida en time_window.', [
+            throw new InvalidRuleFormatException('Invalid weekdays list in time_window.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
                 'field' => 'weekdays',
@@ -201,7 +201,7 @@ final class TimeWindowRule implements RuleInterface
         $normalized = [];
         foreach ($weekdays as $weekday) {
             if (!is_string($weekday) || $weekday === '') {
-                throw new InvalidRuleFormatException('Lista de weekdays inválida en time_window.', [
+                throw new InvalidRuleFormatException('Invalid weekdays list in time_window.', [
                     'rule' => $this->getType(),
                     'edge' => $edgeId,
                     'field' => 'weekdays',
@@ -210,7 +210,7 @@ final class TimeWindowRule implements RuleInterface
 
             $normalizedDay = strtolower($weekday);
             if (!in_array($normalizedDay, self::ALLOWED_WEEKDAYS, true)) {
-                throw new InvalidRuleFormatException('Lista de weekdays inválida en time_window.', [
+                throw new InvalidRuleFormatException('Invalid weekdays list in time_window.', [
                     'rule' => $this->getType(),
                     'edge' => $edgeId,
                     'field' => 'weekdays',

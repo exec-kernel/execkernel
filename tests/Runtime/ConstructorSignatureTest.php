@@ -23,6 +23,7 @@ final class ConstructorSignatureTest extends TestCase
             'auditLogger',
             'metricsCollector',
             'securityPolicy',
+            'performanceBudget',
         ];
 
         $parameters = (new ReflectionClass(Navigator::class))

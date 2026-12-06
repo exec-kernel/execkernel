@@ -29,7 +29,7 @@ final class HttpRequestNormalizer
                 ['POST', '/execkernel/session/next'],
                 ['POST', '/execkernel/session/navigate'] => 'next',
                 ['POST', '/execkernel/session/resume'] => 'resume',
-                default => throw new RequestInputException('Ruta o método no soportado.', [
+                default => throw new RequestInputException('Unsupported route or method.', [
                     'method' => $method,
                     'path' => $normalizedPath,
                 ]),
@@ -44,11 +44,11 @@ final class HttpRequestNormalizer
         if ($action === 'destroy') {
             $encoded=substr($normalizedPath,strlen('/execkernel/session/'));
             if ($encoded===''||str_contains($encoded,'/')||preg_match('/%(?![0-9a-fA-F]{2})/',$encoded)) {
-                throw new RequestInputException('Ruta de sesión inválida.');
+                throw new RequestInputException('Invalid session route.');
             }
             $sessionId=rawurldecode($encoded);
             if(array_key_exists('session_id',$payload)&&$payload['session_id']!==$sessionId) {
-                throw new RequestInputException('Identidad de sesión contradictoria.');
+                throw new RequestInputException('Conflicting session identity.');
             }
             $payload['session_id']=$sessionId;
         }

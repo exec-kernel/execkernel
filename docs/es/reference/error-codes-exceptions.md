@@ -26,7 +26,7 @@ Las severidades son `INFO`, `WARNING`, `RULE_FAILURE`, `BLOCKER` y `FATAL`. Desc
 {
   "error": {
     "ek_code": "EK-SESSION-001",
-    "message": "Sesión no encontrada.",
+    "message": "Session not found.",
     "severity": "BLOCKER",
     "context": {"session_id": "session-ref"},
     "hint": null,

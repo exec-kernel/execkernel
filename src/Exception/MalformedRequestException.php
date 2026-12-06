@@ -9,7 +9,7 @@ class MalformedRequestException extends ApiException
     /**
      * @param array<string, mixed> $context
      */
-    public function __construct(string $message = 'Request inválida.', array $context = [])
+    public function __construct(string $message = 'Invalid request.', array $context = [])
     {
         parent::__construct(
             ekCode: 'EK-API-001',

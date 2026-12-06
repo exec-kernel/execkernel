@@ -24,7 +24,7 @@ final class RuleEvaluationTimeoutException extends PerformanceException
 
         parent::__construct(
             ekCode: 'EK-RULE-004',
-            message: 'Evaluación de regla excedió el tiempo máximo.',
+            message: 'Rule evaluation exceeded the time limit.',
             context: $context,
         );
     }

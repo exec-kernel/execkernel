@@ -15,7 +15,7 @@ final class ForbiddenEdgePolicyException extends SecurityException
 
         parent::__construct(
             ekCode: 'EK-SEC-POL-001',
-            message: 'Edge prohibido por la política de seguridad.',
+            message: 'Edge forbidden by the security policy.',
             context: $context,
         );
     }

@@ -43,7 +43,7 @@ final class UpgradePipelineRunnerTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $runner->run(new UpgradeExportRequest($export->graphCode, $export->versions->graphVersion,"1.0.1"));
     }
@@ -64,7 +64,7 @@ final class UpgradePipelineRunnerTest extends TestCase
         $runner = $this->buildRunner($export, $checkStage, $validationStage);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con modo estricto.');
+        $this->expectExceptionMessage('DSL version is incompatible with strict mode.');
 
         $runner->run(new UpgradeExportRequest($export->graphCode, $export->versions->graphVersion,"1.0.1"));
     }
@@ -87,7 +87,7 @@ final class UpgradePipelineRunnerTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión SDK/API incompatible.');
+        $this->expectExceptionMessage('Incompatible SDK/API version.');
 
         $runner->run(new UpgradeExportRequest($export->graphCode, $export->versions->graphVersion,"1.0.1"));
     }
@@ -109,7 +109,7 @@ final class UpgradePipelineRunnerTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con el editor.');
+        $this->expectExceptionMessage('DSL version is incompatible with the editor.');
 
         $runner->run(new UpgradeExportRequest($export->graphCode, $export->versions->graphVersion,"1.0.1"));
     }
@@ -133,7 +133,7 @@ final class UpgradePipelineRunnerTest extends TestCase
         $result = $runner->run(new UpgradeExportRequest($export->graphCode, $export->versions->graphVersion,"1.0.1"));
 
         self::assertCount(2, $result->warnings);
-        self::assertSame('Versión schema compatible con advertencia.', $result->warnings[0]->message);
+        self::assertSame('Schema version is compatible with a warning.', $result->warnings[0]->message);
         self::assertSame(
             [
                 'schema_version' => '1.0',
@@ -144,7 +144,7 @@ final class UpgradePipelineRunnerTest extends TestCase
             ],
             $result->warnings[0]->context,
         );
-        self::assertSame('Versión DSL compatible con advertencia.', $result->warnings[1]->message);
+        self::assertSame('DSL version is compatible with a warning.', $result->warnings[1]->message);
         self::assertSame(
             [
                 'dsl_version' => '2.1',

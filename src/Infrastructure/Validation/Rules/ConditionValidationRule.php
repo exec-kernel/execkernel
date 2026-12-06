@@ -17,7 +17,7 @@ final class ConditionValidationRule implements GraphValidationRuleInterface
             $params = $condition['params'] ?? [];
             if (!is_string($rule) || $rule === '' || !is_array($params)) {
                 throw new GraphValidationException(
-                    'Condición inválida.',
+                    'Invalid condition.',
                     ['condition' => $condition],
                     'EK-GRAPH-040'
                 );

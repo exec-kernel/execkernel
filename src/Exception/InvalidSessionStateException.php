@@ -13,7 +13,7 @@ class InvalidSessionStateException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-SESSION-002',
-            message: 'El estado de sesión está corrupto.',
+            message: 'Session state is corrupted.',
             context: $context,
             severity: 'FATAL',
         );

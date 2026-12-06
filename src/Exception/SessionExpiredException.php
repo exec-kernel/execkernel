@@ -18,7 +18,7 @@ final class SessionExpiredException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-TIME-002',
-            message: 'Sesión expirada.',
+            message: 'Session expired.',
             context: [
                 'session_start' => $sessionStart,
                 'session_age' => $age,

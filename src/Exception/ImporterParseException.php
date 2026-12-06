@@ -13,7 +13,7 @@ final class ImporterParseException extends LoaderException
     {
         parent::__construct(
             ekCode: 'EK-LOADER-004',
-            message: 'Error parseando importador o DSL.',
+            message: 'Importer or DSL parsing error.',
             context: $context,
         );
     }

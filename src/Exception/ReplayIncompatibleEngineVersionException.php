@@ -10,7 +10,7 @@ final class ReplayIncompatibleEngineVersionException extends ReplayException
     {
         parent::__construct(
             ekCode: 'EK-REPLAY-002',
-            message: 'Versión de motor incompatible para replay.',
+            message: 'Incompatible engine version for replay.',
             context: [
                 'expected_version' => $expectedVersion,
                 'actual_version' => $actualVersion,

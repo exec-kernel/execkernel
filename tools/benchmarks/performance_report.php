@@ -253,8 +253,8 @@ final class PerformanceReportGenerator
             '{{scenario_memory_table}}' => self::renderScenarioMemoryTable($report['scenario_summaries'] ?? []),
             '{{scenario_status_table}}' => self::renderScenarioStatusTable($report['scenario_summaries'] ?? []),
             '{{charts}}' => self::renderCharts($report['charts'] ?? []),
-            '{{causal_analysis}}' => self::renderList($report['analysis'] ?? [], 'N/D'),
-            '{{recommendations}}' => self::renderList($report['recommendations'] ?? [], 'N/D'),
+            '{{causal_analysis}}' => self::renderList($report['analysis'] ?? [], 'N/A'),
+            '{{recommendations}}' => self::renderList($report['recommendations'] ?? [], 'N/A'),
             '{{sources}}' => self::renderSources($report['sources'] ?? []),
         ];
 
@@ -599,8 +599,8 @@ final class PerformanceReportGenerator
                     'throughput_ops_per_sec' => null,
                     'memory_mb' => null,
                     'status' => 'NEEDS_DATA',
-                    'analysis' => ['No hay datos para el escenario.'],
-                    'recommendations' => ['Ejecutar benchmarks para completar el escenario.'],
+                    'analysis' => ['No data available for the scenario.'],
+                    'recommendations' => ['Run benchmarks to complete the scenario.'],
                 ];
                 continue;
             }
@@ -681,29 +681,29 @@ final class PerformanceReportGenerator
         $throughput = $summary['throughput_ops_per_sec'] ?? null;
         if ($throughput === null) {
             $missing[] = 'Throughput';
-            $analysis[] = 'Throughput no disponible para evaluación.';
+            $analysis[] = 'Throughput unavailable for evaluation.';
         } elseif ($throughput < self::THROUGHPUT_MIN_OPS_PER_SEC) {
             $issues[] = sprintf(
-                'Throughput %.2f ops/s por debajo del mínimo %.0f ops/s.',
+                'Throughput %.2f ops/s is below the minimum %.0f ops/s.',
                 $throughput,
                 self::THROUGHPUT_MIN_OPS_PER_SEC,
             );
             $analysis[] = end($issues);
-            $recommendations[] = 'Optimizar hot paths y revisar reglas/payloads para recuperar throughput.';
+            $recommendations[] = 'Optimize hot paths and review rules and payloads to recover throughput.';
         }
 
         $memory = $kpis['memory_mb'] ?? null;
         if ($memory === null) {
             $missing[] = 'Memoria';
-            $analysis[] = 'Memoria pico no disponible para evaluación.';
+            $analysis[] = 'Peak memory unavailable for evaluation.';
         } elseif ($memory > self::MEMORY_MAX_MB) {
             $issues[] = sprintf(
-                'Memoria pico %.2f MB por encima del máximo %.0f MB.',
+                'Peak memory %.2f MB exceeds the maximum %.0f MB.',
                 $memory,
                 self::MEMORY_MAX_MB,
             );
             $analysis[] = end($issues);
-            $recommendations[] = 'Reducir payloads o revisar asignaciones para bajar el uso de memoria.';
+            $recommendations[] = 'Reduce payloads or review allocations to lower memory usage.';
         }
 
         $baselineEvaluation = self::evaluateBaselines($sources);
@@ -719,8 +719,8 @@ final class PerformanceReportGenerator
         }
 
         if ($issues === [] && $missing === []) {
-            $analysis[] = 'Todos los KPIs cumplen los umbrales definidos.';
-            $recommendations[] = 'Mantener la instrumentación y repetir benchmarks en hardware comparable.';
+            $analysis[] = 'All KPIs meet the defined thresholds.';
+            $recommendations[] = 'Keep instrumentation and repeat benchmarks on comparable hardware.';
         }
 
         return [
@@ -757,17 +757,17 @@ final class PerformanceReportGenerator
         $throughput = $summary['throughput_ops_per_sec'] ?? null;
         if ($throughput === null) {
             $missing[] = 'Throughput';
-            $analysis[] = sprintf('Throughput no disponible para %s.', $scenarioName);
+            $analysis[] = sprintf('Throughput unavailable for %s.', $scenarioName);
         } elseif ($throughput < self::THROUGHPUT_MIN_OPS_PER_SEC) {
             $issues[] = sprintf(
-                'Throughput %.2f ops/s del escenario %s por debajo del mínimo %.0f ops/s.',
+                'Throughput %.2f ops/s for scenario %s is below the minimum %.0f ops/s.',
                 $throughput,
                 $scenarioName,
                 self::THROUGHPUT_MIN_OPS_PER_SEC,
             );
             $analysis[] = end($issues);
             $recommendations[] = sprintf(
-                'Optimizar reglas y payloads del escenario %s para recuperar throughput.',
+                'Optimize rules and payloads in scenario %s to recover throughput.',
                 $scenarioName,
             );
         }
@@ -775,17 +775,17 @@ final class PerformanceReportGenerator
         $memory = $summary['memory_mb'] ?? null;
         if ($memory === null) {
             $missing[] = 'Memoria';
-            $analysis[] = sprintf('Memoria pico no disponible para %s.', $scenarioName);
+            $analysis[] = sprintf('Peak memory unavailable for %s.', $scenarioName);
         } elseif ($memory > self::MEMORY_MAX_MB) {
             $issues[] = sprintf(
-                'Memoria pico %.2f MB del escenario %s por encima del máximo %.0f MB.',
+                'Peak memory %.2f MB for scenario %s exceeds the maximum %.0f MB.',
                 $memory,
                 $scenarioName,
                 self::MEMORY_MAX_MB,
             );
             $analysis[] = end($issues);
             $recommendations[] = sprintf(
-                'Reducir consumo de memoria del escenario %s para cumplir el límite.',
+                'Reduce memory consumption in scenario %s to meet the limit.',
                 $scenarioName,
             );
         }
@@ -803,8 +803,8 @@ final class PerformanceReportGenerator
         }
 
         if ($issues === [] && $missing === []) {
-            $analysis[] = sprintf('El escenario %s cumple los KPIs definidos.', $scenarioName);
-            $recommendations[] = sprintf('Mantener la ejecución del escenario %s en el plan de benchmarks.', $scenarioName);
+            $analysis[] = sprintf('Scenario %s meets the defined KPIs.', $scenarioName);
+            $recommendations[] = sprintf('Keep scenario %s in the benchmark plan.', $scenarioName);
         }
 
         return [
@@ -831,14 +831,14 @@ final class PerformanceReportGenerator
     ): void {
         if ($value === null) {
             $missing[] = $label;
-            $analysis[] = sprintf('%s no disponible para evaluación.', $label);
+            $analysis[] = sprintf('%s unavailable for evaluation.', $label);
             return;
         }
 
         if ($value > $threshold) {
-            $issues[] = sprintf('%s %.2f ms supera el umbral %.0f ms.', $label, $value, $threshold);
+            $issues[] = sprintf('%s %.2f ms exceeds the threshold %.0f ms.', $label, $value, $threshold);
             $analysis[] = end($issues);
-            $recommendations[] = sprintf('Revisar reglas y navegación para reducir %s.', $label);
+            $recommendations[] = sprintf('Review rules and navigation to reduce %s.', $label);
         }
     }
 
@@ -900,7 +900,7 @@ final class PerformanceReportGenerator
                 $limit = (float) $baselineLatency[$percentile];
                 if ($current > $limit) {
                     $issues[] = sprintf(
-                        'Latencia %s del escenario %s (%.2f ms) supera el baseline %.2f ms.',
+                        '%s latency for scenario %s (%.2f ms) exceeds the baseline %.2f ms.',
                         $percentile,
                         $scenarioName,
                         $current,
@@ -908,7 +908,7 @@ final class PerformanceReportGenerator
                     );
                     $analysis[] = end($issues);
                     $recommendations[] = sprintf(
-                        'Comparar el escenario %s con su baseline y aislar la regresión de latencia.',
+                        'Compare scenario %s with its baseline and isolate the latency regression.',
                         $scenarioName,
                     );
                 }
@@ -922,7 +922,7 @@ final class PerformanceReportGenerator
             $minimum = $baselineValue * (1 - ($tolerance / 100));
             if ($current < $minimum) {
                 $issues[] = sprintf(
-                    'Throughput del escenario %s (%.2f ops/s) por debajo del baseline %.2f ops/s (tolerancia %.1f%%).',
+                    'Scenario %s throughput (%.2f ops/s) is below the baseline %.2f ops/s (tolerance %.1f%%).',
                     $scenarioName,
                     $current,
                     $baselineValue,
@@ -930,7 +930,7 @@ final class PerformanceReportGenerator
                 );
                 $analysis[] = end($issues);
                 $recommendations[] = sprintf(
-                    'Revisar el benchmark %s para recuperar throughput frente al baseline.',
+                    'Review benchmark %s to recover throughput relative to the baseline.',
                     $scenarioName,
                 );
             }
@@ -941,14 +941,14 @@ final class PerformanceReportGenerator
             $limit = (float) $baselineScenario['memory_mb']['peak'];
             if ($current > $limit) {
                 $issues[] = sprintf(
-                    'Memoria pico del escenario %s (%.2f MB) supera el baseline %.2f MB.',
+                    'Peak memory for scenario %s (%.2f MB) exceeds the baseline %.2f MB.',
                     $scenarioName,
                     $current,
                     $limit,
                 );
                 $analysis[] = end($issues);
                 $recommendations[] = sprintf(
-                    'Reducir consumo de memoria en el escenario %s o actualizar baseline si el cambio es esperado.',
+                    'Reduce memory consumption in scenario %s or update the baseline if the change is expected.',
                     $scenarioName,
                 );
             }
@@ -1016,7 +1016,7 @@ final class PerformanceReportGenerator
             '- Throughput: %s ops/s',
             self::formatValue($summary['throughput_ops_per_sec'] ?? null),
         );
-        $lines[] = sprintf('- Resultado: %s', $summary['status'] ?? 'TBD');
+        $lines[] = sprintf('- Result: %s', $summary['status'] ?? 'TBD');
 
         return implode("\n", $lines);
     }
@@ -1027,7 +1027,7 @@ final class PerformanceReportGenerator
     private static function renderKpis(array $kpis): string
     {
         $rows = [
-            ['KPI', 'Valor'],
+            ['KPI', 'Value'],
             ['---', '---'],
         ];
 
@@ -1057,7 +1057,7 @@ final class PerformanceReportGenerator
     private static function renderCharts(array $charts): string
     {
         if ($charts === []) {
-            return 'N/D';
+            return 'N/A';
         }
 
         $lines = [];
@@ -1065,7 +1065,7 @@ final class PerformanceReportGenerator
         if (isset($charts['latency_percentiles']) && is_array($charts['latency_percentiles'])) {
             $latency = $charts['latency_percentiles'];
             $lines[] = sprintf(
-                '- Percentiles de latencia (ms): p50=%s, p95=%s, p99=%s, max=%s',
+                '- Latency percentiles (ms): p50=%s, p95=%s, p99=%s, max=%s',
                 self::formatValue($latency['p50'] ?? null),
                 self::formatValue($latency['p95'] ?? null),
                 self::formatValue($latency['p99'] ?? null),
@@ -1075,12 +1075,12 @@ final class PerformanceReportGenerator
 
         if (isset($charts['throughput_ops_per_sec'])) {
             $lines[] = sprintf(
-                '- Throughput promedio (ops/s): %s',
+                '- Average throughput (ops/s): %s',
                 self::formatValue($charts['throughput_ops_per_sec']),
             );
         }
 
-        return $lines === [] ? 'N/D' : implode("\n", $lines);
+        return $lines === [] ? 'N/A' : implode("\n", $lines);
     }
 
     /**
@@ -1089,7 +1089,7 @@ final class PerformanceReportGenerator
     private static function renderScenarioLatencyTable(array $scenarios): string
     {
         $rows = [
-            ['Escenario', 'p50 (ms)', 'p95 (ms)', 'p99 (ms)', 'max (ms)'],
+            ['Scenario', 'p50 (ms)', 'p95 (ms)', 'p99 (ms)', 'max (ms)'],
             ['---', '---', '---', '---', '---'],
         ];
 
@@ -1113,7 +1113,7 @@ final class PerformanceReportGenerator
     private static function renderScenarioThroughputTable(array $scenarios): string
     {
         $rows = [
-            ['Escenario', 'Ops/s'],
+            ['Scenario', 'Ops/s'],
             ['---', '---'],
         ];
 
@@ -1134,7 +1134,7 @@ final class PerformanceReportGenerator
     private static function renderScenarioMemoryTable(array $scenarios): string
     {
         $rows = [
-            ['Escenario', 'Memoria pico (MB)'],
+            ['Scenario', 'Peak memory (MB)'],
             ['---', '---'],
         ];
 
@@ -1155,7 +1155,7 @@ final class PerformanceReportGenerator
     private static function renderScenarioStatusTable(array $scenarios): string
     {
         $rows = [
-            ['Escenario', 'Estado'],
+            ['Scenario', 'Status'],
             ['---', '---'],
         ];
 
@@ -1206,7 +1206,7 @@ final class PerformanceReportGenerator
     private static function renderSources(array $sources): string
     {
         if ($sources === []) {
-            return 'N/D';
+            return 'N/A';
         }
 
         $lines = [];
@@ -1220,7 +1220,7 @@ final class PerformanceReportGenerator
     private static function formatValue(?float $value): string
     {
         if ($value === null) {
-            return 'N/D';
+            return 'N/A';
         }
 
         if (abs($value - round($value)) < 0.0001) {

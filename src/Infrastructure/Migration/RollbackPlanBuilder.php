@@ -27,7 +27,7 @@ final class RollbackPlanBuilder
         \ExecKernel\Domain\Versioning\CompatibilityMode $mode=\ExecKernel\Domain\Versioning\CompatibilityMode::LOOSE,
     ): MigrationPlan {
         if (trim($rollbackVersion) === '') {
-            throw new InvalidArgumentException('La versión de rollback es obligatoria.');
+            throw new InvalidArgumentException('Rollback version is required.');
         }
 
         $applier=new MigrationApplier();
@@ -46,7 +46,7 @@ final class RollbackPlanBuilder
         $rollbackActions = [];
         foreach (array_reverse($plan->actions) as $action) {
             if (!is_array($action)) {
-                throw new InvalidArgumentException('Cada acción de migración debe ser un array.');
+                throw new InvalidArgumentException('Each migration action must be an array.');
             }
 
             $type = $this->resolveActionType($action);
@@ -62,7 +62,7 @@ final class RollbackPlanBuilder
                     $nodeId = $this->requireInt($action, 'nodeId');
                     $node = $nodesById[$nodeId] ?? null;
                     if ($node === null) {
-                        throw new InvalidArgumentException(sprintf('Nodo %d no disponible para rollback.', $nodeId));
+                        throw new InvalidArgumentException(sprintf('Node %d unavailable for rollback.', $nodeId));
                     }
                     $payload = $this->buildMetadataPayload($metadata, $nodeId);
                     $rollback = [
@@ -103,7 +103,7 @@ final class RollbackPlanBuilder
                     $nodeId = $this->requireInt($action, 'nodeId');
                     $node = $nodesById[$nodeId] ?? null;
                     if ($node === null) {
-                        throw new InvalidArgumentException(sprintf('Nodo %d no disponible para rollback.', $nodeId));
+                        throw new InvalidArgumentException(sprintf('Node %d unavailable for rollback.', $nodeId));
                     }
                     $rollbackActions[] = [
                         'type' => MigrationAction::SET_NODE_TERMINAL,
@@ -115,7 +115,7 @@ final class RollbackPlanBuilder
                     $nodeId = $this->requireInt($action, 'nodeId');
                     $node = $nodesById[$nodeId] ?? null;
                     if ($node === null) {
-                        throw new InvalidArgumentException(sprintf('Nodo %d no disponible para rollback.', $nodeId));
+                        throw new InvalidArgumentException(sprintf('Node %d unavailable for rollback.', $nodeId));
                     }
                     $rollbackActions[] = [
                         'type' => MigrationAction::SET_NODE_TERMINAL,
@@ -133,7 +133,7 @@ final class RollbackPlanBuilder
                     $edgeId = $this->requireInt($action, 'edgeId');
                     $edge = $edgesById[$edgeId] ?? null;
                     if ($edge === null) {
-                        throw new InvalidArgumentException(sprintf('Edge %d no disponible para rollback.', $edgeId));
+                        throw new InvalidArgumentException(sprintf('Edge %d unavailable for rollback.', $edgeId));
                     }
                     $rollback = [
                         'type' => MigrationAction::ADD_EDGE,
@@ -171,7 +171,7 @@ final class RollbackPlanBuilder
                     $edgeId = $this->requireInt($action, 'edgeId');
                     $edge = $edgesById[$edgeId] ?? null;
                     if ($edge === null) {
-                        throw new InvalidArgumentException(sprintf('Edge %d no disponible para rollback.', $edgeId));
+                        throw new InvalidArgumentException(sprintf('Edge %d unavailable for rollback.', $edgeId));
                     }
                     $rollbackActions[] = [
                         'type' => MigrationAction::REMAP_EDGE_TARGET,
@@ -182,7 +182,7 @@ final class RollbackPlanBuilder
                 case MigrationAction::DISABLE_EDGE:
                     $edgeId = $this->requireInt($action, 'edgeId');
                     if (!array_key_exists($edgeId, $edgesById)) {
-                        throw new InvalidArgumentException(sprintf('Edge %d no disponible para rollback.', $edgeId));
+                        throw new InvalidArgumentException(sprintf('Edge %d unavailable for rollback.', $edgeId));
                     }
                     if (!in_array($edgeId, $disabledEdges, true)) {
                         $rollbackActions[] = [
@@ -194,7 +194,7 @@ final class RollbackPlanBuilder
                 case MigrationAction::ENABLE_EDGE:
                     $edgeId = $this->requireInt($action, 'edgeId');
                     if (!array_key_exists($edgeId, $edgesById)) {
-                        throw new InvalidArgumentException(sprintf('Edge %d no disponible para rollback.', $edgeId));
+                        throw new InvalidArgumentException(sprintf('Edge %d unavailable for rollback.', $edgeId));
                     }
                     if (in_array($edgeId, $disabledEdges, true)) {
                         $rollbackActions[] = [
@@ -241,7 +241,7 @@ final class RollbackPlanBuilder
                 case MigrationAction::SET_DEFAULT_FLOW_VERSION:
                     $previous = $graphSnapshot['default_flow_version'] ?? null;
                     if (!is_string($previous) || $previous === '') {
-                        throw new InvalidArgumentException('No se puede revertir SET_DEFAULT_FLOW_VERSION sin valor previo.');
+                        throw new InvalidArgumentException('Cannot revert SET_DEFAULT_FLOW_VERSION without a previous value.');
                     }
                     $rollbackActions[] = [
                         'type' => MigrationAction::SET_DEFAULT_FLOW_VERSION,
@@ -251,7 +251,7 @@ final class RollbackPlanBuilder
             }
         }
 
-        $rollbackDescription = $description ?? sprintf('Rollback de %s', $plan->version);
+        $rollbackDescription = $description ?? sprintf('Rollback of %s', $plan->version);
 
         $rollback=new MigrationPlan(
             version: $rollbackVersion,
@@ -263,7 +263,7 @@ final class RollbackPlanBuilder
         $restored=$applier->apply($rollback,$applied,$mode);
         if(\ExecKernel\Domain\Migration\MigrationSnapshot::content($restored)!==
             \ExecKernel\Domain\Migration\MigrationSnapshot::content($graphSnapshot)){
-            throw new InvalidArgumentException('No se puede generar una compensación fiel; conservar la revisión original.');
+            throw new InvalidArgumentException('Cannot generate a faithful compensation; preserve the original revision.');
         }
         return $rollback;
     }
@@ -286,8 +286,8 @@ final class RollbackPlanBuilder
             }
         }
 
-        $value = is_scalar($rawType) ? (string) $rawType : 'desconocido';
-        throw new InvalidArgumentException(sprintf('Tipo de acción inválido: %s.', $value));
+        $value = is_scalar($rawType) ? (string) $rawType : 'unknown';
+        throw new InvalidArgumentException(sprintf('Invalid action type: %s.', $value));
     }
 
     /**
@@ -326,7 +326,7 @@ final class RollbackPlanBuilder
         $value = $action[$key] ?? null;
 
         if (!is_int($value)) {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -340,7 +340,7 @@ final class RollbackPlanBuilder
         $value = MigrationActionContract::alias($action,[$key,...$fallbackKeys]);
 
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -361,7 +361,7 @@ final class RollbackPlanBuilder
             return $defaultLang;
         }
 
-        throw new InvalidArgumentException('La acción requiere lang válido.');
+        throw new InvalidArgumentException('Action requires a valid lang.');
     }
 
     /**
@@ -373,7 +373,7 @@ final class RollbackPlanBuilder
         $value = $action[$key] ?? null;
 
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -385,9 +385,9 @@ final class RollbackPlanBuilder
     private function requireFlowVersion(array $action): string
     {
         $value=MigrationActionContract::alias($action,['value','version']);
-        if(!is_string($value)||$value==='')throw new InvalidArgumentException('La acción requiere versión válida.');
+        if(!is_string($value)||$value==='')throw new InvalidArgumentException('Action requires a valid version.');
         if(\ExecKernel\Domain\Versioning\VersionNumber::semver($value)===null)
-            throw new InvalidArgumentException('La versión del flujo debe seguir formato SemVer.');
+            throw new InvalidArgumentException('Flow version must follow SemVer.');
         return $value;
     }
 
@@ -450,7 +450,7 @@ final class RollbackPlanBuilder
             }
         }
 
-        throw new InvalidArgumentException(sprintf('No se pudo obtener el título previo del nodo %d.', $nodeId));
+        throw new InvalidArgumentException(sprintf('Could not obtain the previous title of node %d.', $nodeId));
     }
 
     /**
@@ -522,7 +522,7 @@ final class RollbackPlanBuilder
             ] + (array_key_exists('version',$condition)?['version'=>$condition['version']]:[]);
         }
 
-        throw new InvalidArgumentException('No se pudo restaurar la regla parcheada.');
+        throw new InvalidArgumentException('Could not restore the patched rule.');
     }
 
     /**

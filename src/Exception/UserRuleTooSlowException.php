@@ -28,7 +28,7 @@ final class UserRuleTooSlowException extends PerformanceException
 
         parent::__construct(
             ekCode: 'EK-PERF-002',
-            message: 'Regla de usuario demasiado lenta.',
+            message: 'Custom rule exceeded its time budget.',
             context: $context,
         );
     }

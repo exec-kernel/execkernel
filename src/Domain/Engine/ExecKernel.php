@@ -771,7 +771,7 @@ final class ExecKernel
 
         $this->emitErrorTelemetryEvent(
             'EK-INT-999',
-            'Error inesperado.',
+            'Unexpected error.',
             ['exception' => $exception::class],
             $flowId,
             $sessionId,
@@ -921,7 +921,7 @@ final class ExecKernel
     {
         $error = [
             'ek_code' => 'EK-INT-999',
-            'message' => 'Error inesperado.',
+            'message' => 'Unexpected error.',
             'severity' => 'FATAL',
             'context' => [
                 'exception' => $exception::class,
@@ -1019,8 +1019,21 @@ final class ExecKernel
                     throw new \ExecKernel\Exception\InvalidOutputFormatException('Output hook returned invalid output field.');
                 }
             }
+            $type = $output['type'] ?? null;
+            if (!is_string($type) || $type === '') {
+                throw new \ExecKernel\Exception\InvalidOutputFormatException('Output hook returned no valid output type.');
+            }
+            if (!$registry->hasType($type)) {
+                throw new \ExecKernel\Exception\InvalidOutputFormatException('Output hook returned an unknown output type.', [
+                    'node_id' => $state->currentNodeId,
+                    'output_type' => $type,
+                ]);
+            }
             if (!$registry->validate($output)) {
-                throw new \ExecKernel\Exception\InvalidOutputFormatException('Output hook returned invalid output type or data.');
+                throw new \ExecKernel\Exception\InvalidOutputFormatException('Output hook payload rejected by its type validator.', [
+                    'node_id' => $state->currentNodeId,
+                    'output_type' => $type,
+                ]);
             }
         }
     }
@@ -1030,27 +1043,27 @@ final class ExecKernel
         $node = $graph->nodesById[$state->currentNodeId];
         $type = $node->isTerminal ? 'terminal' : 'node';
         if (($payload['type'] ?? null) !== $type || ($payload['node_id'] ?? null) !== $state->currentNodeId) {
-            throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload hook cambió el nodo o su tipo.');
+            throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload hook changed the node or its type.');
         }
         if ($node->isTerminal) {
             if (array_key_exists('edges', $payload)) {
-                throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload terminal contiene edges.');
+                throw new \ExecKernel\Exception\InvalidGraphStructureException('Terminal payload contains edges.');
             }
             return $payload;
         }
 
         if (!is_array($payload['edges'] ?? null) || !array_is_list($payload['edges'])) {
-            throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload de edges inválido.');
+            throw new \ExecKernel\Exception\InvalidGraphStructureException('Invalid edge payload.');
         }
         $seen = [];
         foreach ($payload['edges'] as &$entry) {
             $id = is_array($entry) ? ($entry['id'] ?? null) : null;
             if (!is_int($id) || isset($seen[$id]) || !isset($availability[$id])) {
-                throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload hook añadió un edge inválido.');
+                throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload hook added an invalid edge.');
             }
             $edge = $graph->edgesById[$id];
             if (($entry['from'] ?? null) !== $edge->fromNode || ($entry['to'] ?? null) !== $edge->toNode) {
-                throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload hook cambió la topología.');
+                throw new \ExecKernel\Exception\InvalidGraphStructureException('Payload hook changed the topology.');
             }
             $seen[$id] = true;
             $entry = array_replace($entry, $availability[$id]->toPayload());
@@ -1095,7 +1108,7 @@ final class ExecKernel
         try {
             $decision = $this->versionUpgradePolicy->resolve($mismatch);
         } catch (\Throwable) {
-            throw new VersionCompatibilityException('No se pudo resolver la revisión de sesión.', ['reason'=>'version_resolution_failed']);
+            throw new VersionCompatibilityException('Could not resolve the session revision.', ['reason'=>'version_resolution_failed']);
         }
         if (!$decision->allowed) {
             $message = $decision->message ?? $this->defaultVersionMismatchMessage($mismatch);
@@ -1109,19 +1122,19 @@ final class ExecKernel
         $resolvedState->assertGraphRevision($resolvedGraph);
         if ($resolvedState->toArray() !== $state->toArray()) {
             if (!$allowRevisionChange) {
-                throw new VersionCompatibilityException('La operación de lectura no puede migrar la sesión.',
+                throw new VersionCompatibilityException('A read operation cannot migrate the session.',
                     ['reason'=>'revision_change_requires_confirmed_transition']);
             }
             if (($state->graphVersion!==null&&$resolvedState->graphVersion===null)
                 ||($state->dslVersion!==null&&$resolvedState->dslVersion===null)) {
-                throw new VersionCompatibilityException('La política de versión no puede eliminar una revisión conocida.',
+                throw new VersionCompatibilityException('The version policy cannot remove a known revision.',
                     ['reason'=>'revision_resolution_erased_version']);
             }
             $before=$state->toArray();
             $after=$resolvedState->toArray();
             unset($before['graph_version'],$before['dsl_version'],$after['graph_version'],$after['dsl_version']);
             if ($before !== $after) {
-                throw new VersionCompatibilityException('La política de versión no puede reescribir la sesión.',
+                throw new VersionCompatibilityException('The version policy cannot rewrite the session.',
                     ['reason'=>'revision_resolution_changed_state']);
             }
             // Only revision-only upgrades with complete compatible history
@@ -1151,7 +1164,7 @@ final class ExecKernel
     {
         $nodes=$state->history->nodes();
         $edges=$state->history->edges();
-        $invalid=static fn()=>new VersionCompatibilityException('El historial no corresponde a la revisión propuesta.',
+        $invalid=static fn()=>new VersionCompatibilityException('History does not match the proposed revision.',
             ['reason'=>'revision_history_incompatible']);
         if (!array_is_list($nodes)||!array_is_list($edges)||count($nodes)!==count($edges)+1 || $nodes[0]!==$graph->rootNodeId
             || $nodes[array_key_last($nodes)]!==$state->currentNodeId) throw $invalid();
@@ -1167,10 +1180,10 @@ final class ExecKernel
     private function defaultVersionMismatchMessage(SessionVersionMismatch $mismatch): string
     {
         if ($mismatch->hasGraphMismatch()) {
-            return 'Versión de grafo incompatible con la sesión.';
+            return 'Graph version is incompatible with the session.';
         }
 
-        return 'Versión DSL incompatible con la sesión.';
+        return 'DSL version is incompatible with the session.';
     }
 
     /**

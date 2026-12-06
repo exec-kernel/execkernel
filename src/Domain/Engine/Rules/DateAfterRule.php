@@ -55,7 +55,7 @@ final class DateAfterRule implements RuleInterface
     private function resolveNow(?DateTimeImmutable $now, int $edgeId): DateTimeImmutable
     {
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para date_after.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for date_after.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);
@@ -72,14 +72,14 @@ final class DateAfterRule implements RuleInterface
         $value = $params['value'] ?? $params['date'] ?? $params['datetime'] ?? null;
 
         if (!is_string($value) || $value === '') {
-            throw new InvalidRuleFormatException('Fecha objetivo ausente en date_after.', [
+            throw new InvalidRuleFormatException('Missing target date in date_after.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);
         }
 
         if (!DateTimeEvaluator::isValidCalendarDate($value) && $this->dateTimeEvaluator->toDateTime($value) === null) {
-            throw new InvalidRuleFormatException('Fecha objetivo inválida en date_after.', [
+            throw new InvalidRuleFormatException('Invalid target date in date_after.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);

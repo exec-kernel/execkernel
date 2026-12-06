@@ -48,7 +48,7 @@ final class ForbiddenEdgeException extends SecurityException
 
         parent::__construct(
             ekCode: 'EK-SEC-NAV-002',
-            message: 'Edge bloqueado por condiciones de seguridad.',
+            message: 'Edge blocked by security conditions.',
             context: $context,
         );
     }

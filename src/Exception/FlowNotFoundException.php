@@ -10,7 +10,7 @@ class FlowNotFoundException extends ApiException
     {
         parent::__construct(
             ekCode: 'EK-API-004',
-            message: 'Flow no encontrado.',
+            message: 'Flow not found.',
             context: ['flow_id' => $flowId],
             httpStatus: 404,
         );

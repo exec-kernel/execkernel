@@ -52,7 +52,7 @@ final class CustomRuleValidationRule implements GraphValidationRuleInterface
 
             if ($this->strict && $this->allowedHandlers === null) {
                 throw new GraphValidationException(
-                    'Regla custom_rule requiere allowlist en modo estricto.',
+                    'custom_rule requires an allowlist in strict mode.',
                     ['condition' => $condition],
                     'EK-GRAPH-041',
                 );
@@ -61,7 +61,7 @@ final class CustomRuleValidationRule implements GraphValidationRuleInterface
             $params = $condition['params'] ?? null;
             if (!is_array($params)) {
                 throw new GraphValidationException(
-                    'Regla custom_rule con parámetros inválidos.',
+                    'custom_rule has invalid parameters.',
                     ['condition' => $condition],
                     'EK-GRAPH-041',
                 );
@@ -70,7 +70,7 @@ final class CustomRuleValidationRule implements GraphValidationRuleInterface
             $handler = $params['handler'] ?? null;
             if (!is_string($handler) || $handler === '') {
                 throw new GraphValidationException(
-                    'Regla custom_rule sin handler.',
+                    'custom_rule has no handler.',
                     ['condition' => $condition],
                     'EK-GRAPH-041',
                 );
@@ -78,7 +78,7 @@ final class CustomRuleValidationRule implements GraphValidationRuleInterface
 
             if ($this->enforceAllowlist && !in_array($handler, $this->allowedHandlers ?? [], true)) {
                 throw new GraphValidationException(
-                    'Handler custom_rule no permitido.',
+                    'custom_rule handler is not allowed.',
                     ['handler' => $handler, 'condition' => $condition],
                     'EK-GRAPH-041',
                 );

@@ -31,6 +31,6 @@ final class MigrationPlan
         foreach($types as $index=>$type)$copy[$index]['type']=$type;
         $this->actions=$copy;
         if($sourceSnapshotHash!==null&&preg_match('/^[a-f0-9]{64}$/D',$sourceSnapshotHash)!==1)
-            throw new \InvalidArgumentException('Hash de origen de migración inválido.');
+            throw new \InvalidArgumentException('Invalid migration source hash.');
     }
 }

@@ -10,7 +10,7 @@ final class CurlWebhookTransport implements WebhookTransportInterface
     {
         WebhookDelivery::validateUrl($request->url);
         if (!function_exists('curl_init')) {
-            throw new WebhookTransportException('cURL no está disponible para enviar webhooks.');
+            throw new WebhookTransportException('cURL is unavailable for sending webhooks.');
         }
 
         $headers = [];
@@ -21,7 +21,7 @@ final class CurlWebhookTransport implements WebhookTransportInterface
 
         $handle = curl_init($request->url);
         if ($handle === false) {
-            throw new WebhookTransportException('No se pudo inicializar cURL.');
+            throw new WebhookTransportException('Could not initialize cURL.');
         }
 
         $options = [

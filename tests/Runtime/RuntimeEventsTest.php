@@ -248,10 +248,10 @@ final class RuntimeEventsTest extends TestCase
 
         self::assertSame(['error_detected', 'engine_error', 'fatal_error', 'engine_error'], $events);
         self::assertSame('EK-RULE-003', $payloads['engine.error'][0]['error']['ek_code']);
-        self::assertSame('Condiciones del edge no satisfechas.', $payloads['engine.error'][0]['error']['message']);
+        self::assertSame('Edge conditions not satisfied.', $payloads['engine.error'][0]['error']['message']);
         self::assertSame(EdgeConditionBlockedException::class, $payloads['engine.error'][0]['exception']);
         self::assertSame('EK-INT-999', $payloads['engine.error'][1]['error']['ek_code']);
-        self::assertSame('Error inesperado.', $payloads['engine.error'][1]['error']['message']);
+        self::assertSame('Unexpected error.', $payloads['engine.error'][1]['error']['message']);
         self::assertSame(\RuntimeException::class, $payloads['engine.error'][1]['exception']);
     }
 
@@ -384,7 +384,7 @@ final class RuntimeEventsTest extends TestCase
         self::assertCount(1, $events);
         self::assertSame(1, $events[0]['flow_id']);
         self::assertSame('EK-SEC-LOD-001', $events[0]['ek_code']);
-        self::assertSame('El grafo no contiene un nodo raíz.', $events[0]['reason']);
+        self::assertSame('The graph has no root node.', $events[0]['reason']);
     }
 
     /**

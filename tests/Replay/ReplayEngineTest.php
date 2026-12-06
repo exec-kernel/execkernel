@@ -103,7 +103,7 @@ final class ReplayEngineTest extends TestCase
         );
 
         $this->expectException(ReplayMissingSessionDataException::class);
-        $this->expectExceptionMessage('Datos de sesión incompletos o inconsistentes para replay.');
+        $this->expectExceptionMessage('Incomplete or inconsistent session data for replay.');
 
         $engine->replay($request);
     }
@@ -124,7 +124,7 @@ final class ReplayEngineTest extends TestCase
         );
 
         $this->expectException(ReplayMissingSessionDataException::class);
-        $this->expectExceptionMessage('Datos de sesión incompletos o inconsistentes para replay.');
+        $this->expectExceptionMessage('Incomplete or inconsistent session data for replay.');
 
         $engine->replay($request);
     }

@@ -10,7 +10,7 @@ final class DuplicateMetadataException extends MetadataException
     {
         parent::__construct(
             ekCode: 'EK-META-001',
-            message: 'Metadata duplicado para el nodo e idioma.',
+            message: 'Duplicate metadata for the node and language.',
             context: ['node_id' => $nodeId, 'lang' => $lang],
         );
     }

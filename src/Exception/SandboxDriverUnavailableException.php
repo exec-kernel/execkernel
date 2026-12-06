@@ -13,7 +13,7 @@ final class SandboxDriverUnavailableException extends SandboxException
     {
         parent::__construct(
             ekCode: 'EK-FATAL-003',
-            message: 'Sandbox no disponible.',
+            message: 'Sandbox unavailable.',
             context: $context,
         );
     }

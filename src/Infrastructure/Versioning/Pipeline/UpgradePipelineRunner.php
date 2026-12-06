@@ -59,7 +59,7 @@ final class UpgradePipelineRunner
                     $export->assertEnvelope();
                     if($export->graphCode!==$request->graphCode
                         ||($request->graphVersion!==null&&$export->versions->graphVersion!==$request->graphVersion))
-                        throw new InvalidArgumentException('Export no coincide con la revisión solicitada.');
+                        throw new InvalidArgumentException('Export does not match the requested revision.');
                     break;
                 case UpgradePipelineStage::CHECK:
                     $export = $this->requireExport($export, $stage);
@@ -73,13 +73,13 @@ final class UpgradePipelineRunner
                     $export = $this->requireExport($export, $stage);
                     $this->runCompatibilityCheckpoint($stage, $this->validationStage, $export, $warnings);
                     $this->validationStage->validate($export, $plan);
-                    if(!$plan instanceof MigrationPlan)throw new InvalidArgumentException('Plan de migración ausente.');
+                    if(!$plan instanceof MigrationPlan)throw new InvalidArgumentException('Missing migration plan.');
                     UpgradeGraphExport::assertRuntimeActions($plan);
                     $target=$request->targetGraphVersion;
                     $from=VersionNumber::semver($export->versions->graphVersion);
                     $to=$target===null?null:VersionNumber::semver($target);
                     if($from===null||$to===null||$to<=$from)
-                        throw new InvalidArgumentException('Se requiere una revisión de destino explícita y posterior.');
+                        throw new InvalidArgumentException('An explicit later target revision is required.');
                     // All later stages receive the same immutable candidate,
                     // not the source and not a separately applied plan.
                     $applied=(new MigrationApplier())->apply($plan,$export->graphSnapshot,$this->mode);
@@ -102,7 +102,7 @@ final class UpgradePipelineRunner
                     $rollbackPlan = $this->rollbackStage->buildRollbackPlan($export, $plan);
                     if($rollbackPlan!==null){
                         if($rollbackPlan->sourceSnapshotHash!==MigrationSnapshot::hash($applied))
-                            throw new InvalidArgumentException('Compensación no vinculada al artefacto forward.');
+                            throw new InvalidArgumentException('Compensation is not linked to the forward artifact.');
                         // Rebind only after verifying that the sole envelope
                         // change was the explicit target graph revision.
                         $rollbackPlan=new MigrationPlan($rollbackPlan->version,$rollbackPlan->author,
@@ -111,7 +111,7 @@ final class UpgradePipelineRunner
                         $expected=$export->graphSnapshot;
                         $expected['graph_version']=$candidate->versions->graphVersion;
                         if(MigrationSnapshot::content($restored)!==MigrationSnapshot::content($expected))
-                            throw new InvalidArgumentException('Compensación del candidato no es fiel.');
+                            throw new InvalidArgumentException('Candidate compensation is not faithful.');
                     }
                     break;
                 case UpgradePipelineStage::DRY_RUN:
@@ -125,7 +125,7 @@ final class UpgradePipelineRunner
                     if($published->graphCode!==$candidate->graphCode
                         ||$published->graphVersion!==$candidate->versions->graphVersion
                         ||$published->snapshotHash!==$candidate->snapshotHash())
-                        throw new RuntimeException('Publicación no confirmada para el candidato exacto.');
+                        throw new RuntimeException('Publication not confirmed for the exact candidate.');
                     break;
             }
         }

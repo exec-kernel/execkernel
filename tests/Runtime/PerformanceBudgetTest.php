@@ -322,7 +322,7 @@ final class PerformanceBudgetTest extends TestCase
         $store = new TimeoutAwareSessionStore($failingStore, new NullStopwatch());
 
         $this->expectException(DependencyFailureException::class);
-        $this->expectExceptionMessage('Fallo en dependencia externa.');
+        $this->expectExceptionMessage('External dependency failure.');
 
         try {
             $store->save('sess-hard-failure', $state);

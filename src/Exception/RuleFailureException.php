@@ -15,7 +15,7 @@ final class RuleFailureException extends SecurityException
 
         parent::__construct(
             ekCode: 'EK-SEC-CON-001',
-            message: 'Regla inválida o fallida.',
+            message: 'Invalid or failed rule.',
             context: $context,
         );
     }

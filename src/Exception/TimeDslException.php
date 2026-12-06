@@ -36,7 +36,7 @@ class TimeDslException extends ExecKernelException
     public function __construct(
         array $context = [],
         string $ekCode = self::DEFAULT_EK_CODE,
-        string $message = 'Sintaxis Time DSL inválida.',
+        string $message = 'Invalid Time DSL syntax.',
     )
     {
         parent::__construct(

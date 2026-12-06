@@ -16,11 +16,11 @@ final class WebhookRequest
         public readonly int $timeoutMs,
     ) {
         if ($this->url === '') {
-            throw new \InvalidArgumentException('WebhookRequest requiere URL.');
+            throw new \InvalidArgumentException('WebhookRequest requires a URL.');
         }
 
         if ($this->timeoutMs <= 0) {
-            throw new \InvalidArgumentException('WebhookRequest requiere timeoutMs > 0.');
+            throw new \InvalidArgumentException('WebhookRequest requires timeoutMs > 0.');
         }
     }
 }

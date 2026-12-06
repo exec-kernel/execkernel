@@ -48,7 +48,7 @@ final class MigrationApplier
 
         foreach ($plan->actions as $action) {
             if (!is_array($action)) {
-                throw new InvalidArgumentException('Cada acción de migración debe ser un array.');
+                throw new InvalidArgumentException('Each migration action must be an array.');
             }
 
             $type = $this->resolveActionType($action);
@@ -281,8 +281,8 @@ final class MigrationApplier
             }
         }
 
-        $value = is_scalar($rawType) ? (string) $rawType : 'desconocido';
-        throw new InvalidArgumentException(sprintf('Tipo de acción inválido: %s.', $value));
+        $value = is_scalar($rawType) ? (string) $rawType : 'unknown';
+        throw new InvalidArgumentException(sprintf('Invalid action type: %s.', $value));
     }
 
     /**
@@ -293,7 +293,7 @@ final class MigrationApplier
         $value = $action[$key] ?? null;
 
         if (!is_int($value)) {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -308,7 +308,7 @@ final class MigrationApplier
         $value = $action[$key] ?? null;
 
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -331,7 +331,7 @@ final class MigrationApplier
         $value = MigrationActionContract::alias($action,[$key,...$fallbackKeys]);
 
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
         }
 
         return $value;
@@ -344,7 +344,7 @@ final class MigrationApplier
     private function requireBool(array $action, array $keys): bool
     {
         $value=MigrationActionContract::alias($action,$keys);
-        if(!is_bool($value))throw new InvalidArgumentException('La acción requiere flag booleano válido.');
+        if(!is_bool($value))throw new InvalidArgumentException('Action requires a valid boolean flag.');
         return $value;
     }
 
@@ -363,7 +363,7 @@ final class MigrationApplier
             return $defaultLang;
         }
 
-        throw new InvalidArgumentException('La acción requiere lang válido.');
+        throw new InvalidArgumentException('Action requires a valid lang.');
     }
 
     /**
@@ -372,9 +372,9 @@ final class MigrationApplier
     private function requireFlowVersion(array $action): string
     {
         $value=MigrationActionContract::alias($action,['value','version']);
-        if(!is_string($value)||$value==='')throw new InvalidArgumentException('La acción requiere versión válida.');
+        if(!is_string($value)||$value==='')throw new InvalidArgumentException('Action requires a valid version.');
         if(\ExecKernel\Domain\Versioning\VersionNumber::semver($value)===null)
-            throw new InvalidArgumentException('La versión del flujo debe seguir formato SemVer.');
+            throw new InvalidArgumentException('Flow version must follow SemVer.');
         return $value;
     }
 
@@ -573,12 +573,12 @@ final class MigrationApplier
 
         foreach ($payload as $key => $value) {
             if ($value !== null && !is_string($value)) {
-                throw new InvalidArgumentException(sprintf('La acción requiere %s válido.', $key));
+                throw new InvalidArgumentException(sprintf('Action requires a valid %s.', $key));
             }
         }
 
         if ($payload['title'] === null && $payload['subtitle'] === null && $payload['description'] === null) {
-            throw new InvalidArgumentException('La traducción debe incluir al menos un campo de metadata.');
+            throw new InvalidArgumentException('Translation must include at least one metadata field.');
         }
 
         return $payload;
@@ -729,11 +729,11 @@ final class MigrationApplier
             $normalized = [];
             foreach ($metadataPayload as $entry) {
                 if (!is_array($entry)) {
-                    throw new InvalidArgumentException('Metadata inválida en acción.');
+                    throw new InvalidArgumentException('Invalid metadata in action.');
                 }
                 $lang = $entry['lang'] ?? null;
                 if (!is_string($lang) || $lang === '') {
-                    throw new InvalidArgumentException('Metadata requiere lang válido.');
+                    throw new InvalidArgumentException('Metadata requires a valid lang.');
                 }
 
                 $normalized[] = [
@@ -765,7 +765,7 @@ final class MigrationApplier
         $normalized = [];
         foreach ($langs as $lang) {
             if (!is_string($lang) || $lang === '') {
-                throw new InvalidArgumentException('Metadata requiere lang válido.');
+                throw new InvalidArgumentException('Metadata requires a valid lang.');
             }
             $normalized[] = [
                 'node_id' => $nodeId,
@@ -793,12 +793,12 @@ final class MigrationApplier
             $normalized = [];
             foreach ($payload as $entry) {
                 if (!is_array($entry)) {
-                    throw new InvalidArgumentException('Labels inválidos en acción.');
+                    throw new InvalidArgumentException('Invalid labels in action.');
                 }
                 $lang = $entry['lang'] ?? null;
                 $text = $entry['text'] ?? null;
                 if (!is_string($lang) || $lang === '' || !is_string($text) || $text === '') {
-                    throw new InvalidArgumentException('Label requiere lang y text válidos.');
+                    throw new InvalidArgumentException('Label requires valid lang and text.');
                 }
                 $normalized[] = [
                     'edge_id' => $edgeId,
@@ -813,7 +813,7 @@ final class MigrationApplier
         $normalized = [];
         foreach ($payload as $lang => $text) {
             if (!is_string($lang) || $lang === '' || !is_string($text) || $text === '') {
-                throw new InvalidArgumentException('Label requiere lang y text válidos.');
+                throw new InvalidArgumentException('Label requires valid lang and text.');
             }
             $normalized[] = [
                 'edge_id' => $edgeId,
@@ -834,7 +834,7 @@ final class MigrationApplier
         $normalized = [];
         foreach ($rulesPayload as $rulePayload) {
             if (!is_array($rulePayload)) {
-                throw new InvalidArgumentException(sprintf('Regla inválida en %s.', $contextKey));
+                throw new InvalidArgumentException(sprintf('Invalid rule in %s.', $contextKey));
             }
             $normalized[] = $this->normalizeRulePayload($rulePayload, $edgeId, $contextKey);
         }
@@ -883,7 +883,7 @@ final class MigrationApplier
             return null;
         }
         if (!is_string($value)) {
-            throw new InvalidArgumentException(sprintf('Metadata requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Metadata requires a valid %s.', $key));
         }
 
         return $value;
@@ -895,11 +895,11 @@ final class MigrationApplier
             return;
         }
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('Metadata requiere %s válido.', $key));
+            throw new InvalidArgumentException(sprintf('Metadata requires a valid %s.', $key));
         }
         foreach ($value as $lang => $text) {
             if (!is_string($lang) || $lang === '' || ($text !== null && !is_string($text))) {
-                throw new InvalidArgumentException(sprintf('Metadata requiere %s válido.', $key));
+                throw new InvalidArgumentException(sprintf('Metadata requires a valid %s.', $key));
             }
         }
     }

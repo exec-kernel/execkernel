@@ -26,11 +26,11 @@ final class ReplayRequestValidator
         $replayMode = null;
         if ($mode !== null) {
             if (!is_string($mode)) {
-                throw new MalformedRequestException('mode debe ser string.', ['mode' => $mode]);
+                throw new MalformedRequestException('mode must be a string.', ['mode' => $mode]);
             }
             $replayMode = ReplayMode::tryFrom($mode);
             if ($replayMode === null) {
-                throw new MalformedRequestException('mode inválido.', ['mode' => $mode]);
+                throw new MalformedRequestException('Invalid mode.', ['mode' => $mode]);
             }
         }
 
@@ -41,18 +41,18 @@ final class ReplayRequestValidator
 
         if ($range !== null) {
             if (!is_string($range)) {
-                throw new MalformedRequestException('range debe ser string.', ['range' => $range]);
+                throw new MalformedRequestException('range must be a string.', ['range' => $range]);
             }
 
             if (!preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', $range, $matches)) {
-                throw new MalformedRequestException('range debe tener el formato start-end.', ['range' => $range]);
+                throw new MalformedRequestException('range must use the start-end format.', ['range' => $range]);
             }
 
             $rangeStart = $this->normalizeOptionalInt($matches[1], 'range_start');
             $rangeEnd = $this->normalizeOptionalInt($matches[2], 'range_end');
 
             if ($rangeStart > $rangeEnd) {
-                throw new MalformedRequestException('range no puede ser invertido.', [
+                throw new MalformedRequestException('range must not be reversed.', [
                     'range_start' => $rangeStart,
                     'range_end' => $rangeEnd,
                 ]);
@@ -98,7 +98,7 @@ final class ReplayRequestValidator
         $endStep = $this->normalizeOptionalInt($payload['end_step'] ?? null, 'end_step');
 
         if ($action === 'session' && ($startStep !== null || $endStep !== null)) {
-            throw new MalformedRequestException('Use /api/replay/partial para seleccionar un rango.');
+            throw new MalformedRequestException('Use /api/replay/partial to select a range.');
         }
 
         if ($action === 'partial') {
@@ -111,7 +111,7 @@ final class ReplayRequestValidator
         }
 
         if ($startStep !== null && $endStep !== null && $startStep > $endStep) {
-            throw new MalformedRequestException('start_step no puede ser mayor que end_step.', [
+            throw new MalformedRequestException('start_step must not exceed end_step.', [
                 'start_step' => $startStep,
                 'end_step' => $endStep,
             ]);
@@ -119,7 +119,7 @@ final class ReplayRequestValidator
 
         $overrides = $payload['overrides'] ?? [];
         if (!is_array($overrides) || array_diff(array_keys($overrides), ['context']) !== []) {
-            throw new MalformedRequestException('overrides debe ser un objeto.', ['overrides' => $overrides]);
+            throw new MalformedRequestException('overrides must be an object.', ['overrides' => $overrides]);
         }
 
         $contextOverrides = $overrides['context'] ?? [];
@@ -127,7 +127,7 @@ final class ReplayRequestValidator
             $contextOverrides = [];
         }
         if (!is_array($contextOverrides) || count(array_filter(array_keys($contextOverrides), 'is_string')) !== count($contextOverrides)) {
-            throw new MalformedRequestException('overrides.context debe ser un objeto.', [
+            throw new MalformedRequestException('overrides.context must be an object.', [
                 'context' => $contextOverrides,
             ]);
         }
@@ -135,7 +135,7 @@ final class ReplayRequestValidator
         $sourceKind=array_key_exists('source_kind',$payload)?$payload['source_kind']:'debug_trace';
         if (!in_array($sourceKind,['debug_trace','state_export_scenario'],true)
             || ($sourceKind==='state_export_scenario' && $replayMode->isStrict())) {
-            throw new MalformedRequestException('source_kind incompatible con replay_mode.');
+            throw new MalformedRequestException('source_kind is incompatible with replay_mode.');
         }
 
         return new ReplayExecutionRequest(
@@ -164,7 +164,7 @@ final class ReplayRequestValidator
 
         if ($action === 'compare') {
             if ($mode !== null && $mode !== ReplayMode::REEVALUATION->value) {
-                throw new MalformedRequestException('replay_mode debe ser reeval para compare.', [
+                throw new MalformedRequestException('replay_mode must be reeval for compare.', [
                     'replay_mode' => $mode,
                 ]);
             }
@@ -177,12 +177,12 @@ final class ReplayRequestValidator
         }
 
         if (!is_string($mode)) {
-            throw new MalformedRequestException('replay_mode debe ser string.', ['replay_mode' => $mode]);
+            throw new MalformedRequestException('replay_mode must be a string.', ['replay_mode' => $mode]);
         }
 
         $replayMode = ReplayMode::tryFrom($mode);
         if ($replayMode === null) {
-            throw new MalformedRequestException('replay_mode inválido.', ['replay_mode' => $mode]);
+            throw new MalformedRequestException('Invalid replay_mode.', ['replay_mode' => $mode]);
         }
 
         return $replayMode;
@@ -193,7 +193,7 @@ final class ReplayRequestValidator
         if ($value === null) return null;
         if (!is_string($value) || trim($value) === '' || preg_match('//u', $value) !== 1
             || preg_match('/[\x00-\x1f\x7f]/', $value) === 1) {
-            throw new MalformedRequestException($field . ' debe ser string no vacío.');
+            throw new MalformedRequestException($field . ' must be a non-empty string.');
         }
         return $value;
     }
@@ -203,7 +203,7 @@ final class ReplayRequestValidator
     {
         foreach ($selectors as $selector) {
             if (array_key_exists($selector, $payload)) {
-                throw new MalformedRequestException('Selector no válido para esta ruta.');
+                throw new MalformedRequestException('Invalid selector for this route.');
             }
         }
     }
@@ -216,7 +216,7 @@ final class ReplayRequestValidator
     private function normalizeFlowId(mixed $flowId): ?int
     {
         if ($flowId === null || is_int($flowId)) return $flowId;
-        throw new MalformedRequestException('flow_id debe ser un entero JSON.');
+        throw new MalformedRequestException('flow_id must be a JSON integer.');
     }
 
     private function normalizeEngineVersion(mixed $engineVersion): ?string
@@ -232,7 +232,7 @@ final class ReplayRequestValidator
             $value = filter_var($digits === '' ? '0' : $digits, FILTER_VALIDATE_INT);
         }
         if (!is_int($value) || $value < 0) {
-            throw new MalformedRequestException($field . ' debe ser un entero no negativo representable.');
+            throw new MalformedRequestException($field . ' must be a representable non-negative integer.');
         }
         return $value;
     }
@@ -244,7 +244,7 @@ final class ReplayRequestValidator
         }
 
         if (!is_bool($value)) {
-            throw new MalformedRequestException(sprintf('%s debe ser booleano.', $field), [$field => $value]);
+            throw new MalformedRequestException(sprintf('%s must be a boolean.', $field), [$field => $value]);
         }
 
         return $value;

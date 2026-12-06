@@ -13,7 +13,7 @@ final class ReplayMissingSessionDataException extends ReplayException
     {
         parent::__construct(
             ekCode: 'EK-REPLAY-001',
-            message: 'Datos de sesión incompletos o inconsistentes para replay.',
+            message: 'Incomplete or inconsistent session data for replay.',
             context: ['reason' => $reason] + $context,
             severity: 'BLOCKER',
         );

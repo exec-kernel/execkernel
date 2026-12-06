@@ -222,13 +222,13 @@ final class RuleParameterContract
 
     private static function invalid(string $rule,string $field,string $reason='invalid_parameter'): never
     {
-        throw new InvalidRuleFormatException('Parámetro de regla inválido.',[
+        throw new InvalidRuleFormatException('Invalid rule parameter.',[
             'rule'=>$rule,'field'=>$field,'reason'=>$reason,
         ]);
     }
 
     private static function inconsistent(string $rule,string $reason): never
     {
-        throw new TemporalValidationException($rule,'Restricción temporal incoherente.',['reason'=>$reason]);
+        throw new TemporalValidationException($rule,'Inconsistent temporal constraint.',['reason'=>$reason]);
     }
 }

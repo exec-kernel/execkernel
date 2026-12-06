@@ -2,351 +2,351 @@
   "scope": "Core ErrorCatalog entries plus exception class index. Context keys are illustrative constructor fields, not a closed schema. Generic exceptions and producers may add keys or custom codes.",
   "catalog": {
     "EK-API-001": {
-      "message": "Request inválida.",
+      "message": "Invalid request.",
       "severity": "BLOCKER"
     },
     "EK-API-002": {
-      "message": "Falta un parámetro requerido.",
+      "message": "Missing required parameter.",
       "severity": "BLOCKER"
     },
     "EK-API-003": {
-      "message": "No autorizado.",
+      "message": "Unauthorized.",
       "severity": "BLOCKER"
     },
     "EK-API-004": {
-      "message": "Flow no encontrado.",
+      "message": "Flow not found.",
       "severity": "BLOCKER"
     },
     "EK-REPLAY-001": {
-      "message": "Datos de sesión incompletos o inconsistentes para replay.",
+      "message": "Incomplete or inconsistent session data for replay.",
       "severity": "BLOCKER"
     },
     "EK-REPLAY-002": {
-      "message": "Versión de motor incompatible para replay.",
+      "message": "Incompatible engine version for replay.",
       "severity": "BLOCKER"
     },
     "EK-REPLAY-003": {
-      "message": "Regla no determinista detectada durante replay.",
+      "message": "Non-deterministic rule detected during replay.",
       "severity": "RULE_FAILURE"
     },
     "EK-VERSION-100": {
-      "message": "Versión SDK/API incompatible.",
+      "message": "Incompatible SDK/API version.",
       "severity": "BLOCKER"
     },
     "EK-VALID-001": {
-      "message": "Error general de validación.",
+      "message": "General validation error.",
       "severity": "FATAL"
     },
     "EK-VALID-002": {
-      "message": "Estructura del grafo incoherente.",
+      "message": "Inconsistent graph structure.",
       "severity": "FATAL"
     },
     "EK-VALID-003": {
-      "message": "Validación estricta no cumplida.",
+      "message": "Strict validation failed.",
       "severity": "FATAL"
     },
     "EK-GRAPH-001": {
-      "message": "El grafo no contiene un nodo raíz.",
+      "message": "The graph has no root node.",
       "severity": "FATAL"
     },
     "EK-GRAPH-002": {
-      "message": "El grafo contiene múltiples nodos raíz.",
+      "message": "The graph has multiple root nodes.",
       "severity": "FATAL"
     },
     "EK-GRAPH-003": {
-      "message": "Nodo duplicado en el grafo.",
+      "message": "Duplicate node in the graph.",
       "severity": "FATAL"
     },
     "EK-GRAPH-004": {
-      "message": "Edge duplicado en el grafo.",
+      "message": "Duplicate edge in the graph.",
       "severity": "FATAL"
     },
     "EK-GRAPH-005": {
-      "message": "Edge duplicado entre nodos.",
+      "message": "Duplicate edge between nodes.",
       "severity": "FATAL"
     },
     "EK-CYCLE-002": {
-      "message": "Self-loop directo detectado en el grafo.",
+      "message": "Direct self-loop detected in the graph.",
       "severity": "BLOCKER"
     },
     "EK-CYCLE-003": {
-      "message": "Riesgo de bucle infinito detectado.",
+      "message": "Infinite loop risk detected.",
       "severity": "BLOCKER"
     },
     "EK-GRAPH-006": {
-      "message": "Edge apunta a un nodo inexistente.",
+      "message": "Edge points to a nonexistent node.",
       "severity": "FATAL"
     },
     "EK-GRAPH-007": {
-      "message": "Nodo terminal con edges salientes.",
+      "message": "Terminal node has outgoing edges.",
       "severity": "FATAL"
     },
     "EK-GRAPH-008": {
-      "message": "Nodo inaccesible desde el root.",
+      "message": "Node is unreachable from the root.",
       "severity": "FATAL"
     },
     "EK-GRAPH-060": {
-      "message": "Versión de grafo o DSL incompatible con el motor.",
+      "message": "Graph or DSL version is incompatible with the engine.",
       "severity": "FATAL"
     },
     "EK-SELECT-001": {
-      "message": "Selección de edge inválida para el estado actual.",
+      "message": "Invalid edge selection for the current state.",
       "severity": "BLOCKER"
     },
     "EK-SELECT-002": {
-      "message": "Nodo destino no corresponde.",
+      "message": "Target node does not match.",
       "severity": "BLOCKER"
     },
     "EK-SELECT-003": {
-      "message": "No se seleccionó un edge.",
+      "message": "No edge selected.",
       "severity": "BLOCKER"
     },
     "EK-RULE-001": {
-      "message": "Tipo de regla desconocido.",
+      "message": "Unknown rule type.",
       "severity": "RULE_FAILURE"
     },
     "EK-RULE-002": {
-      "message": "Regla mal formada.",
+      "message": "Malformed rule.",
       "severity": "RULE_FAILURE"
     },
     "EK-RULE-003": {
-      "message": "Condiciones del edge no satisfechas.",
+      "message": "Edge conditions not satisfied.",
       "severity": "BLOCKER"
     },
     "EK-RULE-004": {
-      "message": "Condición asociada a un edge inexistente.",
+      "message": "Condition references a nonexistent edge.",
       "severity": "RULE_FAILURE"
     },
     "EK-RULE-006": {
-      "message": "Circuit breaker abierto para reglas.",
+      "message": "Rule circuit breaker is open.",
       "severity": "RULE_FAILURE"
     },
     "EK-RULE-021": {
-      "message": "Error en la ejecución del sandbox.",
+      "message": "Sandbox execution failed.",
       "severity": "RULE_FAILURE"
     },
     "EK-RULE-022": {
-      "message": "El sandbox devolvió un valor inválido.",
+      "message": "Sandbox returned an invalid value.",
       "severity": "RULE_FAILURE"
     },
     "EK-FATAL-003": {
-      "message": "Sandbox no disponible.",
+      "message": "Sandbox unavailable.",
       "severity": "FATAL"
     },
     "EK-CYCLE-001": {
-      "message": "Este edge ya fue utilizado en la sesión.",
+      "message": "This edge has already been used in the session.",
       "severity": "BLOCKER"
     },
     "EK-META-001": {
-      "message": "Metadata duplicado para el nodo e idioma.",
+      "message": "Duplicate metadata for the node and language.",
       "severity": "WARNING"
     },
     "EK-META-002": {
-      "message": "Label duplicado para el edge e idioma.",
+      "message": "Duplicate label for the edge and language.",
       "severity": "WARNING"
     },
     "EK-META-003": {
-      "message": "Idioma no reconocido.",
+      "message": "Unrecognized language.",
       "severity": "WARNING"
     },
     "EK-META-004": {
-      "message": "Metadata requerido no disponible.",
+      "message": "Required metadata unavailable.",
       "severity": "WARNING"
     },
     "EK-WARN-033": {
-      "message": "Elemento deprecado detectado en export/import.",
+      "message": "Deprecated element detected during export or import.",
       "severity": "WARNING"
     },
     "EK-OUTPUT-001": {
-      "message": "Nodo no terminal con outputs definidos.",
+      "message": "Non-terminal node has defined outputs.",
       "severity": "FATAL"
     },
     "EK-OUTPUT-002": {
-      "message": "Output inválido o no definido.",
+      "message": "Invalid or undefined output.",
       "severity": "FATAL"
     },
     "EK-SESSION-001": {
-      "message": "Sesión no encontrada.",
+      "message": "Session not found.",
       "severity": "BLOCKER"
     },
     "EK-SESSION-002": {
-      "message": "El estado de sesión está corrupto.",
+      "message": "Session state is corrupted.",
       "severity": "FATAL"
     },
     "EK-SESSION-003": {
-      "message": "Clave de contexto no disponible.",
+      "message": "Context key unavailable.",
       "severity": "BLOCKER"
     },
     "EK-STATE-004": {
-      "message": "No se puede continuar desde un nodo terminal.",
+      "message": "Cannot continue from a terminal node.",
       "severity": "BLOCKER"
     },
     "EK-STATE-007": {
-      "message": "Conflicto al persistir SessionState.",
+      "message": "SessionState persistence conflict.",
       "severity": "BLOCKER"
     },
     "EK-LOADER-001": {
-      "message": "ArrayGraphLoader inválido.",
+      "message": "Invalid ArrayGraphLoader.",
       "severity": "FATAL"
     },
     "EK-LOADER-002": {
-      "message": "Error en la consulta SQL del loader.",
+      "message": "SQL loader query failed.",
       "severity": "FATAL"
     },
     "EK-LOADER-003": {
-      "message": "Schema SQL roto o incompatible.",
+      "message": "Broken or incompatible SQL schema.",
       "severity": "FATAL"
     },
     "EK-LOADER-004": {
-      "message": "Error parseando importador o DSL.",
+      "message": "Importer or DSL parsing error.",
       "severity": "FATAL"
     },
     "EK-DSL-001": {
-      "message": "Sintaxis Time DSL inválida.",
+      "message": "Invalid Time DSL syntax.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-002": {
-      "message": "Encabezado de bloque Time DSL inválido.",
+      "message": "Invalid Time DSL block header.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-003": {
-      "message": "Bloque Time DSL sin cierre.",
+      "message": "Unclosed Time DSL block.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-004": {
-      "message": "No se puede mezclar cron con reglas de ventana temporal.",
+      "message": "Cannot combine cron with time window rules.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-005": {
-      "message": "Cron no admite reglas adicionales.",
+      "message": "Cron does not support additional rules.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-006": {
-      "message": "Rango de fechas inválido en Time DSL.",
+      "message": "Invalid date range in Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-007": {
-      "message": "Rango de horas inválido en Time DSL.",
+      "message": "Invalid time range in Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-008": {
-      "message": "Día de la semana inválido en Time DSL.",
+      "message": "Invalid weekday in Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-009": {
-      "message": "Rango de edad de sesión inválido en Time DSL.",
+      "message": "Invalid session age range in Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-010": {
-      "message": "Expresión Time DSL desconocida.",
+      "message": "Unknown Time DSL expression.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-011": {
-      "message": "Fecha inválida en Time DSL.",
+      "message": "Invalid date in Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-012": {
-      "message": "Hora inválida en Time DSL.",
+      "message": "Invalid time in Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-DSL-013": {
-      "message": "Edge desconocido para Time DSL.",
+      "message": "Unknown edge for Time DSL.",
       "severity": "RULE_FAILURE"
     },
     "EK-IMPORT-001": {
-      "message": "Nodo sin ID válido en el schema.",
+      "message": "Node lacks a valid ID in the schema.",
       "severity": "FATAL"
     },
     "EK-IMPORT-002": {
-      "message": "Edge apunta a un nodo inexistente en el schema.",
+      "message": "Edge points to a nonexistent node in the schema.",
       "severity": "FATAL"
     },
     "EK-IMPORT-003": {
-      "message": "Tipo de regla no soportado en el schema.",
+      "message": "Unsupported rule type in the schema.",
       "severity": "FATAL"
     },
     "EK-IMPORT-004": {
-      "message": "Terminal output inválido en el schema.",
+      "message": "Invalid terminal output in the schema.",
       "severity": "FATAL"
     },
     "EK-IMPORT-005": {
-      "message": "Schema JSON malformado.",
+      "message": "Malformed JSON schema.",
       "severity": "FATAL"
     },
     "EK-PERF-001": {
-      "message": "Tiempo de ejecución de nodo excedido.",
+      "message": "Node execution time exceeded.",
       "severity": "BLOCKER"
     },
     "EK-PERF-002": {
-      "message": "Regla de usuario demasiado lenta.",
+      "message": "Custom rule exceeded its time budget.",
       "severity": "BLOCKER"
     },
     "EK-PERF-003": {
-      "message": "Payload excede el tamaño permitido.",
+      "message": "Payload exceeds the allowed size.",
       "severity": "BLOCKER"
     },
     "EK-LOCK-001": {
-      "message": "No se pudo adquirir lock de sesión.",
+      "message": "Could not acquire the session lock.",
       "severity": "BLOCKER"
     },
     "EK-RACE-001": {
-      "message": "Doble navegación concurrente detectada.",
+      "message": "Concurrent navigation detected.",
       "severity": "BLOCKER"
     },
     "EK-SEC-NAV-001": {
-      "message": "Edge inválido para el nodo actual.",
+      "message": "Invalid edge for the current node.",
       "severity": "BLOCKER"
     },
     "EK-SEC-NAV-002": {
-      "message": "Edge bloqueado por condiciones de seguridad.",
+      "message": "Edge blocked by security conditions.",
       "severity": "BLOCKER"
     },
     "EK-SEC-CYC-001": {
-      "message": "Edge repetido en la sesión.",
+      "message": "Edge repeated in the session.",
       "severity": "BLOCKER"
     },
     "EK-SEC-CON-001": {
-      "message": "Regla inválida o fallida.",
+      "message": "Invalid or failed rule.",
       "severity": "RULE_FAILURE"
     },
     "EK-SEC-CTX-001": {
-      "message": "Clave de contexto inválida o prohibida.",
+      "message": "Invalid or forbidden context key.",
       "severity": "BLOCKER"
     },
     "EK-SEC-LOD-001": {
-      "message": "Estructura del grafo inválida o corrupta.",
+      "message": "Invalid or corrupted graph structure.",
       "severity": "FATAL"
     },
     "EK-SEC-SES-001": {
-      "message": "Fallo de integridad en la sesión.",
+      "message": "Session integrity check failed.",
       "severity": "BLOCKER"
     },
     "EK-SEC-POL-001": {
-      "message": "Edge prohibido por la política de seguridad.",
+      "message": "Edge forbidden by the security policy.",
       "severity": "BLOCKER"
     },
     "EK-SEC-POL-002": {
-      "message": "Se excedió la profundidad máxima permitida.",
+      "message": "Maximum allowed depth exceeded.",
       "severity": "BLOCKER"
     },
     "EK-SEC-POL-003": {
-      "message": "Se excedió el límite de transiciones permitido.",
+      "message": "Allowed transition limit exceeded.",
       "severity": "BLOCKER"
     },
     "EK-SEC-POL-004": {
-      "message": "El tamaño de la sesión supera el límite permitido.",
+      "message": "Session size exceeds the allowed limit.",
       "severity": "BLOCKER"
     },
     "EK-SYS-001": {
-      "message": "Error inesperado.",
+      "message": "Unexpected error.",
       "severity": "FATAL"
     },
     "EK-SYS-002": {
-      "message": "Fallo en dependencia externa.",
+      "message": "External dependency failure.",
       "severity": "FATAL"
     },
     "EK-SYS-003": {
-      "message": "Error de serialización.",
+      "message": "Serialization error.",
       "severity": "FATAL"
     }
   },

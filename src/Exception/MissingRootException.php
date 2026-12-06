@@ -10,7 +10,7 @@ final class MissingRootException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-001',
-            message: 'El grafo no contiene un nodo raíz.',
+            message: 'The graph has no root node.',
             context: [],
         );
     }

@@ -32,10 +32,10 @@ final class TerminalOutput
         public readonly ?string $content = null,
     ) {
         if ($type === '') {
-            throw new InvalidOutputFormatException('Output con tipo vacío.');
+            throw new InvalidOutputFormatException('Output type is empty.');
         }
         if ($label !== null && trim($label) === '') {
-            throw new InvalidOutputFormatException('Label de output inválido.');
+            throw new InvalidOutputFormatException('Invalid output label.');
         }
     }
 }

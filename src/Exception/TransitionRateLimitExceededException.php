@@ -10,7 +10,7 @@ final class TransitionRateLimitExceededException extends SecurityException
     {
         parent::__construct(
             ekCode: 'EK-SEC-POL-003',
-            message: 'Se excedió el límite de transiciones permitido.',
+            message: 'Allowed transition limit exceeded.',
             context: [
                 'max_transitions' => $maxTransitions,
                 'window_seconds' => $windowSeconds,

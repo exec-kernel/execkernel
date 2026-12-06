@@ -1189,7 +1189,7 @@ final class MermaidImporter
 
         if ($compatibility->isWarning() && !$this->compatibilityMode->isStrict()) {
             $this->recordDeprecationWarning(
-                'Versión DSL con compatibilidad deprecated detectada.',
+                'Deprecated DSL version detected.',
                 [
                     'source' => 'mermaid_import',
                     'graph_code' => $graphCode,
@@ -1199,7 +1199,7 @@ final class MermaidImporter
                     'model_minor' => $modelMinor,
                     'compatibility' => $compatibility->value,
                 ],
-                'Actualiza el DSL para mantener compatibilidad completa.',
+                'Update the DSL to maintain full compatibility.',
             );
         }
     }
@@ -1221,7 +1221,7 @@ final class MermaidImporter
 
         if ($compatibility->isWarning() && !$this->compatibilityMode->isStrict()) {
             $this->recordDeprecationWarning(
-                'Versión schema con compatibilidad deprecated detectada.',
+                'Deprecated schema version detected.',
                 [
                     'source' => 'mermaid_import',
                     'graph_code' => $graphCode,
@@ -1231,7 +1231,7 @@ final class MermaidImporter
                     'schema_minor' => $modelMinor,
                     'compatibility' => $compatibility->value,
                 ],
-                'Actualiza el schema para mantener compatibilidad completa.',
+                'Update the schema to maintain full compatibility.',
             );
         }
     }
@@ -1285,19 +1285,19 @@ final class MermaidImporter
         ];
 
         if ($graphVersion === null) {
-            throw new VersionCompatibilityException('Versión de grafo requerida en modo estricto.', $context + [
+            throw new VersionCompatibilityException('Graph version is required in strict mode.', $context + [
                 'graph_version' => $graphVersion,
             ]);
         }
 
         if ($dslVersion === null) {
-            throw new VersionCompatibilityException('Versión DSL requerida en modo estricto.', $context + [
+            throw new VersionCompatibilityException('DSL version is required in strict mode.', $context + [
                 'dsl_version' => $dslVersion,
             ]);
         }
 
         if ($schemaVersion === null) {
-            throw new VersionCompatibilityException('Versión schema requerida en modo estricto.', $context + [
+            throw new VersionCompatibilityException('Schema version is required in strict mode.', $context + [
                 'schema_version' => $schemaVersion,
             ]);
         }

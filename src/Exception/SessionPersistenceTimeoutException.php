@@ -14,7 +14,7 @@ final class SessionPersistenceTimeoutException extends SessionException
     ) {
         parent::__construct(
             ekCode: 'EK-PERSIST-003',
-            message: 'Persistencia de sesión excedió el tiempo máximo.',
+            message: 'Session persistence exceeded the time limit.',
             context: [
                 'operation' => $operation,
                 'duration_ms' => $durationMs,

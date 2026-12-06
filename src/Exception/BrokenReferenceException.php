@@ -10,7 +10,7 @@ final class BrokenReferenceException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-006',
-            message: 'Edge apunta a un nodo inexistente.',
+            message: 'Edge points to a nonexistent node.',
             context: ['edge_id' => $edgeId, 'missing_node_id' => $missingNodeId],
         );
     }

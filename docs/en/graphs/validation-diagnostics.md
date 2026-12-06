@@ -37,7 +37,7 @@ vendor/bin/execkernel validate learning-path-invalid.json --json
   "error": {
     "ek_code": "EK-SEC-LOD-001",
     "severity": "fatal",
-    "message": "Edge con referencias inválidas.",
+    "message": "Edge has invalid references.",
     "context": {
       "edge_id": 102,
       "from": 10,

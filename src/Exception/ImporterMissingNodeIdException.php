@@ -13,7 +13,7 @@ final class ImporterMissingNodeIdException extends ImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-001',
-            message: 'Nodo sin ID válido en el schema.',
+            message: 'Node lacks a valid ID in the schema.',
             context: $context,
         );
     }

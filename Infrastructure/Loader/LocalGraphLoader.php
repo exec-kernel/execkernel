@@ -57,7 +57,7 @@ final class LocalGraphLoader implements GraphLoaderInterface
             return $this->loadFromPayload($payload, $graphCode);
         }
 
-        throw new GraphValidationException('Grafo no encontrado.', ['graph_code' => $graphCode]);
+        throw new GraphValidationException('Graph not found.', ['graph_code' => $graphCode]);
     }
 
     private function loadFromFile(string $filePath, string|int|null $expectedIdentity = null): Graph

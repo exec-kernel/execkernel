@@ -13,7 +13,7 @@ final class ImporterInvalidTerminalOutputException extends ImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-004',
-            message: 'Terminal output inválido en el schema.',
+            message: 'Invalid terminal output in the schema.',
             context: $context,
         );
     }

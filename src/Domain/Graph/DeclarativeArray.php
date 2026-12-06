@@ -36,7 +36,7 @@ final class DeclarativeArray
             }
 
             if (!is_scalar($value) && $value !== null) {
-                throw new GraphValidationException('Datos declarativos no válidos.', [
+                throw new GraphValidationException('Invalid declarative data.', [
                     'reason' => 'non_declarative_graph_data',
                     'value_type' => get_debug_type($value),
                 ]);

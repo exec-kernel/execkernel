@@ -29,7 +29,7 @@ final class CustomRule implements RuleInterface
     {
         foreach ($customRules as $name => $rule) {
             if (!is_string($name) || $name === '' || !is_string($rule) || $rule === '') {
-                throw new InvalidRuleFormatException('Registro de custom_rule inválido.', [
+                throw new InvalidRuleFormatException('Invalid custom_rule registry.', [
                     'rule' => $name,
                 ]);
             }
@@ -61,7 +61,7 @@ final class CustomRule implements RuleInterface
 
         $handler = $this->getString($params, ['handler']);
         if ($handler === null) {
-            throw new InvalidRuleFormatException('Regla custom_rule sin handler.', [
+            throw new InvalidRuleFormatException('custom_rule has no handler.', [
                 'rule' => $this->getType(),
             ]);
         }
@@ -70,7 +70,7 @@ final class CustomRule implements RuleInterface
 
         $args = $params['args'] ?? [];
         if (!is_array($args)) {
-            throw new InvalidRuleFormatException('Args inválidos en custom_rule.', [
+            throw new InvalidRuleFormatException('Invalid arguments in custom_rule.', [
                 'rule' => $this->getType(),
                 'handler' => $handler,
             ]);
@@ -78,7 +78,7 @@ final class CustomRule implements RuleInterface
 
         $sandboxContext = $params['sandbox_context'] ?? [];
         if (!is_array($sandboxContext)) {
-            throw new InvalidRuleFormatException('Sandbox context inválido en custom_rule.', [
+            throw new InvalidRuleFormatException('Invalid sandbox context in custom_rule.', [
                 'rule' => $this->getType(),
                 'handler' => $handler,
             ]);

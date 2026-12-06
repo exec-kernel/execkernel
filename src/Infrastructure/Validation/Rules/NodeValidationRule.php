@@ -20,7 +20,7 @@ final class NodeValidationRule implements GraphValidationRuleInterface
         }
         if (($nodesById[$rootId]['is_terminal'] ?? false) === true) {
             throw new GraphValidationException(
-                'El nodo raíz no puede ser terminal.',
+                'Root node cannot be terminal.',
                 ['node_id' => $rootId],
                 'EK-GRAPH-020'
             );
@@ -31,14 +31,14 @@ final class NodeValidationRule implements GraphValidationRuleInterface
             $outgoing = $edgesFrom[$nodeId] ?? [];
             if ($isTerminal === true && $outgoing !== []) {
                 throw new GraphValidationException(
-                    'Nodo terminal con edges salientes.',
+                    'Terminal node has outgoing edges.',
                     ['node_id' => $nodeId],
                     'EK-GRAPH-021'
                 );
             }
             if ($isTerminal !== true && $outgoing === []) {
                 throw new GraphValidationException(
-                    'Nodo no terminal sin edges salientes.',
+                    'Non-terminal node has no outgoing edges.',
                     ['node_id' => $nodeId],
                     'EK-GRAPH-020'
                 );
@@ -48,7 +48,7 @@ final class NodeValidationRule implements GraphValidationRuleInterface
                     $to = $edge['to'] ?? null;
                     if (!is_int($to)) {
                         throw new GraphValidationException(
-                            'Edge sin destino en nodo no terminal.',
+                            'Non-terminal node has no outgoing edge.',
                             ['node_id' => $nodeId, 'edge' => $edge],
                             'EK-GRAPH-030'
                         );

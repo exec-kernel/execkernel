@@ -13,7 +13,7 @@ final class ImporterUnsupportedRuleException extends ImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-003',
-            message: 'Tipo de regla no soportado en el schema.',
+            message: 'Unsupported rule type in the schema.',
             context: $context,
         );
     }

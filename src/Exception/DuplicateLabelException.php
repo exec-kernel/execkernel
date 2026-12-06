@@ -10,7 +10,7 @@ final class DuplicateLabelException extends LabelException
     {
         parent::__construct(
             ekCode: 'EK-META-002',
-            message: 'Label duplicado para el edge e idioma.',
+            message: 'Duplicate label for the edge and language.',
             context: ['edge_id' => $edgeId, 'lang' => $lang],
         );
     }

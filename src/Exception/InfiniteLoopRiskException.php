@@ -13,7 +13,7 @@ final class InfiniteLoopRiskException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-CYCLE-003',
-            message: 'Patrón detectado que puede causar bucles.',
+            message: 'Pattern detected that may cause loops.',
             context: $context,
         );
     }

@@ -21,12 +21,12 @@ final class MigrationPlanParser
     public function parseFile(string $path): MigrationPlan
     {
         if (!is_file($path)) {
-            throw new InvalidArgumentException(sprintf('Archivo de migración no encontrado: %s.', $path));
+            throw new InvalidArgumentException(sprintf('Migration file not found: %s.', $path));
         }
 
         $contents = file_get_contents($path);
         if ($contents === false) {
-            throw new InvalidArgumentException(sprintf('No se pudo leer el archivo de migración: %s.', $path));
+            throw new InvalidArgumentException(sprintf('Could not read migration file: %s.', $path));
         }
 
         $format = $this->detectFormat($path, $contents);
@@ -78,71 +78,71 @@ final class MigrationPlanParser
                 $decoded=(new \ExecKernel\SessionStore\SessionStatePersistenceSerializer())->decode($contents);
                 if(!isset($decoded['version']))return $decoded; // preserve required-version diagnostic
                 $shape=json_decode($contents,false,512,JSON_THROW_ON_ERROR);
-                if (property_exists($shape,'actions')&&!is_array($shape->actions)) throw new InvalidArgumentException('actions debe ser una lista JSON.');
-                foreach($shape->actions??[] as $row)if(!$row instanceof \stdClass)throw new InvalidArgumentException('Cada acción debe ser un objeto.');
+                if (property_exists($shape,'actions')&&!is_array($shape->actions)) throw new InvalidArgumentException('actions must be a JSON list.');
+                foreach($shape->actions??[] as $row)if(!$row instanceof \stdClass)throw new InvalidArgumentException('Each action must be an object.');
                 return $decoded;
             } catch (\ExecKernel\Exception\SerializationException|\JsonException) {
-                throw new InvalidArgumentException('JSON inválido o ambiguo en migración.');
+                throw new InvalidArgumentException('Invalid or ambiguous JSON in migration.');
             }
         }
 
         if ($format === 'yaml') {
             if (class_exists(Yaml::class)) {
                 try {return Yaml::parse($contents, Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE);}
-                catch (\Symfony\Component\Yaml\Exception\ParseException) {throw new InvalidArgumentException('YAML inválido en migración.');}
+                catch (\Symfony\Component\Yaml\Exception\ParseException) {throw new InvalidArgumentException('Invalid YAML in migration.');}
             }
 
             if (function_exists('yaml_parse')) {
                 $parsed = yaml_parse($contents);
                 if ($parsed === false) {
-                    throw new InvalidArgumentException('YAML inválido en migración.');
+                    throw new InvalidArgumentException('Invalid YAML in migration.');
                 }
 
                 return $parsed;
             }
 
-            throw new InvalidArgumentException('No hay parser YAML disponible para migraciones.');
+            throw new InvalidArgumentException('No YAML parser available for migrations.');
         }
 
-        throw new InvalidArgumentException(sprintf('Formato de migración no soportado: %s.', $format));
+        throw new InvalidArgumentException(sprintf('Unsupported migration format: %s.', $format));
     }
 
     private function parsePayload(mixed $payload): MigrationPlan
     {
         if (!is_array($payload)) {
-            throw new InvalidArgumentException('El contenido de migración debe ser un objeto o mapa válido.');
+            throw new InvalidArgumentException('Migration content must be a valid object or map.');
         }
 
         $version = $payload['version'] ?? null;
         if (!is_string($version) || trim($version) === '') {
-            throw new InvalidArgumentException('La migración requiere un campo version válido.');
+            throw new InvalidArgumentException('Migration requires a valid version field.');
         }
 
         $author = $payload['author'] ?? null;
         if ($author !== null && !is_string($author)) {
-            throw new InvalidArgumentException('El campo author debe ser un string.');
+            throw new InvalidArgumentException('author must be a string.');
         }
 
         $description = $payload['description'] ?? null;
         if ($description !== null && !is_string($description)) {
-            throw new InvalidArgumentException('El campo description debe ser un string.');
+            throw new InvalidArgumentException('description must be a string.');
         }
 
         $actions = $payload['actions'] ?? null;
         if (!is_array($actions) || !array_is_list($actions)) {
-            throw new InvalidArgumentException('El campo actions debe ser una lista de acciones.');
+            throw new InvalidArgumentException('actions must be a list of actions.');
         }
 
         \ExecKernel\Domain\Migration\MigrationVersion::parts($version);
-        if($actions===[])throw new InvalidArgumentException('El plan requiere acciones.');
+        if($actions===[])throw new InvalidArgumentException('Plan requires actions.');
         foreach ($actions as $action) {
             if (!is_array($action)) {
-                throw new InvalidArgumentException('Cada acción debe ser un objeto válido.');
+                throw new InvalidArgumentException('Each action must be a valid object.');
             }
 
             $type = $action['type'] ?? null;
             if (!is_string($type) || \ExecKernel\Domain\Migration\MigrationAction::tryFrom($type)===null) {
-                throw new InvalidArgumentException('Cada acción requiere un campo type válido.');
+                throw new InvalidArgumentException('Each action requires a valid type field.');
             }
         }
 
@@ -157,7 +157,7 @@ final class MigrationPlanParser
     private function sourceHash(array $payload):?string
     {
         $hash=$payload['source_snapshot_hash']??null;
-        if($hash!==null&&!is_string($hash))throw new InvalidArgumentException('Hash de origen inválido.');
+        if($hash!==null&&!is_string($hash))throw new InvalidArgumentException('Invalid source hash.');
         return $hash;
     }
 

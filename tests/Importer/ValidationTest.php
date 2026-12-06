@@ -414,7 +414,7 @@ final class ValidationTest extends TestCase
 
         self::assertTrue($result->hasWarnings());
         self::assertSame(
-            'Versión de grafo con formato no semver. Compatibilidad no verificada.',
+            'Graph version is not SemVer. Compatibility was not verified.',
             $result->warnings()[0]->message,
         );
     }
@@ -425,7 +425,7 @@ final class ValidationTest extends TestCase
         $importer = new SchemaImporter(engineVersion: '1.0.0', compatibilityMode: CompatibilityMode::LOOSE);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $importer->importJson($schema);
     }
@@ -436,7 +436,7 @@ final class ValidationTest extends TestCase
         $importer = new SchemaImporter(engineVersion: '1.0.0', compatibilityMode: CompatibilityMode::STRICT);
 
         $this->expectException(InvalidGraphStructureException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con modo estricto.');
+        $this->expectExceptionMessage('DSL version is incompatible with strict mode.');
 
         $importer->importJson($schema);
     }
@@ -490,7 +490,7 @@ final class ValidationTest extends TestCase
         $importer = new SchemaImporter(engineVersion: '1.0.0', compatibilityMode: CompatibilityMode::STRICT);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo requerida en modo estricto.');
+        $this->expectExceptionMessage('Graph version is required in strict mode.');
 
         $importer->importJson($schema);
     }
@@ -501,7 +501,7 @@ final class ValidationTest extends TestCase
         $importer = new SchemaImporter(engineVersion: '1.0.0', compatibilityMode: CompatibilityMode::LOOSE);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión schema incompatible con el motor.');
+        $this->expectExceptionMessage('Schema version is incompatible with the engine.');
 
         $importer->importJson($schema);
     }
@@ -512,7 +512,7 @@ final class ValidationTest extends TestCase
         $loader = new ArrayGraphLoader($payload, engineVersion: '1.0.0', compatibilityMode: CompatibilityMode::LOOSE);
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $loader->load(1);
     }
@@ -523,7 +523,7 @@ final class ValidationTest extends TestCase
         $loader = new ArrayGraphLoader($payload, engineVersion: '1.0.0', compatibilityMode: CompatibilityMode::STRICT);
 
         $this->expectException(InvalidGraphStructureException::class);
-        $this->expectExceptionMessage('Versión DSL incompatible con modo estricto.');
+        $this->expectExceptionMessage('DSL version is incompatible with strict mode.');
 
         $loader->load(1);
     }
@@ -545,7 +545,7 @@ MERMAID;
         $importer = new MermaidImporter(engineVersion: '1.0.0');
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $importer->import($diagram);
     }
@@ -565,7 +565,7 @@ MERMAID;
         $importer = new MermaidImporter(engineVersion: '1.0.0', schemaVersion: '3.0');
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión schema incompatible con el motor.');
+        $this->expectExceptionMessage('Schema version is incompatible with the engine.');
 
         $importer->import($diagram);
     }
@@ -589,7 +589,7 @@ MERMAID;
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo requerida en modo estricto.');
+        $this->expectExceptionMessage('Graph version is required in strict mode.');
 
         $importer->import($diagram);
     }

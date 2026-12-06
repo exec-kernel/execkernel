@@ -363,7 +363,7 @@ final class PluginRegistry
         $instance = $this->instantiate($loaderClass, 'loader');
 
         if (!$instance instanceof GraphLoaderInterface) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no es un loader válido.', $loaderClass));
+            throw new \InvalidArgumentException(sprintf('Class %s is not a valid loader.', $loaderClass));
         }
 
         return $instance;
@@ -448,19 +448,19 @@ final class PluginRegistry
         $provides = $manifest['provides'] ?? null;
 
         if (!is_string($name) || trim($name)==='' || trim($name)!==$name) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: falta name.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: missing name.');
         }
 
         if (!is_string($version) || $this->parseSemver($version)===null) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: falta version.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: missing version.');
         }
 
         if ($engineMin !== null && (!is_string($engineMin) || $engineMin === '')) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: engine_min_version inválido.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: invalid engine_min_version.');
         }
 
         if ($engineMax !== null && (!is_string($engineMax) || $engineMax === '')) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: engine_max_version inválido.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: invalid engine_max_version.');
         }
 
         if ($requires!==null) {
@@ -481,19 +481,19 @@ final class PluginRegistry
         }
 
         if ($engineMin !== null && $this->parseSemver($engineMin) === null) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: engine_min_version debe ser semver.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: engine_min_version must be SemVer.');
         }
 
         if ($engineMax !== null && $this->parseSemver($engineMax) === null) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: engine_max_version debe ser semver.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: engine_max_version must be SemVer.');
         }
 
         if ($engineMin !== null && $engineMax !== null && $this->compareSemver($engineMin, $engineMax) === 1) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: engine_min_version supera engine_max_version.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: engine_min_version exceeds engine_max_version.');
         }
 
         if (!is_array($provides)) {
-            throw new \InvalidArgumentException('Plugin manifest inválido: provides debe ser un objeto.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: provides must be an object.');
         }
 
         $provides = $this->normalizeProvides($provides);
@@ -515,7 +515,7 @@ final class PluginRegistry
     {
         $requirement = trim($requirement);
         if ($requirement === '') {
-            throw new \InvalidArgumentException('Plugin manifest inválido: requires.execkernel vacío.');
+            throw new \InvalidArgumentException('Invalid plugin manifest: requires.execkernel is empty.');
         }
 
         $min=null;
@@ -555,7 +555,7 @@ final class PluginRegistry
         foreach ($allowed as $key) {
             $entries = array_key_exists($key,$provides) ? $provides[$key] : [];
             if (!is_array($entries) || !array_is_list($entries)) {
-                throw new \InvalidArgumentException(sprintf('Plugin manifest inválido: provides.%s debe ser array.', $key));
+                throw new \InvalidArgumentException(sprintf('Invalid plugin manifest: provides.%s must be an array.', $key));
             }
 
             foreach ($entries as $entry) {
@@ -578,22 +578,22 @@ final class PluginRegistry
     private function loadManifest(string $manifestPath): array
     {
         if (!is_file($manifestPath)) {
-            throw new \InvalidArgumentException('plugin.json no encontrado.');
+            throw new \InvalidArgumentException('plugin.json not found.');
         }
 
         $contents = file_get_contents($manifestPath);
         if ($contents === false) {
-            throw new \InvalidArgumentException('No se pudo leer plugin.json.');
+            throw new \InvalidArgumentException('Could not read plugin.json.');
         }
 
         try {
             $decoded = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
         } catch (\JsonException $exception) {
-            throw new \InvalidArgumentException('plugin.json inválido: JSON malformado.');
+            throw new \InvalidArgumentException('Invalid plugin.json: malformed JSON.');
         }
 
         if (!is_array($decoded) || !str_starts_with(ltrim($contents),'{')) {
-            throw new \InvalidArgumentException('plugin.json inválido: estructura no soportada.');
+            throw new \InvalidArgumentException('Invalid plugin.json: unsupported structure.');
         }
         $this->assertUniqueManifestKeys($contents);
 
@@ -647,7 +647,7 @@ final class PluginRegistry
 
         $engineSemver = $this->parseSemver($this->engineVersion);
         if ($engineSemver === null) {
-            throw new \InvalidArgumentException('Versión del motor inválida para plugins.');
+            throw new \InvalidArgumentException('Invalid engine version for plugins.');
         }
 
         $outOfRange = false;
@@ -674,7 +674,7 @@ final class PluginRegistry
 
         if ($this->compatibilityMode->isStrict()) {
             throw new \InvalidArgumentException(sprintf(
-                'El plugin %s no es compatible con la versión del motor.',
+                'Plugin %s is incompatible with the engine version.',
                 $name,
             ));
         }
@@ -682,9 +682,9 @@ final class PluginRegistry
         $this->warnings[] = [
             'ek_code' => self::PLUGIN_VERSION_WARNING_CODE,
             'severity' => 'WARNING',
-            'message' => 'Plugin fuera de rango de versión soportada.',
+            'message' => 'Plugin is outside the supported version range.',
             'context' => $context,
-            'hint' => 'Revisa engine_min_version / engine_max_version del plugin.',
+            'hint' => 'Check the plugin engine_min_version and engine_max_version.',
         ];
     }
 
@@ -694,7 +694,7 @@ final class PluginRegistry
         $rightSemver = $this->parseSemver($right);
 
         if ($leftSemver === null || $rightSemver === null) {
-            throw new \InvalidArgumentException('Comparación semver inválida.');
+            throw new \InvalidArgumentException('Invalid SemVer comparison.');
         }
 
         foreach ([0, 1, 2] as $index) {
@@ -725,7 +725,7 @@ final class PluginRegistry
         $provides = $this->activeManifest['provides'][$section] ?? [];
         if (!in_array($className, $provides, true)) {
             throw new \InvalidArgumentException(sprintf(
-                'El plugin %s intenta registrar %s no declarado en manifest.',
+                'Plugin %s attempts to register %s not declared in the manifest.',
                 $this->activeManifest['name'],
                 $className,
             ));
@@ -738,7 +738,7 @@ final class PluginRegistry
     private function assertClassImplements(string $className, string $expectedInterface, string $label): void
     {
         if ($className === '' || !class_exists($className)) {
-            throw new \InvalidArgumentException(sprintf('Clase de %s inválida: %s.', $label, $className));
+            throw new \InvalidArgumentException(sprintf('Invalid %s class: %s.', $label, $className));
         }
 
         if ((new \ReflectionClass($className))->getName()!==$className) {
@@ -746,7 +746,7 @@ final class PluginRegistry
         }
 
         if (!is_subclass_of($className, $expectedInterface)) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no implementa %s.', $className, $expectedInterface));
+            throw new \InvalidArgumentException(sprintf('Class %s does not implement %s.', $className, $expectedInterface));
         }
     }
 
@@ -758,7 +758,7 @@ final class PluginRegistry
         $instance = $this->instantiate($ruleClass, 'rule');
 
         if (!$instance instanceof RuleInterface) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no es una RuleInterface válida.', $ruleClass));
+            throw new \InvalidArgumentException(sprintf('Class %s does not implement a valid RuleInterface.', $ruleClass));
         }
 
         return $instance;
@@ -772,7 +772,7 @@ final class PluginRegistry
         $instance = $this->instantiate($validatorClass, 'validator');
 
         if (!$instance instanceof GraphValidatorInterface) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no es un GraphValidatorInterface válido.', $validatorClass));
+            throw new \InvalidArgumentException(sprintf('Class %s does not implement a valid GraphValidatorInterface.', $validatorClass));
         }
 
         return $instance;
@@ -786,7 +786,7 @@ final class PluginRegistry
         $instance = $this->instantiate($listenerClass, 'listener');
 
         if (!$instance instanceof RuntimeEventListenerInterface) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no es un listener válido.', $listenerClass));
+            throw new \InvalidArgumentException(sprintf('Class %s is not a valid listener.', $listenerClass));
         }
 
         return $instance;
@@ -800,7 +800,7 @@ final class PluginRegistry
         $instance = $this->instantiate($hookClass, 'output hook');
 
         if (!$instance instanceof PayloadOutputHookInterface) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no es un output hook válido.', $hookClass));
+            throw new \InvalidArgumentException(sprintf('Class %s is not a valid output hook.', $hookClass));
         }
 
         return $instance;
@@ -814,7 +814,7 @@ final class PluginRegistry
         $instance = $this->instantiate($dispatcherClass, 'webhook dispatcher');
 
         if (!$instance instanceof WebhookDispatcherInterface) {
-            throw new \InvalidArgumentException(sprintf('La clase %s no es un webhook dispatcher válido.', $dispatcherClass));
+            throw new \InvalidArgumentException(sprintf('Class %s is not a valid webhook dispatcher.', $dispatcherClass));
         }
 
         return $instance;
@@ -871,7 +871,7 @@ final class PluginRegistry
             0 => $factory(),
             1 => $factory($this),
             default => throw new \InvalidArgumentException(sprintf(
-                'La fábrica para %s debe aceptar 0 o 1 argumentos.',
+                'The factory for %s must accept 0 or 1 arguments.',
                 $className,
             )),
         };

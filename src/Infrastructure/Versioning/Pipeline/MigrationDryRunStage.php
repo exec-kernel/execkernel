@@ -25,7 +25,7 @@ final class MigrationDryRunStage implements DryRunStageInterface
         ?EngineRuntimeDryRun $smoke=null,
     ){
         if($runtimeDryRun instanceof NullRuntimeDryRun)
-            throw new InvalidArgumentException('Un dry-run nulo no certifica ejecución.');
+            throw new InvalidArgumentException('A null dry run does not certify execution.');
         $this->smoke=$smoke??new EngineRuntimeDryRun($mode);
     }
 

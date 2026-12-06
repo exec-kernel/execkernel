@@ -33,21 +33,21 @@ final class UpgradeGraphExport
     {
         $s=$this->graphSnapshot;
         if($this->graphCode===''||($s['graph_code']??null)!==$this->graphCode)
-            throw new InvalidArgumentException('Identidad de snapshot incompatible.');
+            throw new InvalidArgumentException('Incompatible snapshot identity.');
         foreach(['engine_version'=>'engineVersion','graph_version'=>'graphVersion','dsl_version'=>'dslVersion',
             'schema_version'=>'schemaVersion','editor_version'=>'editorVersion','sdk_version'=>'sdkVersion','api_version'=>'apiVersion'] as $key=>$property){
             if(($s[$key]??null)!==$this->versions->$property)
-                throw new InvalidArgumentException('VersionSet no coincide con snapshot: '.$key);
+                throw new InvalidArgumentException('VersionSet does not match snapshot: '.$key);
         }
         foreach(['engineVersion','graphVersion','dslVersion','schemaVersion'] as $property){
             if($this->versions->$property===null||$this->versions->$property==='')
-                throw new InvalidArgumentException('Snapshot de upgrade sin versión obligatoria.');
+                throw new InvalidArgumentException('Upgrade snapshot lacks a required version.');
         }
         if(VersionNumber::semver($this->versions->engineVersion)===null
             ||VersionNumber::semver($this->versions->graphVersion)===null
             ||VersionNumber::model($this->versions->dslVersion)===null
             ||VersionNumber::model($this->versions->schemaVersion)===null)
-            throw new InvalidArgumentException('Versiones de snapshot no representables.');
+            throw new InvalidArgumentException('Snapshot versions cannot be represented.');
         MigrationSnapshot::validateShape($s);
     }
 
@@ -55,12 +55,12 @@ final class UpgradeGraphExport
     {
         $this->assertEnvelope();
         if(($this->graphSnapshot['disabled_edges']??[])!==[])
-            throw new InvalidArgumentException('disabled_edges no es una restricción runtime implementada.');
+            throw new InvalidArgumentException('disabled_edges is not an implemented runtime constraint.');
         if($plan===null)return;
         if($this->appliedMigration!==$plan->version||$this->sourceSnapshotHash===null||preg_match('/^[a-f0-9]{64}$/D',$this->sourceSnapshotHash)!==1
             ||($plan->sourceSnapshotHash!==null&&$plan->sourceSnapshotHash!==$this->sourceSnapshotHash)
             ||($this->graphSnapshot['applied_migrations'][array_key_last($this->graphSnapshot['applied_migrations']??[])]??null)!==$plan->version){
-            throw new InvalidArgumentException('Se requiere el candidato de migración materializado.');
+            throw new InvalidArgumentException('A materialized migration candidate is required.');
         }
         self::assertRuntimeActions($plan);
     }
@@ -71,7 +71,7 @@ final class UpgradeGraphExport
             $type=$action['type']??null;
             if($type instanceof MigrationAction)$type=$type->value;
             if(in_array($type,['DISABLE_EDGE','ENABLE_EDGE','CREATE_FLOW_VERSION','DEPRECATE_FLOW_VERSION','SET_DEFAULT_FLOW_VERSION'],true))
-                throw new InvalidArgumentException('Acción operativa sin efecto runtime verificable en el pipeline.');
+                throw new InvalidArgumentException('Operational action has no verifiable runtime effect in the pipeline.');
         }
     }
 }

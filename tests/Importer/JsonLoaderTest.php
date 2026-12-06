@@ -114,7 +114,7 @@ final class JsonLoaderTest extends TestCase
         );
 
         $this->expectException(VersionCompatibilityException::class);
-        $this->expectExceptionMessage('Versión de grafo incompatible con el motor.');
+        $this->expectExceptionMessage('Graph version is incompatible with the engine.');
 
         $loader->load($json);
     }

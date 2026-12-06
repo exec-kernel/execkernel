@@ -13,7 +13,7 @@ final class UnknownNodeError extends MermaidImporterException
     {
         parent::__construct(
             ekCode: 'EK-IMPORT-002',
-            message: 'Edge apunta a un nodo inexistente en Mermaid.',
+            message: 'Edge points to a nonexistent node in Mermaid.',
             context: $context,
         );
     }

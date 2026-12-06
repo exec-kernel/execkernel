@@ -38,16 +38,16 @@ final class ConditionTypeValidationRule implements GraphValidationRuleInterface,
         foreach ($data->conditions() as $condition) {
             $rule = $condition['rule'] ?? null;
             if (!is_string($rule) || $rule === '') {
-                throw new InvalidRuleFormatException('Condición sin tipo de regla.', ['condition' => $condition]);
+                throw new InvalidRuleFormatException('Condition has no rule type.', ['condition' => $condition]);
             }
 
             if (!is_array($condition['params'] ?? null)) {
-                throw new InvalidRuleFormatException('Condición sin parámetros válidos.', ['condition' => $condition]);
+                throw new InvalidRuleFormatException('Condition has no valid parameters.', ['condition' => $condition]);
             }
 
             if (!in_array($rule, $this->allowedRules, true)) {
                 if (!$this->strict) {
-                    $this->warnings[]=new GraphValidationWarning('Regla externa o desconocida; requiere registro runtime.',['edge_id'=>$condition['edge_id'],'rule'=>$rule],'condition_type');
+                    $this->warnings[]=new GraphValidationWarning('External or unknown rule; runtime registration required.',['edge_id'=>$condition['edge_id'],'rule'=>$rule],'condition_type');
                     continue;
                 }
                 throw new UnknownRuleTypeException($rule);

@@ -13,7 +13,7 @@ final class SandboxRuntimeException extends SandboxException
     {
         parent::__construct(
             ekCode: 'EK-RULE-021',
-            message: 'Error en la ejecución del sandbox.',
+            message: 'Sandbox execution failed.',
             context: $context,
         );
     }

@@ -55,7 +55,7 @@ final class SessionExpirationPolicy
         if ($timestamp < $state->updatedAt) {
             throw new TemporalValidationException(
                 'session',
-                'Timestamp de evaluación anterior a la última actividad.',
+                'Evaluation timestamp precedes the last activity.',
                 [
                     'created_at' => $state->createdAt,
                     'updated_at' => $state->updatedAt,

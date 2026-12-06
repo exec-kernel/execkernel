@@ -10,7 +10,7 @@ final class UnknownRuleTypeException extends ConditionException
     {
         parent::__construct(
             ekCode: 'EK-RULE-001',
-            message: 'Tipo de regla desconocido.',
+            message: 'Unknown rule type.',
             context: ['rule_type' => $ruleType],
         );
     }

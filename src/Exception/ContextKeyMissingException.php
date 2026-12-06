@@ -10,7 +10,7 @@ class ContextKeyMissingException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-SESSION-003',
-            message: 'Clave de contexto no disponible.',
+            message: 'Context key unavailable.',
             context: ['key' => $key],
         );
     }

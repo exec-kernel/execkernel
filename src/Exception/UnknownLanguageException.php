@@ -13,7 +13,7 @@ final class UnknownLanguageException extends MetadataException
     {
         parent::__construct(
             ekCode: 'EK-META-003',
-            message: 'Idioma no reconocido.',
+            message: 'Unrecognized language.',
             context: ['lang' => $lang, 'allowed_langs' => $allowedLangs],
         );
     }

@@ -13,7 +13,7 @@ final class BrokenSqlSchemaException extends LoaderException
     {
         parent::__construct(
             ekCode: 'EK-LOADER-003',
-            message: 'Schema SQL roto o incompatible.',
+            message: 'Broken or incompatible SQL schema.',
             context: $context,
         );
     }

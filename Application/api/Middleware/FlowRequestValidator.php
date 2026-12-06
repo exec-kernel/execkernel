@@ -20,17 +20,17 @@ final class FlowRequestValidator
 
         $context = array_key_exists('context',$payload)?$payload['context']:[];
         if (!is_array($context)) {
-            throw new RequestInputException('El contexto debe ser un objeto.', ['context' => $context]);
+            throw new RequestInputException('Context must be an object.', ['context' => $context]);
         }
 
         $lang = $payload['lang'] ?? null;
         if ($lang !== null && !is_string($lang)) {
-            throw new RequestInputException('Lang debe ser string.', ['lang' => $lang]);
+            throw new RequestInputException('lang must be a string.', ['lang' => $lang]);
         }
 
         $sessionId = $payload['session_id'] ?? null;
         if ($sessionId !== null && (!is_string($sessionId) || (trim($sessionId) === ''||trim($sessionId)!==$sessionId))) {
-            throw new RequestInputException('session_id debe ser string no vacío.', ['session_id' => $sessionId]);
+            throw new RequestInputException('session_id must be a non-empty string.', ['session_id' => $sessionId]);
         }
 
         $timestamp = $this->normalizeTimestamp($payload['timestamp'] ?? null);
@@ -55,7 +55,7 @@ final class FlowRequestValidator
 
         $context = array_key_exists('context',$payload)?$payload['context']:[];
         if (!is_array($context)) {
-            throw new RequestInputException('El contexto debe ser un objeto.', ['context' => $context]);
+            throw new RequestInputException('Context must be an object.', ['context' => $context]);
         }
 
         $timestamp = $this->normalizeTimestamp($payload['timestamp'] ?? null);
@@ -75,7 +75,7 @@ final class FlowRequestValidator
 
         $lang = $payload['lang'] ?? null;
         if ($lang !== null && !is_string($lang)) {
-            throw new RequestInputException('lang debe ser string.', ['lang' => $lang]);
+            throw new RequestInputException('lang must be a string.', ['lang' => $lang]);
         }
 
         $timestamp = $this->normalizeTimestamp($payload['timestamp'] ?? null);
@@ -106,12 +106,12 @@ final class FlowRequestValidator
             return $value;
         }
 
-        throw new RequestInputException('timestamp debe ser un entero.', ['timestamp' => $value]);
+        throw new RequestInputException('timestamp must be an integer.', ['timestamp' => $value]);
     }
 
     private function missingParameter(string $parameter): RequestInputException
     {
-        return new RequestInputException('Falta un parámetro requerido.', ['parameter' => $parameter]);
+        return new RequestInputException('Missing required parameter.', ['parameter' => $parameter]);
     }
 }
 

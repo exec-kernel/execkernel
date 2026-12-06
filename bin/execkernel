@@ -1422,7 +1422,7 @@ function lintGraph(RawGraphData $data): array
     if ($defaultLang === null || $defaultLang === '') {
         $warnings[] = [
             'rule' => 'lint.default_lang_missing',
-            'message' => 'Idioma principal no definido.',
+            'message' => 'Default language is not defined.',
             'context' => ['graph_code' => $graphCode],
         ];
     }
@@ -1430,7 +1430,7 @@ function lintGraph(RawGraphData $data): array
     if ($allowedLangs === []) {
         $warnings[] = [
             'rule' => 'lint.allowed_langs_missing',
-            'message' => 'Lista de idiomas permitidos vacía.',
+            'message' => 'Allowed languages list is empty.',
             'context' => ['graph_code' => $graphCode],
         ];
     }
@@ -1446,7 +1446,7 @@ function lintGraph(RawGraphData $data): array
             if (!isset($metadataByNode[$nodeId][$defaultLang])) {
                 $warnings[] = [
                     'rule' => 'lint.node_missing_metadata',
-                    'message' => 'Metadata no disponible en idioma principal.',
+                    'message' => 'Metadata unavailable in the default language.',
                     'context' => ['node_id' => $nodeId, 'lang' => $defaultLang],
                 ];
             }
@@ -1455,7 +1455,7 @@ function lintGraph(RawGraphData $data): array
         if ($isTerminal && !isset($outputsByNode[$nodeId])) {
             $warnings[] = [
                 'rule' => 'lint.terminal_missing_outputs',
-                'message' => 'Nodo terminal sin outputs.',
+                'message' => 'Terminal node has no outputs.',
                 'context' => ['node_id' => $nodeId],
             ];
         }
@@ -1463,7 +1463,7 @@ function lintGraph(RawGraphData $data): array
         if (!$isTerminal && ($edgesFromNode[$nodeId] ?? []) === []) {
             $warnings[] = [
                 'rule' => 'lint.node_without_edges',
-                'message' => 'Nodo no terminal sin edges salientes.',
+                'message' => 'Non-terminal node has no outgoing edges.',
                 'context' => ['node_id' => $nodeId],
             ];
         }
@@ -1474,7 +1474,7 @@ function lintGraph(RawGraphData $data): array
             if (!isset($labelsByEdge[$edgeId][$defaultLang])) {
                 $warnings[] = [
                     'rule' => 'lint.edge_missing_label',
-                    'message' => 'Label no disponible en idioma principal.',
+                    'message' => 'Label unavailable in the default language.',
                     'context' => ['edge_id' => $edgeId, 'lang' => $defaultLang],
                 ];
             }

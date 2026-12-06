@@ -10,7 +10,7 @@ final class InvalidEdgeSelectionException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-SELECT-001',
-            message: 'Selección de edge inválida para el estado actual.',
+            message: 'Invalid edge selection for the current state.',
             context: ['edge_id' => $edgeId, 'node_id' => $nodeId],
         );
     }

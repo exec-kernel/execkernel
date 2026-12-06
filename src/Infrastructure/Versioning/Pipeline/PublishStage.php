@@ -20,11 +20,11 @@ final class PublishStage implements PublishStageInterface
     {
         $export->assertRunnable($plan);
         if(!$this->repository instanceof ConfirmedPublishedGraphRepositoryInterface)
-            throw new InvalidArgumentException('Se requiere repositorio de publicación con lectura de confirmación.');
+            throw new InvalidArgumentException('A publication repository with confirmation reads is required.');
         $version=$export->versions->graphVersion;
         $hash=$export->snapshotHash();
         if($this->repository->readPublished($export->graphCode,$version)!==null)
-            throw new InvalidArgumentException('La revisión publicada ya existe; no se permite sobrescribirla.');
+            throw new InvalidArgumentException('Published revision already exists; overwriting is not allowed.');
         // A failure after invoking publish is an uncertain outcome, not
         // proof that no write occurred. Never retry or delete automatically.
         try{
@@ -32,14 +32,14 @@ final class PublishStage implements PublishStageInterface
             $stored=$this->repository->readPublished($export->graphCode,$version);
             if($reference->graphCode!==$export->graphCode||$reference->graphVersion!==$version
                 ||$reference->snapshotHash!==$hash||$stored===null)
-                throw new RuntimeException('Referencia de publicación no confirmada.');
+                throw new RuntimeException('Publication reference was not confirmed.');
             $stored->assertEnvelope();
             if($stored->graphCode!==$export->graphCode||$stored->versions->graphVersion!==$version
                 ||$stored->graphSnapshot!==$export->graphSnapshot||$stored->snapshotHash()!==$hash)
-                throw new RuntimeException('Lectura de publicación no coincide.');
+                throw new RuntimeException('Publication read does not match.');
             return $reference;
         }catch(\Throwable){
-            throw new RuntimeException('Publicación no confirmada; verificar repositorio antes de reintentar.');
+            throw new RuntimeException('Publication not confirmed; verify the repository before retrying.');
         }
     }
 }

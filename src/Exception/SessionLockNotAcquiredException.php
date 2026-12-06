@@ -23,7 +23,7 @@ final class SessionLockNotAcquiredException extends ConcurrencyException
 
         parent::__construct(
             ekCode: 'EK-LOCK-001',
-            message: 'No se pudo adquirir lock de sesión.',
+            message: 'Could not acquire the session lock.',
             context: $context,
             httpStatus: 409,
         );

@@ -34,7 +34,7 @@ final class SessionAgeRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para session_age.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for session_age.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -71,21 +71,21 @@ final class SessionAgeRule implements RuleInterface
         $max = $params['max'] ?? $params['max_session_age'] ?? null;
 
         if ($min === null && $max === null) {
-            throw new InvalidRuleFormatException('Regla session_age sin valores de rango.', [
+            throw new InvalidRuleFormatException('session_age has no range values.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);
         }
 
         if (!is_null($min) && !is_int($min)) {
-            throw new InvalidRuleFormatException('Valor mínimo session_age inválido.', [
+            throw new InvalidRuleFormatException('Invalid session_age minimum.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);
         }
 
         if (!is_null($max) && !is_int($max)) {
-            throw new InvalidRuleFormatException('Valor máximo session_age inválido.', [
+            throw new InvalidRuleFormatException('Invalid session_age maximum.', [
                 'rule' => $this->getType(),
                 'edge' => $edgeId,
             ]);

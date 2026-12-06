@@ -10,7 +10,7 @@ final class MissingParameterException extends ApiException
     {
         parent::__construct(
             ekCode: 'EK-API-002',
-            message: 'Falta un parámetro requerido.',
+            message: 'Missing required parameter.',
             context: ['parameter' => $parameter],
         );
     }

@@ -38,7 +38,7 @@ final class TerminalOutputRegistry
     public function addType(string $type, callable $validator): void
     {
         if (trim($type) === '' || trim($type)!==$type || $this->hasType($type)) {
-            throw new \InvalidArgumentException('El tipo de output no puede estar vacío ni duplicado.');
+            throw new \InvalidArgumentException('Output type must not be empty or duplicated.');
         }
 
         $this->validators[$type] = $validator;

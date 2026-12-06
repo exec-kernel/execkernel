@@ -56,7 +56,7 @@ final class ReplayHttpMiddleware
                 'partial' => $this->handleReplay($normalized['payload'], 'partial', $traceId),
                 'compare' => $this->handleReplay($normalized['payload'], 'compare', $traceId),
                 default => $this->responses->error(
-                    new MalformedRequestException('Ruta no soportada.'),
+                    new MalformedRequestException('Unsupported route.'),
                     $traceId,
                     $sessionId,
                 ),
@@ -166,7 +166,7 @@ final class ReplayHttpMiddleware
         if ($method === 'GET' && str_starts_with($normalizedPath, '/api/replay/')) {
             $sessionId = substr($normalizedPath, strlen('/api/replay/'));
             if ($sessionId === '' || str_contains($sessionId, '/')) {
-                throw new MalformedRequestException('session_id requerido en la ruta.', [
+                throw new MalformedRequestException('session_id is required in the route.', [
                     'path' => $normalizedPath,
                 ]);
             }
@@ -183,7 +183,7 @@ final class ReplayHttpMiddleware
         if ($method === 'POST' && str_starts_with($normalizedPath, '/api/replay/session/')) {
             $sessionId = substr($normalizedPath, strlen('/api/replay/session/'));
             if ($sessionId === '' || str_contains($sessionId, '/')) {
-                throw new MalformedRequestException('session_id requerido en la ruta.', [
+                throw new MalformedRequestException('session_id is required in the route.', [
                     'path' => $normalizedPath,
                 ]);
             }
@@ -217,7 +217,7 @@ final class ReplayHttpMiddleware
             ];
         }
 
-        throw new MalformedRequestException('Ruta o método no soportado.', [
+        throw new MalformedRequestException('Unsupported route or method.', [
             'method' => $method,
             'path' => $normalizedPath,
         ]);
@@ -279,7 +279,7 @@ final class ReplayHttpMiddleware
         }
         if ($flowId === null) throw new MissingParameterException('graph_code');
         if ($this->graphCodeResolver === null) {
-            throw new MalformedRequestException('No hay resolver para flow_id.');
+            throw new MalformedRequestException('No resolver for flow_id.');
         }
         $resolved = ReplayEvidence::token($this->graphCodeResolver->resolveGraphCode($flowId), 'graph_code');
         if ($resolved === null) throw new ReplayMissingSessionDataException('graph_code_missing');

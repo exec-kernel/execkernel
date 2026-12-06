@@ -10,7 +10,7 @@ final class NonTerminalOutputException extends OutputException
     {
         parent::__construct(
             ekCode: 'EK-OUTPUT-001',
-            message: 'Nodo no terminal con outputs definidos.',
+            message: 'Non-terminal node has defined outputs.',
             context: ['node_id' => $nodeId],
         );
     }

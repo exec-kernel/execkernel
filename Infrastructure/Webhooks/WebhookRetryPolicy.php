@@ -13,15 +13,15 @@ final class WebhookRetryPolicy
         public readonly int $maxDelayMs,
     ) {
         if ($this->maxAttempts < 1) {
-            throw new \InvalidArgumentException('Retry policy requiere al menos un intento.');
+            throw new \InvalidArgumentException('Retry policy requires at least one attempt.');
         }
 
         if ($this->baseDelayMs < 0 || $this->maxDelayMs < 0) {
-            throw new \InvalidArgumentException('Retry policy requiere delays no negativos.');
+            throw new \InvalidArgumentException('Retry policy requires non-negative delays.');
         }
 
         if (!is_finite($this->multiplier) || $this->multiplier < 1.0) {
-            throw new \InvalidArgumentException('Retry policy requiere multiplicador >= 1.');
+            throw new \InvalidArgumentException('Retry policy requires a multiplier >= 1.');
         }
     }
 

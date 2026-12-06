@@ -10,7 +10,7 @@ class InvalidNodeSelectionException extends NodeException
     {
         parent::__construct(
             ekCode: 'EK-SELECT-002',
-            message: 'Nodo destino no corresponde.',
+            message: 'Target node does not match.',
             context: ['node_id' => $nodeId],
         );
     }

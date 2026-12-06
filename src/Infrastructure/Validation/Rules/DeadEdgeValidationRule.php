@@ -51,8 +51,8 @@ final class DeadEdgeValidationRule implements GraphValidationRuleInterface, Grap
             }
             $context=['edge_id'=>$edgeId,'ek_code'=>'EK-GRAPH-040']+$conflict;
             $message=in_array($conflict['range'],['date','time','session_age','weekday','instant'],true)
-                ? 'Rangos temporales incompatibles en el edge.'
-                : 'Condiciones contradictorias en el edge.';
+                ? 'Incompatible time ranges on the edge.'
+                : 'Conflicting conditions on the edge.';
             if ($this->strict) {
                 throw new GraphValidationException($message,$context,'EK-GRAPH-040');
             }

@@ -10,7 +10,7 @@ final class MissingSelectionException extends SessionException
     {
         parent::__construct(
             ekCode: 'EK-SELECT-003',
-            message: 'No se seleccionó un edge.',
+            message: 'No edge selected.',
             context: [],
         );
     }

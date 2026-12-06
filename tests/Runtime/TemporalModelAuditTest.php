@@ -217,7 +217,7 @@ final class TemporalModelAuditTest extends TestCase
             self::fail('Disjoint intervals accepted.');
         } catch (ExecKernelException $exception) {
             self::assertSame('EK-SEC-LOD-001',$exception->ekCode);
-            self::assertStringContainsString('Rangos temporales incompatibles',$exception->getMessage());
+            self::assertStringContainsString('Incompatible time ranges',$exception->getMessage());
         }
     }
 

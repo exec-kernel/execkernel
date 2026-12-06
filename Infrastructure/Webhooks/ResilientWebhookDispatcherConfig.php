@@ -13,7 +13,7 @@ final class ResilientWebhookDispatcherConfig
         public readonly WebhookIdempotencyConfig $idempotency,
     ) {
         if ($this->timeoutMs <= 0) {
-            throw new \InvalidArgumentException('Timeout debe ser mayor que 0.');
+            throw new \InvalidArgumentException('Timeout must be greater than 0.');
         }
     }
 }

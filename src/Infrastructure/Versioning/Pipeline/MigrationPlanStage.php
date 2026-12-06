@@ -30,7 +30,7 @@ final class MigrationPlanStage implements MigratorStageInterface
             return $this->parser->parseString($this->migrationContents, $this->migrationFormat);
         }
 
-        throw new InvalidArgumentException('No se proporcionó un plan de migración para el pipeline.');
+        throw new InvalidArgumentException('No migration plan provided for the pipeline.');
     }
 
     private function parsePath(string $path): MigrationPlan

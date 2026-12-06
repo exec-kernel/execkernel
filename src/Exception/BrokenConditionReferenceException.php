@@ -10,7 +10,7 @@ final class BrokenConditionReferenceException extends ConditionException
     {
         parent::__construct(
             ekCode: 'EK-RULE-004',
-            message: 'Condición asociada a un edge inexistente.',
+            message: 'Condition references a nonexistent edge.',
             context: ['condition_id' => $conditionId, 'edge_id' => $edgeId],
         );
     }

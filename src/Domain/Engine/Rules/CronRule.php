@@ -36,7 +36,7 @@ final class CronRule implements RuleInterface
         $params = RuleParameterContract::validate($this->getType(), $params, $this->dateTimeEvaluator);
 
         if ($now === null) {
-            throw new InvalidRuleFormatException('Timestamp de evaluación ausente para regla cron.', [
+            throw new InvalidRuleFormatException('Missing evaluation timestamp for cron rule.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
@@ -44,14 +44,14 @@ final class CronRule implements RuleInterface
 
         $expression = $params['expression'] ?? null;
         if (!is_string($expression) || trim($expression) === '') {
-            throw new InvalidRuleFormatException('Expresión cron obligatoria.', [
+            throw new InvalidRuleFormatException('Cron expression is required.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
             ]);
         }
 
         if (!CronExpression::isValidExpression($expression)) {
-            throw new InvalidRuleFormatException('Expresión cron inválida.', [
+            throw new InvalidRuleFormatException('Invalid cron expression.', [
                 'rule' => $this->getType(),
                 'edge' => $edge->id,
                 'expression' => $expression,

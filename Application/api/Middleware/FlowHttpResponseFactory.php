@@ -80,7 +80,7 @@ final class FlowHttpResponseFactory
         if (!is_string($severity)||!in_array(strtoupper($severity),['FATAL','BLOCKER','RULE_FAILURE','WARNING','INFO'],true)) {
             $severity=$definition['severity']??($status>=500?'FATAL':'BLOCKER');
         }
-        $result=['ek_code'=>$code,'message'=>$status>=500?'Error interno de ExecKernel.':($definition['message']??'Operación no disponible.'),
+        $result=['ek_code'=>$code,'message'=>$status>=500?'Internal ExecKernel error.':($definition['message']??'Operation unavailable.'),
             'severity'=>$severity,'context'=>[],'hint'=>null];
         if (is_int($error['timestamp']??null)) $result['timestamp']=$error['timestamp'];
         if ($status>=500) return $result;

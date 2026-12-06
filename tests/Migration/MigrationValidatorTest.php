@@ -52,7 +52,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Tipo de acción inválido');
+        $this->expectExceptionMessage('Invalid action type');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -74,7 +74,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La versión de migración debe seguir el formato');
+        $this->expectExceptionMessage('Migration version must follow the');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -91,7 +91,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('El plan de migración debe incluir al menos una acción.');
+        $this->expectExceptionMessage('Migration plan must include at least one action.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -110,7 +110,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('No se puede eliminar un nodo activo');
+        $this->expectExceptionMessage('Cannot remove an active node');
 
         $validator->validate($plan, $this->activeNodeSnapshot(), CompatibilityMode::STRICT);
     }
@@ -136,7 +136,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('El snapshot estricto requiere active_nodes y active_edges.');
+        $this->expectExceptionMessage('Strict snapshot requires active_nodes and active_edges.');
 
         $validator->validate($plan, $snapshot, CompatibilityMode::STRICT);
     }
@@ -155,7 +155,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La acción requiere metadata válido.');
+        $this->expectExceptionMessage('Action requires a valid metadata.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -240,7 +240,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La acción requiere labels válido.');
+        $this->expectExceptionMessage('Action requires a valid labels.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -259,7 +259,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La acción requiere title válido.');
+        $this->expectExceptionMessage('Action requires a valid title.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -298,7 +298,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La acción requiere rule válido.');
+        $this->expectExceptionMessage('Action requires a valid rule.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -317,7 +317,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La traducción debe incluir al menos un campo de metadata.');
+        $this->expectExceptionMessage('Translation must include at least one metadata field.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -372,7 +372,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La acción requiere versión válida.');
+        $this->expectExceptionMessage('Action requires a valid version.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -391,7 +391,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('La versión del flujo debe seguir formato SemVer.');
+        $this->expectExceptionMessage('Flow version must follow SemVer.');
 
         $validator->validate($plan, $this->baseSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -410,7 +410,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('No se puede definir por defecto una versión inexistente');
+        $this->expectExceptionMessage('Cannot set as default a nonexistent version');
 
         $validator->validate($plan, $this->versionedSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -429,7 +429,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('No se puede deprecar una versión inexistente');
+        $this->expectExceptionMessage('Cannot deprecate a nonexistent version');
 
         $validator->validate($plan, $this->versionedSnapshot(), CompatibilityMode::LOOSE);
     }
@@ -454,7 +454,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage(sprintf('El snapshot de migración requiere %s.', $missingKey));
+        $this->expectExceptionMessage(sprintf('Migration snapshot requires %s.', $missingKey));
 
         $validator->validate($plan, $snapshot, CompatibilityMode::LOOSE);
     }
@@ -476,7 +476,7 @@ final class MigrationValidatorTest extends TestCase
         $validator = new MigrationValidator();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('El snapshot de migración requiere graph_code.');
+        $this->expectExceptionMessage('Migration snapshot requires graph_code.');
 
         $validator->validate($plan, $snapshot, CompatibilityMode::LOOSE);
     }
@@ -516,11 +516,11 @@ final class MigrationValidatorTest extends TestCase
         return [
             'missing_lang' => [
                 ['type' => MigrationAction::SET_TITLE, 'nodeId' => 1, 'value' => 'Inicio'],
-                'La acción requiere lang válido.',
+                'Action requires a valid lang.',
             ],
             'missing_value' => [
                 ['type' => MigrationAction::SET_TITLE, 'nodeId' => 1, 'lang' => 'es'],
-                'La acción requiere value válido.',
+                'Action requires a valid value.',
             ],
         ];
     }

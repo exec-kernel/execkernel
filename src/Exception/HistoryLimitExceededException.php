@@ -10,7 +10,7 @@ final class HistoryLimitExceededException extends PerformanceException
     {
         parent::__construct(
             ekCode: 'EK-PERF-004',
-            message: 'Historial supera el límite permitido.',
+            message: 'History exceeds the allowed limit.',
             context: [
                 'history_type' => $historyType,
                 'entries' => $entries,

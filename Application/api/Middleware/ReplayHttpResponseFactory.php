@@ -98,7 +98,7 @@ final class ReplayHttpResponseFactory
         $definition = $catalog[$code];
         $error = [
             'ek_code'=>$code,
-            'message'=>$status >= 500 ? 'Error interno de ExecKernel.' : $definition['message'],
+            'message'=>$status >= 500 ? 'Internal ExecKernel error.' : $definition['message'],
             'severity'=>$status >= 500 ? 'FATAL' : $definition['severity'],
             'context'=>[],
             'hint'=>null,

@@ -14,7 +14,7 @@ final class PayloadTooLargeException extends PerformanceException
     ) {
         parent::__construct(
             ekCode: 'EK-PERF-003',
-            message: 'Payload excede el tamaño permitido.',
+            message: 'Payload exceeds the allowed size.',
             context: [
                 'payload_type' => $payloadType,
                 'size_bytes' => $sizeBytes,

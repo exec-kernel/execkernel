@@ -10,7 +10,7 @@ final class DuplicateEdgeIdException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-004',
-            message: 'Edge duplicado en el grafo.',
+            message: 'Duplicate edge in the graph.',
             context: ['edge_id' => $edgeId],
         );
     }

@@ -13,7 +13,7 @@ final class MermaidSyntaxError extends MermaidImporterException
     {
         parent::__construct(
             ekCode: 'EK-LOADER-004',
-            message: 'Error de sintaxis Mermaid.',
+            message: 'Mermaid syntax error.',
             context: $context,
         );
     }

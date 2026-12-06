@@ -13,14 +13,14 @@ final class SdkApiCompatibilityException extends ExecKernelException
     {
         parent::__construct(
             ekCode: 'EK-VERSION-100',
-            message: 'Versión SDK/API incompatible.',
+            message: 'Incompatible SDK/API version.',
             context: [
                 'sdk_version' => $sdkVersion,
                 'api_version' => $apiVersion,
                 'supported_api_versions' => $supportedApiVersions,
             ],
             httpStatus: 400,
-            hint: 'Actualiza el SDK o usa una versión de API compatible.',
+            hint: 'Update the SDK or use a compatible API version.',
         );
     }
 }

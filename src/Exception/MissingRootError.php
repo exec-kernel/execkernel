@@ -13,7 +13,7 @@ final class MissingRootError extends MermaidImporterException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-001',
-            message: 'No se ha definido nodo raíz en Mermaid.',
+            message: 'Root node not defined in Mermaid.',
             context: $context,
         );
     }

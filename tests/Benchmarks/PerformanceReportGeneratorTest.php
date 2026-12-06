@@ -143,7 +143,7 @@ final class PerformanceReportGeneratorTest extends TestCase
         self::assertStringContainsString('- TTNN p95: 25.10 ms', $markdown);
         self::assertStringContainsString('| TTNN p99 (ms) | 40.20 |', $markdown);
         self::assertStringContainsString('| Throughput (ops/s) | 5200.50 |', $markdown);
-        self::assertStringContainsString('| S1 | 4.20 | 12.80 | 18.50 | N/D |', $markdown);
+        self::assertStringContainsString('| S1 | 4.20 | 12.80 | 18.50 | N/A |', $markdown);
         self::assertStringContainsString('| S2 | 60000 |', $markdown);
         self::assertStringContainsString('| S4 | FAIL |', $markdown);
         self::assertStringNotContainsString('{{summary}}', $markdown);

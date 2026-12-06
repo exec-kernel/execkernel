@@ -30,7 +30,7 @@ final class NodeExecutionTimeExceededException extends PerformanceException
 
         parent::__construct(
             ekCode: 'EK-PERF-001',
-            message: 'Tiempo de ejecución de nodo excedido.',
+            message: 'Node execution time exceeded.',
             context: $context,
         );
     }

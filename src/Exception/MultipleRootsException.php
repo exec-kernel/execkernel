@@ -10,7 +10,7 @@ final class MultipleRootsException extends GraphException
     {
         parent::__construct(
             ekCode: 'EK-GRAPH-002',
-            message: 'El grafo contiene múltiples nodos raíz.',
+            message: 'The graph has multiple root nodes.',
             context: ['root_count' => $count],
         );
     }

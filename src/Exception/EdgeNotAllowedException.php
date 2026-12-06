@@ -10,7 +10,7 @@ final class EdgeNotAllowedException extends EdgeException
     {
         parent::__construct(
             ekCode: 'EK-SELECT-001',
-            message: 'Edge no permitido desde el nodo actual.',
+            message: 'Edge is not allowed from the current node.',
             context: ['edge_id' => $edgeId, 'node_id' => $nodeId],
         );
     }
