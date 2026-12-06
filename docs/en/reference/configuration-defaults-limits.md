@@ -73,7 +73,7 @@ Top-level keys must be strings. `_execkernel`, `_history`, `_integrity` and `_se
 | `transitionRateLimit` | `null` | Optional `TransitionRateLimit(maxTransitions, windowSeconds)`; both positive integers. |
 | `contextPolicy` | `null` | Optional context policy applied to operation candidates. |
 
-The transition rate policy enforces a minimum interval of `ceil(windowSeconds / maxTransitions)` whole seconds between transitions. It is not the API's request-counting window or Nginx's per-IP limiter. [Security policies and credentials](https://docs.execkernel.org/production/security-credentials/) explains the application's remaining responsibilities.
+The transition rate policy enforces a minimum interval of `ceil(windowSeconds / maxTransitions)` whole seconds between transitions. It is not an HTTP request quota at the ingress. [Security policies and credentials](https://docs.execkernel.org/production/security-credentials/) explains the application's remaining responsibilities.
 
 ## Runtime budgets
 
@@ -165,12 +165,8 @@ PHP retries are limited to read-only `inspect`/`status` transport connection or 
 | --- | --- | --- |
 | `sessionStore` | API `NullSessionStore` | The standalone API store interface, distinct from the core store interface. |
 | `metricsRegistry` | `null` | Disabled; explicitly inject an `EndpointMetricsRegistry` to collect HTTP metrics and register the internal route. |
-| `rateLimitRequests` | `30` | Positive integer requests per tracked session/window. |
-| `rateLimitWindowSeconds` | `60` | Positive integer seconds. |
-| `shouldApplyRateLimit` | `null` | Optional predicate; takes precedence over an endpoint list. |
-| `rateLimitTargetEndpoints` | `null` | A nonempty list customizes matching when no predicate is supplied. Omitted or empty uses the middleware default: `/execkernel/session/next` and `/execkernel/session/resume`. |
 
-The request limiter holds process-local state and tracks at most `4096` active session buckets. Its default clock is `time()`. It is not shared across workers. The bundled deployment explicitly supplies a predicate that disables this limiter and uses ingress limiting instead.
+The API has no built-in HTTP request quota. Configure request limiting at the ingress or in your integration. The dependency-array bootstrap accepts only `engine`, `loader`, `session_store` and `metrics_registry`; unknown keys are rejected.
 
 ## Deployment environment and ingress
 

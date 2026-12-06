@@ -260,7 +260,7 @@ This illustrates a missing or expired session. The actual request supplies or re
 | `EK-ENGINE-500` | 503 | Deployment bootstrap/backend unavailable |
 | `EK-INPUT-400` | 413 | Nginx request body limit |
 
-The session limiter created by `createApp` can add `session_id`, `window_seconds` and `max_requests` to `details`. Nginx's rate-limit envelope includes `http` and `trace_id`. These are different producers of the same API code.
+Nginx uses `EK-RATE-429` for ingress request limits, with only `http` and `trace_id` in the error details. The engine returns `EK-SEC-POL-003` when its optional transition-frequency policy rejects a choice.
 
 The standalone mapper preserves known safe domain codes and uses fixed public messages; it never serializes the underlying exception context. Unknown or internal failures return a generic server error. The Core HTTP middleware has a separate response envelope and shares the known status mapping.
 

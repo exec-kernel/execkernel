@@ -260,7 +260,7 @@ El ejemplo representa una sesión ausente o caducada. La petición real aporta o
 | `EK-ENGINE-500` | 503 | Bootstrap/backend no disponible |
 | `EK-INPUT-400` | 413 | Límite de cuerpo de Nginx |
 
-El limitador de sesión creado por `createApp` puede añadir `session_id`, `window_seconds` y `max_requests` a `details`. El envelope de Nginx incluye `http` y `trace_id`. Son productores distintos del mismo código API.
+Nginx utiliza `EK-RATE-429` para los límites de peticiones en el ingreso, con sólo `http` y `trace_id` en los detalles del error. El motor devuelve `EK-SEC-POL-003` cuando su política opcional de frecuencia de transiciones rechaza una elección.
 
 El mapper de la API conserva los códigos conocidos y seguros del dominio, con mensajes públicos fijos; nunca serializa el contexto de la excepción original. Los fallos internos o desconocidos devuelven un error genérico de servidor. El middleware HTTP del core tiene un envelope distinto y comparte la correspondencia de estados conocidos.
 

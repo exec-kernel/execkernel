@@ -73,7 +73,7 @@ Las claves superiores deben ser strings. `_execkernel`, `_history`, `_integrity`
 | `transitionRateLimit` | `null` | `TransitionRateLimit(maxTransitions, windowSeconds)` opcional; ambos enteros positivos. |
 | `contextPolicy` | `null` | Política de contexto opcional aplicada a los candidatos de operación. |
 
-La política de frecuencia de transición exige un intervalo mínimo de `ceil(windowSeconds / maxTransitions)` segundos enteros entre transiciones. No es la ventana de recuento de peticiones de API ni el limitador por IP de Nginx. [Políticas de seguridad y credenciales](https://docs.execkernel.org/es/production/security-credentials/) explica las responsabilidades de la aplicación.
+La política de frecuencia de transición exige un intervalo mínimo de `ceil(windowSeconds / maxTransitions)` segundos enteros entre transiciones. No es la cuota de peticiones HTTP en el ingreso. [Políticas de seguridad y credenciales](https://docs.execkernel.org/es/production/security-credentials/) explica las responsabilidades de la aplicación.
 
 ## Presupuestos del runtime
 
@@ -165,12 +165,8 @@ Los reintentos PHP se limitan a `inspect`/`status` de solo lectura y excepciones
 | --- | --- | --- |
 | `sessionStore` | `NullSessionStore` de API | Interfaz de store de la API independiente, distinta de la interfaz del core. |
 | `metricsRegistry` | `null` | Desactivado; inyecta explícitamente un `EndpointMetricsRegistry` para recoger métricas HTTP y registrar la ruta interna. |
-| `rateLimitRequests` | `30` | Entero positivo de peticiones por sesión y ventana. |
-| `rateLimitWindowSeconds` | `60` | Entero positivo en segundos. |
-| `shouldApplyRateLimit` | `null` | Predicado opcional; tiene prioridad sobre la lista de endpoints. |
-| `rateLimitTargetEndpoints` | `null` | Una lista no vacía personaliza la coincidencia si no hay predicado. Omitida o vacía utiliza los endpoints por defecto: `/execkernel/session/next` y `/execkernel/session/resume`. |
 
-El limitador de peticiones mantiene estado local al proceso y admite hasta `4096` grupos activos de sesión. Su reloj por defecto es `time()`. No comparte contadores entre workers. El despliegue incluido aporta expresamente un predicado que desactiva este limitador y utiliza el límite de entrada.
+La API no incluye una cuota de peticiones HTTP. Configura los límites en el ingreso o en tu integración. El bootstrap mediante array de dependencias acepta únicamente `engine`, `loader`, `session_store` y `metrics_registry`; rechaza las claves desconocidas.
 
 ## Entorno del despliegue y entrada HTTP
 
