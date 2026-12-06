@@ -49,12 +49,12 @@ function cliHelp($stream):void
     fwrite($stream, "  scaffold list [--family=wizard --format=json --status=pending --json]\n");
     fwrite(
         $stream,
-        "  scaffold init --template=wizard_onboarding_v1 --version=v1 --family=wizard"
+        "  scaffold init --template=wizard_workspace_v1 --version=v1 --family=wizard"
         . " [--output=./templates --dry-run=false --json]\n",
     );
     fwrite(
         $stream,
-        "  scaffold export --template=wizard_onboarding_v1 --version=v1 --format=json"
+        "  scaffold export --template=wizard_onboarding_v1.1 --version=v1.1 --format=json"
         . " --output=./out [--json]\n",
     );
     fwrite(

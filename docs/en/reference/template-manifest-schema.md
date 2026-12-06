@@ -13,7 +13,7 @@ The root must be a JSON object with exactly these six required properties. Addit
 
 | Property | Type | Accepted value |
 | --- | --- | --- |
-| `templateCode` | string | `{family}_{use_case}_{version}`; for example, `wizard_onboarding_v1`. The use case contains lowercase letters and digits, with underscore-separated segments. |
+| `templateCode` | string | `{family}_{use_case}_{version}`; for example, `wizard_onboarding_v1.1`. The use case contains lowercase letters and digits, with underscore-separated segments. |
 | `version` | string | `v` followed by one, two or three numeric components: `v1`, `v1.2` or `v1.2.3`. |
 | `family` | string | `wizard`, `decision_tree`, `eligibility` or `funnel`. |
 | `status` | string | `pending` or `published`. |
@@ -26,20 +26,20 @@ All required string fields must be nonblank UTF-8. Duplicate JSON object keys ar
 
 ## A published manifest
 
-This is the bundled onboarding wizard's manifest. Its description is catalogue data and remains in its source language:
+This is the bundled onboarding wizard's manifest. Its catalogue description is in English, and its graph supports English and Spanish:
 
 ```json
 {
-  "templateCode": "wizard_onboarding_v1",
-  "version": "v1",
+  "templateCode": "wizard_onboarding_v1.1",
+  "version": "v1.1",
   "family": "wizard",
   "status": "published",
   "supportedFormats": ["json"],
-  "description": "Wizard básico de onboarding con paso inicial y resultado final."
+  "description": "A basic bilingual onboarding wizard with an initial step and a terminal result."
 }
 ```
 
-The identity selects `wizard/wizard_onboarding_v1/v1`. `published` permits export after catalogue validation. `["json"]` says that the package has a JSON graph; it does not request conversion from another representation.
+The identity selects `wizard/wizard_onboarding_v1.1/v1.1`. `published` permits export after catalogue validation. `["json"]` says that the package has a JSON graph; it does not request conversion from another representation.
 
 Download the [manifest](https://docs.execkernel.org/examples/reference/template-onboarding-manifest.json) and the [schema](https://docs.execkernel.org/examples/reference/template-manifest.schema.json). A generic schema validator checks the schema properties; the CLI catalogue check also verifies the package relationships below.
 
@@ -50,8 +50,8 @@ The catalogue root is `resources/templates` in the core package. Each version ha
 ```text
 resources/templates/
   wizard/
-    wizard_onboarding_v1/
-      v1/
+    wizard_onboarding_v1.1/
+      v1.1/
         json/graph.json
         meta/manifest.json
         meta/README.md
@@ -83,14 +83,14 @@ For the manifest above, this command copies the selected graph and its README:
 
 ```sh
 php bin/execkernel scaffold export \
-  --template=wizard_onboarding_v1 \
-  --version=v1 \
+  --template=wizard_onboarding_v1.1 \
+  --version=v1.1 \
   --format=json \
   --output=./exported-onboarding
 ```
 
 The output contains `graph.json` and `README.md`. Export copies their bytes; it does not substitute parameters, rewrite graph identity, generate another format or copy the manifest. The target files must not already exist. Scaffold output paths reject parent traversal, stream URLs and symlink traversal.
 
-A template must be `published`, and the requested format must appear in its `supportedFormats`. The current catalogue contains eight published templates across the four families, all with JSON only. The schema's DSL and Mermaid options describe formats a package may provide; they do not establish that the current packages contain those resources.
+A template must be `published`, and the requested format must appear in its `supportedFormats`. The current catalogue contains nine published templates across the four families, all with JSON only. The schema's DSL and Mermaid options describe formats a package may provide; they do not establish that the current packages contain those resources.
 
 Malformed manifests, mismatched identities/layouts, unavailable declared files, pending export and unsupported template formats raise graph validation failures, commonly `EK-VALID-001`. General output I/O failures use the CLI's failure handling. See [CLI commands, options and exit codes](https://docs.execkernel.org/reference/cli-commands/) for machine-readable envelopes and exit statuses.

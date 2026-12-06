@@ -13,7 +13,7 @@ La raíz debe ser un objeto JSON con exactamente estas seis propiedades obligato
 
 | Propiedad | Tipo | Valor admitido |
 | --- | --- | --- |
-| `templateCode` | string | `{family}_{use_case}_{version}`; por ejemplo, `wizard_onboarding_v1`. El caso de uso contiene letras minúsculas y dígitos, con segmentos separados por guiones bajos. |
+| `templateCode` | string | `{family}_{use_case}_{version}`; por ejemplo, `wizard_onboarding_v1.1`. El caso de uso contiene letras minúsculas y dígitos, con segmentos separados por guiones bajos. |
 | `version` | string | `v` seguida de uno, dos o tres componentes numéricos: `v1`, `v1.2` o `v1.2.3`. |
 | `family` | string | `wizard`, `decision_tree`, `eligibility` o `funnel`. |
 | `status` | string | `pending` o `published`. |
@@ -26,20 +26,20 @@ Todos los campos string obligatorios deben contener texto UTF-8 que no esté en 
 
 ## Un manifiesto publicado
 
-Este es el manifiesto del wizard de onboarding incluido en el catálogo:
+Este es el manifiesto del wizard de onboarding incluido en el catálogo. Su descripción está en inglés y el grafo admite inglés y español:
 
 ```json
 {
-  "templateCode": "wizard_onboarding_v1",
-  "version": "v1",
+  "templateCode": "wizard_onboarding_v1.1",
+  "version": "v1.1",
   "family": "wizard",
   "status": "published",
   "supportedFormats": ["json"],
-  "description": "Wizard básico de onboarding con paso inicial y resultado final."
+  "description": "A basic bilingual onboarding wizard with an initial step and a terminal result."
 }
 ```
 
-La identidad selecciona `wizard/wizard_onboarding_v1/v1`. `published` permite exportar después de validar el catálogo. `["json"]` indica que el paquete contiene un grafo JSON; no solicita convertir otra representación.
+La identidad selecciona `wizard/wizard_onboarding_v1.1/v1.1`. `published` permite exportar después de validar el catálogo. `["json"]` indica que el paquete contiene un grafo JSON; no solicita convertir otra representación.
 
 Puedes descargar el [manifiesto](https://docs.execkernel.org/examples/reference/template-onboarding-manifest.json) y el [schema](https://docs.execkernel.org/examples/reference/template-manifest.schema.json). Un validador genérico comprueba las propiedades del schema; la comprobación de catálogo de la CLI verifica además las relaciones del paquete que se describen a continuación.
 
@@ -50,8 +50,8 @@ La raíz del catálogo es `resources/templates` dentro del paquete core. Cada ve
 ```text
 resources/templates/
   wizard/
-    wizard_onboarding_v1/
-      v1/
+    wizard_onboarding_v1.1/
+      v1.1/
         json/graph.json
         meta/manifest.json
         meta/README.md
@@ -83,14 +83,14 @@ Con el manifiesto anterior, este comando copia el grafo seleccionado y su README
 
 ```sh
 php bin/execkernel scaffold export \
-  --template=wizard_onboarding_v1 \
-  --version=v1 \
+  --template=wizard_onboarding_v1.1 \
+  --version=v1.1 \
   --format=json \
   --output=./exported-onboarding
 ```
 
 La salida contiene `graph.json` y `README.md`. La exportación copia sus bytes: no sustituye parámetros, cambia la identidad, genera otro formato ni copia el manifiesto. Los archivos de destino no deben existir. Las rutas de salida de scaffold rechazan navegación hacia directorios superiores, URLs de streams y recorrido mediante enlaces simbólicos.
 
-La plantilla debe estar `published` y el formato solicitado debe figurar en `supportedFormats`. El catálogo actual contiene ocho plantillas publicadas repartidas entre las cuatro familias, todas únicamente con JSON. Las opciones DSL y Mermaid del schema describen formatos que un paquete puede aportar; no afirman que los paquetes actuales contengan esos recursos.
+La plantilla debe estar `published` y el formato solicitado debe figurar en `supportedFormats`. El catálogo actual contiene nueve plantillas publicadas repartidas entre las cuatro familias, todas únicamente con JSON. Las opciones DSL y Mermaid del schema describen formatos que un paquete puede aportar; no afirman que los paquetes actuales contengan esos recursos.
 
 Los manifiestos incorrectos, las identidades o estructuras incoherentes, los archivos declarados ausentes, la exportación de una plantilla pendiente y los formatos no soportados producen fallos de validación de grafo, habitualmente `EK-VALID-001`. Los errores generales de escritura utilizan el tratamiento de fallos de la CLI. [Comandos, opciones y códigos de salida de la CLI](https://docs.execkernel.org/es/reference/cli-commands/) detalla sus envelopes y estados de salida.

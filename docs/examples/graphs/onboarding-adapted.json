@@ -1,8 +1,9 @@
 {
   "graphCode": "workspace_onboarding",
   "rootNodeId": 1,
-  "defaultLang": "es",
+  "defaultLang": "en",
   "allowedLangs": [
+    "en",
     "es"
   ],
   "nodes": [
@@ -25,6 +26,12 @@
   "labels": [
     {
       "edgeId": 1,
+      "lang": "en",
+      "text": "Continue",
+      "description": "Proceed to the result."
+    },
+    {
+      "edgeId": 1,
       "lang": "es",
       "text": "Continuar",
       "description": "Avanza al resultado."
@@ -32,6 +39,20 @@
   ],
   "conditions": [],
   "metadata": [
+    {
+      "nodeId": 1,
+      "lang": "en",
+      "title": "Set up your workspace",
+      "subtitle": "Initial step",
+      "description": "Select Continue to proceed."
+    },
+    {
+      "nodeId": 2,
+      "lang": "en",
+      "title": "Onboarding complete",
+      "subtitle": "Final result",
+      "description": "End of the base flow."
+    },
     {
       "nodeId": 1,
       "lang": "es",
@@ -51,8 +72,17 @@
     {
       "nodeId": 2,
       "type": "content",
+      "content": "Your workspace is ready to use.",
+      "lang": "en"
+    },
+    {
+      "nodeId": 2,
+      "type": "content",
       "content": "Tu espacio está listo para trabajar.",
       "lang": "es"
     }
-  ]
+  ],
+  "graphVersion": "1.1.0",
+  "dslVersion": "1.0",
+  "schemaVersion": "1.0"
 }

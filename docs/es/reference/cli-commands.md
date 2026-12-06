@@ -54,7 +54,7 @@ Desde el checkout, la plantilla de onboarding incluida aporta una entrada comple
 
 ```sh
 php bin/execkernel validate \
-  resources/templates/wizard/wizard_onboarding_v1/v1/json/graph.json \
+  resources/templates/wizard/wizard_onboarding_v1.1/v1.1/json/graph.json \
   --json
 ```
 
