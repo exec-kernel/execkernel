@@ -1,0 +1,10 @@
+{
+  "templateCode": "funnel_signup_capture_v1.1",
+  "version": "v1.1",
+  "family": "funnel",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "A basic bilingual signup capture funnel with a terminal result."
+}

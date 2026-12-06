@@ -1,0 +1,10 @@
+{
+  "templateCode": "wizard_product_setup_v1.1",
+  "version": "v1.1",
+  "family": "wizard",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "A basic bilingual product setup wizard with a terminal result."
+}

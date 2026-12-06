@@ -1,0 +1,10 @@
+{
+  "templateCode": "eligibility_subsidy_check_v1.1",
+  "version": "v1.1",
+  "family": "eligibility",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "A minimal bilingual starter for subsidy eligibility checks."
+}

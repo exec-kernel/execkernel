@@ -1,0 +1,10 @@
+{
+  "templateCode": "decision_tree_support_routing_v1.1",
+  "version": "v1.1",
+  "family": "decision_tree",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "A minimal bilingual starter for routing support requests."
+}

@@ -18,10 +18,11 @@ vendor/bin/execkernel scaffold list --family=wizard --status=published --format=
 The relevant entries are:
 
 ```text
-Templates: 3
+Templates: 4
   - wizard_onboarding_v1 (v1) [wizard] published formats=json
   - wizard_onboarding_v1.1 (v1.1) [wizard] published formats=json
   - wizard_product_setup_v1 (v1) [wizard] published formats=json
+  - wizard_product_setup_v1.1 (v1.1) [wizard] published formats=json
 ```
 
 Each entry identifies the template code, its package version, its publication status and the formats it actually supplies. We choose `wizard_onboarding_v1.1`, `v1.1`, `json`. A `pending` package is not exportable, and selecting a format does not create a representation that the package has not declared.

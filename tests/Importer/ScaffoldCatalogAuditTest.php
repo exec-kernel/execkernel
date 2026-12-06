@@ -185,12 +185,12 @@ final class ScaffoldCatalogAuditTest extends TestCase
     }
     public function testOfficialCatalogFiltersMatchPhysicalFormats():void{
         [$rc,$d,$out,$err]=$this->invoke(['scaffold','list','--status=published','--format=json']);
-        self::assertSame(0,$rc,$out.$err);self::assertSame(9,$d['summary']['templates']);
+        self::assertSame(0,$rc,$out.$err);self::assertSame(16,$d['summary']['templates']);
         $rows=$d['data']['templates'];$codes=array_column($rows,'templateCode');$sorted=$codes;sort($sorted,SORT_STRING);
-        self::assertSame($sorted,$codes);self::assertCount(9,array_unique($codes));
+        self::assertSame($sorted,$codes);self::assertCount(16,array_unique($codes));
         foreach(['wizard','decision_tree','eligibility','funnel'] as $family){
             [$rc,$d]=$this->invoke(['scaffold','list','--family='.$family]);
-            self::assertSame(0,$rc);self::assertSame($family==='wizard'?3:2,$d['summary']['templates']);
+            self::assertSame(0,$rc);self::assertSame(4,$d['summary']['templates']);
         }
         foreach(['dsl','mermaid'] as $format){
             [$rc,$d]=$this->invoke(['scaffold','list','--format='.$format]);
@@ -263,9 +263,36 @@ final class ScaffoldCatalogAuditTest extends TestCase
         self::assertSame($end->payload,$engine->resume($graph,$end->state,$lang)->payload);
     }
 
-    public function testBilingualOnboardingExportAndDefaultLanguage():void{
-        $code='wizard_onboarding_v1.1';
-        $original=$this->root.'/resources/templates/wizard/'.$code.'/v1.1';
+    public static function bilingualTemplates():iterable{
+        yield 'wizard onboarding'=>['wizard','wizard_onboarding_v1.1',
+            ['Getting started','Onboarding complete','Continue','You have completed the onboarding flow.'],
+            ['Onboarding inicial','Onboarding completado','Continuar','Has completado el flujo de onboarding.']];
+        yield 'wizard product setup'=>['wizard','wizard_product_setup_v1.1',
+            ['Product setup','Setup complete','Continue','The basic product setup is complete.'],
+            ['Configuración de producto','Configuración lista','Continuar','La configuración básica del producto está lista.']];
+        yield 'issue triage'=>['decision_tree','decision_tree_issue_triage_v1.1',
+            ['Issue triage','Triage result','Continue','A basic resolution path has been determined.'],
+            ['Triaje de incidencia','Resultado de triaje','Continuar','Se ha determinado una ruta de resolución básica.']];
+        yield 'support routing'=>['decision_tree','decision_tree_support_routing_v1.1',
+            ['Support routing','Support route assigned','Continue','The request has been assigned to the appropriate route.'],
+            ['Routing de soporte','Ruta de soporte asignada','Continuar','La solicitud se ha asignado a la ruta adecuada.']];
+        yield 'membership check'=>['eligibility','eligibility_membership_check_v1.1',
+            ['Membership check','Membership result','Continue','The basic membership check is complete.'],
+            ['Chequeo de membresía','Resultado de membresía','Continuar','Se ha completado la validación básica de membresía.']];
+        yield 'subsidy check'=>['eligibility','eligibility_subsidy_check_v1.1',
+            ['Subsidy check','Eligibility result','Continue','The basic eligibility check is complete.'],
+            ['Chequeo de subsidio','Resultado de elegibilidad','Continuar','Se ha completado la validación básica de elegibilidad.']];
+        yield 'demo request'=>['funnel','funnel_demo_request_v1.1',
+            ['Demo request','Request received','Continue','We have recorded the demo request.'],
+            ['Solicitud de demo','Solicitud recibida','Continuar','Hemos registrado la solicitud de demo.']];
+        yield 'signup capture'=>['funnel','funnel_signup_capture_v1.1',
+            ['Signup details','Signup details captured','Continue','The basic signup information has been captured.'],
+            ['Captura de registro','Registro capturado','Continuar','Se ha capturado la información básica de registro.']];
+    }
+
+    #[DataProvider('bilingualTemplates')]
+    public function testBilingualExportAndDefaultLanguage(string $family,string $code,array $english,array $spanish):void{
+        $original=$this->root.'/resources/templates/'.$family.'/'.$code.'/v1.1';
         $args=['scaffold','export','--template='.$code,'--version=v1.1','--format=json','--output=@dir/export'];
         [$rc,$d,$out,$err]=$this->invoke($args);
         self::assertSame(0,$rc,$out.$err);
@@ -280,10 +307,7 @@ final class ScaffoldCatalogAuditTest extends TestCase
         self::assertSame('1.1.0',$graph->graphVersion);
         self::assertSame('en',$graph->defaultLang);
         self::assertSame(['en','es'],$graph->allowedLangs);
-        foreach ([
-            'en'=>['Getting started','Onboarding complete','Continue','You have completed the onboarding flow.'],
-            'es'=>['Onboarding inicial','Onboarding completado','Continuar','Has completado el flujo de onboarding.'],
-        ] as $lang=>$expected) {
+        foreach (['en'=>$english,'es'=>$spanish] as $lang=>$expected) {
             $this->assertLocalizedFlow($graph,1,$lang,$expected);
             [$rc,$explain,$out,$err]=$this->invoke(['explain','@dir/export/graph.json','--lang='.$lang]);
             self::assertSame(0,$rc,$out.$err);
@@ -294,8 +318,8 @@ final class ScaffoldCatalogAuditTest extends TestCase
         [$rc,$explain,$out,$err]=$this->invoke(['explain','@dir/export/graph.json']);
         self::assertSame(0,$rc,$out.$err);
         self::assertSame('en',$explain['data']['lang']);
-        self::assertSame('Getting started',$explain['data']['nodes'][0]['title']);
-        self::assertSame('Continue',$explain['data']['nodes'][0]['edges'][0]['label']);
+        self::assertSame($english[0],$explain['data']['nodes'][0]['title']);
+        self::assertSame($english[2],$explain['data']['nodes'][0]['edges'][0]['label']);
         $this->rejects($args);
     }
 

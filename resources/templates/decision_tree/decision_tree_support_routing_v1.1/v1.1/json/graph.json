@@ -1,0 +1,88 @@
+{
+  "graphCode": "decision_tree_support_routing_v1.1",
+  "rootNodeId": 1,
+  "defaultLang": "en",
+  "allowedLangs": [
+    "en",
+    "es"
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "isTerminal": false
+    },
+    {
+      "id": 2,
+      "isTerminal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 1,
+      "fromNode": 1,
+      "toNode": 2
+    }
+  ],
+  "labels": [
+    {
+      "edgeId": 1,
+      "lang": "en",
+      "text": "Continue",
+      "description": "Proceed to the result."
+    },
+    {
+      "edgeId": 1,
+      "lang": "es",
+      "text": "Continuar",
+      "description": "Avanza al resultado."
+    }
+  ],
+  "conditions": [],
+  "metadata": [
+    {
+      "nodeId": 1,
+      "lang": "en",
+      "title": "Support routing",
+      "subtitle": "Initial step",
+      "description": "Select Continue to proceed."
+    },
+    {
+      "nodeId": 2,
+      "lang": "en",
+      "title": "Support route assigned",
+      "subtitle": "Final result",
+      "description": "End of the base flow."
+    },
+    {
+      "nodeId": 1,
+      "lang": "es",
+      "title": "Routing de soporte",
+      "subtitle": "Paso inicial",
+      "description": "Selecciona continuar para avanzar."
+    },
+    {
+      "nodeId": 2,
+      "lang": "es",
+      "title": "Ruta de soporte asignada",
+      "subtitle": "Resultado final",
+      "description": "Fin del flujo base."
+    }
+  ],
+  "outputs": [
+    {
+      "nodeId": 2,
+      "type": "content",
+      "content": "The request has been assigned to the appropriate route.",
+      "lang": "en"
+    },
+    {
+      "nodeId": 2,
+      "type": "content",
+      "content": "La solicitud se ha asignado a la ruta adecuada.",
+      "lang": "es"
+    }
+  ],
+  "graphVersion": "1.1.0",
+  "dslVersion": "1.0",
+  "schemaVersion": "1.0"
+}

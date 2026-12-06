@@ -1,0 +1,10 @@
+{
+  "templateCode": "funnel_demo_request_v1.1",
+  "version": "v1.1",
+  "family": "funnel",
+  "status": "published",
+  "supportedFormats": [
+    "json"
+  ],
+  "description": "A basic bilingual demo request funnel with a terminal result."
+}

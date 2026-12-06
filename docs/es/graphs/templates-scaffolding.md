@@ -18,10 +18,11 @@ vendor/bin/execkernel scaffold list --family=wizard --status=published --format=
 Estas son las entradas relevantes:
 
 ```text
-Templates: 3
+Templates: 4
   - wizard_onboarding_v1 (v1) [wizard] published formats=json
   - wizard_onboarding_v1.1 (v1.1) [wizard] published formats=json
   - wizard_product_setup_v1 (v1) [wizard] published formats=json
+  - wizard_product_setup_v1.1 (v1.1) [wizard] published formats=json
 ```
 
 Cada entrada identifica el código de la plantilla, la versión del paquete, su estado de publicación y los formatos que suministra. Elegimos `wizard_onboarding_v1.1`, `v1.1`, `json`. Un paquete con estado `pending` no se puede exportar, y seleccionar un formato no crea una representación que el paquete no haya declarado.
