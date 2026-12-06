@@ -164,7 +164,7 @@ Los reintentos PHP se limitan a `inspect`/`status` de solo lectura y excepciones
 | Opción | Valor por defecto | Alcance |
 | --- | --- | --- |
 | `sessionStore` | `NullSessionStore` de API | Interfaz de store de la API independiente, distinta de la interfaz del core. |
-| `metricsRegistry` | `EndpointMetricsRegistry` nuevo | Métricas de esta instancia de aplicación. |
+| `metricsRegistry` | `null` | Desactivado; inyecta explícitamente un `EndpointMetricsRegistry` para recoger métricas HTTP y registrar la ruta interna. |
 | `rateLimitRequests` | `30` | Entero positivo de peticiones por sesión y ventana. |
 | `rateLimitWindowSeconds` | `60` | Entero positivo en segundos. |
 | `shouldApplyRateLimit` | `null` | Predicado opcional; tiene prioridad sobre la lista de endpoints. |

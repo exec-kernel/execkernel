@@ -164,7 +164,7 @@ PHP retries are limited to read-only `inspect`/`status` transport connection or 
 | Option | Default | Scope |
 | --- | --- | --- |
 | `sessionStore` | API `NullSessionStore` | The standalone API store interface, distinct from the core store interface. |
-| `metricsRegistry` | New `EndpointMetricsRegistry` | Metrics for this application instance. |
+| `metricsRegistry` | `null` | Disabled; explicitly inject an `EndpointMetricsRegistry` to collect HTTP metrics and register the internal route. |
 | `rateLimitRequests` | `30` | Positive integer requests per tracked session/window. |
 | `rateLimitWindowSeconds` | `60` | Positive integer seconds. |
 | `shouldApplyRateLimit` | `null` | Optional predicate; takes precedence over an endpoint list. |
