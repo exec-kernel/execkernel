@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use ExecKernel\Domain\Engine\FixedTimeProvider;
 use ExecKernel\Domain\Graph\{Graph, Node, Edge};
-use ExecKernel\Exception\{ExecKernelException, GraphValidationException, RaulCycleException};
+use ExecKernel\Exception\{ExecKernelException, GraphValidationException, CycleBreakerViolationException};
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 use ExecKernel\Infrastructure\Importer\{SchemaImporter, MermaidImporter};
 use ExecKernel\Infrastructure\Loader\{ArrayGraphLoader, DslGraphLoader, GraphChecksumCalculator, JsonGraphLoader, LocalGraphLoader};
@@ -94,7 +94,7 @@ final class ExplicitRootAuditTest extends TestCase
         try {
             $engine->choose($graph, $state, 101, 'es');
             self::fail('Previously used edge must stay blocked on return to root.');
-        } catch (RaulCycleException $e) {
+        } catch (CycleBreakerViolationException $e) {
             self::assertSame('EK-SEC-CYC-001', $e->ekCode);
             self::assertSame($before, $state->toArray());
         }

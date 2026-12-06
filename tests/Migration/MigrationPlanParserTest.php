@@ -13,7 +13,7 @@ final class MigrationPlanParserTest extends TestCase
     {
         $payload = json_encode([
             'version' => '1.0.0-mig.020',
-            'author' => 'raul.piera',
+            'author' => 'example.author',
             'description' => 'Migración JSON',
             'actions' => [
                 ['type' => 'ADD_NODE', 'nodeId' => 3, 'metadata' => ['title' => ['es' => 'FAQ']]],
@@ -24,7 +24,7 @@ final class MigrationPlanParserTest extends TestCase
         $plan = $parser->parseString($payload, 'json');
 
         self::assertSame('1.0.0-mig.020', $plan->version);
-        self::assertSame('raul.piera', $plan->author);
+        self::assertSame('example.author', $plan->author);
         self::assertSame('Migración JSON', $plan->description);
         self::assertCount(1, $plan->actions);
     }
@@ -33,7 +33,7 @@ final class MigrationPlanParserTest extends TestCase
     {
         $payload = <<<YAML
 version: "1.0.0-mig.021"
-author: "raul.piera"
+author: "example.author"
 description: "Migración YAML"
 actions:
   - type: ADD_EDGE
@@ -46,7 +46,7 @@ YAML;
         $plan = $parser->parseString($payload, 'yaml');
 
         self::assertSame('1.0.0-mig.021', $plan->version);
-        self::assertSame('raul.piera', $plan->author);
+        self::assertSame('example.author', $plan->author);
         self::assertSame('Migración YAML', $plan->description);
         self::assertCount(1, $plan->actions);
         self::assertSame('ADD_EDGE', $plan->actions[0]['type']);
@@ -55,7 +55,7 @@ YAML;
     public function testInvalidPayloadThrowsException(): void
     {
         $payload = json_encode([
-            'author' => 'raul.piera',
+            'author' => 'example.author',
             'actions' => ['invalid'],
         ], JSON_THROW_ON_ERROR);
 

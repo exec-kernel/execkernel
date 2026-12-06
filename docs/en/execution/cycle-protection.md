@@ -51,11 +51,11 @@ The ordinary node payload already describes this choice as blocked. These are th
 
 Your application can disable or explain the choice using that result. A direct request remains protected even if an old screen still offers it.
 
-For a local PHP integration, the rejected choice throws `RaulCycleException`. In the following fragment, `$engine` is the configured core engine, `$graph` is the loaded request-preparation graph, `$state` is the state after `201`, `206`, `203`, still with `readyToSend: false`, and `$lang` is the selected language:
+For a local PHP integration, the rejected choice throws `CycleBreakerViolationException`. In the following fragment, `$engine` is the configured core engine, `$graph` is the loaded request-preparation graph, `$state` is the state after `201`, `206`, `203`, still with `readyToSend: false`, and `$lang` is the selected language:
 
 ```php
 use ExecKernel\Domain\Session\Context;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 
 try {
     $state = $engine->choose(
@@ -65,7 +65,7 @@ try {
         $lang,
         contextUpdates: new Context(['readyToSend' => true]),
     )->state;
-} catch (RaulCycleException $error) {
+} catch (CycleBreakerViolationException $error) {
     $rejection = [
         'ek_code' => $error->ekCode,
         'edge_id' => $error->context['edge_id'],

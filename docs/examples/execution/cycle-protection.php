@@ -6,7 +6,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use ExecKernel\Domain\Engine\FixedTimeProvider;
 use ExecKernel\Domain\Session\Context;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 use ExecKernel\Infrastructure\Loader\JsonGraphLoader;
 
@@ -36,7 +36,7 @@ try {
         contextUpdates: new Context(['readyToSend' => true]),
         timestamp: $timestamp,
     )->state;
-} catch (RaulCycleException $error) {
+} catch (CycleBreakerViolationException $error) {
     $rejection = [
         'ek_code' => $error->ekCode,
         'edge_id' => $error->context['edge_id'],

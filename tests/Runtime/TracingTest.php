@@ -13,7 +13,7 @@ use ExecKernel\Domain\Session\Context;
 use ExecKernel\Domain\Session\History;
 use ExecKernel\Domain\Session\SessionState;
 use ExecKernel\Exception\EdgeNotFoundException;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Infrastructure\Loader\ArrayGraphLoader;
 use ExecKernel\Domain\Engine\FixedTimeProvider;
 use ExecKernel\Observability\ArrayExecKernelLogger;
@@ -152,8 +152,8 @@ final class TracingTest extends TestCase
 
         try {
             $engine->choose($graph, $stepTwo->state, 10, 'es', null, false, 'sess-cycle', $timestamp + 30);
-            self::fail('Expected RaulCycleException to be thrown.');
-        } catch (RaulCycleException) {
+            self::fail('Expected CycleBreakerViolationException to be thrown.');
+        } catch (CycleBreakerViolationException) {
         }
 
         self::assertContains('cyclebreaker.block', $traceEmitter->events());

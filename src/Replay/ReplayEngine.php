@@ -93,7 +93,7 @@ final class ReplayEngine
                 // failures must not become successful comparison reports.
                 if (!$exception instanceof \ExecKernel\Exception\ForbiddenEdgeException
                     && !$exception instanceof \ExecKernel\Exception\ForbiddenEdgePolicyException
-                    && !$exception instanceof \ExecKernel\Exception\RaulCycleException
+                    && !$exception instanceof \ExecKernel\Exception\CycleBreakerViolationException
                     && !$exception instanceof \ExecKernel\Exception\SessionExpiredException
                     && !$exception instanceof \ExecKernel\Exception\TransitionRateLimitExceededException
                     && !$exception instanceof \ExecKernel\Exception\MaxDepthExceededException

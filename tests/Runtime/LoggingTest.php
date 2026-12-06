@@ -13,7 +13,7 @@ use ExecKernel\Domain\Session\Context;
 use ExecKernel\Domain\Session\History;
 use ExecKernel\Domain\Session\SessionState;
 use ExecKernel\Exception\EdgeNotFoundException;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Infrastructure\Loader\ArrayGraphLoader;
 use ExecKernel\Domain\Engine\FixedTimeProvider;
 use ExecKernel\Observability\ArrayExecKernelLogger;
@@ -103,8 +103,8 @@ final class LoggingTest extends TestCase
 
         try {
             $navigator->navigate($graph, $state, 10, null, 'sess-4', $timestamp);
-            self::fail('Expected RaulCycleException was not thrown.');
-        } catch (RaulCycleException) {
+            self::fail('Expected CycleBreakerViolationException was not thrown.');
+        } catch (CycleBreakerViolationException) {
             $log = $this->getLog($logger, 'error', 'Cycle detected');
             self::assertNotNull($log);
             self::assertSame('EK-SEC-CYC-001', $log['context']['ek_code']);

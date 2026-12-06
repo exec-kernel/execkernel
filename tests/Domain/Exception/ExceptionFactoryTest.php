@@ -37,6 +37,23 @@ final class ExceptionFactoryTest extends TestCase
         self::assertSame(['edge_id' => 3, 'node_id' => 4], $exception->context);
     }
 
+    public function testCycleBreakerViolationRetainsItsDistinctContract(): void
+    {
+        $factory = new ExceptionFactory();
+        $cycle = $factory->fromCode('EK-SEC-CYC-001', ['edge_id' => 10]);
+        $reuse = $factory->fromCode('EK-CYCLE-001', ['edge_id' => 10]);
+
+        self::assertInstanceOf(\ExecKernel\Exception\CycleBreakerViolationException::class, $cycle);
+        self::assertSame('EK-SEC-CYC-001', $cycle->ekCode);
+        self::assertSame('Edge repeated in the session.', $cycle->getMessage());
+        self::assertSame(['edge_id' => 10], $cycle->context);
+        self::assertSame('BLOCKER', $cycle->severity);
+        self::assertSame(409, $cycle->httpStatus());
+        self::assertInstanceOf(\ExecKernel\Exception\EdgeReuseException::class, $reuse);
+        self::assertSame('EK-CYCLE-001', $reuse->ekCode);
+        self::assertNotInstanceOf(\ExecKernel\Exception\CycleBreakerViolationException::class, $reuse);
+    }
+
     public function testUnknownCodeFallsBackToGenericException(): void
     {
         $factory = new ExceptionFactory();

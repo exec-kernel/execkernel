@@ -5,7 +5,7 @@ declare(strict_types=1);
 use ExecKernel\Domain\Engine\FixedTimeProvider;
 use ExecKernel\Domain\Graph\{Edge, Graph, Node};
 use ExecKernel\Domain\Session\{Context, SessionState};
-use ExecKernel\Exception\{ExecKernelException, GraphValidationException, RaulCycleException, ForbiddenEdgeException};
+use ExecKernel\Exception\{ExecKernelException, GraphValidationException, CycleBreakerViolationException, ForbiddenEdgeException};
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 use ExecKernel\Infrastructure\Importer\{MermaidImporter, SchemaImporter};
 use ExecKernel\Infrastructure\Loader\{ArrayGraphLoader, DslGraphLoader, JsonGraphLoader};
@@ -157,7 +157,7 @@ final class GraphExecutabilityAuditTest extends TestCase
         try {
             $engine->choose($g, $return->state, 10, 'es');
             self::fail('Used edge cannot be selected again.');
-        } catch (RaulCycleException $e) {
+        } catch (CycleBreakerViolationException $e) {
             self::assertSame('EK-SEC-CYC-001', $e->ekCode);
             self::assertSame($before, $return->state->toArray());
         }

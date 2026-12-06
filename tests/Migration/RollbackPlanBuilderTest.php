@@ -19,7 +19,7 @@ final class RollbackPlanBuilderTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.030',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Agregar FAQ',
             actions: [
                 [
@@ -57,7 +57,7 @@ final class RollbackPlanBuilderTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.040',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Renombrar nodo',
             actions: [
                 [
@@ -90,7 +90,7 @@ final class RollbackPlanBuilderTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.050',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Marcar terminal',
             actions: [
                 [
@@ -118,7 +118,7 @@ final class RollbackPlanBuilderTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.060',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Desactivar edge',
             actions: [
                 [
@@ -146,7 +146,7 @@ final class RollbackPlanBuilderTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.070',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Activar edge',
             actions: [
                 [
@@ -179,7 +179,7 @@ final class RollbackPlanBuilderTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.080',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Actualizar terminal',
             actions: [
                 [

@@ -243,7 +243,7 @@ final class ExceptionFactory implements ExceptionFactoryInterface
             'EK-SEC-CYC-001' => function (array $context, array $meta, array $definition): ExecKernelException {
                 $edgeId = $this->getInt($context, 'edge_id') ?? 0;
 
-                return new RaulCycleException($edgeId);
+                return new CycleBreakerViolationException($edgeId);
             },
             'EK-SEC-CON-001' => function (array $context, array $meta, array $definition): ExecKernelException {
                 $rule = $this->getString($context, 'rule') ?? 'unknown';

@@ -34,7 +34,7 @@ use ExecKernel\Exception\ForbiddenEdgePolicyException;
 use ExecKernel\Exception\InvalidEdgeException;
 use ExecKernel\Exception\InvalidGraphStructureException;
 use ExecKernel\Exception\MaxDepthExceededException;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Exception\NodeExecutionTimeExceededException;
 use ExecKernel\Exception\NavigationTimeExceededException;
 use ExecKernel\Exception\TemporalValidationException;
@@ -357,7 +357,7 @@ final class Navigator
 
         try {
             $this->cycleBreaker->assertEdgeAllowed($edgeId, $state->history, $state->flowId, $sessionId, $timestamp);
-        } catch (RaulCycleException $exception) {
+        } catch (CycleBreakerViolationException $exception) {
             $this->audit('CYCLE_BREAKER_TRIGGERED', $sessionId, [
                 'flow_id' => $state->flowId,
                 'edge_id' => $edgeId,

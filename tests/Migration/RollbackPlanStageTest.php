@@ -22,7 +22,7 @@ final class RollbackPlanStageTest extends TestCase
 
         $plan = new MigrationPlan(
             version: '1.0.0-mig.013',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Agregar FAQ',
             actions: [
                 [

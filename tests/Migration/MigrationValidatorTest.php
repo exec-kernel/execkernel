@@ -17,7 +17,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.002',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Añadir nodo FAQ',
             actions: [
                 [
@@ -64,7 +64,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: $version,
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Versión inválida',
             actions: [
                 ['type' => MigrationAction::ADD_NODE, 'nodeId' => 3],
@@ -83,7 +83,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.005',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Plan sin acciones',
             actions: [],
         );
@@ -100,7 +100,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.004',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Eliminar nodo activo',
             actions: [
                 ['type' => MigrationAction::REMOVE_NODE, 'nodeId' => 1],
@@ -119,7 +119,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.020',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Snapshot sin metadatos activos',
             actions: [
                 [
@@ -145,7 +145,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.006',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Nodo sin metadata',
             actions: [
                 ['type' => MigrationAction::ADD_NODE, 'nodeId' => 3],
@@ -164,7 +164,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.016',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Nodo duplicado en modo idempotente',
             actions: [
                 [
@@ -185,7 +185,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.017',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Edge duplicado en modo idempotente',
             actions: [
                 ['type' => MigrationAction::ADD_EDGE, 'edgeId' => 10, 'from' => 1, 'to' => 2],
@@ -202,7 +202,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.018',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Regla duplicada en modo idempotente',
             actions: [
                 [
@@ -230,7 +230,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.013',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Labels inválidos',
             actions: [
                 ['type' => MigrationAction::UPDATE_EDGE_LABELS, 'edgeId' => 10, 'labels' => 'invalid'],
@@ -249,7 +249,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.007',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Rename sin title',
             actions: [
                 ['type' => MigrationAction::RENAME_NODE, 'nodeId' => 1, 'lang' => 'es'],
@@ -271,7 +271,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.019',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Set title inválido',
             actions: [$action],
         );
@@ -288,7 +288,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.008',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Regla sin payload',
             actions: [
                 ['type' => MigrationAction::ADD_RULE, 'edgeId' => 10],
@@ -307,7 +307,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.020',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Traducción sin metadata',
             actions: [
                 ['type' => MigrationAction::ADD_TRANSLATION, 'nodeId' => 1, 'lang' => 'es'],
@@ -326,7 +326,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.009',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Edge sin label en modo estricto',
             actions: [
                 ['type' => MigrationAction::ADD_EDGE, 'edgeId' => 11, 'from' => 1, 'to' => 2],
@@ -344,7 +344,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.021',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Eliminar nodo con outputs',
             actions: [
                 ['type' => MigrationAction::REMOVE_EDGE, 'edgeId' => 10],
@@ -362,7 +362,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.010',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Versión requerida',
             actions: [
                 ['type' => MigrationAction::CREATE_FLOW_VERSION],
@@ -381,7 +381,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.011',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'SemVer inválido',
             actions: [
                 ['type' => MigrationAction::CREATE_FLOW_VERSION, 'value' => '1.0'],
@@ -400,7 +400,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.012',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Set default inexistente',
             actions: [
                 ['type' => MigrationAction::SET_DEFAULT_FLOW_VERSION, 'value' => '2.0.0'],
@@ -419,7 +419,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.013',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Deprecate inexistente',
             actions: [
                 ['type' => MigrationAction::DEPRECATE_FLOW_VERSION, 'value' => '2.0.0'],
@@ -441,7 +441,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.014',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Snapshot sin metadatos de versión',
             actions: [
                 ['type' => MigrationAction::ADD_NODE, 'nodeId' => 3, 'metadata' => ['title' => ['es' => 'FAQ']]],
@@ -463,7 +463,7 @@ final class MigrationValidatorTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.015',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Snapshot sin graph_code',
             actions: [
                 ['type' => MigrationAction::ADD_NODE, 'nodeId' => 3, 'metadata' => ['title' => ['es' => 'FAQ']]],

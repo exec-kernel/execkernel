@@ -138,7 +138,7 @@ Download the [catalogue and exception index](https://docs.execkernel.org/example
 | `EK-PERF-003` | Payload size or context entry limit exceeded. | `BLOCKER` | `ContextLimitExceededException`, `PayloadTooLargeException` |
 | `EK-SEC-NAV-001` | Invalid edge for the current node. | `BLOCKER` | `InvalidEdgeException` |
 | `EK-SEC-NAV-002` | Edge blocked by its conditions. | `BLOCKER` | `ForbiddenEdgeException` |
-| `EK-SEC-CYC-001` | Repeated edge in the session. | `BLOCKER` | `RaulCycleException` |
+| `EK-SEC-CYC-001` | Repeated edge in the session. | `BLOCKER` | `CycleBreakerViolationException` |
 | `EK-SEC-CON-001` | Invalid or failed rule. | `RULE_FAILURE` | `RuleFailureException` |
 | `EK-SEC-CTX-001` | Invalid or prohibited context key. | `BLOCKER` | `InvalidContextKeyException` |
 | `EK-SEC-LOD-001` | Invalid or corrupt graph structure. | `FATAL` | `InvalidGraphStructureException` |

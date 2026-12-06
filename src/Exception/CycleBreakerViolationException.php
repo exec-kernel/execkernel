@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ExecKernel\Exception;
 
-final class RaulCycleException extends SecurityException
+final class CycleBreakerViolationException extends SecurityException
 {
     public function __construct(int $edgeId)
     {

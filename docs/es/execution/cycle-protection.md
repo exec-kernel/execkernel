@@ -51,11 +51,11 @@ El payload normal del nodo ya describe esta elección como bloqueada. Estos son 
 
 Tu aplicación puede desactivar la elección o explicar su estado a partir de ese resultado. Una petición directa sigue protegida aunque una pantalla antigua todavía ofrezca la opción.
 
-En una integración PHP local, la elección rechazada lanza `RaulCycleException`. En el siguiente fragmento, `$engine` es el motor core configurado, `$graph` es el grafo de preparación de solicitudes cargado, `$state` es el estado posterior a `201`, `206`, `203`, todavía con `readyToSend: false`, y `$lang` es el idioma elegido:
+En una integración PHP local, la elección rechazada lanza `CycleBreakerViolationException`. En el siguiente fragmento, `$engine` es el motor core configurado, `$graph` es el grafo de preparación de solicitudes cargado, `$state` es el estado posterior a `201`, `206`, `203`, todavía con `readyToSend: false`, y `$lang` es el idioma elegido:
 
 ```php
 use ExecKernel\Domain\Session\Context;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 
 try {
     $state = $engine->choose(
@@ -65,7 +65,7 @@ try {
         $lang,
         contextUpdates: new Context(['readyToSend' => true]),
     )->state;
-} catch (RaulCycleException $error) {
+} catch (CycleBreakerViolationException $error) {
     $rejection = [
         'ek_code' => $error->ekCode,
         'edge_id' => $error->context['edge_id'],

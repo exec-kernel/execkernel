@@ -9,7 +9,7 @@ use ExecKernel\Domain\Graph\Graph;
 use ExecKernel\Domain\Graph\Node;
 use ExecKernel\Domain\Graph\TerminalOutput;
 use ExecKernel\Domain\Session\SessionState;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 use PHPUnit\Framework\TestCase;
 
@@ -46,7 +46,7 @@ final class LongHistoryCycleRegressionTest extends TestCase
         try {
             $engine->choose($graph, $state, 2, 'es', timestamp: $timestamp);
             self::fail('A used edge must remain blocked after 256 transitions.');
-        } catch (RaulCycleException $exception) {
+        } catch (CycleBreakerViolationException $exception) {
             self::assertSame('EK-SEC-CYC-001', $exception->ekCode);
             self::assertSame($before, $state->toArray());
         }

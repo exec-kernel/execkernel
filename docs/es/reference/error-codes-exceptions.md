@@ -138,7 +138,7 @@ Puedes descargar el [catálogo e índice de excepciones](https://docs.execkernel
 | `EK-PERF-003` | Tamaño de payload o número de entradas de contexto excedido. | `BLOCKER` | `ContextLimitExceededException`, `PayloadTooLargeException` |
 | `EK-SEC-NAV-001` | Edge inválido para el nodo actual. | `BLOCKER` | `InvalidEdgeException` |
 | `EK-SEC-NAV-002` | Edge bloqueado por condiciones de seguridad. | `BLOCKER` | `ForbiddenEdgeException` |
-| `EK-SEC-CYC-001` | Edge repetido en la sesión. | `BLOCKER` | `RaulCycleException` |
+| `EK-SEC-CYC-001` | Edge repetido en la sesión. | `BLOCKER` | `CycleBreakerViolationException` |
 | `EK-SEC-CON-001` | Regla inválida o fallida. | `RULE_FAILURE` | `RuleFailureException` |
 | `EK-SEC-CTX-001` | Clave de contexto inválida o prohibida. | `BLOCKER` | `InvalidContextKeyException` |
 | `EK-SEC-LOD-001` | Estructura del grafo inválida o corrupta. | `FATAL` | `InvalidGraphStructureException` |

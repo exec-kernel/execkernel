@@ -16,7 +16,7 @@ final class MigrationApplierTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.020',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Agregar FAQ',
             actions: [
                 [
@@ -56,7 +56,7 @@ final class MigrationApplierTest extends TestCase
     {
         $plan = new MigrationPlan(
             version: '1.0.0-mig.021',
-            author: 'raul.piera',
+            author: 'example.author',
             description: 'Renombrar nodo',
             actions: [
                 [

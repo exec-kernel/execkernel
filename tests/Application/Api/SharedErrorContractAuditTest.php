@@ -80,7 +80,7 @@ final class SharedErrorContractAuditTest extends TestCase
             [new \ExecKernel\Exception\FlowNotFoundException('missing'), 'EK-API-004', 404, \ExecKernel\Exceptions\ExecKernelExecutionException::class],
             [new \ExecKernel\Exception\SessionNotFoundException('missing'), 'EK-SESSION-001', 404, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
             [new \ExecKernel\Exception\InvalidEdgeException(99,1), 'EK-SEC-NAV-001', 400, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
-            [new \ExecKernel\Exception\RaulCycleException(5), 'EK-SEC-CYC-001', 409, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
+            [new \ExecKernel\Exception\CycleBreakerViolationException(5), 'EK-SEC-CYC-001', 409, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
             [new \ExecKernel\Exception\ForbiddenEdgeException(9), 'EK-SEC-NAV-002', 403, \ExecKernel\Exceptions\ExecKernelExecutionException::class],
             [new \ExecKernel\Exception\SessionExpiredException(1,2,1), 'EK-TIME-002', 410, \ExecKernel\Exceptions\ExecKernelInvalidStateException::class],
         ];

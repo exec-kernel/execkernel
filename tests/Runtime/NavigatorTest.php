@@ -19,7 +19,7 @@ use ExecKernel\Exception\ForbiddenEdgePolicyException;
 use ExecKernel\Exception\InvalidEdgeException;
 use ExecKernel\Exception\InvalidGraphStructureException;
 use ExecKernel\Exception\MaxDepthExceededException;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Exception\TransitionRateLimitExceededException;
 use ExecKernel\Infrastructure\Loader\ArrayGraphLoader;
 use ExecKernel\Domain\Engine\FixedTimeProvider;
@@ -130,8 +130,8 @@ final class NavigatorTest extends TestCase
 
         try {
             $navigator->navigate($graph, $state, 10);
-            self::fail('Expected RaulCycleException to be thrown.');
-        } catch (RaulCycleException $exception) {
+            self::fail('Expected CycleBreakerViolationException to be thrown.');
+        } catch (CycleBreakerViolationException $exception) {
             self::assertSame('EK-SEC-CYC-001', $exception->ekCode);
         }
     }

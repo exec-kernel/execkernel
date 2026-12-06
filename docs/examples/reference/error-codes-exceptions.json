@@ -465,6 +465,17 @@
       "source": "src/Exception/ContextLimitExceededException.php"
     },
     {
+      "class": "CycleBreakerViolationException",
+      "parent": "SecurityException",
+      "codes": [
+        "EK-SEC-CYC-001"
+      ],
+      "context_keys": [
+        "edge_id"
+      ],
+      "source": "src/Exception/CycleBreakerViolationException.php"
+    },
+    {
       "class": "DependencyFailureException",
       "parent": "SystemException",
       "codes": [
@@ -1152,17 +1163,6 @@
       "codes": [],
       "context_keys": [],
       "source": "src/Exception/PerformanceException.php"
-    },
-    {
-      "class": "RaulCycleException",
-      "parent": "SecurityException",
-      "codes": [
-        "EK-SEC-CYC-001"
-      ],
-      "context_keys": [
-        "edge_id"
-      ],
-      "source": "src/Exception/RaulCycleException.php"
     },
     {
       "class": "ReplayException",

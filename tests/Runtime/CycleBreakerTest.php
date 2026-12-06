@@ -5,7 +5,7 @@ declare(strict_types=1);
 use ExecKernel\Domain\Engine\CycleBreaker;
 use ExecKernel\Domain\Engine\FlowEventsDispatcher;
 use ExecKernel\Domain\Session\History;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/bootstrap.php';
@@ -27,7 +27,7 @@ final class CycleBreakerTest extends TestCase
         $history = new History([10], [1, 2]);
         $breaker = new CycleBreaker(new FlowEventsDispatcher());
 
-        $this->expectException(RaulCycleException::class);
+        $this->expectException(CycleBreakerViolationException::class);
 
         $breaker->assertEdgeAllowed(10, $history);
     }
@@ -42,8 +42,8 @@ final class CycleBreakerTest extends TestCase
 
         try {
             $breaker->assertEdgeAllowed(10, $history);
-            self::fail('Expected RaulCycleException was not thrown.');
-        } catch (RaulCycleException) {
+            self::fail('Expected CycleBreakerViolationException was not thrown.');
+        } catch (CycleBreakerViolationException) {
             $events = $dispatcher->stopCapture();
             $this->assertAliasEventMatches($events, 'navigation.cycle.detected', 'cyclebreaker.block');
         }

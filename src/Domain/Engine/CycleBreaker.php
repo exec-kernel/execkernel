@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ExecKernel\Domain\Engine;
 
 use ExecKernel\Domain\Session\History;
-use ExecKernel\Exception\RaulCycleException;
+use ExecKernel\Exception\CycleBreakerViolationException;
 use ExecKernel\Observability\ErrorTelemetryEmitterInterface;
 use ExecKernel\Observability\ErrorTelemetryEventBuilder;
 use ExecKernel\Observability\NullRuntimeMetricsCollector;
@@ -33,9 +33,9 @@ final class CycleBreaker
     }
 
     /** Pure predicate shared by presentation and actual navigation. */
-    public function violation(int $edgeId, History $history): ?RaulCycleException
+    public function violation(int $edgeId, History $history): ?CycleBreakerViolationException
     {
-        return $history->hasEdge($edgeId) ? new RaulCycleException($edgeId) : null;
+        return $history->hasEdge($edgeId) ? new CycleBreakerViolationException($edgeId) : null;
     }
 
     public function assertEdgeAllowed(
@@ -70,7 +70,7 @@ final class CycleBreaker
     }
 
     private function emitErrorTelemetry(
-        RaulCycleException $exception,
+        CycleBreakerViolationException $exception,
         ?int $flowId,
         ?string $sessionId,
         ?int $timestamp,
