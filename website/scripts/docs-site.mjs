@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,8 +32,18 @@ export function docsURL(path) {
   return (docsBase === '/' ? '' : docsBase) + path;
 }
 
-function filesBelow(directory) {
-  return readdirSync(directory, { withFileTypes: true })
+function filesBelow(directory, optional = false) {
+  let entries;
+  try {
+    if (lstatSync(directory).isSymbolicLink()) throw new Error('Documentation sources must not contain symlinks: ' + directory);
+    entries = readdirSync(directory, { withFileTypes: true });
+  } catch (error) {
+    // Git does not preserve empty resource directories. Canonical page
+    // directories and any referenced resource remain mandatory.
+    if (optional && error.code === 'ENOENT') return [];
+    throw error;
+  }
+  return entries
     .sort((a, b) => a.name.localeCompare(b.name))
     .flatMap((entry) => {
       const file = resolve(directory, entry.name);
@@ -86,7 +96,7 @@ export function readSources() {
   for (const owner of Object.values(owners)) {
     for (const [sourceDir, publicDir] of [['assets', 'docs-assets'], ['examples', 'examples']]) {
       const root = resolve(owner, 'docs', sourceDir);
-      for (const source of filesBelow(root)) {
+      for (const source of filesBelow(root, true)) {
         const route = '/' + publicDir + '/' + relative(root, source).split(sep).join('/');
         const bytes = readFileSync(source);
         const previous = resources.get(route);

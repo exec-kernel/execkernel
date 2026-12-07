@@ -48,8 +48,14 @@ def expected_version_bytes(data: bytes, pair: dict, source: str) -> bytes:
 
 def canonical_files(root: Path, segment: str) -> dict[str, bytes]:
     directory = root / "docs" / segment
+    if directory.is_symlink():
+        raise ReleaseError(f"Canonical documentation symlink not supported: {directory}")
+    # An empty resource directory is absent from a clean Git checkout.
+    # All existing canonical resources and every navigation page remain required.
+    if not directory.exists():
+        return {}
     if not directory.is_dir():
-        raise ReleaseError(f"Missing canonical resource folder: {directory}")
+        raise ReleaseError(f"Invalid canonical resource folder: {directory}")
     entries: dict[str, bytes] = {}
     for path in directory.rglob("*"):
         if path.is_symlink():

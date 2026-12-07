@@ -48,8 +48,7 @@ test('manifest validation and production assembly update both languages and down
   }
   for (const [owner,slug] of [[core,'installation'],[api,'http-api-quickstart']]) {
     for (const lang of ['en','es']) put(join(owner,'docs',lang,'getting-started',slug+'.md'),input);
-    mkdirSync(join(owner,'docs/assets'), {recursive:true});
-    mkdirSync(join(owner,'docs/examples'), {recursive:true});
+    // Empty resource roots are deliberately absent, as in a fresh Git clone.
   }
   put(join(core,'docs/assets/picture.png'),Buffer.from([0xff,0x01,0x02]));
   put(join(api,'docs/examples/compose.yaml'),Buffer.from('image: execkernel/api:{{API_VERSION}}\n'));

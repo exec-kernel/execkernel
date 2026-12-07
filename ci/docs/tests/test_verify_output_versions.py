@@ -6,7 +6,7 @@ from unittest.mock import patch
 import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verify_output import expected_version_bytes, verify
+from verify_output import canonical_files, expected_version_bytes, verify
 from resolve_release import ReleaseError
 
 
@@ -28,6 +28,20 @@ class VersionOutputTest(unittest.TestCase):
             with self.assertRaises(ReleaseError):
                 expected_version_bytes(token, self.pair, "bad")
 
+    def test_optional_resource_root_rejects_non_directory_and_symlink(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.assertEqual(canonical_files(root, "assets"), {})
+            resource = root / "docs/assets"
+            resource.parent.mkdir()
+            resource.write_text("not a directory")
+            with self.assertRaisesRegex(ReleaseError, "Invalid"):
+                canonical_files(root, "assets")
+            resource.unlink()
+            resource.symlink_to(root / "absent")
+            with self.assertRaisesRegex(ReleaseError, "symlink"):
+                canonical_files(root, "assets")
+
     def test_output_gate_rejects_stale_download_and_unresolved_page(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -35,9 +49,7 @@ class VersionOutputTest(unittest.TestCase):
             def put(path, data):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
-            for owner in (core, api):
-                for folder in ("assets", "examples"):
-                    (owner / "docs" / folder).mkdir(parents=True)
+            # Do not create empty resource roots: Git cannot preserve them.
             slug = "getting-started/http-api-quickstart"
             put(core / "website/docs-navigation.json",
                 json.dumps([{"pages": [{"owner":"api", "slug":slug}]}]).encode())
