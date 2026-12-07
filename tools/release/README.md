@@ -57,3 +57,19 @@ downloads against the same manifest. The existing source synchronization
 above remains in effect only for the README pairs.
 
 The tool neither publishes packages nor changes remote Git history.
+
+## Showcase distribution metadata
+
+The Showcase distribution has its own version. Supply the agreed value to
+`python3 tools/release/sync_showcase.py --showcase-version "$SHOWCASE_VERSION"`,
+then repeat with `--check`. The generated
+`demos/shared/ui/release-versions.json` records the four distinct versions;
+do not add a fourth key to the Core package version manifest. The portal uses
+the Showcase value, PHP demo labels use the Core value, and the JavaScript SDK
+label uses its own package value. The synchronizer also updates the API image
+defaults in the Compose files. Core CI checks the generated metadata.
+
+The release preparation process validates the actual Core/API pin and the
+dependency manifests and locks; it does not silently change them. See
+[Showcase release preparation](../../demos/RELEASE.md) for the local build
+and artifact checks.

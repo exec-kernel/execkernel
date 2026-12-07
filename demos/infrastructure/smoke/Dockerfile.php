@@ -5,9 +5,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf
 COPY --from=composer-bin /usr/bin/composer /usr/local/bin/composer
 WORKDIR /app
 COPY infrastructure/smoke/composer.json infrastructure/smoke/composer.lock ./
-COPY .artifacts/execkernel-0.2.0.zip /dist/
+ARG SHOWCASE_CORE_VERSION
+COPY .artifacts/execkernel-${SHOWCASE_CORE_VERSION}.zip /dist/
 ARG SHOWCASE_CORE_SHA256
-RUN test "${#SHOWCASE_CORE_SHA256}" -eq 64 && echo "${SHOWCASE_CORE_SHA256}  /dist/execkernel-0.2.0.zip" | sha256sum -c - &&\
+RUN test "${#SHOWCASE_CORE_SHA256}" -eq 64 && echo "${SHOWCASE_CORE_SHA256}  /dist/execkernel-${SHOWCASE_CORE_VERSION}.zip" | sha256sum -c - &&\
     COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-plugins --no-scripts --prefer-dist --optimize-autoloader && \
     composer check-platform-reqs --no-dev
 FROM php:8.3-fpm-bookworm@sha256:ad13a726ec26a35fef5a1a0e0002ebf37dae4f2a9c51f9744ebc046581e1f7c3

@@ -79,7 +79,8 @@ function verifyTrial(array $p,array $r,int $q,string $lang):void{
   check($p['outcome']==='rejected'&&$p['observed']===null&&$p['rejection']===['ekCode'=>'EK-SEC-NAV-002','rule'=>$rule,'reason'=>$reason,'blockedEkCode'=>'EK-RULE-003','details'=>$details],'Real rejected trial diagnostic');
  }
 }
-check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','Wrong RC2');
+$expectedCoreVersion = getenv('SHOWCASE_CORE_VERSION');
+check(is_string($expectedCoreVersion) && $expectedCoreVersion !== '' && InstalledVersions::getPrettyVersion('execkernel/execkernel') === $expectedCoreVersion, 'Unexpected installed Core version');
 check((new PerformanceBudget())->customRuleMaxMs===null,'No implicit custom rule budget');
 $dir=sys_get_temp_dir().'/a01-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);
 try{

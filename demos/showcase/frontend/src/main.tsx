@@ -1,3 +1,4 @@
+import releaseVersions from '../shared/ui/release-versions.json';
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {LocaleProvider,useLocale} from '../shared/ui/locale';
@@ -63,7 +64,7 @@ function App(){
      <div className="card-cover"><span className="card-index">APP0{i+1}</span><Artwork id={d.id}/></div><div className="card-body"><div className="card-meta"><span className="mode"><i/>{t(d.mode)}</span><span className="ready-label">{t('ready')}</span></div><h3>{t(d.title)}</h3><p>{t(d.description)}</p><div className="card-focus">{t(d.focus)}</div><div className="card-link">{t('explore')} <span aria-hidden="true">↗</span></div></div>
     </a>)}</div>
    </section>
-  </div><footer><span>{t('footer')}</span><span>v0.2.0</span></footer>
+  </div><footer><span>{t('footer')}</span><span>v{releaseVersions.showcase}</span></footer>
  </main></>;
 }
 const root=document.getElementById('root');

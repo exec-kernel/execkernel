@@ -1,72 +1,37 @@
 #!/usr/bin/env bash
-# Prepare local, reproducible v0.2.0 distribution artifacts for the twelve approved Showcase demos.
+# Prepare versioned, verified Core and SDK artifacts from the exact locked release inputs.
 set -euo pipefail
 
 core="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 demo="$core/demos"
 api="$(realpath "${1:-$core/../execkernel-api-public-prep}")"
+metadata="$demo/infrastructure/scripts/release_metadata.py"
 artifact_dir="$demo/.artifacts"
+
+# Refuse mismatched versions or Core/API pins before creating any artifacts.
+values="$(python3 "$metadata" preflight "$api")"
+read -r core_version api_version sdk_version showcase_version core_ref <<< "$values"
+echo "Verified Core/API pin: $core_ref (Core $core_version, API $api_version, SDK $sdk_version, Showcase $showcase_version)"
+
 mkdir -p "$artifact_dir"
+staging="$(mktemp -d "$artifact_dir/prepare.XXXXXXXX")"
+trap 'rm -rf -- "$staging"' EXIT
 
-test -f "$api/composer.lock"
-test -f "$core/release/versions.json"
-python3 - "$core" "$api" <<'PY'
-import json,subprocess,sys
-from pathlib import Path
-core,api=map(Path,sys.argv[1:])
-versions=json.loads((core/'release/versions.json').read_text())
-assert versions=={'core':'0.2.0','api':'0.2.0','javascript_sdk':'0.2.0'}, versions
-locked=next(p for p in json.loads((api/'composer.lock').read_text())['packages']
-            if p['name']=='execkernel/execkernel')
-sha=subprocess.check_output(['git','-C',str(core),'rev-parse','HEAD'],text=True).strip()
-assert locked['version']=='0.2.0'
-assert locked['source']['reference']==locked['dist']['reference']==sha, (sha,locked['source']['reference'])
-sdk=json.loads((core/'Application/sdk/js/package.json').read_text())
-assert sdk['version']=='0.2.0' and sdk['name']=='@execkernel/sdk'
-print('Core/API locked SHA verified:',sha)
-PY
+docker run --rm --pull never --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    -e COMPOSER_HOME=/tmp/.composer -e "COMPOSER_ROOT_VERSION=$core_version" \
+    -v "$core:/app:ro" -v "$staging:/out" -w /app \
+    --entrypoint composer composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac \
+    archive --format=zip --dir=/out --file="execkernel-$core_version"
 
-docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
-    -e COMPOSER_HOME=/tmp/.composer -e COMPOSER_ROOT_VERSION=0.2.0 \
-    -v "$core:/app:ro" -v "$artifact_dir:/out" -w /app \
-    --entrypoint composer composer:2 archive --format=zip --dir=/out \
-    --file=execkernel-0.2.0
+docker run --rm --pull never --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    -e npm_config_cache=/tmp/npm-cache -e npm_config_userconfig=/tmp/user.npmrc \
+    -v "$core/Application/sdk/js:/app:ro" -v "$staging:/out" -w /app \
+    --entrypoint npm node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb \
+    pack --ignore-scripts --pack-destination /out --silent
 
-(
-    cd "$core/Application/sdk/js"
-    npm pack --ignore-scripts --pack-destination "$artifact_dir" --silent >/dev/null
-)
-
-core_zip="$artifact_dir/execkernel-0.2.0.zip"
-sdk_tar="$artifact_dir/execkernel-sdk-0.2.0.tgz"
-test -s "$core_zip"
-test -s "$sdk_tar"
-
-python3 - "$demo" <<'PY'
-from pathlib import Path
-import base64,hashlib,json,sys,zipfile
-demo=Path(sys.argv[1])
-core=demo/'.artifacts/execkernel-0.2.0.zip'
-sdk=demo/'.artifacts/execkernel-sdk-0.2.0.tgz'
-expected='sha512-'+base64.b64encode(hashlib.sha512(sdk.read_bytes()).digest()).decode()
-with zipfile.ZipFile(core) as z:
-    names=set(z.namelist())
-    assert 'LICENSE' in names and 'bin/execkernel' in names and 'Application/sdk/js/index.js' in names
-    assert all(not x.startswith(('vendor/','demos/','.git/','node_modules/','release/','tools/release/')) for x in names)
-for app in ('technical-support','booking-assistant','infrastructure/smoke'):
-    lock=(demo/app/'backend/package-lock.json') if app!='infrastructure/smoke' else (demo/app/'package-lock.json')
-    sdk_pkg=json.loads(lock.read_text())['packages']['node_modules/@execkernel/sdk']
-    assert sdk_pkg['version']=='0.2.0' and sdk_pkg['integrity']==expected,(app,'SDK tarball mismatch')
-print('SDK SHA-512 lock integrity verified for both approved Node apps and smoke client')
-PY
-
-core_sha="$(sha256sum "$core_zip" | awk '{print $1}')"
-sdk_sha="$(sha256sum "$sdk_tar" | awk '{print $1}')"
-printf 'SHOWCASE_CORE_SHA256=%s\nSHOWCASE_SDK_SHA256=%s\nSHOWCASE_API_IMAGE=%s\nSHOWCASE_WEB_IMAGE=%s\n' \
-    "$core_sha" "$sdk_sha" \
-    "${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}" \
-    "${SHOWCASE_WEB_IMAGE:-execkernel/web:0.2.0-c07}" \
-    > "$artifact_dir/release.env"
-chmod 600 "$artifact_dir/release.env"
-echo "Prepared ExecKernel Core/SDK release artifacts with verified hashes: $core_sha, $sdk_sha"
-echo "Compose environment: $artifact_dir/release.env (local, ignored by Git)"
+# Validate manifests, locks and real package bytes before replacing candidate outputs.
+python3 "$metadata" write-env "$api" --artifacts "$staging"
+mv -- "$staging/execkernel-$core_version.zip" "$staging/execkernel-sdk-$sdk_version.tgz" "$artifact_dir/"
+mv -- "$staging/release.env" "$artifact_dir/release.env"
+python3 "$metadata" check-env "$api"
+echo "Prepared versioned Core ZIP, SDK TGZ and verified .artifacts/release.env"

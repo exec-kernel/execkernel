@@ -58,7 +58,8 @@ function verifyPreview(array $p,array $r,array $candidate,string $lang):void{
   }
  }
 }
-check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','Wrong RC2');
+$expectedCoreVersion = getenv('SHOWCASE_CORE_VERSION');
+check(is_string($expectedCoreVersion) && $expectedCoreVersion !== '' && InstalledVersions::getPrettyVersion('execkernel/execkernel') === $expectedCoreVersion, 'Unexpected installed Core version');
 $dir=sys_get_temp_dir().'/b04-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);
 try{
  $s=new ContextConditionsService($dir,$root);$d=$s->definition();

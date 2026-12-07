@@ -1,3 +1,4 @@
+import releaseVersions from './release-versions.json';
 import { useEffect, useState, type ReactNode } from 'react';
 import { createInstance } from 'i18next';
 import { I18nextProvider, useTranslation } from 'react-i18next';
@@ -34,7 +35,7 @@ export const dictionaries = {
     previewButton: 'Open technical preview', allDemos: 'All applications', inDevelopment: 'In development', ready: 'Ready to explore',
     portalTag: 'OPEN-SOURCE ENGINE / SHOWCASE', portalTitle: 'One engine. Four complete applications.',
     portalDescription: 'Explore how deterministic, graph-driven decisions power guided support, business rules, product choices and stateful experiences.',
-    explore: 'Explore application', portalNote: 'v0.2.0 · Four complete applications using ExecKernel.',
+    explore: 'Explore application', portalNote: `v${releaseVersions.showcase} · Four complete applications using ExecKernel.`,
     local: 'Embedded PHP', remote: 'HTTP service', source: 'Source code', footer: 'ExecKernel · MIT · Deterministic graph execution',
     appSupport: 'Technical Support Assistant', appReturns: 'Returns Center', appConfigurator: 'Product Configurator',
     appBooking: 'Booking Assistant', descSupport: 'Diagnose connectivity problems with adaptive, guided troubleshooting.',
@@ -63,7 +64,7 @@ export const dictionaries = {
     previewButton: 'Abrir vista técnica', allDemos: 'Todas las aplicaciones', inDevelopment: 'En desarrollo', ready: 'Lista para explorar',
     portalTag: 'MOTOR DE CÓDIGO ABIERTO / SHOWCASE', portalTitle: 'Un motor. Cuatro aplicaciones completas.',
     portalDescription: 'Explora cómo las decisiones deterministas sobre grafos impulsan el soporte guiado, las reglas comerciales, la configuración y los procesos con estado.',
-    explore: 'Explorar aplicación', portalNote: 'v0.2.0 · Cuatro aplicaciones completas que utilizan ExecKernel.',
+    explore: 'Explorar aplicación', portalNote: `v${releaseVersions.showcase} · Cuatro aplicaciones completas que utilizan ExecKernel.`,
     local: 'PHP embebido', remote: 'Servicio HTTP', source: 'Código fuente', footer: 'ExecKernel · MIT · Ejecución determinista de grafos',
     appSupport: 'Asistente de soporte técnico', appReturns: 'Centro de devoluciones', appConfigurator: 'Configurador de producto',
     appBooking: 'Asistente de reservas', descSupport: 'Diagnostica problemas de conectividad mediante comprobaciones guiadas y adaptativas.',

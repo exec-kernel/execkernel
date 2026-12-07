@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 case "${1:-}" in
-  showcase|technical-support|returns-center|product-configurator|booking-assistant|graph-basics|labels-metadata|terminal-outputs|context-conditions|custom-rules) app="$1" ;;
+  showcase|technical-support|returns-center|product-configurator|booking-assistant|graph-basics|labels-metadata|terminal-outputs|context-conditions|custom-rules|chart-lab|webhook-lab|qr-pass) app="$1" ;;
   *) echo 'Usage: sync-frontend-shared.sh <app-directory>' >&2; exit 2 ;;
 esac
 # This is a generated, ignored copy; canonical source remains demos/shared.

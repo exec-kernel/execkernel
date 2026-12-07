@@ -64,7 +64,8 @@ function dbSnapshot(PDO $db):array {
     return [$db->query('SELECT * FROM visitors ORDER BY token_hash')->fetchAll(PDO::FETCH_ASSOC),
         $db->query('SELECT * FROM output_runs ORDER BY owner_hash')->fetchAll(PDO::FETCH_ASSOC)];
 }
-check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','Wrong RC2');
+$expectedCoreVersion = getenv('SHOWCASE_CORE_VERSION');
+check(is_string($expectedCoreVersion) && $expectedCoreVersion !== '' && InstalledVersions::getPrettyVersion('execkernel/execkernel') === $expectedCoreVersion, 'Unexpected installed Core version');
 check(TerminalOutputRegistry::default()->types()===['redirect','url','content','mixed'],'Built-in registry');
 $dir=sys_get_temp_dir().'/b03-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);
 try{

@@ -54,7 +54,8 @@ function verify(array $r,string $mode,array $values,string $lang):void{
 }
 $dir=sys_get_temp_dir().'/chart-lab-'.bin2hex(random_bytes(6));mkdir($dir,0700);
 try{
- check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','RC2');
+ $expectedCoreVersion = getenv('SHOWCASE_CORE_VERSION');
+check(is_string($expectedCoreVersion) && $expectedCoreVersion !== '' && InstalledVersions::getPrettyVersion('execkernel/execkernel') === $expectedCoreVersion, 'Unexpected installed Core version');
  check((new PerformanceBudget())->customRuleMaxMs===null,'No implicit custom rule budget');
  $s=new ChartLabService($dir,$root);$db=new PDO('sqlite:'.$dir.'/workspace.sqlite');
  $d=$s->definition();$source=$s->source();

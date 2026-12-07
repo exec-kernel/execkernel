@@ -11,8 +11,8 @@
 !shared/
 !shared/**
 !.artifacts/
-!.artifacts/execkernel-0.2.0.zip
-!.artifacts/execkernel-sdk-0.2.0.tgz
+!.artifacts/execkernel-*.zip
+!.artifacts/execkernel-sdk-*.tgz
 !showcase/
 !showcase/frontend/
 !showcase/frontend/**

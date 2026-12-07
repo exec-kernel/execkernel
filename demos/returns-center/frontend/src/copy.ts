@@ -1,3 +1,4 @@
+import releaseVersions from '../shared/ui/release-versions.json';
 import type {Edge} from './api';
 import type {Locale} from '../shared/ui/locale';
 const en={
@@ -23,7 +24,7 @@ const en={
  rejected:'The engine rejected the transition. Your saved request was not changed.', caseExists:'You already have a saved request.',
  inspector:'Technical inspector', inspectorDesc:'Read-only view of the real committed graph and session. Candidate preview is separate.',
  previewStatus:'Candidate transition', noCandidate:'No available transition for this candidate.', inspectionError:'Could not load inspection.',
- graphOnly:'Read-only graph · no case started', footer:'Powered by ExecKernel · PHP SDK · v0.2.0',
+ graphOnly:'Read-only graph · no case started', footer:`Powered by ExecKernel · PHP SDK · v${releaseVersions.core}`,
  back:'Back to Showcase', selected:'Selected', allItems:'Sample orders', choose:'Choose', recover:'Check saved request',
  reasonSaved:'Reason confirmed', checked:'Checked by ExecKernel', noAmount:'No actual payment', resultNote:'This receipt records a simulated outcome.',
 } as const;
@@ -51,7 +52,7 @@ const es:Copy={
  rejected:'El motor ha rechazado la transición. Tu solicitud guardada no ha cambiado.',caseExists:'Ya tienes una solicitud guardada.',
  inspector:'Inspector técnico',inspectorDesc:'Vista de lectura del grafo real y la sesión consolidada. La vista previa del candidato está separada.',
  previewStatus:'Transición candidata',noCandidate:'No hay transición disponible para este candidato.',inspectionError:'No se ha podido cargar la inspección.',
- graphOnly:'Grafo en lectura · sin solicitud iniciada',footer:'Powered by ExecKernel · SDK PHP · v0.2.0',
+ graphOnly:'Grafo en lectura · sin solicitud iniciada',footer:`Powered by ExecKernel · SDK PHP · v${releaseVersions.core}`,
  back:'Volver al Showcase',selected:'Seleccionado',allItems:'Pedidos de ejemplo',choose:'Elegir',recover:'Consultar solicitud guardada',
  reasonSaved:'Motivo confirmado',checked:'Evaluado por ExecKernel',noAmount:'Sin pago real',resultNote:'Este comprobante registra un resultado simulado.',
 };

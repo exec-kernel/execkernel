@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 WORKDIR /showcase
-COPY .artifacts/execkernel-sdk-0.2.0.tgz /showcase/.artifacts/
+ARG SHOWCASE_SDK_VERSION
+COPY .artifacts/execkernel-sdk-${SHOWCASE_SDK_VERSION}.tgz /showcase/.artifacts/
 ARG SHOWCASE_SDK_SHA256
-RUN test "${#SHOWCASE_SDK_SHA256}" -eq 64 && echo "${SHOWCASE_SDK_SHA256}  /showcase/.artifacts/execkernel-sdk-0.2.0.tgz" | sha256sum -c -
+RUN test "${#SHOWCASE_SDK_SHA256}" -eq 64 && echo "${SHOWCASE_SDK_SHA256}  /showcase/.artifacts/execkernel-sdk-${SHOWCASE_SDK_VERSION}.tgz" | sha256sum -c -
 COPY shared/server/ts/ /shared/
 WORKDIR /showcase/technical-support/backend
 COPY technical-support/backend/package.json technical-support/backend/package-lock.json ./

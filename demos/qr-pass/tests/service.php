@@ -78,7 +78,8 @@ final class InvalidPassHook implements PayloadOutputHookInterface
 $type=new QrPassType(getenv('SHOWCASE_QR_ORIGIN')?:'http://127.0.0.1:14330');
 $dir=sys_get_temp_dir().'/qr-pass-'.bin2hex(random_bytes(6));mkdir($dir,0700);
 try{
-    check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','RC2');
+    $expectedCoreVersion = getenv('SHOWCASE_CORE_VERSION');
+check(is_string($expectedCoreVersion) && $expectedCoreVersion !== '' && InstalledVersions::getPrettyVersion('execkernel/execkernel') === $expectedCoreVersion, 'Unexpected installed Core version');
     check((new PerformanceBudget())->customRuleMaxMs===null,'Budget');
     $valid=['A','Alice','Álvaro','Ñandú','山田','Αλέξανδρος','Юлия',str_repeat('a',30),str_repeat('𐐀',30)];
     $invalid=['','A1','Ana María','-Ana','Ana/',' Ana','Ana ','Ana%20','<script>',"A\n","A\0","A\u{200D}","A\u{0301}",'😀',str_repeat('a',31),str_repeat('𐐀',31),"\xFF",null,4,true,[]];

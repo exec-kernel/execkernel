@@ -4,6 +4,12 @@ cd "$(dirname "$0")/../.."
 # Unique, disposable project. Never target the historical ExecKernel project.
 project="execkernel-showcase-prep-$(id -u)-$$"
 test -s .artifacts/release.env || { echo "Run infrastructure/scripts/prepare-release.sh first" >&2; exit 2; }
+core="$(git rev-parse --show-toplevel)"
+api="$(realpath "${1:-$core/../execkernel-api-public-prep}")"
+python3 infrastructure/scripts/release_metadata.py check-env "$api"
+set -a
+source .artifacts/release.env
+set +a
 compose=(docker compose --env-file .artifacts/release.env -p "$project" -f compose.smoke.yaml --profile smoke)
 cleanup() { "${compose[@]}" down -v --remove-orphans >/dev/null; }
 trap cleanup EXIT

@@ -1,6 +1,6 @@
 name: execkernel-showcase
 
-# Release v0.2.0 — exactly four services, twelve approved demos.
+# Exactly four services and twelve demos.
 x-hardened: &hardened
   read_only: true
   cap_drop: [ALL]
@@ -47,6 +47,7 @@ services:
       context: .
       dockerfile: infrastructure/docker/php.Dockerfile
       args:
+        SHOWCASE_CORE_VERSION: ${SHOWCASE_CORE_VERSION:?Run infrastructure/scripts/prepare-release.sh}
         SHOWCASE_CORE_SHA256: ${SHOWCASE_CORE_SHA256:?Run infrastructure/scripts/prepare-release.sh}
     environment:
       SHOWCASE_SECURE_COOKIES: "${SHOWCASE_SECURE_COOKIES:-0}"
@@ -76,6 +77,7 @@ services:
       context: .
       dockerfile: infrastructure/docker/node.Dockerfile
       args:
+        SHOWCASE_SDK_VERSION: ${SHOWCASE_SDK_VERSION:?Run infrastructure/scripts/prepare-release.sh}
         SHOWCASE_SDK_SHA256: ${SHOWCASE_SDK_SHA256:?Run infrastructure/scripts/prepare-release.sh}
     environment:
       SHOWCASE_SECURE_COOKIES: "${SHOWCASE_SECURE_COOKIES:-0}"
@@ -98,7 +100,7 @@ services:
 
   execkernel-api:
     <<: *hardened
-    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}
+    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0}
     pull_policy: never
     depends_on:
       showcase-web:

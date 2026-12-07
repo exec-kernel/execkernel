@@ -1,3 +1,4 @@
+import releaseVersions from '../shared/ui/release-versions.json';
 import type {Locale} from '../shared/ui/locale';
 const en={
  title:'Technical Support Assistant',brandLine:'Connectivity care',back:'Showcase',sim:'Simulated support',remote:'Remote SDK · HTTP',tag:'NORTHLINE / HELP DESK',
@@ -17,7 +18,7 @@ const en={
  rejected:'The engine rejected the action and confirmed that state was unchanged.',failure:'The operation could not be completed.',recovered:'Saved state checked; no mutation was repeated.',
  cap:'The limit for unidentified starts has been reached. The private environment requires maintenance.',result:'Diagnosis result',done:'Diagnosis complete',reference:'Case reference',
  noEffect:'No real device settings were changed or support ticket submitted.',restored:'Saved diagnosis restored',historyUnavailable:'History labels unavailable; displaying confirmed edge IDs.',
- end:'End of simulated diagnosis',footer:'ExecKernel · Remote JavaScript SDK · v0.2.0',skip:'Skip to content',graphUnavailable:'Could not load the graph labels. Refresh the saved state to restore the transcript.',
+ end:'End of simulated diagnosis',footer:`ExecKernel · Remote JavaScript SDK · v${releaseVersions.javascript_sdk}`,skip:'Skip to content',graphUnavailable:'Could not load the graph labels. Refresh the saved state to restore the transcript.',
 } as const;
 type Copy={ [K in keyof typeof en]:string };
 const es:Copy={
@@ -38,7 +39,7 @@ const es:Copy={
  rejected:'El motor ha rechazado la acción y ha confirmado que el estado no ha cambiado.',failure:'No se ha podido completar la operación.',recovered:'Estado guardado consultado; no se ha repetido ninguna mutación.',
  cap:'Se ha alcanzado el límite de inicios sin identificar. El entorno privado requiere mantenimiento.',result:'Resultado del diagnóstico',done:'Diagnóstico completado',reference:'Referencia del caso',
  noEffect:'No se ha modificado ningún dispositivo real ni enviado ningún ticket.',restored:'Diagnóstico guardado recuperado',historyUnavailable:'Etiquetas del historial no disponibles; se muestran IDs de aristas confirmadas.',
- end:'Fin del diagnóstico simulado',footer:'ExecKernel · SDK JavaScript remoto · v0.2.0',skip:'Ir al contenido',graphUnavailable:'No se han podido cargar las etiquetas del grafo. Actualiza el estado guardado para recuperar el historial.',
+ end:'Fin del diagnóstico simulado',footer:`ExecKernel · SDK JavaScript remoto · v${releaseVersions.javascript_sdk}`,skip:'Ir al contenido',graphUnavailable:'No se han podido cargar las etiquetas del grafo. Actualiza el estado guardado para recuperar el historial.',
 };
 export const copy=(lang:Locale):Copy=>lang==='es'?es:en;
 export type SupportCopy=Copy;

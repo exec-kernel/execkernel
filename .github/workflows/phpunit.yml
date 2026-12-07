@@ -24,6 +24,7 @@ jobs:
       - name: Check independent package versions and bilingual documentation
         run: |
           python3 tools/release/sync_versions.py --check
+          python3 tools/release/sync_showcase.py --check
           python3 -m unittest discover -s tools/release/tests -p 'test_*.py' -v
           git diff --exit-code -- README.md README.es.md docs/en docs/es release/versions.json Application/sdk/js/package.json Application/sdk/js/package-lock.json
 

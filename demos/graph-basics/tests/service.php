@@ -26,7 +26,8 @@ function fault(callable $fn):void {
     try { $fn(); } catch (RuntimeException $e) { check($e->getMessage()==='injected rollback','Wrong fault: '.$e->getMessage());return; }
     throw new RuntimeException('Fault not injected');
 }
-check(InstalledVersions::getPrettyVersion('execkernel/execkernel')==='0.2.0','Wrong RC2 package');
+$expectedCoreVersion = getenv('SHOWCASE_CORE_VERSION');
+check(is_string($expectedCoreVersion) && $expectedCoreVersion !== '' && InstalledVersions::getPrettyVersion('execkernel/execkernel') === $expectedCoreVersion, 'Unexpected installed Core version');
 $dir=sys_get_temp_dir().'/b01-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);
 try {
     $s=new GraphBasicsService($dir,$root);

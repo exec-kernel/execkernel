@@ -9,6 +9,7 @@ if [[ ! -s .artifacts/release.env ]]; then
   bash infrastructure/scripts/prepare-release.sh "$api"
 fi
 
+python3 infrastructure/scripts/release_metadata.py check-env "$api"
 set -a
 source .artifacts/release.env
 set +a
@@ -67,9 +68,30 @@ PY
 "${dc[@]}" exec -T showcase-web sh -c 'test ! -e /usr/share/nginx/html/playground && test ! -e /usr/share/nginx/html/expenses'
 echo 'Frozen demo image files excluded PASS'
 
+# Verify installed packages against release inputs, not against their own locks.
+for slug in graph-basics labels-metadata terminal-outputs context-conditions custom-rules chart-lab webhook-lab qr-pass returns-center product-configurator; do
+  "${dc[@]}" exec -T -e SHOWCASE_CORE_VERSION="$SHOWCASE_CORE_VERSION" showcase-php php -r '
+    require $argv[1]."/vendor/autoload.php";
+    if (Composer\InstalledVersions::getPrettyVersion("execkernel/execkernel") !== getenv("SHOWCASE_CORE_VERSION")) {
+        fwrite(STDERR, "Unexpected installed Core version in ".$argv[1].PHP_EOL);
+        exit(1);
+    }
+  ' "/app/$slug"
+done
+for slug in technical-support booking-assistant; do
+  "${dc[@]}" exec -T -e SHOWCASE_SDK_VERSION="$SHOWCASE_SDK_VERSION" showcase-node node -e '
+    const root = process.argv[1];
+    if (require(root + "/node_modules/@execkernel/sdk/package.json").version !== process.env.SHOWCASE_SDK_VERSION) {
+      console.error("Unexpected installed SDK version in " + root);
+      process.exit(1);
+    }
+  ' "/app/$slug"
+done
+echo 'INSTALLED CORE AND SDK VERSIONS PASS (10 PHP, 2 Node)'
+
 # Real backend tests only for approved demos.
 for slug in graph-basics labels-metadata terminal-outputs context-conditions custom-rules chart-lab webhook-lab qr-pass; do
-  "${dc[@]}" exec -T showcase-php php < "$slug/tests/service.php"
+  "${dc[@]}" exec -T -e SHOWCASE_CORE_VERSION="$SHOWCASE_CORE_VERSION" showcase-php php < "$slug/tests/service.php"
 done
 "${dc[@]}" exec -T -e RETURNS_TEST_ROOT=/app/returns-center showcase-php php < returns-center/tests/graph-design.php
 "${dc[@]}" exec -T showcase-php php < returns-center/tests/case-service.php

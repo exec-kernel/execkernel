@@ -1,64 +1,72 @@
-# ExecKernel Showcase — v0.2.0 distribution
+# ExecKernel Showcase distribution
 
-This release contains **12 approved demos**: four basics, four advanced, and four
-applications. The former private Expense Approval and Playground experiments
-are intentionally **not included** in the release tree, build context, web
-assets, runtime services, routes or smoke tests. Their original source and
-history remain in the private development candidates, outside this release.
+The Showcase contains twelve demos: four basics, four advanced, and four
+applications. It uses four containers: an Nginx entry point, PHP-FPM for local
+engine demos, Node.js for HTTP SDK demos and the webhook receiver, and the
+ExecKernel API.
 
-The Showcase uses **exactly four containers**:
+## Release versions
 
-- Nginx (entry point and static web assets)
-- PHP-FPM (local engine demos)
-- Node.js (HTTP SDK-based demos and webhook receiver)
-- ExecKernel API (pinned Core, authenticated session service)
+Core (including PHP SDK and CLI), API, JavaScript SDK, and Showcase distribution
+have independent versions. The first three are declared in
+`release/versions.json` in the Core checkout. The release coordinator supplies
+the agreed Showcase version explicitly:
+
+~~~bash
+python3 tools/release/sync_showcase.py --showcase-version "$SHOWCASE_VERSION"
+python3 tools/release/sync_showcase.py --showcase-version "$SHOWCASE_VERSION" --check
+~~~
+
+Run these commands from the Core root. They generate the shared frontend
+release metadata and synchronize the API image defaults. They do not update
+dependency manifests or lockfiles, or publish anything.
 
 ## Local release preparation
 
-From the Core repository, with the API repository checked out in a sibling
-directory:
+Align and regenerate the dependency manifests and lockfiles, finalize the
+Core commit, and pin the API checkout to that exact commit before packaging.
+Use an isolated local checkout of each repository. Build API images with
+distinct local tags, not by overwriting published release tags:
 
 ~~~bash
-bash demos/infrastructure/scripts/prepare-release.sh ../execkernel-api-public-prep
+CORE_ROOT="$PWD"
+API_ROOT=/path/to/execkernel-api
+(
+    cd "$API_ROOT"
+    EXECKERNEL_API_IMAGE=execkernel-api:showcase-local \
+    EXECKERNEL_WEB_IMAGE=execkernel-web:showcase-local \
+    bash deploy/build-local.sh "$CORE_ROOT"
+)
+SHOWCASE_API_IMAGE=execkernel-api:showcase-local \
+SHOWCASE_WEB_IMAGE=execkernel-web:showcase-local \
+bash demos/infrastructure/scripts/prepare-release.sh "$API_ROOT"
 ~~~
 
-This generates the versioned Core Composer ZIP and JavaScript SDK tgz in
-`demos/.artifacts/` (ignored by Git). The script checks the exact Core SHA
-recorded in the API Composer lock, checks the SDK dependency lock integrity for
-the approved Node apps, and writes hashes into
-`demos/.artifacts/release.env`. Docker builds verify these SHA-256 values.
-
-Build API/ingress images from the same API checkout and locked Core commit:
-
-~~~bash
-cd ../execkernel-api-public-prep
-EXECKERNEL_API_IMAGE=execkernel/api:0.2.0-c07 \
-EXECKERNEL_WEB_IMAGE=execkernel/web:0.2.0-c07 \
-bash deploy/build-local.sh ../execkernel-public-prep
-~~~
-
-The API is a separate image, rather than a fifth Showcase service. The
-Showcase's Nginx/Node/PHP Compose then reuses that API image.
+The preparation script generates the Core ZIP and SDK TGZ with their respective
+versions under `demos/.artifacts/` (ignored by Git). It checks the actual
+Core commit against the API dependency, verifies both packages and the
+Showcase dependency references, and records the versions, exact Core SHA,
+artifact SHA-256 values and image references in `release.env`. The Node
+dependency locks must also match the TGZ SHA-512 integrity value. Docker builds
+verify the artifact hashes.
 
 ## Disposable local integration check
 
 ~~~bash
-cd ../execkernel-public-prep/demos
-bash infrastructure/scripts/check-release.sh
+cd "$CORE_ROOT/demos"
+bash infrastructure/scripts/check-release.sh "$API_ROOT"
 ~~~
 
-The gate builds and starts the four containers on **127.0.0.1 only**, checks
-networks and the twelve approved demo routes, requires the frozen routes to
-return HTTP 404, verifies that their build artifacts are absent, executes
-backend service tests, and removes all containers and named volumes when done.
+The gate verifies the prepared inputs again, builds and starts the four
+containers on loopback only, checks the twelve demo routes, tests the installed
+Core and SDK versions and the backend services, then removes only its disposable
+containers and volumes.
 
-To include browser E2E tests for the approved demos, run:
+To include browser E2E tests for the demos:
 
 ~~~bash
-SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh
+SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh "$API_ROOT"
 ~~~
 
-The deployment to `showcase.execkernel.org` is managed in **PUB-08.D**; do
-not expose the Compose port publicly or deploy it to Monkey during C07.
-Publication of packages, Git tags and push to the GitHub repositories remain
-part of PUB-08.E.
+These commands build and test locally. Publication of packages, tags, and
+images, and production deployment, are separate operations.

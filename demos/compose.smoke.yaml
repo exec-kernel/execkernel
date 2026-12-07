@@ -20,7 +20,7 @@ services:
 
   api:
     <<: *hardened
-    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}
+    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0}
     pull_policy: never
     depends_on:
       init-token:
@@ -43,7 +43,7 @@ services:
 
   api-web:
     <<: *hardened
-    image: ${SHOWCASE_WEB_IMAGE:-execkernel/web:0.2.0-c07}
+    image: ${SHOWCASE_WEB_IMAGE:-execkernel/web:0.2.0}
     pull_policy: never
     depends_on:
       api:
@@ -61,6 +61,7 @@ services:
       context: .
       dockerfile: infrastructure/smoke/Dockerfile.php
       args:
+        SHOWCASE_CORE_VERSION: ${SHOWCASE_CORE_VERSION:?Run infrastructure/scripts/prepare-release.sh}
         SHOWCASE_CORE_SHA256: ${SHOWCASE_CORE_SHA256:?Run infrastructure/scripts/prepare-release.sh}
     profiles: [smoke]
     network_mode: none
@@ -71,6 +72,7 @@ services:
       context: .
       dockerfile: infrastructure/smoke/Dockerfile.node
       args:
+        SHOWCASE_SDK_VERSION: ${SHOWCASE_SDK_VERSION:?Run infrastructure/scripts/prepare-release.sh}
         SHOWCASE_SDK_SHA256: ${SHOWCASE_SDK_SHA256:?Run infrastructure/scripts/prepare-release.sh}
     profiles: [smoke]
     depends_on:

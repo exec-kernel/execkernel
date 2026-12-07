@@ -1,6 +1,6 @@
 import {defineConfig} from '@playwright/test';
 import original from './playwright.config';
-// The two unreleased app demos remain private; their suites are not part of v0.2.0.
+// Only the distributed demos are included in this suite.
 export default defineConfig({
   ...original,
   testIgnore: ['**/expenses*.spec.ts', '**/playground*.spec.ts'],
