@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="660" viewBox="0 0 440 660" role="img" aria-labelledby="title desc">
+<title id="title">Préstamo de equipos</title>
+<desc id="desc">10 → 20 por 101; 10 → 30 por 102 cuando projector_allowed es true. Desde 20 y 30, enviar a 90 o cancelar a 91.</desc>
+<style>svg{--bg:#f8faff;--panel:#fff;--ink:#17243b;--muted:#465b77;--line:#587291;--accent:#1e4fd4;--accent-bg:#eaf0ff;--border:#b5c5df;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}@media(prefers-color-scheme:dark){svg{--bg:#111a2b;--panel:#182339;--ink:#eaf1ff;--muted:#bbcae0;--line:#91b4ff;--accent:#a8c3ff;--accent-bg:#23365b;--border:#516789}}.bg{fill:var(--bg)}.box{fill:var(--panel);stroke:var(--border);stroke-width:1.5}.end{fill:var(--accent-bg);stroke:var(--accent);stroke-width:2}.ink{fill:var(--ink)}.muted{fill:var(--muted)}.line{fill:none;stroke:var(--line);stroke-width:2.5;marker-end:url(#arrow)}.label{fill:var(--bg)}text{font-size:20px}.small{font-size:17px}.code{font-family:ui-monospace,monospace}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="var(--line)" stroke-width="1.5" /></marker></defs>
+<rect class="bg" width="440" height="660" rx="14" />
+<text class="ink" x="24" y="38" font-weight="700">Préstamo de equipos</text>
+<path class="line" d="M175 150C175 195 110 200 110 275" /><path class="line" d="M265 150C265 195 330 200 330 275" />
+<path class="line" d="M65 380V550" /><path class="line" d="M375 380V550" />
+<path class="line" d="M155 380C155 435 285 485 285 550" /><path class="line" d="M285 380C285 435 155 485 155 550" />
+<rect class="box" x="110" y="70" width="220" height="80" rx="12" />
+<text class="muted code small" x="125" y="95">10</text>
+<text class="ink" x="125" y="121">Elegir equipo</text>
+<rect class="box" x="20" y="280" width="180" height="100" rx="12" />
+<text class="muted code small" x="35" y="305">20</text>
+<text class="ink" x="35" y="331">Revisar</text>
+<text class="ink" x="35" y="356">Portátil</text>
+<rect class="box" x="240" y="280" width="180" height="100" rx="12" />
+<text class="muted code small" x="255" y="305">30</text>
+<text class="ink" x="255" y="331">Revisar</text>
+<text class="ink" x="255" y="356">Proyector</text>
+<rect class="end" x="20" y="550" width="180" height="85" rx="12" />
+<text class="muted code small" x="35" y="575">90</text>
+<text class="ink" x="35" y="601">Solicitud</text>
+<text class="ink" x="35" y="626">enviada</text>
+<rect class="end" x="240" y="550" width="180" height="85" rx="12" />
+<text class="muted code small" x="255" y="575">91</text>
+<text class="ink" x="255" y="601">Solicitud</text>
+<text class="ink" x="255" y="626">cancelada</text>
+<rect class="label" x="20" y="182" width="115.60000000000001" height="25" rx="4" />
+<text class="muted small" x="24" y="200">101 · Portátil</text>
+<rect class="label" x="268" y="182" width="142.0" height="25" rx="4" />
+<text class="muted small" x="272" y="200">102 · Proyector</text>
+<rect class="label" x="236" y="208" width="159.60000000000002" height="25" rx="4" />
+<text class="muted small" x="240" y="226">projector_allowed</text>
+<rect class="label" x="283" y="230" width="62.800000000000004" height="25" rx="4" />
+<text class="muted small" x="287" y="248">= true</text>
+<rect class="label" x="16" y="407" width="115.60000000000001" height="25" rx="4" />
+<text class="muted small" x="20" y="425">201 · Enviar</text>
+<rect class="label" x="283" y="407" width="115.60000000000001" height="25" rx="4" />
+<text class="muted small" x="287" y="425">302 · Cancelar</text>
+<rect class="label" x="66" y="463" width="115.60000000000001" height="25" rx="4" />
+<text class="muted small" x="70" y="481">301 · Enviar</text>
+<rect class="label" x="248" y="492" width="115.60000000000001" height="25" rx="4" />
+<text class="muted small" x="252" y="510">202 · Cancelar</text>
+</svg>

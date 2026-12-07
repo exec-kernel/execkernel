@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="730" viewBox="0 0 400 730" role="img" aria-labelledby="title description"><title id="title">Dos peticiones, una sesión</title><desc id="description">Ambas peticiones parten de H0. A confirma su escritura y crea H1; B recibe un conflicto y vuelve a cargar H1.</desc><style>
+:root{--paper:#f8faff;--card:#fff;--text:#182339;--muted:#53667f;--border:#b7c8df;--line:#536a88;--blue:#1749c5;--soft:#edf4ff;--amber:#854700;--proposal:#fff8e9}
+@media(prefers-color-scheme:dark){:root{--paper:#111a2b;--card:#182339;--text:#eaf1ff;--muted:#bdcce1;--border:#536a88;--line:#a3b6d2;--blue:#9bbcff;--soft:#203350;--amber:#ffca80;--proposal:#30291f}}
+text{font-family:system-ui,-apple-system,sans-serif;fill:var(--text);font-size:17px}
+.head{font-size:22px;font-weight:700}.small{font-size:16px}.label{font-size:16px;fill:var(--muted)}.value{fill:var(--blue);font-weight:700}.amber{fill:var(--amber)}
+</style><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="var(--line)" /></marker></defs>
+<rect width="400" height="730" rx="18" fill="var(--paper)" />
+<text x="20" y="36" class="head">Dos peticiones, una sesión</text>
+<g fill="var(--card)" stroke="var(--border)"><rect x="15" y="65" width="110" height="42" rx="9" /><rect x="145" y="65" width="110" height="42" rx="9" /><rect x="275" y="65" width="110" height="42" rx="9" /></g>
+<g text-anchor="middle" class="small"><text x="70" y="92">Petición A</text><text x="200" y="92">Almacén</text><text x="330" y="92">Petición B</text></g>
+<g stroke="var(--border)" stroke-dasharray="5 6" stroke-width="2"><path d="M70 107V636" /><path d="M200 107V636" /><path d="M330 107V636" /></g>
+<g stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"><path d="M200 153H70" /><path d="M200 210H330" /></g>
+<g text-anchor="middle"><text x="134" y="137" class="small">lee H0</text><text x="266" y="194" class="small">lee H0</text></g>
+<g fill="var(--soft)" stroke="var(--border)"><rect x="15" y="235" width="110" height="60" rx="9" /><rect x="275" y="303" width="110" height="60" rx="9" /></g>
+<g text-anchor="middle"><text x="70" y="257" class="small">calcula</text><text x="70" y="282" class="value">101 → 20</text><text x="330" y="325" class="small">calcula</text><text x="330" y="350" class="value">102 → 30</text></g>
+<path d="M70 395H200" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)" /><text x="133" y="380" text-anchor="middle" class="small">guardar si H0</text>
+<rect x="147" y="410" width="106" height="60" rx="9" fill="var(--soft)" stroke="var(--border)" /><text x="200" y="434" text-anchor="middle" class="small">guardado</text><text x="200" y="458" text-anchor="middle" class="value">20 · H1</text>
+<path d="M330 508H200" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)" /><text x="266" y="492" text-anchor="middle" class="small">guardar si H0</text>
+<path d="M200 565H330" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)" /><text x="266" y="549" text-anchor="middle" class="small amber">conflicto</text>
+<path d="M200 626H330" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)" /><text x="266" y="607" text-anchor="middle" class="small">nodo 20 · H1</text>
+<rect x="20" y="654" width="360" height="57" rx="10" fill="var(--card)" stroke="var(--border)" /><text x="200" y="678" text-anchor="middle" class="small">1 elección confirmada</text><text x="200" y="700" text-anchor="middle" class="label">1 propuesta descartada</text>
+</svg>
