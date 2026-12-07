@@ -52,8 +52,25 @@ use the official ExecKernel domains.
 
 `docs-navigation.json` defines the section order and identifies which
 repository owns each page. Markdown links and images are resolved against
-their canonical source files during rendering. Code examples keep their
-original contents and public URLs.
+their canonical source files during rendering. Code examples keep their contents and public URLs, except for explicit
+release-version markers that are resolved during preparation.
+
+### Release versions in documentation
+
+Use `{{CORE_VERSION}}`, `{{API_VERSION}}` or `{{JS_SDK_VERSION}}` in
+canonical Markdown (including code fences) and textual downloadable
+examples when a value means the release being documented. Both languages
+and both repositories use Core's `release/versions.json`. For example,
+`execkernel/api:{{API_VERSION}}` and `execkernel/web:{{API_VERSION}}`
+render with the same API tag. Do not query registries or use `latest`.
+
+Ordinary version numbers are not rewritten: graph, schema, DSL, protocol,
+historical releases and deliberately chosen example values remain literal.
+Uppercase double-brace markers are reserved for these substitutions; an
+unknown or unfinished version marker fails the build. Binary resources
+without markers remain byte-identical. Canonical files are never modified
+by rendering. Run `node --test scripts/tests/*.test.mjs` to check the
+renderer and production assembly.
 
 Generated Markdown, copied resources, dependencies and build output are
 ignored by Git. The preparation step clears only its generated directories,

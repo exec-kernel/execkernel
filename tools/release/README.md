@@ -51,4 +51,11 @@ version changes is idempotent.
    before the API workflow can fetch that SHA. The documentation build and
    deployment remain part of PUB-08.D.
 
+For version references in the generated documentation site and downloadable
+text examples, use the manifest-backed markers described in
+[website/README.md](../../website/README.md). The documentation preparation
+step renders them automatically in both languages and validates generated
+downloads against the same manifest. The existing source synchronization
+above remains in effect for the README pairs and legacy reference matrix.
+
 The tool neither publishes packages nor changes remote Git history.

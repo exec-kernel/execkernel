@@ -31,8 +31,8 @@ fails outright.
 The workflow checks out Core `main` and API `main`, reads the API Composer lock,
 and **refuses mismatched SHAs**. For a compatible pair it runs the release
 version verifier, installs the locked Node dependencies, generates English and
-Spanish pages from both repositories, verifies generated pages and byte-exact
-resources, and stamps `_release.json` with both Git SHAs and the three package
+Spanish pages from both repositories, verifies generated pages and byte-exact rendered
+resources (explicit release-version markers are resolved from the manifest), and stamps `_release.json` with both Git SHAs and the three package
 versions.
 
 It then uses the pinned **Cloudflare CLI `cf`** to validate the Worker as
@@ -60,7 +60,7 @@ The release workflow explicitly builds with **`DOCS_PUBLIC=1`** and
 review build still includes `noindex, nofollow` and `robots.txt: Disallow: /`.
 The publication gate checks canonical URL, hreflang, Open Graph, sitemap,
 robots and asset delivery **across all 208 English/Spanish pages**, in addition
-to verifying the 298 resources byte for byte. It rejects a review build.
+to verifying the resource inventory byte for byte after explicit version rendering. It rejects a review build.
 
 Configure these in GitHub Actions of `exec-kernel/execkernel`:
 

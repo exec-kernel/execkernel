@@ -73,6 +73,7 @@ jobs:
           python3 engine/tools/release/sync_versions.py \
             --core-root engine --api-root api --check
           python3 -m unittest discover -s engine/ci/docs/tests -p 'test_*.py' -v
+          node --test engine/website/scripts/tests/*.test.mjs
       - name: Build Starlight from the compatible Core/API pair
         if: steps.pair.outputs.ready == 'true' && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
         working-directory: engine/website

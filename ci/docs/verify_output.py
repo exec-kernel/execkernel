@@ -8,11 +8,42 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 from resolve_release import ReleaseError, resolve
 from check_site import check_site
+
+
+VERSION_FIELDS = {
+    b"CORE_VERSION": "core_version",
+    b"API_VERSION": "api_version",
+    b"JS_SDK_VERSION": "javascript_sdk_version",
+}
+VERSION_MARKER = re.compile(rb"\{\{[ \t]*([A-Z][A-Z0-9_]*)[ \t]*\}\}")
+UNFINISHED_VERSION = re.compile(rb"\{\{[ \t]*[A-Z][A-Z0-9_]*_VERSION\b")
+
+
+def expected_version_bytes(data: bytes, pair: dict, source: str) -> bytes:
+    """Independently verify the explicit substitutions, not arbitrary numbers."""
+    if not VERSION_MARKER.search(data) and not UNFINISHED_VERSION.search(data):
+        return data
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ReleaseError(f"Version marker in non-UTF-8 resource: {source}") from error
+
+    def replacement(match: re.Match[bytes]) -> bytes:
+        field = VERSION_FIELDS.get(match[1])
+        if field is None:
+            raise ReleaseError(f"Unknown documentation version marker in {source}: {match[0]!r}")
+        return pair[field].encode("ascii")
+
+    rendered = VERSION_MARKER.sub(replacement, data)
+    if UNFINISHED_VERSION.search(rendered):
+        raise ReleaseError(f"Unresolved documentation version marker in {source}")
+    return rendered
 
 
 def canonical_files(root: Path, segment: str) -> dict[str, bytes]:
@@ -53,6 +84,14 @@ def verify(core: Path, api: Path, output: Path, *, stamp: bool, require_indexabl
                 pages.add(route)
                 if not (output / route).is_file():
                     raise ReleaseError(f"Missing generated HTML: {route}")
+                source_bytes = source.read_bytes()
+                expected_version_bytes(source_bytes, pair, str(source))
+                html = (output / route).read_bytes()
+                if VERSION_MARKER.search(html) or UNFINISHED_VERSION.search(html):
+                    raise ReleaseError(f"Unresolved documentation marker in generated HTML: {route}")
+                for marker in VERSION_MARKER.findall(source_bytes):
+                    if pair[VERSION_FIELDS[marker]].encode("ascii") not in html:
+                        raise ReleaseError(f"Missing release version in generated HTML: {route}")
     if not pages:
         raise ReleaseError("Empty documentation navigation")
 
@@ -66,7 +105,8 @@ def verify(core: Path, api: Path, output: Path, *, stamp: bool, require_indexabl
                 resources[public_rel] = data
     for rel, contents in resources.items():
         dest = output / rel
-        if not dest.is_file() or dest.read_bytes() != contents:
+        expected = expected_version_bytes(contents, pair, rel)
+        if not dest.is_file() or dest.read_bytes() != expected:
             raise ReleaseError(f"Stale or missing generated resource: {rel}")
 
     if not (output / "index.html").is_file() or not (output / "es/index.html").is_file():
