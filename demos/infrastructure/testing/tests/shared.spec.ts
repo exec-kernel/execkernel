@@ -11,7 +11,7 @@ test('portal exposes twelve selected demos in three sections without provisional
   await expect(page.locator('[data-catalog]')).toHaveCount(3);
   for(const category of ['basic','advanced','app'])await expect(page.locator('[data-catalog="'+category+'"] .demo-card')).toHaveCount(4);
   await expect(page.locator('a[data-demo]')).toHaveCount(12);
-  await expect(page.locator('[data-demo="B01"] .ready-label')).toHaveText('Pilot · available');
+  await expect(page.locator('[data-demo="B01"] .ready-label')).toHaveText('Available');
   await expect(page.locator('[data-demo="B02"] .ready-label')).toHaveText('Available');
   await expect(page.locator('[data-demo="returns-center"] .ready-label')).toHaveText('Ready to explore');
   await expect(page.locator('[data-demo="technical-support"] .ready-label')).toHaveText('Ready to explore');
@@ -36,8 +36,8 @@ test('portal exposes twelve selected demos in three sections without provisional
   await page.screenshot({path:shot('portal-es-desktop.png'),fullPage:true});
   await page.locator('[data-slot=APP04]').click();
   await expect(page).toHaveURL(/\/configurator\/$/);
-  await expect(page.locator('header a[href="/"]')).toBeVisible();
-  await page.locator('header a[href="/"]').click();
+  await expect(page.locator('header a[href="/?lang=es"]')).toBeVisible();
+  await page.locator('header a[href="/?lang=es"]').click();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Explora ExecKernel');
   await page.locator('[data-demo="returns-center"]').click();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Centro de devoluciones');
@@ -59,4 +59,29 @@ test('remote inspector shows real structure without inventing session or evaluat
   await dialog.locator('[data-tab="diagnostics"]').click();
   await expect(dialog).toContainText('Rule evaluations, events and replay are not included');
   await page.screenshot({path:shot('inspector-remote-diagnostics.png'),fullPage:true});
+});
+
+test('ecosystem navigation preserves explicit locale and shared appearance',async({page})=>{
+  await page.goto('/?lang=es');
+  const header=page.locator('.ek-global');
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await expect(header.locator('.ek-global-brand')).toHaveAttribute('href','https://execkernel.org/es/');
+  await expect(header.getByRole('link',{name:'Documentación'})).toHaveAttribute('href','https://docs.execkernel.org/es/');
+  await header.locator('select').selectOption('dark');
+  await expect(header).toHaveAttribute('data-theme','dark');
+  await page.locator('[data-demo="booking-assistant"]').click();
+  await expect(header).toHaveAttribute('data-theme','dark');
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await header.getByRole('link',{name:'Volver al Showcase'}).click();
+  await expect(page).toHaveURL(/\?lang=es$/);
+  await header.getByRole('button',{name:'EN',exact:true}).click();
+  await expect(page).toHaveURL(/\?lang=en$/);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect(header.locator('select')).toHaveValue('dark');
+  await header.locator('select').selectOption('auto');
+  await page.emulateMedia({colorScheme:'light'});
+  await expect(header).toHaveAttribute('data-theme','light');
+  await page.emulateMedia({colorScheme:'dark'});
+  await expect(header).toHaveAttribute('data-theme','dark');
 });

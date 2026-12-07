@@ -15,6 +15,8 @@ docker compose up --build -d --wait
 
 The default gateway listens on `http://127.0.0.1:4330`. Set `SHOWCASE_PORT` to use another local port. No API or individual backend port is published. Internal services remain isolated behind the gateway.
 
+The gateway is non-indexable by default (`SHOWCASE_PUBLIC=0`). Set `SHOWCASE_PUBLIC=1` only for the public deployment at `https://showcase.execkernel.org/`; this enables the sitemap and indexing of the catalogue and twelve canonical demo routes. API and individual QR pass URLs are not indexable. The common appearance preference applies to the site header and catalogue; individual demo interfaces retain their own palettes.
+
 | Group | Demo | Path | Engine integration |
 |---|---|---|---|
 | Portal | Showcase | / | Catalogue |

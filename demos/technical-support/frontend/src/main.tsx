@@ -1,7 +1,8 @@
 import {useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import * as Dialog from '@radix-ui/react-dialog';
-import {LocaleProvider,LanguageSwitch,useLocale,type Locale} from '../shared/ui/locale';
+import {LocaleProvider,useLocale,type Locale} from '../shared/ui/locale';
+import {ShowcaseHeader} from '../shared/ui/ShowcaseHeader';
 import {Button,Notice} from '../shared/ui/primitives';
 import {copy} from './copy';
 import {selectable,type CaseView,type Scenario,type GraphView} from './api';
@@ -86,9 +87,9 @@ function App(){
  const recoveryText=recovery==='start_uncertain'?c.unknownStart:recovery==='transition_uncertain'?c.uncertainNext:recovery==='delete_uncertain'?c.uncertainDelete:ambiguity?c.browserUncertain:unverified?c.stateError:null;
  const errorText=feedback?.code==='workspace_required'?c.expired:feedback?.code==='stale_revision'?c.stale:feedback?.code==='transition_rejected'?c.rejected:feedback?.code==='start_capacity_reached'?c.cap:feedback?.code==='storage_unavailable'?c.storageUnavailable:c.failure;
  const resetVisible=!!current||!!recovery||!!ambiguity||unverified;
- return <main data-app="technical-support" className="northline">
-  <a className="nl-skip" href="#support-content">{c.skip}</a>
-  <header className="nl-header"><div className="nl-header-inner"><a className="nl-brand" href="/support/"><span className="nl-logo"><Icon name="signal" size={27}/></span><div><strong>northline<span>connect</span></strong><small>{c.brandLine}</small></div></a><div className="nl-nav"><a href="/" className="back-link">← {c.back}</a><LanguageSwitch/></div></div></header>
+ return <><ShowcaseHeader skipTarget="support-content"/><main data-app="technical-support" className="northline">
+
+  <header className="nl-header"><div className="nl-header-inner"><a className="nl-brand" href="/support/"><span className="nl-logo"><Icon name="signal" size={27}/></span><div><strong>northline<span>connect</span></strong><small>{c.brandLine}</small></div></a></div></header>
   <div className="nl-shell" id="support-content" tabIndex={-1}>
    <div className="nl-titlebar"><div><p className="nl-overline">{c.tag}</p><h1>{c.title}</h1></div><div className="nl-title-tags"><span className="sim-label"><i/>{c.sim}</span><span className="sdk-label">{c.remote}</span></div></div>
    <div className="nl-layout">
@@ -110,7 +111,7 @@ function App(){
    <div className="simulation-note"><Icon name="warning" size={19}/><p>{c.simulation}</p></div>
    <footer className="nl-footer"><span>{c.footer}</span><span>Northline Connect · {c.sim}</span></footer>
   </div>
- </main>;
+ </main></>;
 }
 const root=document.getElementById('root');if(!root)throw new Error('Missing application root');
 createRoot(root).render(<LocaleProvider><App/></LocaleProvider>);

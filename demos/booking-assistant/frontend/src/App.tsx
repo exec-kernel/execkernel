@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {LocaleProvider,LanguageSwitch,useLocale} from '../shared/ui/locale';
+import {LocaleProvider,useLocale} from '../shared/ui/locale';
+import {ShowcaseHeader} from '../shared/ui/ShowcaseHeader';
 import {Button,Panel,Notice} from '../shared/ui/primitives';
 import {edgeLabel} from '../shared/contracts/inspection';
 import {BookingInspector} from './BookingInspector';
@@ -140,10 +141,10 @@ function Booking(){
  useEffect(()=>{document.title='Milepost Motorworks · '+c.subbrand;},[c.subbrand]);
  const step=!cs?1:cs.state.isTerminal?4:cs.payload.edges.some(candidateEdge)?2:3;
  const picked=model.catalog?.services.find(s=>s.id===service);
- return <main className="mp-shell" data-app="booking-assistant">
-  <a className="mp-skip" href="#booking-content">{c.skip}</a>
+ return <><ShowcaseHeader skipTarget="booking-content"/><main className="mp-shell" data-app="booking-assistant">
+
   <header className="mp-header"><div className="mp-header-inner"><a className="mp-brand" href="/booking/"><span className="mp-logo"><Icon name="wrench" size={26}/></span><span><strong>MILEPOST</strong>{' '}<small>{c.brand}</small></span></a>
-  <div className="mp-header-right"><span className="mp-sim" aria-label={c.simulation}><span aria-hidden="true"/>{c.simulation}</span><a href="/" className="mp-back" aria-label={c.back}><Icon name="back" size={16}/>{c.back}</a><LanguageSwitch/></div></div></header>
+  <div className="mp-header-right"><span className="mp-sim" aria-label={c.simulation}><span aria-hidden="true"/>{c.simulation}</span></div></div></header>
   <div className="mp-content">
   <div className="mp-hero"><div><div className="mp-eyebrow"><span/> {c.subbrand}</div><h1>{c.headline}</h1><p>{c.intro}</p></div><div className="mp-hero-icon" aria-hidden="true"><Icon name="gauge" size={88}/></div></div>
   <Stage step={step}/>
@@ -159,6 +160,6 @@ function Booking(){
   <Ticket model={model} selected={picked}/></div>
   <footer className="mp-footer"><span>{c.footer}</span><span>MILEPOST / 05</span></footer>
   </div>
- </main>;
+ </main></>;
 }
 export function App(){return <LocaleProvider><Booking/></LocaleProvider>;}

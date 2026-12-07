@@ -6,6 +6,10 @@ export type Locale = 'en' | 'es';
 const storageKey = 'execkernel-showcase-language';
 export function initialLocale(): Locale {
   try {
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'en' || requested === 'es') return requested;
+  } catch {}
+  try {
     const saved = localStorage.getItem(storageKey);
     if (saved === 'en' || saved === 'es') return saved;
   } catch {}
@@ -94,7 +98,16 @@ export function LocaleProvider({children}: {children: ReactNode}) {
 export function useLocale() {
   const {t,i18n} = useTranslation();
   return { t:(key:MessageKey)=>t(key), lang:(i18n.language === 'es'?'es':'en') as Locale,
-    setLanguage:(lang:Locale)=>{void i18n.changeLanguage(lang);} };
+    setLanguage:(lang:Locale)=>{
+      try {
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.set('lang',lang);
+          history.replaceState(history.state,'',url);
+        }
+      } catch {}
+      void i18n.changeLanguage(lang);
+    } };
 }
 export function LanguageSwitch() {
   const {t,lang,setLanguage}=useLocale();

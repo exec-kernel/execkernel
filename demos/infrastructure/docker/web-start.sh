@@ -30,6 +30,13 @@ for attempt in $(seq 1 30); do
   sleep 1
 done
 [ -n "$webhook_ip" ] && [ "$webhook_ip" != "$ip" ] || { echo 'Webhook listener address unavailable' >&2; exit 1; }
-sed -e "s/@ENGINE_HTTP_IP@/$ip/g" -e "s/@WEBHOOK_HTTP_IP@/$webhook_ip/g" /etc/nginx/showcase.conf.template > /tmp/showcase.conf
+case "${SHOWCASE_PUBLIC:-0}" in
+  0) public=0; robots=/etc/nginx/robots-private.txt; sitemap=/private-sitemap-disabled ;;
+  1) public=1; robots=/usr/share/nginx/html/robots.txt; sitemap=/sitemap.xml ;;
+  *) echo 'SHOWCASE_PUBLIC must be 0 or 1' >&2; exit 1 ;;
+esac
+sed -e "s/@ENGINE_HTTP_IP@/$ip/g" -e "s/@WEBHOOK_HTTP_IP@/$webhook_ip/g" \
+  -e "s|@SHOWCASE_PUBLIC@|$public|g" -e "s|@SHOWCASE_ROBOTS_FILE@|$robots|g" \
+  -e "s|@SHOWCASE_SITEMAP_FILE@|$sitemap|g" /etc/nginx/showcase.conf.template > /tmp/showcase.conf
 nginx -t -c /tmp/showcase.conf
 exec nginx -c /tmp/showcase.conf -g 'daemon off;'

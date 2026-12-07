@@ -92,6 +92,7 @@ COPY --from=build /build/webhook-lab/dist/ /usr/share/nginx/html/webhook-lab/
 COPY --from=build /build/qr-pass/dist/ /usr/share/nginx/html/qr-pass/
 COPY infrastructure/licenses/ /usr/share/nginx/html/licenses/
 COPY infrastructure/nginx/gateway.conf /etc/nginx/showcase.conf.template
+COPY infrastructure/nginx/robots-private.txt /etc/nginx/robots-private.txt
 COPY infrastructure/docker/web-start.sh /usr/local/bin/showcase-web-start
 USER nginx
 EXPOSE 8080 8081

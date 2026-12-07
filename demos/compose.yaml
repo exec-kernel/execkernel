@@ -20,6 +20,8 @@ services:
     build:
       context: .
       dockerfile: infrastructure/docker/web.Dockerfile
+    environment:
+      SHOWCASE_PUBLIC: "${SHOWCASE_PUBLIC:-0}"
     ports:
       - "${SHOWCASE_BIND:-127.0.0.1}:${SHOWCASE_PORT:-4330}:8080"
     volumes:

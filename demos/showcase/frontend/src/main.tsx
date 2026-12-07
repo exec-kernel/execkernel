@@ -1,8 +1,8 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {LocaleProvider,LanguageSwitch,useLocale} from '../shared/ui/locale';
+import {LocaleProvider,useLocale} from '../shared/ui/locale';
 import {type AppId} from '../shared/ui/catalog';
-import {ShowcaseLogo} from '../shared/ui/ShowcaseShell';
+import {ShowcaseHeader} from '../shared/ui/ShowcaseHeader';
 import {basic,advanced,confirmedApps,portalCopy,type CatalogEntry} from './catalogV2';
 import './styles.css';
 import '../shared/ui/primitives.css';
@@ -42,9 +42,8 @@ function Artwork({id}:{id:AppId}) {
 }
 function App(){
  const {t,lang}=useLocale(),c=portalCopy[lang];
- const planCard=(d:CatalogEntry)=><a key={d.id} className="demo-card card-pilot" href={d.path} data-demo={d.id}><div className="card-body"><div className="card-meta"><span className="slot-id">{d.id}</span><span className="ready-label">{d.id==='B01'?c.pilot:c.available}</span></div><h3>{d.title[lang]}</h3><p>{d.description[lang]}</p><div className="card-link">{c.open}<span aria-hidden="true">↗</span></div></div></a>;
- return <main data-app="showcase" className="portal">
-  <header className="masthead"><a className="brand" href="/"><ShowcaseLogo/><span>ExecKernel<small>SHOWCASE</small></span></a><div className="mast-actions"><a href="https://github.com/exec-kernel/execkernel" className="source-link">{t('source')} ↗</a><LanguageSwitch/></div></header>
+ const planCard=(d:CatalogEntry)=><a key={d.id} className="demo-card card-pilot" href={d.path} data-demo={d.id}><div className="card-body"><div className="card-meta"><span className="slot-id">{d.id}</span><span className="ready-label">{c.available}</span></div><h3>{d.title[lang]}</h3><p>{d.description[lang]}</p><div className="card-link">{c.open}<span aria-hidden="true">↗</span></div></div></a>;
+ return <><ShowcaseHeader skipTarget="showcase-main" portal/><main data-app="showcase" className="portal" id="showcase-main" tabIndex={-1}>
   <section className="hero"><div className="hero-copy"><p className="eyebrow">{c.tag}</p><h1>{c.title}</h1><p className="intro">{c.description}</p><a className="hero-cta" href="#applications">{c.cta} <span aria-hidden="true">↓</span></a></div>
     <div className="hero-visual" aria-hidden="true"><svg viewBox="0 0 400 255"><defs><pattern id="hero-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" fill="none" stroke="#a6bfef" strokeOpacity=".28"/></pattern></defs><rect width="400" height="255" rx="14" fill="url(#hero-grid)"/><path d="M200 52v38m0 48v27H80v25m120-25v25m0-25h120v25" stroke="#7197e6" strokeWidth="2.5" fill="none" strokeLinecap="round"/><path d="M200 52v38" stroke="#1d4ed8" strokeWidth="3"/><circle cx="200" cy="38" r="15" fill="#dce8ff" stroke="#83a5ea"/><rect x="111" y="90" width="178" height="48" rx="10" fill="#2056d9"/><text x="200" y="110" fill="white" fontSize="12" fontWeight="700" textAnchor="middle">ExecKernel</text><text x="200" y="125" fill="#c7dcff" fontSize="10" textAnchor="middle">{t('graphStructure')}</text>{[80,200,320].map((x,i)=><g key={x}><rect x={x-43} y="190" width="86" height="40" rx="8" fill="white" stroke="#9fb9e9"/><circle cx={x} cy="204" r="4" fill={['#14835e','#1e4fd4','#a04ca8'][i]}/><path d={`M${x-23} 218h46`} stroke="#a6b9d7" strokeWidth="3" strokeLinecap="round"/></g>)}</svg></div>
   </section>
@@ -65,7 +64,7 @@ function App(){
     </a>)}</div>
    </section>
   </div><footer><span>{t('footer')}</span><span>v0.2.0</span></footer>
- </main>;
+ </main></>;
 }
 const root=document.getElementById('root');
 if(!root)throw new Error('Missing application root');

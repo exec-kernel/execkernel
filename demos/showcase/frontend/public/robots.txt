@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*/api/
+Disallow: /execkernel/
+Sitemap: https://showcase.execkernel.org/sitemap.xml

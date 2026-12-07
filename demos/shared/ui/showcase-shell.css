@@ -6,14 +6,6 @@
 .ek-showcase-shell,.ek-showcase-shell *{box-sizing:border-box}
 .ek-showcase-shell a{color:inherit;text-decoration:none}
 .ek-showcase-shell a:focus-visible,.ek-showcase-shell button:focus-visible{outline:3px solid var(--ek-focus);outline-offset:3px;border-radius:6px}
-.ek-showcase-header{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;border-bottom:1px solid #e1e8f3;padding:12px 0}
-.ek-showcase-brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.08;white-space:nowrap}
-.ek-showcase-brand small{display:block;font-size:9px;letter-spacing:.17em;color:#566983;margin-top:4px}
-.ek-showcase-actions{display:flex;gap:20px;align-items:center}
-.ek-showcase-shell .ek-showcase-back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:#405a73;padding:9px 0}
-.ek-showcase-shell .ek-showcase-back:hover{color:var(--ek-accent);text-decoration:underline}
-.ek-showcase-skip{position:absolute;left:12px;top:8px;z-index:50;transform:translateY(-160%);padding:12px;background:#fff;border:2px solid var(--ek-accent);border-radius:8px}
-.ek-showcase-skip:focus{transform:none}
 #demo-main:focus{outline:none}
 .ek-demo-hero{padding:28px 0 25px;max-width:920px}
 .ek-demo-category{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:#2d58bd;margin:0 0 6px}
@@ -31,4 +23,4 @@
 .ek-demo-toolbar .ek-button{font-size:12px;min-height:34px;padding:6px 11px}
 @media(min-width:901px){.ek-demo-visual{position:sticky;top:14px}}
 @media(max-width:900px){.ek-demo-split{grid-template-columns:minmax(0,1fr);gap:14px}.ek-demo-hero{padding:23px 0 20px}}
-@media(max-width:540px){.ek-showcase-header{flex-direction:column;align-items:stretch;gap:7px;padding:13px 0 10px}.ek-showcase-brand{align-self:flex-start}.ek-showcase-actions{justify-content:space-between;gap:8px}.ek-demo-hero h1{font-size:30px}.ek-demo-description{font-size:14px}.ek-demo-card-heading{padding:12px 13px}.ek-demo-card-body{padding:13px}.ek-demo-toolbar .ek-button{min-height:38px}.ek-showcase-header .ek-language button{min-height:34px}}
+@media(max-width:540px){.ek-demo-hero h1{font-size:30px}.ek-demo-description{font-size:14px}.ek-demo-card-heading{padding:12px 13px}.ek-demo-card-body{padding:13px}.ek-demo-toolbar .ek-button{min-height:38px}}

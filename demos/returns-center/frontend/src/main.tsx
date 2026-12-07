@@ -1,7 +1,8 @@
 import {useEffect,useState,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import * as Dialog from '@radix-ui/react-dialog';
-import {LocaleProvider,LanguageSwitch,useLocale,type Locale} from '../shared/ui/locale';
+import {LocaleProvider,useLocale,type Locale} from '../shared/ui/locale';
+import {ShowcaseHeader} from '../shared/ui/ShowcaseHeader';
 import {Button,Notice} from '../shared/ui/primitives';
 import {api,ApiError,selectable,singleAvailable,type CaseView,type Catalog,type Candidate,type Item,type Order,type Edge,type Reason} from './api';
 import {copy,formatDate,formatClock,money,blockedExplanation} from './copy';
@@ -145,10 +146,10 @@ function App(){
    if(previous.current!==identity){previous.current=identity;document.getElementById('stage-title')?.focus();}
  },[identity]);
  const errorText=notice?.code==='workspace_required'?c.expired:notice?.code==='stale_revision'?c.stale:notice?.code==='transition_rejected'?c.rejected:notice?.code==='case_exists'?c.caseExists:c.error;
- return <main data-app="returns-center" className="returns">
-  <a href="#returns-content" className="rc-skip">{lang==='es'?'Ir al contenido':'Skip to content'}</a>
-  <header className="rc-header"><div className="rc-header-inner"><a className="rc-brand" href="/returns/"><Leaf/><div><b>Evergreen</b><span>{lang==='es'?'Atención al cliente':'Customer care'}</span></div></a><div className="header-actions"><a className="back-link" href="/">← {c.back}</a><LanguageSwitch/></div></div></header>
-  <div className="rc-shell" id="returns-content">
+ return <><ShowcaseHeader skipTarget="returns-content"/><main data-app="returns-center" className="returns">
+
+  <header className="rc-header"><div className="rc-header-inner"><a className="rc-brand" href="/returns/"><Leaf/><div><b>Evergreen</b><span>{lang==='es'?'Atención al cliente':'Customer care'}</span></div></a></div></header>
+  <div className="rc-shell" id="returns-content" tabIndex={-1}>
    <div className="rc-hero"><div><p className="rc-kicker">{c.shop}</p><h1>{c.title}</h1><p className="rc-subtitle">{c.subtitle}</p></div><div className="rc-hero-meta"><span className="simulation-tag"><i/>{c.simulated}</span>{catalog&&<p>{c.simulation}<br/><strong>{formatClock(current?.simulationClock??catalog.simulationClock,lang)}</strong></p>}</div></div>
    <ol className="rc-steps" aria-label={c.steps.join(' / ')}>{c.steps.map((step,i)=><li key={step} aria-current={stage===i?'step':undefined} className={i<stage?'done':i===stage?'active':''}><span>{i<stage?<Mark kind="check"/>:String(i+1).padStart(2,'0')}</span><b>{step}</b></li>)}</ol>
    <div className="rc-toolbar"><div className="rc-workspace">{restored&&current?<span className="restored" role="status"><Mark kind="check"/>{c.saved}</span>:current?<span>{c.reference} · <b>{current.caseId.slice(0,12).toUpperCase()}</b></span>:<span>{c.allItems}</span>}</div><div className="toolbar-actions">{current&&!current.state.isTerminal&&!needsSync&&<ResetButton lang={lang} busy={disabled} onReset={()=>void flow.reset()}/>}<ReturnsInspector revision={current?.revision} disabled={busy}/></div></div>
@@ -166,7 +167,7 @@ function App(){
     </div>}
    <footer className="rc-footer"><span>{c.footer}</span><span>{c.nonReal}</span></footer>
   </div>
- </main>;
+ </main></>;
 }
 const root=document.getElementById('root');
 if(!root)throw new Error('Missing application root');

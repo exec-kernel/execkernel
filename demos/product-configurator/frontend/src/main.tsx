@@ -1,7 +1,8 @@
 import {useEffect,useState,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import * as Dialog from '@radix-ui/react-dialog';
-import {LocaleProvider,LanguageSwitch,useLocale,type Locale} from '../shared/ui/locale';
+import {LocaleProvider,useLocale,type Locale} from '../shared/ui/locale';
+import {ShowcaseHeader} from '../shared/ui/ShowcaseHeader';
 import {Button,Notice} from '../shared/ui/primitives';
 import {api,ApiError,categories,selectable,type CaseView,type Catalog,type Category,type Option,type Part,type Preview,type Edge} from './api';
 import {copy,money,blockedExplanation,type ConfigCopy} from './copy';
@@ -122,8 +123,8 @@ function App(){
  const identity=current?current.caseId+':'+current.state.nodeId:'setup',previous=useRef(identity);
  useEffect(()=>{if(previous.current!==identity){previous.current=identity;document.getElementById('stage-title')?.focus();}},[identity]);
  const errorText=feedback?.code==='workspace_required'?c.expired:feedback?.code==='stale_revision'?c.stale:feedback?.code==='transition_rejected'?c.rejected:feedback?.code==='storage_unavailable'?c.storage:c.error;
- return <main className="vector" data-app="product-configurator"><a className="vw-skip" href="#vector-content">{c.skip}</a>
-  <header className="vw-header"><div className="vw-header-inner"><a className="vw-brand" href="/configurator/"><span className="vw-logo"><Icon name="vector" size={26}/></span><div><strong>VECTOR<span> WORKSTATIONS</span></strong><small>{c.sub}</small></div></a><div className="header-nav"><a href="/">← {c.back}</a><LanguageSwitch/></div></div></header>
+ return <><ShowcaseHeader skipTarget="vector-content"/><main className="vector" data-app="product-configurator">
+  <header className="vw-header"><div className="vw-header-inner"><a className="vw-brand" href="/configurator/"><span className="vw-logo"><Icon name="vector" size={26}/></span><div><strong>VECTOR<span> WORKSTATIONS</span></strong><small>{c.sub}</small></div></a></div></header>
   <div id="vector-content" className="vw-shell" tabIndex={-1}><div className="vw-titlebar"><div><p className="vw-kicker">EXECKERNEL / D03</p><h1>{lang==='es'?'Configurador de hardware':'Workstation configurator'}</h1></div><div className="vw-tools"><span className="demo-label">{c.demo}</span><ConfiguratorInspector revision={current?.revision} disabled={busy}/>{(current||ambiguity||unverified)&&<Reset lang={lang} busy={busy||!catalog||flow.requiresRenewal} onReset={()=>void flow.reset()}/>}</div></div>
    {restored&&current&&!ambiguity&&!unverified&&<p className="vw-restored" role="status"><Icon name="check" size={16}/>{c.restored}</p>}
    {(feedback||ambiguity||unverified)&&<div className="vw-alert recovery" data-testid="recovery-panel"><div role="alert"><Icon name="warning"/><div><strong>{feedback?.code==='workspace_required'?c.expired:ambiguity||unverified?c.uncertain:errorText}</strong>{feedback?.ekCode&&<code>{feedback.ekCode}</code>}{feedback?.checked&&<p>{c.refreshed}</p>}</div></div><div className="recovery-actions"><Button disabled={busy} onClick={flow.read}>{c.read}</Button><Button disabled={busy} onClick={flow.renew}>{c.refresh}</Button></div></div>}
@@ -131,7 +132,7 @@ function App(){
    {catalog?(current?<Build key={current.caseId+':'+current.revision} current={current} catalog={catalog} lang={lang} disabled={disabled} onNext={(id,sku)=>void flow.next(id,sku)} onConflict={flow.recover}/>:<Setup catalog={catalog} lang={lang} disabled={disabled} onStart={(p,b)=>void flow.start(p,b)}/>):<div className="vw-loading"><Notice error={!!feedback}>{feedback?c.error:c.loading}</Notice>{feedback&&<Button disabled={busy} onClick={flow.renew}>{c.retry}</Button>}</div>}
    <footer className="vw-footer"><span>{c.footer}</span><span>{c.note}</span></footer>
   </div>
- </main>;
+ </main></>;
 }
 const root=document.getElementById('root');
 if(!root)throw new Error('Missing application root');
