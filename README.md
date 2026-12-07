@@ -24,6 +24,26 @@ flowchart TD
 
 Given the same graph, state, inputs, time and rule behaviour, the engine produces the same decision. Your application chooses an available edge; the engine checks the choice again before changing the state.
 
+## Features
+
+- **Graphs and rules:** Nodes, edges and contextual or temporal conditions define the possible paths. Localized node titles, edge labels and terminal outputs support the presentation of each step.
+- **State and persistence:** Sessions, history, restoration and concurrency mechanisms maintain execution state.
+- **Integration and extension:** A local PHP SDK, HTTP API, JavaScript client, plugins and webhooks integrate the engine.
+- **Declarative graph definitions:** Define graphs in JSON, YAML or FlowDSL. FlowDSL is ExecKernel’s native format for describing nodes, transitions and conditions.
+- **Mermaid import and export:** Import an existing diagram as a starting point or export your graph for documentation and sharing. Use rich Mermaid to preserve typed conditions.
+- **Extensible rules and observability:** Use custom rules, events, logging, metrics and tracing to integrate and inspect execution. Work with versioned graphs and replay recorded execution history.
+
+## What you can build
+
+- **Multi-step forms:** Forms with questions, validations and steps that change based on the user’s answers.
+- **Guided assistants:** Support, diagnosis or configuration journeys with different paths and outcomes.
+- **Approval processes:** Requests with decisions, requirements and conditions that determine the next step.
+- **Product configurators:** Options that become available or unavailable based on earlier selections.
+- **Application processes:** Sign-ups, bookings or requests that need different steps depending on the case.
+- **Resumable processes:** Flows that can be interrupted and continued later by restoring their state.
+
+ExecKernel controls execution, not your application's business operations. Your code supplies trusted context, handles authentication and authorization, and manages external effects and infrastructure. It is not a visual editor, a general automation platform or a distributed execution service. An edge cannot be traversed twice within a session.
+
 ## Quick start
 
 Requirements: PHP 8.2 or later in the PHP 8 series and Composer. No HTTP server is needed for local execution.
@@ -67,15 +87,6 @@ echo $state->payload->outputs[0]['content'], PHP_EOL;
 Edge 10 leads to the eligible outcome. With age 17, that edge is blocked. The application cannot bypass the rule simply by requesting the edge.
 
 See the [complete runnable PHP example](examples/eligibility.php), the [graph definition](examples/eligibility.json) and the [local PHP quick start](https://docs.execkernel.org/getting-started/local-php-quickstart/) for setup and a step-by-step explanation.
-
-## What you can build
-
-- **Guided application flows:** use node titles, edge labels and terminal outputs to present each step to your users, in multiple languages.
-- **Decision logic:** define graphs in JSON, YAML or FlowDSL, with contextual and temporal conditions and custom rules.
-- **Stateful processes:** persist sessions between requests, work with versioned graphs and inspect or replay execution history.
-- **Integrations:** use events, plugins and webhooks to connect the engine to your application; instrument it with logging, metrics and tracing.
-
-ExecKernel controls execution, not your application's business operations. Your code supplies trusted context, handles authentication and authorization, and manages external effects and infrastructure. It is not a visual editor, a general automation platform or a distributed execution service. An edge cannot be traversed twice within a session.
 
 ## Choose how to integrate
 

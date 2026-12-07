@@ -24,6 +24,26 @@ flowchart TD
 
 Con el mismo grafo, estado, entradas, tiempo y comportamiento de las reglas, el motor toma la misma decisión. Tu aplicación elige una arista disponible; el motor vuelve a comprobarla antes de cambiar el estado.
 
+## Características
+
+- **Grafos y reglas:** Nodos, aristas y condiciones contextuales o temporales definen los caminos posibles. Los títulos de nodos, las etiquetas de aristas y los resultados terminales en varios idiomas permiten presentar cada paso.
+- **Estado y persistencia:** Sesiones, historial, restauración y mecanismos de concurrencia mantienen el estado de ejecución.
+- **Integración y extensión:** SDK PHP local, API HTTP, cliente JavaScript, plugins y webhooks para integrar el motor.
+- **Definición declarativa de grafos:** Define grafos en JSON, YAML o FlowDSL. FlowDSL es el formato nativo de ExecKernel para describir nodos, transiciones y condiciones.
+- **Importación y exportación de Mermaid:** Importa un diagrama existente como punto de partida o exporta tu grafo para documentación y comunicación. Utiliza Mermaid enriquecido para conservar las condiciones con sus tipos.
+- **Reglas extensibles y observabilidad:** Utiliza reglas personalizadas, eventos, logs, métricas y tracing para integrar e inspeccionar la ejecución. Trabaja con grafos versionados y reproduce el historial de ejecución registrado.
+
+## Qué puedes construir
+
+- **Formularios multipaso:** Formularios con preguntas, validaciones y pasos que cambian según las respuestas del usuario.
+- **Asistentes guiados:** Recorridos de ayuda, diagnóstico o configuración con distintas rutas y resultados.
+- **Procesos de aprobación:** Solicitudes con decisiones, requisitos y condiciones que determinan el siguiente paso.
+- **Configuradores de productos:** Opciones que se habilitan o descartan según las selecciones anteriores.
+- **Procesos de solicitud:** Altas, reservas o trámites que requieren diferentes pasos según cada caso.
+- **Procesos que se retoman:** Flujos que pueden interrumpirse y continuar después recuperando su estado.
+
+ExecKernel controla la ejecución, no las operaciones de negocio de tu aplicación. Tu código proporciona contexto fiable, gestiona la autenticación y autorización, y controla los efectos externos y la infraestructura. No es un editor visual, una plataforma general de automatización ni un servicio de ejecución distribuida. Una arista no puede recorrerse dos veces en una misma sesión.
+
 ## Inicio rápido
 
 Requisitos: PHP 8.2 o posterior dentro de la serie PHP 8 y Composer. Para la ejecución local no necesitas un servidor HTTP.
@@ -67,15 +87,6 @@ echo $state->payload->outputs[0]['content'], PHP_EOL;
 La arista 10 lleva al resultado elegible. Con 17 años, esa arista está bloqueada. La aplicación no puede saltarse la regla solicitando directamente esa arista.
 
 Consulta el [ejemplo PHP completo y ejecutable](examples/eligibility.php), la [definición del grafo](examples/eligibility.json) y el [inicio rápido de PHP local](https://docs.execkernel.org/es/getting-started/local-php-quickstart/) para ver la configuración y una explicación paso a paso.
-
-## Qué puedes construir
-
-- **Flujos guiados de aplicaciones:** utiliza títulos de nodos, etiquetas de aristas y resultados terminales para presentar cada paso a tus usuarios, en varios idiomas.
-- **Lógica de decisión:** define grafos en JSON, YAML o FlowDSL, con condiciones contextuales y temporales y reglas personalizadas.
-- **Procesos con estado:** conserva sesiones entre peticiones, trabaja con grafos versionados e inspecciona o reproduce el historial de ejecución.
-- **Integraciones:** utiliza eventos, plugins y webhooks para conectar el motor con tu aplicación e instrumenta su ejecución con logs, métricas y tracing.
-
-ExecKernel controla la ejecución, no las operaciones de negocio de tu aplicación. Tu código proporciona contexto fiable, gestiona la autenticación y autorización, y controla los efectos externos y la infraestructura. No es un editor visual, una plataforma general de automatización ni un servicio de ejecución distribuida. Una arista no puede recorrerse dos veces en una misma sesión.
 
 ## Elige cómo integrarlo
 
