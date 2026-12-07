@@ -3,7 +3,7 @@ title: "Configuration, defaults and limits"
 description: "Where each core, SDK, API and deployment setting is applied, with its effective default, unit and scope."
 ---
 
-ExecKernel configuration belongs to the component your application constructs. Core policies, client transport options, session-store retention and deployment environment variables have separate owners. Use the tables below to find the point that controls a behavior; an option in one component does not automatically configure the others.
+Configuration by component: Core factory and policies, stores, extensions, SDK transports and standalone API deployment. Units and defaults are specific to their owning component.
 
 ## Engine construction and session policy
 
@@ -13,7 +13,10 @@ The [core PHP reference](https://docs.execkernel.org/reference/core-php-interfac
 | --- | --- | --- |
 | Factory `customRules` | `[]` | Map of nonempty string rule names to nonempty handler identifiers. |
 | Factory `timeProvider` | `SystemTimeProvider` | Evaluation time. An explicit operation timestamp takes precedence. |
+| Factory `eventBridge` | `null` | Optional external event bridge. |
+| Factory `dateTimeEvaluator` | Default evaluator (UTC) | Temporal condition evaluation. |
 | Factory `stopwatch` | `MonotonicStopwatch` | Duration measurement; distinct from logical evaluation time. |
+| Factory `performanceBudget` | `new PerformanceBudget()` | Four optional elapsed-time thresholds, all disabled by default; measurement retained. |
 | Factory `sessionTtlSeconds` | `null` | Seconds; no TTL when no explicit expiration policy is supplied. |
 | Direct `ConditionEvaluator` constructor `sessionTtlSeconds` | `86400` | Its own constructor default; the factory explicitly passes its nullable value. |
 | `sessionExpirationPolicy` | `SessionExpirationPolicy(sessionTtlSeconds)` | A supplied policy takes precedence over the TTL argument. |
@@ -21,7 +24,9 @@ The [core PHP reference](https://docs.execkernel.org/reference/core-php-interfac
 | Factory `securityPolicy` | `FlowSecurityPolicy::open()` | Empty language/edge restrictions and no optional depth, state-size or transition-rate limits. |
 | Factory `payloadSanitizer` | `NoopPayloadSanitizer` | No sanitation transformation by default. |
 | Factory `sessionLock`, `stateVersioning`, `sessionIntegrity` | Corresponding null implementations | No real lock, state-hash enforcement or integrity signature supplied by omission. |
-| Factory `sandboxDriver`, `pluginRegistry`, `versionUpgradePolicy` | `null` | Application must supply the required extension or policy. |
+| Factory `sandboxDriver` | `null` | Custom handler execution. Supply a driver to execute custom rules. |
+| Factory `pluginRegistry` | `null` | Plugin rules, validators, listeners, output hooks and other registered extensions. |
+| Factory `versionUpgradePolicy` | `null` | Explicit policy for graph/session revision differences. |
 | Factory `debugPayloadBuilder` | `null` | Requesting `debug` alone does not install a detailed builder. |
 | Logger, audit, metrics, tracing and error telemetry | Null/safe fallback adapters | Configure real sinks explicitly; tracing and error telemetry are wrapped by their safety adapters. |
 
@@ -33,21 +38,7 @@ The [core PHP reference](https://docs.execkernel.org/reference/core-php-interfac
 | `idleTtl` | `null` | Maximum time since `updatedAt`, in seconds; nonnegative. |
 | `hardExpiration` | `null` | Absolute Unix timestamp in seconds. |
 
-A limit is reached at equality. If several have been reached, the reported reason follows `hardExpiration`, then `ttl`, then `idleTtl`. A timestamp earlier than the state's last update is rejected. TTL `0` expires immediately. The policy evaluates expiration; it does not delete a stored row. [Expiration, history and retention](https://docs.execkernel.org/state/expiration-history-retention/) distinguishes those responsibilities.
-
-For example, this fragment configures the engine used by your application:
-
-```php
-use ExecKernel\Domain\Session\SessionExpirationPolicy;
-use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
-
-$engine = (new ExecKernelFactory())->build(
-    sessionExpirationPolicy: new SessionExpirationPolicy(
-        ttl: 3600,
-        idleTtl: 600,
-    ),
-);
-```
+Expiry at equality; precedence: `hardExpiration`, `ttl`, `idleTtl`. Earlier-than-last-update timestamps fail; TTL 0 expires immediately. Expiration does not delete a stored row.
 
 An API store TTL or database retention setting must be configured separately at that store.
 
@@ -73,11 +64,11 @@ Top-level keys must be strings. `_execkernel`, `_history`, `_integrity` and `_se
 | `transitionRateLimit` | `null` | Optional `TransitionRateLimit(maxTransitions, windowSeconds)`; both positive integers. |
 | `contextPolicy` | `null` | Optional context policy applied to operation candidates. |
 
-The transition rate policy enforces a minimum interval of `ceil(windowSeconds / maxTransitions)` whole seconds between transitions. It is not an HTTP request quota at the ingress. [Security policies and credentials](https://docs.execkernel.org/production/security-credentials/) explains the application's remaining responsibilities.
+The transition rate policy enforces a minimum interval of `ceil(windowSeconds / maxTransitions)` whole seconds between transitions. It is not an HTTP request quota at the ingress. [Security policies and credentials](https://docs.execkernel.org/production/security/) explains the application's remaining responsibilities.
 
 ## Runtime budgets
 
-Elapsed-time acceptance thresholds are configured with `ExecKernelFactory::build(performanceBudget: new PerformanceBudget(...))` or on the persistence wrapper. All values are positive finite milliseconds or `null` to disable the individual threshold.
+Elapsed-time thresholds: `PerformanceBudget` or persistence wrapper; positive finite milliseconds or null (disabled).
 
 | Setting | Default | Applies to |
 | --- | --- | --- |
@@ -87,7 +78,7 @@ Elapsed-time acceptance thresholds are configured with `ExecKernelFactory::build
 | `navigationMaxMs` | `null` | Navigation calculation. |
 | `TimeoutAwareSessionStore::maxDurationMs` | `20.0 ms` | Instrumented persistence duration. |
 
-The following structural limits remain constants in `ExecKernel\Domain\Engine\PerformanceBudget`.
+Structural constants in `ExecKernel\Domain\Engine\PerformanceBudget`:
 
 | Constant | Value | Applies to |
 | --- | --- | --- |
@@ -100,7 +91,7 @@ The following structural limits remain constants in `ExecKernel\Domain\Engine\Pe
 
 `PRESERVE` history does not truncate at `256`. `REJECT` rejects an append beyond that boundary. Legacy `TRUNCATE` restoration has additional checks for potentially lost data; new appends normalize it to preservation. See the [serialization contract](https://docs.execkernel.org/reference/session-state-serialization/).
 
-A sandbox timeout and the runtime custom-rule budget are independent. Increasing a driver's timeout does not increase any configured elapsed-time threshold. Duration checks also do not create an operating-system interruption mechanism.
+Driver timeout and runtime budget are independent. Changing a timeout does not change the duration threshold or make a post-check preemptive.
 
 ## Loaders, import and plugins
 
@@ -115,7 +106,7 @@ A sandbox timeout and the runtime custom-rule budget are independent. Increasing
 | `PluginRegistry` engine version / mode | `1.0.0` / `LOOSE` | Extension compatibility configuration, not automatic package-version discovery. |
 | Default rule circuit breaker | `3` failures / `60000 ms` | `RuleCircuitBreakerConfig(failureThreshold, windowMs)`; threshold ≥ `1`, window ≥ `0`. |
 
-Version policy is specified in the [compatibility matrix](https://docs.execkernel.org/reference/version-compatibility/); handler and plugin registration in the [extension contracts](https://docs.execkernel.org/reference/plugin-extension-contracts/).
+Related contracts: [Version compatibility](https://docs.execkernel.org/reference/version-compatibility/), [Plugins](https://docs.execkernel.org/reference/plugin-extension-contracts/).
 
 ## Sandbox drivers
 
@@ -127,7 +118,7 @@ All drivers below are in `ExecKernel\Infrastructure\Sandbox` and require a posit
 | `PHPDisabledFunctionsDriver` | `timeoutMs=50`, `memoryLimit='16M'`, `disabledFunctions=null`, `phpBinary='php'`, `openBasedir=null` | PHP subprocess. Null `openBasedir` uses the system temporary directory as the sandbox base. |
 | `DockerIsolatedDriver` | `executor=null`, `command=null`, `timeoutMs=200`, `workingDirectory=null`, `env=[]` | Transport to a supplied launcher, or an in-process executor callback. |
 
-Supplying `disabledFunctions` replaces the driver's default list. For Docker's adapter, a callback takes precedence over a command. Without either, execution returns a sandbox failure. The command itself must provide the intended isolation; the class does not create containers automatically. Consult [Rule sandboxing](https://docs.execkernel.org/production/rule-sandboxing/) before choosing the boundary.
+Supplying `disabledFunctions` replaces the driver's default list. For Docker's adapter, a callback takes precedence over a command. Without either, execution returns a sandbox failure. The command itself must provide the intended isolation; the class does not create containers automatically. Consult [Rule sandboxing](https://docs.execkernel.org/production/security/) before choosing the boundary.
 
 ## Webhook delivery
 
@@ -140,7 +131,7 @@ Supplying `disabledFunctions` replaces the driver's default list. For Docker's a
 | `WebhookIdempotencyConfig` | `enabled`, `headerName` and key `generator`. When enabled, header name must be nonempty and cannot be `Content-Type`, `Accept` or `X-ExecKernel-Signature`. |
 | Dispatcher `timeoutMs` | Positive integer, in milliseconds. |
 
-These configure the dispatcher your application creates. Graph webhook fields and HMAC inputs have their own [webhook contract](https://docs.execkernel.org/reference/webhook-contracts-signatures/). A secret string in a graph is literal; environment placeholders are not expanded automatically.
+Adapter settings, not graph fields. Graph secrets are literal, not expanded environment references. See [Webhook contracts](https://docs.execkernel.org/reference/webhook-contracts-signatures/).
 
 ## SDK clients
 
@@ -166,23 +157,29 @@ PHP retries are limited to read-only `inspect`/`status` transport connection or 
 | `sessionStore` | API `NullSessionStore` | The standalone API store interface, distinct from the core store interface. |
 | `metricsRegistry` | `null` | Disabled; explicitly inject an `EndpointMetricsRegistry` to collect HTTP metrics and register the internal route. |
 
-The API has no built-in HTTP request quota. Configure request limiting at the ingress or in your integration. The dependency-array bootstrap accepts only `engine`, `loader`, `session_store` and `metrics_registry`; unknown keys are rejected.
+No built-in HTTP quota; configure ingress or application limiting. Dependency-array keys: `engine`, `loader`, `session_store`, `metrics_registry` only.
 
 ## Deployment environment and ingress
 
-These variables belong to the standalone API deployment, not the core library:
+Standalone API runtime and Compose settings. The consumer Compose from [HTTP API quick start](https://docs.execkernel.org/getting-started/http-api-quickstart/) uses prebuilt images; source-build-only settings are identified below.
 
 | Setting | Default | Where applied |
 | --- | --- | --- |
 | `EXECKERNEL_BIND` | `127.0.0.1` | Compose host bind address. |
 | `EXECKERNEL_PORT` | `4320` | Compose host port, forwarded to web `8080`. |
-| `EXECKERNEL_API_IMAGE` / `EXECKERNEL_WEB_IMAGE` | `execkernel-api:local` / `execkernel-web:local` | Compose image names. |
-| `EXECKERNEL_SESSION_TTL_SECONDS` | `86400` | Runtime positive integer; passed to the API's PDO session store. |
+| `EXECKERNEL_API_IMAGE` / `EXECKERNEL_WEB_IMAGE` | Consumer: `execkernel/api:{{API_VERSION}}` / `execkernel/web:{{API_VERSION}}`; source checkout: `execkernel-api:local` / `execkernel-web:local` | Compose image pair. |
+| `EXECKERNEL_SESSION_TTL_SECONDS` | `86400` | Positive integer seconds; API PDO store TTL. |
+| `EXECKERNEL_CUSTOM_RULE_MAX_MS` | Unset/empty (disabled) | `PerformanceBudget.customRuleMaxMs`, positive finite milliseconds. |
+| `EXECKERNEL_RULE_MAX_MS` | Unset/empty (disabled) | `PerformanceBudget.ruleMaxMs`, positive finite milliseconds. |
+| `EXECKERNEL_NAVIGATION_MAX_MS` | Unset/empty (disabled) | `PerformanceBudget.navigationMaxMs`, positive finite milliseconds. |
+| `EXECKERNEL_OPERATION_MAX_MS` | Unset/empty (disabled) | `PerformanceBudget.operationMaxMs`, positive finite milliseconds. |
+| `EXECKERNEL_DEMO_UI` | `0` | Nginx static demo opt-in; `1` enables UI routes only. |
+| `EXECKERNEL_DEMO_BOOTSTRAP` | `0` | Separate source PHP demo entrypoint opt-in; not a persistent deployment setting. |
 | `EXECKERNEL_SQLITE_PATH` | `/var/lib/execkernel/sessions.sqlite` | Runtime database path; this path is set explicitly in Compose. |
-| `EXECKERNEL_GRAPH_DIR` | `/app/resources/graphs` | Runtime catalogue directory; set explicitly in Compose. The image contains a copied catalogue by default. |
+| `EXECKERNEL_GRAPH_DIR` | `/app/resources/graphs` | Runtime catalogue path. Consumer Compose mounts trusted `./graphs/` read-only there; source image includes a copied catalogue. |
 | `EXECKERNEL_API_TOKEN_FILE` | Runtime: `/run/secrets/api_token`; Compose host source: `./.secrets/api-token` | Runtime reads and trims the file. Token must contain `32–256` ASCII letters, digits, underscores or hyphens. |
-| `EXECKERNEL_COMPOSER_AUTH_FILE` | `./.secrets/composer-auth.json` | Host source of the build secret. |
-| `EXECKERNEL_GRAPH_HOST_DIR` | No default | Required only by the optional catalogue bind-mount override; source directory must already exist. |
+| `EXECKERNEL_COMPOSER_AUTH_FILE` | `./.secrets/composer-auth.json` | Source-build secret only; not required for prebuilt-image consumption. |
+| `EXECKERNEL_GRAPH_HOST_DIR` | No default | Source checkout optional catalogue bind-mount override; directory must exist. |
 
 Runtime environment lookup uses the listed fallbacks; changing a host path variable does not override a literal environment value already set by Compose. The token source on the host and the token path inside the container are different locations.
 
@@ -193,7 +190,7 @@ Runtime environment lookup uses the listed fallbacks; changing a host path varia
 | PHP INI | `memory_limit=128M`, `max_execution_time=25` seconds, `post_max_size=128K`; uploads disabled. |
 | PHP-FPM | One static child, `pm.max_requests=500`, `request_terminate_timeout=30s`. |
 
-These are values in the bundled deployment files, not a single automatic timeout hierarchy. [API configuration and access](https://docs.execkernel.org/production/api-config-access-rate-limits/) explains their operational interaction.
+Bundled deployment values are independent limits, not a unified timeout hierarchy. See [Deploying the API](https://docs.execkernel.org/production/deploying-the-api/).
 
 ## Error telemetry and analysis limits
 

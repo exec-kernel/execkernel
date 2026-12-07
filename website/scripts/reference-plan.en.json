@@ -1,0 +1,1612 @@
+{
+  "graph-schema": [
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and default",
+        "Contract"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Record",
+        "Field",
+        "Type, default and meaning"
+      ],
+      "rows": 6,
+      "name": 1,
+      "meta": [
+        0
+      ]
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Collection",
+        "Fields",
+        "Presence and constraints"
+      ],
+      "rows": 6,
+      "name": 1,
+      "meta": [
+        0
+      ]
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and presence",
+        "Meaning"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and presence",
+        "Meaning"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Problem",
+        "Useful diagnostic"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Part",
+        "Flat definition",
+        "Nested definition"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Location",
+        "Accepted fields and defaults"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Canonical field",
+        "Accepted alternative"
+      ],
+      "rows": 6
+    }
+  ],
+  "flowdsl-syntax": [
+    {
+      "kind": "contract",
+      "headers": [
+        "Declaration inside flow",
+        "Flat field / effect",
+        "Default or restriction"
+      ],
+      "rows": 11,
+      "signatureColumns": [
+        0
+      ]
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Category",
+        "Accepted form"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field inside meta LANGUAGE { ... }",
+        "Syntax",
+        "Contract"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Form inside an edge",
+        "Produced condition"
+      ],
+      "rows": 7,
+      "signatureColumns": [
+        0
+      ]
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field inside output TYPE { ... }",
+        "Syntax and meaning"
+      ],
+      "rows": 2
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Failure",
+        "Diagnostic"
+      ],
+      "rows": 7
+    }
+  ],
+  "timedsl-syntax": [
+    {
+      "kind": "contract",
+      "headers": [
+        "Clause",
+        "Intermediate rule and operands",
+        "Constraint"
+      ],
+      "rows": 8,
+      "signatureColumns": [
+        0
+      ]
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Literal",
+        "Accepted spelling"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Position",
+        "Rule",
+        "Parameters contributed"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Input",
+        "Where supplied",
+        "What it controls"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "TimeDSL body",
+        "Evaluation instant",
+        "Result"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Expression",
+        "First occurrence",
+        "Second occurrence",
+        "Result"
+      ],
+      "rows": 2
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Signature",
+        "Input and result"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Typical reason / correction"
+      ],
+      "rows": 14
+    }
+  ],
+  "rules-condition-parameters": [
+    {
+      "kind": "contract",
+      "headers": [
+        "Rule",
+        "Required parameters",
+        "Optional parameters / defaults",
+        "Meaning"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Operator",
+        "Operand contract",
+        "Match"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Context",
+        "Operator and operand",
+        "Outcome"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Rule",
+        "Parameters",
+        "Semantics and defaults"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "operator",
+        "target",
+        "Comparison"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Rule",
+        "Required parameters",
+        "Optional parameters / defaults",
+        "Meaning"
+      ],
+      "rows": 1
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Situation",
+        "Rule-level result / diagnostic"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Factory names",
+        "Emitted rule / operator"
+      ],
+      "rows": 21
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Family",
+        "Factory operand aliases"
+      ],
+      "rows": 9
+    }
+  ],
+  "node-terminal-payloads": [
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type",
+        "Meaning and default"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field in edges[]",
+        "Type",
+        "Contract"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field in labels[]",
+        "Type",
+        "Meaning"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "availability",
+        "enabled",
+        "disabled_reason",
+        "Interpretation"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field in outputs[]",
+        "Standard type and presence",
+        "Meaning"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Built-in type",
+        "Required nonempty string data",
+        "Intended application use"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Data",
+        "Selection scope",
+        "Fallback order"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Debug edge field",
+        "Type / meaning"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Payload",
+        "Maximum encoded size"
+      ],
+      "rows": 2
+    }
+  ],
+  "core-php-interfaces": [
+    {
+      "kind": "table",
+      "headers": [
+        "Type",
+        "Namespace",
+        "Application responsibility"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Operation",
+        "State and result"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Signature",
+        "Behavior"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Default",
+        "Contents"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Value type",
+        "Constructor"
+      ],
+      "rows": 6,
+      "style": "constructors"
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Store signature",
+        "Contract"
+      ],
+      "rows": 7
+    }
+  ],
+  "php-sdk": [
+    {
+      "kind": "table",
+      "headers": [
+        "Responsibility",
+        "Namespace and types"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Constructor",
+        "Arguments, in order"
+      ],
+      "rows": 4,
+      "style": "arguments"
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Constructor parameter",
+        "Type and default",
+        "Meaning"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Call",
+        "Local adapter behavior",
+        "HTTP client request"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Type",
+        "Constructor parameters and public properties"
+      ],
+      "rows": 6,
+      "style": "arguments"
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Method",
+        "Input and result"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Builder",
+        "Constructor and methods"
+      ],
+      "rows": 3,
+      "style": "php-builders"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Transport",
+        "Construction and behavior"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Exception",
+        "Typical source"
+      ],
+      "rows": 4
+    }
+  ],
+  "javascript-sdk": [
+    {
+      "kind": "table",
+      "headers": [
+        "Runtime export",
+        "Responsibility"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Option",
+        "Type",
+        "Default and behavior"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Method",
+        "Result and operation"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Property or getter",
+        "Declared type and meaning"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Signature",
+        "Behavior"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Type",
+        "Fields"
+      ],
+      "rows": 8,
+      "style": "fields"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Interface",
+        "Declared fields"
+      ],
+      "rows": 7,
+      "style": "fields"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Builder",
+        "Constructor and methods"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Failure",
+        "Result"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "SDK event",
+        "Payload"
+      ],
+      "rows": 4,
+      "style": "event-details"
+    }
+  ],
+  "http-api-endpoints": [
+    {
+      "kind": "table",
+      "headers": [
+        "Capability",
+        "Standalone HTTP API",
+        "Embedded HTTP middleware"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "endpoint",
+      "headers": [
+        "Method and path",
+        "Consumed input",
+        "Success body before trace decoration"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Header",
+        "Contract"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and purpose"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and default",
+        "Behavior"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type",
+        "Behavior"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Response field",
+        "Row shape"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Condition",
+        "HTTP",
+        "API code"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Surface",
+        "Effective contract"
+      ],
+      "rows": 4
+    }
+  ],
+  "core-http-replay-middleware": [
+    {
+      "kind": "table",
+      "headers": [
+        "Capability",
+        "Standalone HTTP API",
+        "Embedded HTTP middleware"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Type",
+        "Constructor and methods"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Parameter",
+        "Type and default"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "endpoint",
+      "headers": [
+        "Method and path",
+        "Consumed fields"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Boundary rule"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Operation",
+        "Success body, HTTP 200"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Failure",
+        "Code / status"
+      ],
+      "rows": 2
+    }
+  ],
+  "session-state-serialization": [
+    {
+      "kind": "table",
+      "headers": [
+        "Representation",
+        "Contains",
+        "Reconstruction or use"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "PHP value",
+        "Presence and meaning"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Contract"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Signature",
+        "Result and checks"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Core port",
+        "Signature"
+      ],
+      "rows": 7,
+      "style": "port"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Interface",
+        "Methods",
+        "Meaning"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "API store operation",
+        "Contract"
+      ],
+      "rows": 5
+    }
+  ],
+  "state-export-replay": [
+    {
+      "kind": "table",
+      "headers": [
+        "Artifact",
+        "Evidence",
+        "Supported operation"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and origin"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Location",
+        "Required evidence or restriction"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Trace field",
+        "PHP property",
+        "Strict evidence"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Property",
+        "Strict",
+        "Reevaluation"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type",
+        "Default and use"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Divergence type",
+        "Meaning"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Property",
+        "Type and interpretation"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Parameter",
+        "Type and default"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "endpoint",
+      "headers": [
+        "Method and path",
+        "Operation"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Accepted value"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type, default and meaning"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Operation",
+        "Minimal request data for that evidence"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Group",
+        "Fields and meaning"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Failure",
+        "Typical code/status"
+      ],
+      "rows": 4
+    }
+  ],
+  "migration-plan": [
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and presence",
+        "Contract"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Meaning"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Action",
+        "Required fields after type",
+        "Optional fields and effect",
+        "Pipeline"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Action",
+        "Required fields after type",
+        "Effect and restrictions",
+        "Pipeline"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Action",
+        "Fields",
+        "Snapshot effect",
+        "Pipeline"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Snapshot data",
+        "Requirement"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Action or field",
+        "Accepted alternatives"
+      ],
+      "rows": 7
+    }
+  ],
+  "version-compatibility": [
+    {
+      "kind": "table",
+      "headers": [
+        "Version",
+        "Where it appears",
+        "Interpretation"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Component",
+        "Declaration"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Engine major",
+        "Model major 1",
+        "Model major 2",
+        "Model major 3",
+        "Model major 4"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Input or result",
+        "LOOSE",
+        "STRICT"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Editor major",
+        "Model major 1",
+        "Model major 2",
+        "Model major 3"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "SDK major",
+        "Supported API declarations"
+      ],
+      "rows": 3
+    }
+  ],
+  "plugin-extension-contracts": [
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and presence",
+        "Contract"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "provides section",
+        "Registration method",
+        "Extension contract"
+      ],
+      "rows": 7,
+      "signatureColumns": [
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Operation",
+        "Effect and restriction"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Boundary",
+        "Rejected condition"
+      ],
+      "rows": 6
+    }
+  ],
+  "events-catalogue": [
+    {
+      "kind": "table",
+      "headers": [
+        "Consumer",
+        "Input",
+        "Identity and time"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type",
+        "Meaning"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Event",
+        "Phase",
+        "Emitted when",
+        "Additional fields"
+      ],
+      "rows": 17,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Event",
+        "Phase",
+        "Emitted when",
+        "Additional fields"
+      ],
+      "rows": 11,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Event",
+        "Phase",
+        "Emitted when",
+        "Additional fields"
+      ],
+      "rows": 2,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Event",
+        "Source",
+        "Emitted when",
+        "Additional fields"
+      ],
+      "rows": 7,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Event",
+        "Factory severity",
+        "Reported fact",
+        "Factory",
+        "Context fields"
+      ],
+      "rows": 20,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Runtime source",
+        "Bridge type",
+        "data"
+      ],
+      "rows": 9,
+      "style": "event-details",
+      "summaryDescription": 1
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type and requirement"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Canonical name",
+        "Delivered alias"
+      ],
+      "rows": 10
+    }
+  ],
+  "finding-your-way": [
+    {
+      "kind": "table",
+      "headers": [
+        "You are looking for",
+        "Reference"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "You are looking for",
+        "Reference"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "You are looking for",
+        "Reference"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "You are looking for",
+        "Reference"
+      ],
+      "rows": 6
+    }
+  ],
+  "webhook-contracts-signatures": [
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type",
+        "Requirement"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Webhook event",
+        "Runtime source",
+        "Event-specific fields"
+      ],
+      "rows": 5,
+      "style": "event-details",
+      "summaryDescription": 1
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Type",
+        "Meaning"
+      ],
+      "rows": 13
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Identity boundary"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Header",
+        "Contract"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Configuration",
+        "Type and restriction"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Transport outcome",
+        "Dispatcher behavior"
+      ],
+      "rows": 6
+    }
+  ],
+  "configuration-defaults-limits": [
+    {
+      "kind": "field",
+      "headers": [
+        "Setting point",
+        "Effective default",
+        "Scope and accepted value"
+      ],
+      "rows": 18
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Default",
+        "Meaning"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Field",
+        "Default",
+        "Type, range and effect"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "FlowSecurityPolicy field",
+        "Default",
+        "Type, range and effect"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Setting",
+        "Default",
+        "Applies to"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Constant",
+        "Value",
+        "Applies to"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Setting point",
+        "Default",
+        "Effect"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Driver",
+        "Constructor defaults",
+        "Boundary"
+      ],
+      "rows": 3,
+      "style": "methods"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Configuration object",
+        "Required fields and validation"
+      ],
+      "rows": 4,
+      "style": "fields"
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Owner and option",
+        "Default",
+        "Scope and restriction"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Option",
+        "Default",
+        "Scope"
+      ],
+      "rows": 2
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Setting",
+        "Default",
+        "Where applied"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Bundled file",
+        "Default limit"
+      ],
+      "rows": 4
+    }
+  ],
+  "cli-commands": [
+    {
+      "kind": "table",
+      "headers": [
+        "Installation context",
+        "Invocation"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Exit",
+        "Common main-CLI mapping"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Command after execkernel",
+        "Result"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Option",
+        "Commands",
+        "Default and restriction"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Command",
+        "Required options",
+        "Optional options and defaults",
+        "Output"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Command",
+        "Required options",
+        "Optional options",
+        "Result"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Option",
+        "Default",
+        "Accepted value"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Mode",
+        "Inputs and defaults",
+        "Exit behavior"
+      ],
+      "rows": 3
+    }
+  ],
+  "error-codes-exceptions": [
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Meaning and what to check",
+        "Severity",
+        "Exception types"
+      ],
+      "rows": 17
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Meaning and what to check",
+        "Severity",
+        "Exception types"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Meaning and what to check",
+        "Severity",
+        "Exception types"
+      ],
+      "rows": 21
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Meaning and what to check",
+        "Severity",
+        "Exception types"
+      ],
+      "rows": 13
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Meaning and what to check",
+        "Severity",
+        "Exception types"
+      ],
+      "rows": 14
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Meaning and what to check",
+        "Severity",
+        "Exception types"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Producer meaning"
+      ],
+      "rows": 13
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Code",
+        "Exception or source",
+        "Meaning and useful data"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Failure",
+        "Fields to inspect",
+        "Relevant contract"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Member",
+        "Contract"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Observed API code",
+        "HTTP status",
+        "Mapped condition"
+      ],
+      "rows": 17
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "JavaScript transport failure",
+        "Result"
+      ],
+      "rows": 3
+    }
+  ]
+}

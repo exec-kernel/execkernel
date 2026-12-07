@@ -3,7 +3,7 @@ title: "Core PHP interfaces and public types"
 description: "Construction, graph, execution and persistence contracts for applications embedding the PHP core."
 ---
 
-The PHP core executes a loaded `Graph` against a `SessionState` and returns the state and payload that your application uses. This reference groups its entry points and value types by that boundary. The [embedding guide](https://docs.execkernel.org/integration/engine-factory-facade/) develops their composition; the [PHP SDK](https://docs.execkernel.org/reference/php-sdk/) is a separate client interface.
+Public Core PHP entry points, factory arguments, execution methods, value types and ports. For a first execution, see [Local PHP quick start](https://docs.execkernel.org/getting-started/local-php-quickstart/) or [Sessions and context](https://docs.execkernel.org/guides/sessions-and-context/).
 
 ## Entry points and namespaces
 
@@ -16,49 +16,41 @@ The PHP core executes a loaded `Graph` against a `SessionState` and returns the 
 | `Context`, `History`, `SessionState` | `ExecKernel\Domain\Session` | Carry application data, traversal history and the current position. |
 | `SessionStoreInterface` and persistence results | `ExecKernel\SessionStore` | Save, restore and delete state through a selected store. |
 
-The engine has no store constructor argument. A returned `EngineResult` is a calculated result; your application or an adapter coordinates persistence and event publication.
+The engine has no store argument. `EngineResult` represents calculation, not persistence confirmation.
 
 ## Constructing the engine
 
-`ExecKernelFactory::build(): ExecKernel` has no required arguments. All parameters below accept `null` by default except `customRules`, which defaults to `[]`. Named arguments make the chosen dependencies visible:
+`ExecKernelFactory::build` accepts the following parameters:
 
 ```php
-use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
-use ExecKernel\Domain\Session\SessionExpirationPolicy;
-
-$engine = (new ExecKernelFactory())->build(
-    sessionExpirationPolicy: new SessionExpirationPolicy(ttl: 3600),
-);
+public function build(
+    array $customRules = [],
+    ?EventBridgeInterface $eventBridge = null,
+    ?PluginRegistry $pluginRegistry = null,
+    ?TimeProvider $timeProvider = null,
+    ?DateTimeEvaluator $dateTimeEvaluator = null,
+    ?StopwatchInterface $stopwatch = null,
+    ?int $sessionTtlSeconds = null,
+    ?SessionExpirationPolicy $sessionExpirationPolicy = null,
+    ?DebugPayloadBuilder $debugPayloadBuilder = null,
+    ?LoggerAdapterInterface $logger = null,
+    ?TraceAdapterInterface $traceEmitter = null,
+    ?ErrorTelemetryEmitterInterface $errorTelemetryEmitter = null,
+    ?AuditLoggerInterface $auditLogger = null,
+    ?MetricsAdapterInterface $metricsCollector = null,
+    ?SessionLockInterface $sessionLock = null,
+    ?StateVersioningInterface $stateVersioning = null,
+    ?HistoryOverflowPolicy $historyOverflowPolicy = null,
+    ?SandboxDriverInterface $sandboxDriver = null,
+    ?SessionIntegrityInterface $sessionIntegrity = null,
+    ?FlowSecurityPolicy $securityPolicy = null,
+    ?PayloadSanitizerInterface $payloadSanitizer = null,
+    ?SessionVersionUpgradePolicyInterface $versionUpgradePolicy = null,
+    PerformanceBudget $performanceBudget = new PerformanceBudget(),
+): ExecKernel;
 ```
 
-This sets the core session expiration policy. It does not configure a database retention period or an HTTP deployment.
-
-| Parameter | Accepted type | Purpose |
-| --- | --- | --- |
-| `customRules` | `array<string, string>` | Custom rule names mapped to their handler identifiers. |
-| `eventBridge` | `EventBridgeInterface` | External event bridge. |
-| `pluginRegistry` | `PluginRegistry` | Registered rules and output hooks. |
-| `timeProvider` | `TimeProvider` | Evaluation time when an operation omits its timestamp. |
-| `dateTimeEvaluator` | `DateTimeEvaluator` | Temporal condition evaluation. |
-| `stopwatch` | `StopwatchInterface` | Elapsed-duration measurement. |
-| `sessionTtlSeconds` | `int` | TTL fallback when no expiration policy is supplied. |
-| `sessionExpirationPolicy` | `SessionExpirationPolicy` | TTL, idle TTL and absolute expiration. |
-| `debugPayloadBuilder` | `DebugPayloadBuilder` | Detailed payload generation when `debug: true` is requested. |
-| `logger` | `LoggerAdapterInterface` | Runtime logging. |
-| `traceEmitter` | `TraceAdapterInterface` | Runtime tracing. |
-| `errorTelemetryEmitter` | `ErrorTelemetryEmitterInterface` | Error telemetry. |
-| `auditLogger` | `AuditLoggerInterface` | Audit records. |
-| `metricsCollector` | `MetricsAdapterInterface` | Runtime metrics. |
-| `sessionLock` | `SessionLockInterface` | Session lock used by operations that acquire it. |
-| `stateVersioning` | `StateVersioningInterface` | State hash calculation and verification. |
-| `historyOverflowPolicy` | `HistoryOverflowPolicy` | History overflow handling. |
-| `sandboxDriver` | `SandboxDriverInterface` | Custom handler execution. |
-| `sessionIntegrity` | `SessionIntegrityInterface` | State integrity signing and verification. |
-| `securityPolicy` | `FlowSecurityPolicy` | Language, transition and state restrictions. |
-| `payloadSanitizer` | `PayloadSanitizerInterface` | Sanitation of supported display fields. |
-| `versionUpgradePolicy` | `SessionVersionUpgradePolicyInterface` | Decision when graph/session versions differ. |
-
-Engine and time types are in `Domain\Engine`; session types in `Domain\Session`; security types in `Domain\Security`; observability adapters in `Observability`; the upgrade interface in `Domain\Versioning`, all under `ExecKernel\`. [Configuration, defaults and limits](https://docs.execkernel.org/reference/configuration-defaults-limits/) specifies the effective fallback for each component.
+Engine and time types are in `Domain\Engine`; session types in `Domain\Session`; security types in `Domain\Security`; observability adapters in `Observability`; the upgrade interface in `Domain\Versioning`, all under `ExecKernel\`. See [Configuration, defaults and limits](https://docs.execkernel.org/reference/configuration-defaults-limits/#engine-construction-and-session-policy) for the purpose, effective defaults and accepted values of these arguments.
 
 Direct construction requires `Navigator`, `PayloadBuilder` and `FlowEventsDispatcher`. The navigator, its evaluator and cycle breaker, and the engine must share the same dispatcher; inconsistent composition throws `InvalidArgumentException`. Prefer the factory unless your application needs to compose those components explicitly.
 
@@ -101,35 +93,19 @@ getPayload(
 | `resume` | Checks graph/session compatibility and expiration, then returns the current state and a regenerated payload without choosing an edge. An upgrade policy can resolve a graph matching the session revision; changing the serialized state is rejected with `EK-GRAPH-060` and reason `revision_change_requires_confirmed_transition`. |
 | `getPayload` | Builds a preview using the supplied state and optional candidate context. Returns only the payload, so candidate updates are not a returned replacement state. It publishes its collected events. |
 
-`timestamp` is Unix time in seconds. An explicit value takes precedence over the configured clock. `sessionId` supplies operation correlation and, where used, lock/integrity context; the core does not generate a persisted session record from it. `operationId` identifies the collected event operation.
+`timestamp`: Unix seconds; overrides the clock. `sessionId`: correlation and optional lock/integrity context, not a stored session record. `operationId`: identity of the event operation.
 
-For `choose`, `expectedStateHash` is checked through the configured versioning adapter. It does not turn a separate database write into an atomic compare-and-swap. Coordinate the write through the [session store contract](https://docs.execkernel.org/reference/session-state-serialization/).
+`choose.expectedStateHash` is checked by the configured versioning adapter, not an atomic write to a separate store. See [conditional persistence](https://docs.execkernel.org/reference/session-state-serialization/).
 
-`deferEvents: true` returns the collected `RuntimeEventBatch` without publishing it immediately. With the default `false`, the engine publishes before returning. Use the [event catalogue](https://docs.execkernel.org/reference/events-catalogue/) when coordinating publication with persistence.
+`deferEvents: true` returns the collected `RuntimeEventBatch` without publishing; false publishes before return. See [event catalogue](https://docs.execkernel.org/reference/events-catalogue/).
 
-### Reading an EngineResult
+### EngineResult
 
 `EngineResult` exposes readonly `state: SessionState`, `payload: array<string, mixed>` and `eventBatch: ?RuntimeEventBatch = null`. The payload describes a decision node or terminal output; the state carries the execution position.
 
-This fragment assumes `$graph` is an already loaded graph whose allowed languages include `en`:
+Payload fields: [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/).
 
-```php
-use ExecKernel\Domain\Session\Context;
-
-$result = $engine->start(
-    graph: $graph,
-    lang: 'en',
-    context: new Context(['eligible' => false]),
-    timestamp: 1700000000,
-);
-
-$stateToKeep = $result->state;
-$payloadForYourApplication = $result->payload;
-```
-
-Your application renders the payload and retains the returned state for the next operation. Payload fields are listed in [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/).
-
-An unknown language can raise `UnknownLanguageException`; a missing node, `NodeNotFoundException`; forbidden navigation, `InvalidEdgeException` or `ForbiddenEdgeException`; incompatible revisions, `VersionCompatibilityException`. Lock, integrity, context and performance policies can also reject an operation. See the [error catalogue](https://docs.execkernel.org/reference/error-codes-exceptions/) for codes and details.
+See [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/) for language, node, navigation, revision, lock, integrity, context and budget failures.
 
 ## The application facade
 
@@ -145,7 +121,7 @@ The language is `graph.defaultLang ?? ''`. These facade methods do not expose pe
 
 ## Graph contracts
 
-`GraphLoaderInterface::load(string|int $graphCode): Graph` returns a fully loaded graph. The accepted identifier form and source lookup belong to its implementation; [loaders and repositories](https://docs.execkernel.org/graphs/loaders-repositories/) explains the choices.
+`GraphLoaderInterface::load(string|int $graphCode): Graph` returns a fully loaded graph. The accepted identifier form and source lookup belong to its implementation; [loaders and repositories](https://docs.execkernel.org/guides/loading-graphs/) explains the choices.
 
 `Graph` requires `string $graphCode`, `array $nodesById` and `int $rootNodeId`. Its remaining constructor fields are:
 
@@ -173,7 +149,7 @@ The graph exposes readonly indexed collections, including `edgesById` built from
 | `TerminalOutput` | `(?int $nodeId = null, string $type = '', ?string $url = null, ?string $label = null, ?string $openBehavior = null, ?string $lang = null, ?string $content = null)` |
 | `Condition` | `(string $rule, array $params = [], ?string $version = null)` |
 
-`EdgeLabel` rejects an empty text. `TerminalOutput` rejects an empty type despite its constructor default, and a non-null blank label. `Condition` rejects an empty rule, blank version and non-declarative parameters. Descriptive arrays are snapshotted. The [graph schema](https://docs.execkernel.org/reference/graph-schema/) specifies the portable representation; [programmatic construction](https://docs.execkernel.org/graphs/programmatic-php/) shows a complete graph.
+`EdgeLabel` rejects an empty text. `TerminalOutput` rejects an empty type despite its constructor default, and a non-null blank label. `Condition` rejects an empty rule, blank version and non-declarative parameters. Descriptive arrays are snapshotted. The [graph schema](https://docs.execkernel.org/reference/graph-schema/) specifies the portable representation; [programmatic construction](https://docs.execkernel.org/guides/building-graphs/) shows a complete graph.
 
 ## Session value types and persistence
 
@@ -201,7 +177,7 @@ $updated = $original->with('eligible', true);
 | `saveWithExpectedHash(string $sessionId, SessionState $state, ?string $expectedHash): SessionPersistenceResult` | A non-null token must match the persisted state. |
 | `createIfAbsent(string $sessionId, SessionState $state): SessionPersistenceResult` | Commits only if the session key is still absent. |
 
-`SessionPersistenceResult` exposes readonly `state`, `persisted: bool`, `stateHash: ?string = null` and `warnings: array = []`. Check `persisted` before telling a user that a session was saved. Conditional operations require a cooperating implementation and lock/provider; [persistence modes](https://docs.execkernel.org/state/session-stores/) explains their operational guarantees.
+`SessionPersistenceResult`: readonly `state`, `persisted: bool`, `stateHash: ?string = null`, `warnings: array = []`. Conditional writes require a cooperating store/provider. See [Storing sessions](https://docs.execkernel.org/guides/session-storage/).
 
 ## Events, extensions and error conversion
 

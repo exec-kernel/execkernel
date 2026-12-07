@@ -14,15 +14,13 @@ python3 -m unittest discover -s tools/release/tests -p 'test_*.py' -v
 ~~~
 
 For Core documentation alone, omit `--api-root`. When preparing a release,
-**always supply the API checkout** so both README pairs and both language
-versions of the reference matrix are checked together.
+**always supply the API checkout** so both README pairs are checked together.
+The documentation reference matrix uses build-time version markers.
 
 The synchronizer edits only approved source Markdown locations:
 
 - Core README EN/ES: Core release identifier.
 - API README EN/ES: independent API release identifier.
-- Core documentation EN/ES, *Version compatibility matrix*: API release,
-  exact Core package requirement and JavaScript SDK release.
 
 It preserves examples showing prerelease SemVer syntax and all other version
 domains. It fails if the package manifests/lock disagree with the release
@@ -47,7 +45,7 @@ version changes is idempotent.
 4. GitHub Actions checks documentation consistency automatically: Core CI
    runs the Core-only `--check` and the self-contained Python regression tests;
    API CI fetches the exact locked Core commit, then checks both Core and API
-   README and reference versions. The Core commit must be available on GitHub
+   README versions. The Core commit must be available on GitHub
    before the API workflow can fetch that SHA. The documentation build and
    deployment remain part of PUB-08.D.
 
@@ -56,6 +54,6 @@ text examples, use the manifest-backed markers described in
 [website/README.md](../../website/README.md). The documentation preparation
 step renders them automatically in both languages and validates generated
 downloads against the same manifest. The existing source synchronization
-above remains in effect for the README pairs and legacy reference matrix.
+above remains in effect only for the README pairs.
 
 The tool neither publishes packages nor changes remote Git history.

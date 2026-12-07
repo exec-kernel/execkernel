@@ -3,9 +3,7 @@ title: "Plugin manifests and extension contracts"
 description: "Manifest fields, version bounds, registration rules and the seven plugin extension contracts."
 ---
 
-A plugin supplies application code through a `PluginRegistry`. Its manifest declares the capabilities it will register; the registry checks that declaration against the calls made by the plugin. Your application supplies both the manifest and an object implementing `PluginInterface`. Reading a manifest does not discover or instantiate a plugin automatically.
-
-This reference covers the manifest and the extension signatures. [Plugin architecture and lifecycle](https://docs.execkernel.org/extending/plugin-lifecycle/) explains how to compose them into an application.
+A plugin supplies a `PluginInterface` object and manifest to `PluginRegistry`. The registry validates declared capabilities against actual registration. Manifest loading does not discover or instantiate plugin code. See [Packaging plugins](https://docs.execkernel.org/extending/plugins/).
 
 ## Manifest fields
 
@@ -23,7 +21,7 @@ This reference covers the manifest and the extension signatures. [Plugin archite
 
 At least one engine bound must result from `requires` or the explicit fields. When both forms specify the same bound, their strings must agree. Operators such as `^`, `~`, `>`, `<`, wildcards, disjunctions and prerelease versions are not part of this grammar.
 
-The registry constructor accepts `engineVersion` and `compatibilityMode`. Their defaults are `'1.0.0'` and `CompatibilityMode::LOOSE`; they are not inferred from the installed package version. An engine outside the manifest's bounds produces warning `EK-WARN-033` in loose mode and an `InvalidArgumentException` in strict mode. Invalid manifest structure is rejected in either mode.
+`PluginRegistry(engineVersion: "1.0.0", compatibilityMode: CompatibilityMode::LOOSE)`: explicit comparison value, not detected from the installed distribution. An out-of-range version produces `EK-WARN-033` in LOOSE or `InvalidArgumentException` in STRICT. Invalid manifests fail in either mode.
 
 ## Seven capability sections
 
@@ -41,50 +39,7 @@ Class names must identify existing classes, use their canonical PHP spelling and
 
 The plugin validator receives an array. The import pipeline's `GraphValidationRuleInterface::validate(RawGraphData $data): void` is a different interface: `PluginGraphValidatorRule` adapts it by passing `$data->toArray()` to the plugin validator.
 
-An output hook changes the payload built for an existing node or terminal. A terminal-output validator declares the validity of an output type such as `receipt`; it does not render that output or execute its effect. See [payload output hooks](https://docs.execkernel.org/extending/payload-output-hooks/) and [custom terminal outputs](https://docs.execkernel.org/extending/custom-terminal-outputs/) for the corresponding integration procedures.
-
-## Minimal manifest and matching registration
-
-This example adds a `receipt` output containing an application's receipt reference. The manifest declares a type name because no component class needs to be constructed for this capability.
-
-```json
-{
-  "name": "reference-receipt",
-  "version": "1.0.0",
-  "requires": {"execkernel": ">=0.2.0 <=0.2.0"},
-  "provides": {"terminal_outputs": ["receipt"]}
-}
-```
-
-Download [plugin-extension-manifest.json](../../examples/reference/plugin-extension-manifest.json). With `$manifest` holding that decoded document, the matching registration is:
-
-```php
-use ExecKernel\Domain\Engine\PluginInterface;
-use ExecKernel\Domain\Engine\PluginRegistry;
-use ExecKernel\Domain\Versioning\CompatibilityMode;
-
-$plugin = new class implements PluginInterface {
-    public function register(PluginRegistry $registry): void
-    {
-        $registry->addTerminalOutputType(
-            'receipt',
-            static fn(array $output): bool =>
-                is_string($output['reference'] ?? null)
-                && $output['reference'] !== '',
-        );
-    }
-
-    public function boot(): void {}
-};
-
-$registry = new PluginRegistry(
-    engineVersion: '0.2.0',
-    compatibilityMode: CompatibilityMode::STRICT,
-);
-$registry->registerPlugin($plugin, $manifest);
-```
-
-The declared range matches the engine version explicitly supplied to this registry. The type accepts `{"type":"receipt","reference":"R-42"}` and rejects a numeric `reference`. The registry requires the set of capabilities added by `register()` to equal the manifest's declared set: declaring `receipt` without adding it, or adding another type instead, fails registration.
+An output hook changes the payload built for an existing node or terminal. A terminal-output validator declares the validity of an output type such as `receipt`; it does not render that output or execute its effect. See [payload output hooks](https://docs.execkernel.org/extending/payloads-and-outputs/) and [custom terminal outputs](https://docs.execkernel.org/extending/payloads-and-outputs/) for the corresponding integration procedures.
 
 ## Factories and lifecycle
 
@@ -120,4 +75,47 @@ Manifest, capability, class and name failures normally raise `InvalidArgumentExc
 
 `PluginLoaderFactory` accepts the registry and an optional map of aliases to registered loader classes. `create(string $identifier): GraphLoaderInterface` resolves either an exact registered class name or an explicit alias. An alias must be nonempty, unpadded and unique, and cannot shadow a registered class name. An alias does not register a loader, and `create()` does not scan files or Composer metadata.
 
-For the callback data received by listeners and webhook adapters, use the [event catalogue](https://docs.execkernel.org/reference/events-catalogue/) and [webhook contracts](https://docs.execkernel.org/reference/webhook-contracts-signatures/).
+Related contracts: [Events](https://docs.execkernel.org/reference/events-catalogue/), [Webhooks](https://docs.execkernel.org/reference/webhook-contracts-signatures/), [Payloads](https://docs.execkernel.org/reference/node-terminal-payloads/).
+
+## Minimal manifest and matching registration
+
+This example adds a `receipt` output containing an application's receipt reference. The manifest declares a type name because no component class needs to be constructed for this capability.
+
+```json
+{
+  "name": "reference-receipt",
+  "version": "1.0.0",
+  "requires": {"execkernel": ">={{CORE_VERSION}} <={{CORE_VERSION}}"},
+  "provides": {"terminal_outputs": ["receipt"]}
+}
+```
+
+Download [plugin-extension-manifest.json](https://docs.execkernel.org/examples/reference/plugin-extension-manifest.json). With `$manifest` holding that decoded document, the matching registration is:
+
+```php
+use ExecKernel\Domain\Engine\PluginInterface;
+use ExecKernel\Domain\Engine\PluginRegistry;
+use ExecKernel\Domain\Versioning\CompatibilityMode;
+
+$plugin = new class implements PluginInterface {
+    public function register(PluginRegistry $registry): void
+    {
+        $registry->addTerminalOutputType(
+            'receipt',
+            static fn(array $output): bool =>
+                is_string($output['content'] ?? null)
+                && trim($output['content']) !== '',
+        );
+    }
+
+    public function boot(): void {}
+};
+
+$registry = new PluginRegistry(
+    engineVersion: '{{CORE_VERSION}}',
+    compatibilityMode: CompatibilityMode::STRICT,
+);
+$registry->registerPlugin($plugin, $manifest);
+```
+
+The manifest and registration must declare the same capabilities. The receipt validator accepts nonempty string `content`; missing or numeric content is rejected. This example uses a standard terminal output field, not a new storage property.

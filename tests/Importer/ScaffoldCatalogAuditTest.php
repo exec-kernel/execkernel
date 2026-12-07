@@ -323,16 +323,16 @@ final class ScaffoldCatalogAuditTest extends TestCase
         $this->rejects($args);
     }
 
-    public function testDocumentedAdaptationIsBilingualAndExecutable():void{
-        $file=$this->root.'/docs/examples/graphs/onboarding-adapted.json';
-        $graph=(new SchemaImporter(strict:true,compatibilityMode:CompatibilityMode::STRICT))->importJson(
+    public function testDocumentedBilingualGraphIsExecutable():void{
+        $file=$this->root.'/docs/examples/guides/delivery-options-bilingual.json';
+        $graph=(new SchemaImporter(strict:true))->importJson(
             json_decode(file_get_contents($file),true,512,JSON_THROW_ON_ERROR)
         );
-        self::assertSame('workspace_onboarding',$graph->graphCode);
+        self::assertSame('delivery-options',$graph->graphCode);
         self::assertSame('en',$graph->defaultLang);
         self::assertSame(['en','es'],$graph->allowedLangs);
-        $this->assertLocalizedFlow($graph,1,'en',['Set up your workspace','Onboarding complete','Continue','Your workspace is ready to use.']);
-        $this->assertLocalizedFlow($graph,1,'es',['Prepara tu espacio','Onboarding completado','Continuar','Tu espacio está listo para trabajar.']);
+        $this->assertLocalizedFlow($graph,10,'en',['How would you like to receive your order?','Collection selected','Collect from store','Bring your order number when you collect your order.']);
+        $this->assertLocalizedFlow($graph,10,'es',['¿Cómo quieres recibir tu pedido?','Recogida seleccionada','Recoger en tienda','Trae el número de pedido cuando vengas a recogerlo.']);
     }
 
     public function testIncompatibleGeneratedGraphRevisionFailsBeforeWritingEvenInDryRun():void{

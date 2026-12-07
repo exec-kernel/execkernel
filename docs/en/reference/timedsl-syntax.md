@@ -3,28 +3,13 @@ title: "TimeDSL syntax reference"
 description: "Look up temporal clauses, compiled rules, explicit reference dates, timezone semantics and boundary results."
 ---
 
-TimeDSL compiles temporal clauses into graph conditions. A clause can restrict a calendar date, local clock minute, weekday or session age. Compilation produces data; evaluation later compares that data with the instant supplied to the engine.
-
-Inside [FlowDSL](https://docs.execkernel.org/reference/flowdsl-syntax/), attach a block to an edge with `when time { ... }`. The standalone `TimeDslParser` can also compile a body or an edge-prefixed block. Neither a temporal block nor a cron predicate schedules an engine call. Your application decides when to inspect or choose an edge.
-
-## Parser entry points
-
-These methods belong to `ExecKernel\Infrastructure\Importer\TimeDslParser`.
-
-| Signature | Input and result |
-|---|---|
-| `__construct(?string $referenceDate = null)` | Optional valid `YYYY-MM-DD` reference for `only.today`. An invalid supplied date is rejected. |
-| `compile(array $lines): array` | Joins string lines. A bare body returns a list of rule records. Exactly one `edge INT time { ... }` block returns `[{"edge_id": INT, "rules": [...]}]`. |
-| `compileInline(string $expression, ?string $referenceDate = null): ?array` | Compiles `time { ... }` into a rule list. An argument reference overrides the constructor reference. Returns null when the expression does not start with the word `time`; malformed attempted time blocks throw. |
-| `isBlockStart(string $line): bool` | Recognises an attempted `edge ... time` header, including a malformed ID that compilation must reject. |
-
-Standalone edge IDs are signed integers in PHP's range. The parser does not resolve them against a graph. Graph attachment and reference validation belong to the importing surface.
+TimeDSL compiles temporal clauses into graph conditions. Use `when time { ... }` inside an edge in [FlowDSL](https://docs.execkernel.org/reference/flowdsl-syntax/). Compilation and evaluation are separate; neither TimeDSL nor cron schedules an operation.
 
 ## Complete clause catalogue
 
 Clause keywords and weekday abbreviations are case-insensitive. Separate clauses with newlines or semicolons. `//` and `/* ... */` comments are allowed outside quoted cron expressions. Nested blocks and trailing input after a closed block are rejected.
 
-The following table shows the intermediate records returned by the parser. `type` identifies the rule and the other fields are operands. Graph import converts them to `{"rule": TYPE, "params": {...}}` and supplies the containing edge.
+The parser returns intermediate records with `type` and operands. Import converts each to `{"rule": TYPE, "params": {...}}` for the containing edge.
 
 | Clause | Intermediate rule and operands | Constraint |
 |---|---|---|
@@ -78,7 +63,7 @@ The rule sequence is:
 | 4 | `cron` | Every fifteenth local minute |
 | 5 | `time_window` | Session age from 0 through 90 seconds |
 
-This is a conjunction, not five alternative windows. The [downloadable temporal cases](../../examples/reference/timedsl-syntax/timedsl-cases.json) include the complete compiled records for this block, each individual clause and the fixed-instant results below.
+The records are conjunctive. Download the [compiled and boundary cases](https://docs.execkernel.org/examples/reference/timedsl-syntax/timedsl-cases.json).
 
 ## Compilation reference and evaluation time
 
@@ -90,7 +75,7 @@ Three inputs have separate roles:
 | Import clock and import timezone | `SchemaImporter(clock: ..., timezoneId: ...)` | For FlowDSL, converts the supplied clock to the import timezone and passes its date to the time parser. |
 | Evaluation instant and timezone | Engine `TimeProvider`/operation `timestamp`, and `DateTimeEvaluator` | Determines the observed instant and its local calendar/clock interpretation when conditions run. The evaluator's default zone is UTC. |
 
-For example, this compilation is independent of the computer's current date:
+Fixed compilation reference:
 
 ```php
 use ExecKernel\Infrastructure\Importer\TimeDslParser;
@@ -102,11 +87,11 @@ $rules = (new TimeDslParser('2026-12-10'))->compileInline(
 
 It returns `[{"type":"time_window","start_date":"2026-12-10","end_date":"2026-12-10"}]`. On 11 December in the evaluation zone, that condition fails. Exporting and reimporting the compiled graph retains the fixed date.
 
-For a complete FlowDSL import, the explicit instant `2026-12-09T23:30:00Z` with `timezoneId: 'Europe/Madrid'` resolves `only.today` to `2026-12-10`. Setting the import timezone does not configure the engine's `DateTimeEvaluator`. Without a parser reference or explicit import clock, `only.today` fails with `EK-DSL-015`.
+Importing at `2026-12-09T23:30:00Z` with `timezoneId: "Europe/Madrid"` resolves `only.today` to `2026-12-10`. Import timezone does not configure `DateTimeEvaluator`. Without a reference date/import clock, `only.today` raises `EK-DSL-015`.
 
 ## Exact boundaries
 
-The following observations use `DateTimeEvaluator('Europe/Madrid')` and the explicit instants shown.
+Evaluation examples: `DateTimeEvaluator("Europe/Madrid")`, with explicit instants.
 
 | TimeDSL body | Evaluation instant | Result |
 |---|---|---|
@@ -128,18 +113,31 @@ An overnight range does not assign the following morning to the previous weekday
 
 ## Daylight-saving transitions
 
-Recurring windows and cron compare the **observed local calendar minute**. During the Madrid clock change on 25 October 2026, the following instants are one hour apart but have the same local clock label:
+Recurring windows and cron compare the observed local calendar minute. Example: the repeated minute on 25 October 2026 in Madrid:
 
 | Expression | First occurrence | Second occurrence | Result |
 |---|---|---|---|
 | `time { hours 02:15-02:45 }` | `2026-10-25T02:30:00+02:00` | `2026-10-25T02:30:00+01:00` | Both allowed |
 | `time { cron "30 2 * * *" }` | Same first instant | Same second instant | Both allowed |
 
-A cron condition has no memory of a previous match and does not provide once-per-day execution. During a spring gap, an absent local minute has no actual instant at which it can match.
+Cron has no previous-match memory or once-per-day guarantee. A nonexistent spring-gap minute cannot match.
 
-Absolute offset-free targets have a different requirement: they must resolve to **exactly one instant** in the evaluation zone. In Madrid, `2026-10-25T02:30:00` is ambiguous and `2026-03-29T02:30:00` does not exist. Both fail temporal parameter validation at evaluation. TimeDSL compilation checks their spelling without inventing a timezone, so successful compilation alone does not establish that they resolve in the eventual zone.
+Offset-free absolute targets must resolve to exactly one instant. In Madrid, `2026-10-25T02:30:00` is ambiguous and `2026-03-29T02:30:00` nonexistent; both fail runtime parameter validation. TimeDSL compilation validates spelling, not resolution in the eventual evaluation zone.
 
-Use `2026-10-25T02:30:00+02:00` or `2026-10-25T02:30:00+01:00` to select the intended occurrence. The explicit offset identifies the instant even when its local label repeats.
+Offsets disambiguate: `2026-10-25T02:30:00+02:00` and `2026-10-25T02:30:00+01:00` identify different instants.
+
+## Parser entry points
+
+These methods belong to `ExecKernel\Infrastructure\Importer\TimeDslParser`.
+
+| Signature | Input and result |
+|---|---|
+| `__construct(?string $referenceDate = null)` | Optional valid `YYYY-MM-DD` reference for `only.today`. An invalid supplied date is rejected. |
+| `compile(array $lines): array` | Joins string lines. A bare body returns a list of rule records. Exactly one `edge INT time { ... }` block returns `[{"edge_id": INT, "rules": [...]}]`. |
+| `compileInline(string $expression, ?string $referenceDate = null): ?array` | Compiles `time { ... }` into a rule list. An argument reference overrides the constructor reference. Returns null when the expression does not start with the word `time`; malformed attempted time blocks throw. |
+| `isBlockStart(string $line): bool` | Recognises an attempted `edge ... time` header, including a malformed ID that compilation must reject. |
+
+Standalone edge IDs are signed integers in PHP's range. The parser does not resolve them against a graph. Graph attachment and reference validation belong to the importing surface.
 
 ## Errors and invalid forms
 
@@ -162,4 +160,4 @@ Use `2026-10-25T02:30:00+02:00` or `2026-10-25T02:30:00+01:00` to select the int
 | `EK-DSL-018` | `invalid_cron_expression`: correct the quoted cron expression. |
 | `EK-DSL-019` | `invalid_integer`: correct an edge ID or age bound, including overflow. |
 
-A reversed clock range such as `22:00-06:00` is valid overnight syntax, not an inverted-date error. Runtime parameter failures such as an ambiguous local absolute target use rule diagnostics, including `EK-RULE-002`, rather than a TimeDSL parse code. The [temporal conditions guide](https://docs.execkernel.org/execution/temporal-conditions/) develops engine wiring and application use; [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/) covers the error boundaries.
+`22:00-06:00` is a valid overnight range. Runtime temporal parameter failures (e.g. ambiguous local targets) use rule errors such as `EK-RULE-002`, not parse codes. See [Time conditions](https://docs.execkernel.org/guides/time-conditions/) and [Error codes](https://docs.execkernel.org/reference/error-codes-exceptions/).

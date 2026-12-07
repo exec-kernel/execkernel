@@ -11,6 +11,8 @@ use ExecKernel\Infrastructure\Webhooks\AsyncWebhookDispatcher;
 use ExecKernel\Infrastructure\Webhooks\InMemoryWebhookQueue;
 use ExecKernel\Infrastructure\Webhooks\WebhookConfig;
 use ExecKernel\Infrastructure\Webhooks\WebhookRuntimeListener;
+use ExecKernel\Domain\Engine\EngineResult;
+use ExecKernel\SessionStore\FilesystemSessionStore;
 
 // Arguments: language (en|es), mode (direct|queued), total attempts (1 by default).
 $lang = $argv[1] ?? 'en';
@@ -48,6 +50,21 @@ $engine->attachRuntimeListener(new WebhookRuntimeListener(
     },
 ));
 
+// This local example uses a single writer and a separate, temporary store.
+$store = new FilesystemSessionStore(__DIR__ . '/var/webhook-sessions');
+$confirm = static function (EngineResult $result) use ($store): void {
+    try {
+        $saved = $store->save('review-42', $result->state);
+        if (!$saved->persisted || $saved->state->toArray() !== $result->state->toArray()) {
+            throw new RuntimeException('Session was not confirmed.');
+        }
+    } catch (Throwable $failure) {
+        $result->eventBatch?->discard();
+        throw $failure;
+    }
+    $result->eventBatch?->publish();
+};
+
 // Fixed identifiers and timestamps keep the recorded request easy to compare.
 // Real applications supply identifiers for their own session and operation.
 $started = $engine->start(
@@ -57,7 +74,9 @@ $started = $engine->start(
     sessionId: 'review-42',
     timestamp: 1767225600,
     operationId: 'review-42-start',
+    deferEvents: true,
 );
+$confirm($started);
 $completed = $engine->choose(
     $graph,
     $started->state,
@@ -66,7 +85,9 @@ $completed = $engine->choose(
     sessionId: 'review-42',
     timestamp: 1767225601,
     operationId: 'review-42-complete',
+    deferEvents: true,
 );
+$confirm($completed);
 
 echo json_encode([
     'stage' => $mode === 'queued' ? 'enqueued' : 'direct_call_returned',

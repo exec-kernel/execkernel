@@ -1,200 +1,96 @@
 ---
-title: "Local PHP Quick Start"
-description: "Run a graph inside PHP, turn its payload into application data and navigate to a terminal with the local SDK."
+title: "Local PHP quick start"
+description: "Run a graph inside your PHP application, show its choices and apply one of them."
 ---
 
-The local PHP client runs ExecKernel inside your application. You give it a way to load graphs and a place to keep sessions; it provides operations for starting a session, making a choice and retrieving the result. In this tutorial, you will learn to connect those components and use the results in your application.
+Using the delivery example from [Your first graph](first-graph.md), let's run a session inside a normal PHP script. The engine lives in the same process as your code, so there is no server to deploy and nothing to configure beyond Composer. By the end you will have started a session, listed the choices a customer would see, selected one and read the result.
 
-We will reuse the example graph from [Your first graph](first-graph.md), which represents a choice between collecting an order from a store and having it delivered. Delivery depends on the context value `delivery_available`. To see how the engine responds when an option is blocked, we will start a session with that value set to `false`, prepare the choices for an interface and select collection.
+Before you begin, [install the PHP package](installation.md) and save the graph from [Your first graph](first-graph.md) as `graphs/delivery-options.json`.
 
-You need the [PHP package installed with Composer](installation.md#install-the-php-package) and the [complete graph file](../../examples/getting-started/delivery-options.json) saved as `graphs/delivery-options.json` in your project. The PHP example will live in the project root, alongside `vendor/`. Everything runs in this PHP process; no API service is required.
+## How the pieces fit
 
-## Connect the client to the engine
+To run a graph, the local client needs three collaborators. The **engine** evaluates the rules and decides whether a transition is allowed. The **loader** finds a graph by name, in this case in your `graphs/` folder. The **session store** remembers where each execution is. We will use an in-memory store here because it needs no setup, although it forgets everything when the script ends.
 
-There are three things to supply before the client can execute a graph: the engine, a graph loader and a session store.
+## Write the script
 
-```php
-use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
-use ExecKernel\Infrastructure\Loader\LocalGraphLoader;
-use ExecKernel\Infrastructure\SessionStore\InMemorySessionStore;
-
-$engine = (new ExecKernelFactory())->build();
-$loader = new LocalGraphLoader(basePath: __DIR__ . '/graphs');
-$store = new InMemorySessionStore();
-```
-
-`ExecKernelFactory` builds the engine with its standard components and built-in rules. `LocalGraphLoader` resolves graph names against the directory we supply, so asking for `delivery-options` loads `graphs/delivery-options.json`. The loader also validates the definition.
-
-The store keeps each session's progress separately from the graph. We use `InMemorySessionStore` so the example can run without configuring storage. Its data lasts only as long as this store instance; we will return to that distinction when considering an application with separate requests.
-
-Now connect these components through the local adapter:
-
-```php
-use ExecKernel\Client\ExecKernelLocalAdapter;
-use ExecKernel\Client\ExecKernelLocalClient;
-
-$client = new ExecKernelLocalClient(
-    new ExecKernelLocalAdapter($engine, $loader, $store)
-);
-```
-
-The adapter loads the graph, invokes the engine and saves the session as part of the client's operations. The client presents the result as PHP objects, so the application can work with the current position and its payload without handling the engine's internal result directly.
-
-These fragments belong to one program. A complete copyable version, including Composer's autoloader, appears below.
-
-## Start a session for this order
-
-Call `start()` with the graph name, the context for this execution and the presentation language:
-
-```php
-$state = $client->start(
-    'delivery-options',
-    ['delivery_available' => false],
-    'en'
-);
-```
-
-This creates a new session at the graph's root, node `1`. The application has supplied `false` because it has already determined that the order is outside the delivery area. In a real checkout, calculate this value from the order rather than hard-coding it.
-
-The returned `SessionStateDTO` is the SDK's representation of the session. Its `sessionId` identifies this execution, `nodeId` tells you where it is, and `isTerminal` tells you whether navigation has ended. The `payload` contains the text and choices for the current position.
-
-Here `$state->payload` is a `NodePayloadDTO`. It has the question in `title` and two entries in `edges`: collection is enabled, while home delivery is blocked. That is already enough information for an application to prepare its interface.
-
-## Turn the result into choices
-
-Your application does not need to expose every SDK field to its template. It can select the fields its interface uses:
-
-```php
-$before = [
-    'heading' => $state->payload->title,
-    'choices' => array_map(
-        static fn (array $edge): array => [
-            'edgeId' => $edge['id'],
-            'label' => $edge['labels'][0]['text'],
-            'enabled' => $edge['enabled'],
-        ],
-        $state->payload->edges
-    ),
-];
-```
-
-Each choice carries the edge ID to submit, the localized label to display and whether the control should be enabled. For this graph, every edge has a label in the requested language; `labels[0]` contains that resolved label.
-
-The array is ordinary application data, not another ExecKernel type. A template can use `heading` for the question, render `choices` as buttons and disable the home-delivery button. When rendering the strings as HTML, escape them using the template's normal escaping facilities.
-
-![Illustrative application view before and after navigation. At node 1, the collection button sends edge 10 and the home-delivery button is disabled because delivery_available is false. After choosing edge 10, node 2 is terminal and the application displays the collection title and the instruction to bring the order number.](../../assets/getting-started/local-result-en.svg)
-
-*Illustrative interface built from the returned data. ExecKernel supplies the data; your application supplies the interface.*
-
-## Apply the customer's choice
-
-Suppose the customer selects collection. The corresponding edge ID is `10`, so the application requests that transition:
-
-```php
-$state = $client->navigate($state, 10);
-```
-
-The client returns a **new** session object. Assigning it to `$state` makes subsequent code use the result of the transition. The engine validates the edge against the current session; disabling a button is a presentation choice, not a substitute for that check.
-
-The session is now at node `2`, and `isTerminal` is `true`. Its payload is a `TerminalPayloadDTO`, with the terminal's title and outputs in place of further choices:
-
-```php
-$after = [
-    'heading' => $state->payload->title,
-    'messages' => array_column($state->payload->outputs, 'content'),
-];
-```
-
-The delivery graph uses only `content` outputs, so this extracts the message “Bring your order number when you collect your order.” An application can show it in a confirmation panel. Recording the delivery method on an order or arranging collection remains application work.
-
-## Run the complete example
-
-Save this as `local-delivery.php`, or [download the complete PHP example](../../examples/getting-started/local-delivery.php). It creates the two application views described above and prints them as JSON so you can inspect the data a controller would pass to a template.
-
-<details>
-<summary>Complete local-delivery.php</summary>
+Save the following as `quickstart.php`, next to your `vendor/` folder, or [download the script](https://docs.execkernel.org/examples/getting-started/quickstart.php).
 
 ```php
 <?php
-
 declare(strict_types=1);
 
 require __DIR__ . '/vendor/autoload.php';
 
 use ExecKernel\Client\ExecKernelLocalAdapter;
 use ExecKernel\Client\ExecKernelLocalClient;
-use ExecKernel\DTO\NodePayloadDTO;
-use ExecKernel\DTO\TerminalPayloadDTO;
+use ExecKernel\Exceptions\ExecKernelException;
 use ExecKernel\Infrastructure\Engine\ExecKernelFactory;
 use ExecKernel\Infrastructure\Loader\LocalGraphLoader;
 use ExecKernel\Infrastructure\SessionStore\InMemorySessionStore;
 
-$engine = (new ExecKernelFactory())->build();
-$loader = new LocalGraphLoader(basePath: __DIR__ . '/graphs');
-$store = new InMemorySessionStore();
-$client = new ExecKernelLocalClient(
-    new ExecKernelLocalAdapter($engine, $loader, $store)
-);
+$client = new ExecKernelLocalClient(new ExecKernelLocalAdapter(
+    (new ExecKernelFactory())->build(),
+    new LocalGraphLoader(basePath: __DIR__ . '/graphs'),
+    new InMemorySessionStore()
+));
 
-$state = $client->start(
-    'delivery-options',
-    ['delivery_available' => false],
-    getenv('EXECKERNEL_LANG') ?: 'en'
-);
+$state = $client->start('delivery-options', ['delivery_available' => false], 'en');
 
-if (!$state->payload instanceof NodePayloadDTO) {
-    throw new LogicException('Expected delivery choices.');
+echo $state->payload->title, PHP_EOL;
+foreach ($state->payload->edges as $edge) {
+    printf("  [%d] %s%s\n", $edge['id'], $edge['labels'][0]['text'], $edge['enabled'] ? '' : ' (blocked)');
 }
 
-$before = [
-    'heading' => $state->payload->title,
-    'choices' => array_map(
-        static fn (array $edge): array => [
-            'edgeId' => $edge['id'],
-            'label' => $edge['labels'][0]['text'],
-            'enabled' => $edge['enabled'],
-        ],
-        $state->payload->edges
-    ),
-];
-
-$state = $client->navigate($state, 10);
-
-if (!$state->payload instanceof TerminalPayloadDTO) {
-    throw new LogicException('Expected a collection result.');
+try {
+    $state = $client->navigate($state, 10);
+} catch (ExecKernelException $error) {
+    fwrite(STDERR, $error->code() . PHP_EOL);
+    exit(1);
 }
 
-$after = [
-    'heading' => $state->payload->title,
-    'messages' => array_column($state->payload->outputs, 'content'),
-];
-
-echo json_encode(
-    ['before' => $before, 'after' => $after],
-    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
-), PHP_EOL;
+echo PHP_EOL, $state->payload->title, PHP_EOL;
+echo $state->payload->outputs[0]['content'], PHP_EOL;
 ```
 
-</details>
+The call to `start()` creates a session at the first node. Its second argument is the **context**: the facts your application knows about this execution. We pass `delivery_available => false` to represent an address the store does not serve. In a real checkout, your backend would calculate this value.
 
-Run it from your project directory:
+The returned state carries a **payload** with everything you need to draw the current step: a title and a list of edges, each with its label and whether it is enabled. Calling `navigate()` with an edge ID asks the engine to take that path. It returns a new state, which is why the script assigns the result back to `$state`.
+
+## Run it
 
 ```bash
-php local-delivery.php
+php quickstart.php
 ```
 
-The `before` object contains the question and two choices: edge `10` has `enabled: true` and edge `20` has `enabled: false`. The `after` object contains “Collection selected” and the collection instruction. To use the Spanish text from the same graph, run `EXECKERNEL_LANG=es php local-delivery.php`.
+You should see the question with both options, followed by the result of choosing collection:
 
-For another useful experiment, change `delivery_available` to `true` and the selected edge to `20`. Both initial choices will be enabled, and the final view will ask the customer to confirm the delivery address. Changing only the edge while leaving coverage set to `false` produces a rejected transition.
+```text
+How would you like to receive your order?
+  [10] Collect from store
+  [20] Home delivery (blocked)
 
-## Carry the session into your application
-
-The graph name identifies a reusable definition; the session ID identifies one execution. If a customer returns in a later request, retain the session ID in your application's own session or order record and ask the client to resume it:
-
-```php
-$state = $client->resume($sessionId, 'en');
+Collection selected
+Bring your order number when you collect your order.
 ```
 
-Here `$sessionId` means the ID previously returned in `$state->sessionId`. This works only if the corresponding state is still in the configured store. Recreating an in-memory store in a later PHP request gives you an empty store, so a multi-request application needs persistent session storage.
+Home delivery is still listed, so your interface can show it as unavailable instead of hiding it. The final message comes from the graph.
 
-That storage choice is independent of the graph and its presentation. You can keep the same pattern—start or resume, render the payload, request a chosen edge—when integrating ExecKernel into a controller or service in your application.
+![Illustrative application view before and after the collection choice. Home delivery is disabled; the terminal view displays the collection result.](https://docs.execkernel.org/docs-assets/getting-started/local-result-en.svg)
+
+Recording the order or arranging the collection is still your application's job.
+
+## When a choice is not allowed
+
+Disabling a button helps your users, but it is not what protects the process: the engine checks every request. Change the script to navigate edge `20` while delivery is unavailable. The catch block prints:
+
+```text
+EK-SEC-NAV-002
+```
+
+The SDK maps this rejection to `ExecKernelExecutionException`. Catch the SDK's base `ExecKernelException` and use the EK code to decide what your application displays.
+
+Now set `delivery_available` to `true` in the call to `start()` and run the script again with edge `20`. This time it reaches the home delivery result.
+
+## Next step
+
+A real application usually starts a session in one request and continues it in another. [Persistent sessions](persistent-sessions-quickstart.md) shows how to keep them.

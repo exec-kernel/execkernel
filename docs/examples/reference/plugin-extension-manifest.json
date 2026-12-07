@@ -2,7 +2,7 @@
     "name": "reference-receipt",
     "version": "1.0.0",
     "requires": {
-        "execkernel": ">=0.2.0 <=0.2.0"
+        "execkernel": ">={{CORE_VERSION}} <={{CORE_VERSION}}"
     },
     "provides": {
         "terminal_outputs": [

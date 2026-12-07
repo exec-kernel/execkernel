@@ -2,9 +2,8 @@
 // catch-all robots.txt that might accidentally index a review environment.
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { websiteRoot } from './docs-site.mjs';
+import { docsLanguages, docsURL, publicBuild, websiteRoot } from './docs-site.mjs';
 
-const publicBuild = process.env.DOCS_PUBLIC === '1';
 const robots = publicBuild
   ? [
       'User-agent: *',
@@ -18,6 +17,18 @@ await writeFile(resolve(websiteRoot, 'public/robots.txt'), robots, {
   encoding: 'utf8',
   mode: 0o644,
 });
+
+// Only current locale home routes. Removed documentation has no aliases
+// or compatibility redirects.
+const homeRedirects = [];
+for (const language of docsLanguages) {
+  const prefix = language === 'es' ? '/es' : '';
+  const home = docsURL(prefix + '/');
+  const destination = docsURL(prefix + '/getting-started/overview/');
+  if (home !== '/') homeRedirects.push(home.slice(0, -1) + ' ' + destination + ' 302');
+  homeRedirects.push(home + ' ' + destination + ' 302');
+}
+await writeFile(resolve(websiteRoot, 'public/_redirects'), homeRedirects.join('\n') + '\n');
 
 console.log(
   JSON.stringify({

@@ -30,7 +30,6 @@ CORE_FILES = (
     "README.md",
     "README.es.md",
     "docs/en/reference/version-compatibility.md",
-    "docs/es/reference/version-compatibility.md",
     "release/versions.json",
     "Application/sdk/js/package.json",
     "Application/sdk/js/package-lock.json",
@@ -118,21 +117,15 @@ class VersionSyncTests(unittest.TestCase):
             changed,
             {
                 "core/README.md", "core/README.es.md",
-                "core/docs/en/reference/version-compatibility.md",
-                "core/docs/es/reference/version-compatibility.md",
                 "api/README.md", "api/README.es.md",
             },
         )
-        en = (self.core / "docs/en/reference/version-compatibility.md").read_text()
-        es = (self.core / "docs/es/reference/version-compatibility.md").read_text()
-        self.assertIn("API version " + chr(96) + "1.3.0", en)
-        self.assertIn("versión API " + chr(96) + "1.3.0", es)
-        self.assertIn("execkernel/execkernel: 0.2.1", en)
-        self.assertIn("execkernel/execkernel: 0.2.1", es)
-        self.assertIn("version " + chr(96) + "0.5.7", en)
-        self.assertIn("versión " + chr(96) + "0.5.7", es)
-        self.assertEqual(en.count("0.2.0-rc.2"), 2, "SemVer explanations must stay unchanged")
-        self.assertEqual(es.count("0.2.0-rc.2"), 2)
+        en = (self.core / "docs/en/reference/version-compatibility.md").read_bytes()
+        self.assertEqual(en, original["core/docs/en/reference/version-compatibility.md"],
+                         "README synchronization must not modify marker-based documentation")
+        for marker in (b"{{CORE_VERSION}}", b"{{API_VERSION}}", b"{{JS_SDK_VERSION}}"):
+            self.assertIn(marker, en)
+        self.assertIn(b"0.2.0-rc.2", en)
         self.assertIn("Version: v0.2.1.", (self.core / "README.md").read_text())
         self.assertIn("Versión: v1.3.0.", (self.api / "README.es.md").read_text())
         updated = self.snapshot()
@@ -154,12 +147,9 @@ class VersionSyncTests(unittest.TestCase):
 
     def test_fails_atomically_when_documentation_layout_changes(self) -> None:
         self.set_versions("0.2.1", "1.3.0", "0.5.7")
-        path = self.core / "docs/es/reference/version-compatibility.md"
+        path = self.api / "README.es.md"
         text = path.read_text()
-        text = "\n".join(
-            line for line in text.split("\n") if not line.startswith("| API independiente |")
-        )
-        path.write_text(text)
+        path.write_text("\n".join(line for line in text.split("\n") if not line.startswith("Versión: v")))
         original = self.snapshot()
         result = self.cli()
         self.assertEqual(result.returncode, 2)

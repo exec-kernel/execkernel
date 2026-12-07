@@ -8,3 +8,6 @@ public/docs-assets/
 public/examples/
 # Generated per build: preview disallows indexing; release enables sitemap.
 public/robots.txt
+
+# Generated current-locale home redirects.
+public/_redirects

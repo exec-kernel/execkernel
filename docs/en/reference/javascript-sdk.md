@@ -3,9 +3,7 @@ title: "JavaScript SDK reference"
 description: "Look up JavaScript exports, TypeScript signatures, Session data, builders, events, fetch transport behavior and client-side snapshots."
 ---
 
-The JavaScript SDK calls the HTTP service and keeps a local representation of each session. `ExecKernelClient` performs service operations; `Session` holds the latest validated state and payload. Your application reads that payload to display choices or terminal output, then submits an edge selection through the session.
-
-This is the lookup reference for the CommonJS package `@execkernel/sdk`. Its root runtime entry is `index.js` and its TypeScript entry is `index.d.ts`. For a complete application sequence, use [JavaScript and TypeScript SDK](https://docs.execkernel.org/integration/javascript-typescript-sdk/). The server's accepted fields are specified separately in [HTTP API endpoints](https://docs.execkernel.org/reference/http-api-endpoints/).
+`@execkernel/sdk` (CommonJS): runtime entry `index.js`, types `index.d.ts`. `ExecKernelClient` calls the service; `Session` holds normalized local state and payload. See [JavaScript and TypeScript quick start](https://docs.execkernel.org/getting-started/javascript-typescript-quickstart/) and [HTTP API](https://docs.execkernel.org/reference/http-api-endpoints/).
 
 ## Package exports
 
@@ -39,11 +37,11 @@ Root type exports are `NodePayload`, `TerminalPayload`, `Payload`, `SessionState
 
 Invalid URL/fetch configuration can throw `TypeError` during construction. These are configuration errors, before an asynchronous SDK operation.
 
-The package declares no minimum Node version in an `engines` field. Its declarations refer to fetch types; the package's typecheck uses TypeScript 5.9.3 with `ES2022,DOM` libraries. These are the declared development settings, not an additional runtime installation procedure.
+No Node `engines` range is declared. Type declarations reference fetch types.
 
 ## Client methods
 
-These are TypeScript signatures for lookup:
+Client methods:
 
 | Method | Result and operation |
 | --- | --- |
@@ -61,7 +59,7 @@ Remote start/select/resume replies must include an outer session ID, a state obj
 
 `new Session(args?)` accepts `sessionId?: string`, `state?: SessionState` (default `{}`), `payload?: Payload | null` (default `null`), `transport?: SessionTransport | null`, `emitter?: EventEmitter | null`, `flowId?: string`, `lang?: string | null` and `correlationId?: string | null` (default `null`).
 
-A Session can therefore exist as local data without a transport. Calling remote operations requires a compatible transport and the relevant flow/session identifier.
+Local Session data does not require transport. Remote calls require transport and the relevant flow/session ID.
 
 | Property or getter | Declared type and meaning |
 | --- | --- |
@@ -75,7 +73,7 @@ A Session can therefore exist as local data without a transport. Calling remote 
 | `timestamps` | `SessionTimestamps \| null`; a fresh projection of any supplied timestamps. |
 | `transport`, `emitter` | Optional mutable references to the transport and observer object. |
 
-State and payload are copied, validated and deeply frozen at runtime. Exported snapshots and the timestamp projection are detached data. The optional shape permits legacy reduced snapshots; missing timestamps or context are not fabricated.
+State and payload are copied, validated and deeply frozen; snapshots and timestamps are detached. Reduced snapshots do not fabricate missing context or times.
 
 ### Session methods
 
@@ -103,13 +101,13 @@ A Session rejects overlapping start/select/import operations. Sessions created b
 | `GraphInspectResponse` | Required `nodes`, `edges` and `labels` arrays. Nodes contain `id/isTerminal`; edges contain `id/fromNode/toNode`; labels contain `edgeId/lang/text` and optional description/extras. |
 | `SessionStatusResponse` | `currentNode: number`, optional nullable `nodeStatus: string` and `logsTail: unknown[]`. The current status normalizer returns null for missing status/log fields. |
 
-`SessionState` makes its fields optional for reduced snapshots: `session_id/sessionId`, `graph_code`, `flow_id` (number/string/null), current-node aliases `current_node/currentNode/node_id/nodeId`, `is_terminal/isTerminal`, `context`, `history` (object or number list), top-level `edges/nodes`, the three timestamps, and nullable `graph_version/dsl_version`.
+`SessionState` makes its fields optional for reduced snapshots: `session_id`, `graph_code`, `flow_id` (number/string/null), `current_node`, `is_terminal`, `context`, `history` (object or number list), top-level `edges/nodes`, the three timestamps, and nullable `graph_version/dsl_version`.
 
 Node edges contain `id` and optional `label`, `from`, `to`, `labels`, `enabled`, `availability` and `disabledReason`. Availability is `available | blocked | pending`. Edge labels contain `text` and optional nullable description/extras. Terminal outputs contain a required string `type` and optional nullable `url`, `label`, `lang`, `content` and `openBehavior`.
 
-The runtime normalizes payload IDs to `nodeId` and edge IDs to `id`, converts `disabled_reason/open_behavior` to camelCase, and derives an edge's simple label from its first label record when needed. It retains the declared payload fields and extras rather than arbitrary extra output properties. State retains its validated wire field names; it is not globally converted to camelCase. Conflicting aliases fail instead of choosing one silently. [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/) explains the engine-facing fields.
+Normalization: payload `nodeId`, edge `id`, camelCase `disabledReason/openBehavior`, simple label from the first label if needed. Declared fields and extras are retained, not arbitrary output properties. State retains wire names; conflicting aliases fail. See [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/).
 
-Both predicates accept `unknown` and return a TypeScript guard for `DeepReadonly<NodePayload>` or `DeepReadonly<TerminalPayload>`. They check the supplied normalized shape, including `type` and `nodeId`. They do not repair a raw snake-case payload or freeze an arbitrary input object. Session's own payload data is already normalized and frozen.
+Both predicates accept `unknown` and guard `DeepReadonly<NodePayload>` / `DeepReadonly<TerminalPayload>`. They check normalized shape (`type`, `nodeId`), not raw snake-case payloads, and do not freeze arbitrary input.
 
 ### Request and response declarations
 
@@ -121,28 +119,17 @@ The root types also include:
 | `SessionNavigatePayload` | `session_id: string`, `edge_id: number`, optional `context: Context` and `lang: string \| null`. |
 | `SessionResumePayload` | `session_id: string`, optional `lang: string \| null`. |
 | `EdgeChoicePayload` | `edge_id: number`, optional `context: BuilderContext` and `lang: string`. |
-| `SessionResponsePayload` | Required `state: SessionState`, `payload: JsonObject`; optional `session_id/sessionId`, `persisted: boolean` and `trace_id: string`. |
+| `SessionResponsePayload` | Required `state: SessionState`, `payload: JsonObject`; optional `session_id`, `persisted: boolean` and `trace_id: string`. |
 | `RequestScope` | Optional nullable `sessionId` and `correlationId`. |
 | `SessionTransport` | `post(path: string, body: JsonObject, scope?: RequestScope): Promise<unknown>`. |
 
-These declarations describe representable data. Remote response validation still requires an identity and consistent state/payload, and the server still decides which request fields it consumes.
-
-## Builders
-
-| Builder | Constructor and methods |
-| --- | --- |
-| `ContextBuilder` | `constructor(values?: BuilderContext)` with `{}` default; static `from(values?: BuilderContext): ContextBuilder`; `with(key: string, value: BuilderContextValue)`, `remove(key: string)` and `merge(values: BuilderContext)` return a new builder; `toObject()` and `toJSON()` return `BuilderContext`. |
-| `EdgeChoiceBuilder` | `constructor(args?: {edgeId?: number \| null; context?: BuilderContext \| ContextBuilder; lang?: string \| null})`. Defaults are null, empty context and null. `withEdgeId(number)`, `withContext(BuilderContext \| ContextBuilder)` and `withLang(string \| null)` return a new builder. `toObject()/toJSON()` return `EdgeChoicePayload`; `toJson(): string` returns JSON text. |
-
-Builder instances are frozen. Context values may include null and flat scalar arrays; nested objects/lists are rejected by the convenience builder. Direct `Context` accepts broader JSON data, while the independent API rejects null, array and object values in incoming context. A successful builder call is therefore not a server validation result.
-
-An edge ID is required when exporting a choice. Empty context and null language are omitted. Pass the exported edge ID and context to `selectEdge`; that method does not accept a builder object.
+Type declarations do not waive remote identity/shape checks or server-side field restrictions.
 
 ## Snapshot contract and example
 
-`SessionSnapshotPayload` has optional `sessionId/session_id`, `state`, `payload`, `flowId/flow_id`, nullable `lang` and nullable `correlationId/correlation_id`. `SessionSnapshot` is an alias of this type. Exports use camelCase outer identifiers and always include state, payload and correlation ID. Import validates aliases, node/payload relationships and timestamp ordering. Changing session identity requires both state and payload, avoiding a mixture of two sessions.
+`SessionSnapshotPayload` has optional `sessionId`, `state`, `payload`, `flowId`, nullable `lang` and nullable `correlationId`. `SessionSnapshot` is an alias of this type. Exports use camelCase outer identifiers and always include state, payload and correlation ID. Import validates aliases, node/payload relationships and timestamp ordering. Changing session identity requires both state and payload, avoiding a mixture of two sessions.
 
-This example constructs a local representation of a review screen at node `4` with confirmation edge `7`. It demonstrates data handling without a running graph or backend:
+Local snapshot example (synthetic node 4 and edge 7; no backend):
 
 ```javascript
 const { Session } = require('@execkernel/sdk');
@@ -160,9 +147,9 @@ snapshot.state.context.reviewed = true;
 const restored = new Session().import(snapshot);
 ```
 
-The original session still has `reviewed: false`; the imported representation has `reviewed: true` and the same title. Neither operation creates, resumes or rewinds a backend session. Use `client.restoreSession(sessionId)` to fetch the backend's current state.
+Original context remains false; imported context is true. Neither operation creates, resumes or rewinds a backend session. Fetch server state with `client.restoreSession(sessionId)`.
 
-Download the [JavaScript example](https://docs.execkernel.org/examples/reference/sdk-js-snapshot.cjs) or its [TypeScript equivalent](https://docs.execkernel.org/examples/reference/sdk-js-snapshot.cts). They also demonstrate immutable builders and the payload guard. Exporting the original session again produces:
+[Runnable JavaScript](https://docs.execkernel.org/examples/reference/sdk-js-snapshot.cjs) and [TypeScript](https://docs.execkernel.org/examples/reference/sdk-js-snapshot.cts) examples. They include builders and payload guards. Original export:
 
 ```json
 {
@@ -178,13 +165,24 @@ Download the [JavaScript example](https://docs.execkernel.org/examples/reference
 }
 ```
 
+## Builders
+
+| Builder | Constructor and methods |
+| --- | --- |
+| `ContextBuilder` | `constructor(values?: BuilderContext)` with `{}` default; static `from(values?: BuilderContext): ContextBuilder`; `with(key: string, value: BuilderContextValue)`, `remove(key: string)` and `merge(values: BuilderContext)` return a new builder; `toObject()` and `toJSON()` return `BuilderContext`. |
+| `EdgeChoiceBuilder` | `constructor(args?: {edgeId?: number \| null; context?: BuilderContext \| ContextBuilder; lang?: string \| null})`. Defaults are null, empty context and null. `withEdgeId(number)`, `withContext(BuilderContext \| ContextBuilder)` and `withLang(string \| null)` return a new builder. `toObject()/toJSON()` return `EdgeChoicePayload`; `toJson(): string` returns JSON text. |
+
+Builders are frozen. ContextBuilder accepts null and flat scalar arrays, not nested lists/objects. Direct `Context` accepts broader JSON; the standalone API accepts only non-null scalar values.
+
+An edge ID is required when exporting a choice. Empty context and null language are omitted. Pass the exported edge ID and context to `selectEdge`; that method does not accept a builder object.
+
 ## HttpTransport
 
 Its constructor takes `{baseUrl, apiKey?, fetchImpl?, emitter?, correlationId?, sessionId?}`. Correlation and session IDs default to null. Methods are `post<T = JsonObject>(path: string, body?: JsonObject, scope?: RequestScope): Promise<T>`, `get<T = JsonObject>(path: string, scope?: RequestScope): Promise<T>` and `delete<T = JsonObject>(path: string, scope?: RequestScope): Promise<T>`. The post body defaults to `{}`. `setSessionId(id: string | null): void` and `setCorrelationId(id: string | null): void` change defaults for direct transport calls.
 
 An explicit scope field overrides the transport default, including null to omit that header. Client-created Session operations supply their own scope. Requests set JSON content type, optional bearer/correlation/session headers and `redirect: 'manual'`. The SDK has no retry policy, timeout option or AbortSignal parameter; any added deadline must come from the fetch implementation you supply. It sends no SDK/API version declaration automatically.
 
-The transport reads and validates a JSON object and rejects duplicate keys when raw response text is available. The injected legacy response fallback can provide only `json()`, which cannot reveal duplicate original keys. The generic result type `T` is not an additional runtime schema check.
+The transport reads and validates a JSON object and rejects duplicate keys when raw response text is available. The generic result type `T` is not an additional runtime schema check.
 
 ## Errors and events
 
@@ -209,4 +207,10 @@ Remote code aliases `ek_code/ekCode/code` must agree; absent or conflicting code
 | `session:error` | A reduced `ExecKernelError` with structural code and safe HTTP/trace metadata. |
 | `http:request` / `http:response` | Structural method, endpoint pattern and, for responses, status and error code when available. |
 
-These event payloads differ from PHP's event arrays. The structural HTTP/error projection omits raw credentials and business bodies; successful session events expose application data. Your application decides how those observers use it.
+HTTP/error projections omit raw credentials and business bodies; session-success events expose application data. PHP event arrays have a separate contract.
+
+## Accepted aliases and legacy forms
+
+State accepts `session_id/sessionId`, `current_node/currentNode/node_id/nodeId` and `is_terminal/isTerminal`. Response declarations also accept `sessionId` as a session ID. Snapshot import accepts `session_id`, `flow_id` and `correlation_id` alongside the canonical camelCase identifiers. Conflicting aliases are rejected.
+
+A supplied fetch response with only `json()` can be used as a legacy fallback; duplicate original JSON keys cannot be detected through that interface.

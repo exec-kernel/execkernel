@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize only approved package-version references in bilingual documentation.
+"""Synchronize the package-version lines in the Core and API README pairs.
 
 Release versions come from release/versions.json. This tool deliberately does
 not edit package manifests, dependency pins, lockfiles, or SemVer examples.
@@ -23,34 +23,6 @@ RULES: dict[str, list[tuple[str, str, str]]] = {
     "core": [
         ("README.md", "core", r"(?m)^(Version: v)([^\s]+?)(\. )"),
         ("README.es.md", "core", r"(?m)^(Versión: v)([^\s]+?)(\. )"),
-        (
-            "docs/en/reference/version-compatibility.md", "api",
-            r"(?m)^(\| Standalone API \| API version \x60)([^\x60\n]+)(\x60;)"
-        ),
-        (
-            "docs/en/reference/version-compatibility.md", "core",
-            r"(?m)^(\| Standalone API \|[^\n]*?execkernel/execkernel: )"
-            r"([^\x60\n]+)(\x60)"
-        ),
-        (
-            "docs/en/reference/version-compatibility.md", "javascript_sdk",
-            r"(?m)^(\| JavaScript SDK \| \x60@execkernel/sdk\x60, version \x60)"
-            r"([^\x60\n]+)(\x60, CommonJS)"
-        ),
-        (
-            "docs/es/reference/version-compatibility.md", "api",
-            r"(?m)^(\| API independiente \| versión API \x60)([^\x60\n]+)(\x60;)"
-        ),
-        (
-            "docs/es/reference/version-compatibility.md", "core",
-            r"(?m)^(\| API independiente \|[^\n]*?execkernel/execkernel: )"
-            r"([^\x60\n]+)(\x60)"
-        ),
-        (
-            "docs/es/reference/version-compatibility.md", "javascript_sdk",
-            r"(?m)^(\| SDK JavaScript \| \x60@execkernel/sdk\x60, versión \x60)"
-            r"([^\x60\n]+)(\x60, CommonJS)"
-        ),
     ],
     "api": [
         ("README.md", "api", r"(?m)^(Version: v)([^\s]+?)(\. )"),

@@ -1,0 +1,331 @@
+/* Reference layouts. Canonical Markdown is rendered into semantic definition
+   lists, with a compact reading rhythm and no interactive dependencies. */
+.sl-markdown-content .ek-ref-list {
+  margin-block: 1.15rem 1.7rem;
+  padding: 0;
+  border-top: 1px solid var(--ek-divider);
+  min-width: 0;
+}
+.sl-markdown-content .ek-ref-list * {
+  box-sizing: border-box;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-record {
+  margin: 0;
+  padding: .8rem 0 .85rem;
+  border-bottom: 1px solid var(--ek-divider);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-title {
+  color: var(--ek-fg);
+  font-size: .99rem;
+  font-weight: 650;
+  line-height: 1.5;
+  margin: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-body {
+  margin: .35rem 0 0;
+  color: var(--ek-fg);
+  font-size: .925rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-detail {
+  margin: .4rem 0 0;
+  min-width: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-body > :first-child,
+.sl-markdown-content .ek-ref-list .ek-ref-detail > :first-child,
+.sl-markdown-content .ek-ref-list .ek-ref-value > :first-child {
+  margin-top: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-value {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-caption {
+  display: block;
+  font: 600 .75rem/1.45 var(--ek-font);
+  color: var(--ek-muted);
+  margin: 0 0 .18rem;
+  letter-spacing: .01em;
+}
+.sl-markdown-content .ek-ref-list code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-title code {
+  font-size: .95em;
+  font-weight: 650;
+  background: none;
+  padding: 0;
+  color: var(--ek-accent);
+}
+.sl-markdown-content .ek-ref-list .ek-ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.1rem;
+  margin: 0 0 .3rem;
+  align-items: baseline;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-meta .ek-ref-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .18rem .35rem;
+  margin: 0;
+  max-width: 100%;
+  color: var(--ek-muted);
+  font-size: .825rem;
+  line-height: 1.45;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-meta .ek-ref-caption {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-meta .ek-ref-caption::after {
+  content: ':';
+}
+.sl-markdown-content .ek-ref-list .ek-ref-signature-block {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  padding: .58rem .75rem;
+  background: var(--ek-soft);
+  border-radius: .35rem;
+  border-left: 2px solid var(--ek-border);
+}
+.sl-markdown-content .ek-ref-list .ek-ref-signature-block code,
+.sl-markdown-content .ek-ref-list .ek-ref-code-text {
+  font: 400 .82rem/1.65 var(--ek-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ek-fg);
+  padding: 0;
+  background: none;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-type,
+.sl-markdown-content .ek-ref-list .ek-ref-contract,
+.sl-markdown-content .ek-ref-list .ek-ref-endpoint,
+.sl-markdown-content .ek-ref-list .ek-ref-command {
+  padding-block: 1rem 1.15rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-type > .ek-ref-title {
+  font-size: 1.075rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-method-group {
+  margin-top: .75rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-method-group:first-child {
+  margin-top: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-note {
+  margin-top: .25rem;
+  color: var(--ek-muted);
+  font-size: .83rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-members {
+  margin: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-member {
+  padding-block: .12rem;
+  margin: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-member + .ek-ref-member {
+  margin-top: .08rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-continuation {
+  border-top: 0;
+  padding-block: .25rem .4rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-continuation > .ek-ref-title {
+  display: none;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-continuation > .ek-ref-body {
+  margin: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-route {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .65rem;
+  max-width: 100%;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-verb {
+  color: var(--ek-accent);
+  font: 700 .78rem/1.45 var(--ek-mono);
+  letter-spacing: .02em;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-route code {
+  font-size: .85rem;
+  color: var(--ek-fg);
+  font-weight: 500;
+  min-width: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-signature > .ek-ref-title,
+.sl-markdown-content .ek-ref-list .ek-ref-command > .ek-ref-title {
+  font-weight: 400;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-contract .ek-ref-detail,
+.sl-markdown-content .ek-ref-list .ek-ref-endpoint .ek-ref-detail,
+.sl-markdown-content .ek-ref-list .ek-ref-command .ek-ref-detail {
+  margin-top: .45rem;
+}
+
+/* Field name and type/default share the row when space permits. Long
+   declarations wrap naturally, keeping the complete value readable. */
+.sl-markdown-content .ek-ref-list .ek-ref-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .85rem;
+  row-gap: .22rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-field > .ek-ref-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-field > .ek-ref-meta {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-field > .ek-ref-body {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-body {
+  padding: 0;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-signature-block {
+  padding: .5rem .7rem;
+}
+.sl-markdown-content .ek-ref-list .ek-ref-signature-block code {
+  display: block;
+  line-height: 1.65;
+  tab-size: 4;
+}
+@media (max-width: 40rem) {
+  .sl-markdown-content .ek-ref-list .ek-ref-field > .ek-ref-meta {
+    justify-content: flex-start;
+    flex-basis: 100%;
+  }
+}
+
+/* Uniform, closed-by-default event contracts. Native details/summary supports
+   keyboard navigation and keeps all text in the document/search index. */
+.sl-markdown-content .ek-ref-event-list .ek-ref-event {
+  padding: 0;
+  margin: 0;
+}
+.sl-markdown-content .ek-ref-event-summary {
+  position: relative;
+  cursor: pointer;
+  display: block;
+  list-style: none;
+  padding: .6rem 1.7rem .62rem 0;
+  margin: 0;
+  border-radius: .2rem;
+}
+.sl-markdown-content .ek-ref-event-summary::-webkit-details-marker { display:none; }
+.sl-markdown-content .ek-ref-event-summary::after {
+  content: '';
+  position: absolute;
+  right: .45rem;
+  top: 1.05rem;
+  width: .43rem;
+  height: .43rem;
+  border-right: 1.5px solid var(--ek-muted);
+  border-bottom: 1.5px solid var(--ek-muted);
+  transform: rotate(-45deg);
+}
+.sl-markdown-content .ek-ref-event[open] > .ek-ref-event-summary::after { transform: rotate(45deg); }
+.sl-markdown-content .ek-ref-event-summary:focus-visible { outline:2px solid var(--ek-focus);outline-offset:3px; }
+.sl-markdown-content .ek-ref-event-top {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.2rem .75rem;
+  min-width:0;
+}
+.sl-markdown-content .ek-ref-event-name {
+  font-size:.96rem;
+  font-weight:650;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.sl-markdown-content .ek-ref-event-name code {
+  color:var(--ek-accent);
+  background:none;
+  padding:0;
+}
+.sl-markdown-content .ek-ref-event-meta {
+  color:var(--ek-muted);
+  font-size:.8rem;
+  line-height:1.45;
+}
+.sl-markdown-content .ek-ref-event-meta-label { font-weight:600; }
+.sl-markdown-content .ek-ref-event-description {
+  display:block;
+  color:var(--ek-muted);
+  font-size:.85rem;
+  line-height:1.45;
+  margin-top:.12rem;
+  overflow-wrap:anywhere;
+}
+.sl-markdown-content .ek-ref-event-body {
+  padding:.15rem .75rem .7rem;
+  margin:0 0 .65rem;
+  border-left:2px solid var(--ek-divider);
+  font-size:.925rem;
+}
+.sl-markdown-content .ek-ref-event-body > .ek-ref-detail { margin-top:.35rem; }
+.sl-markdown-content .ek-ref-event-body > .ek-ref-detail:first-child { margin-top:0; }
+
+/* Preserve readable lookup tokens in remaining comparison/catalogue tables.
+   Large tables keep Starlight's own horizontal scrolling on narrow screens. */
+.sl-markdown-content table[data-ref-kind="table"] :is(th,td) {
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.sl-markdown-content table[data-ref-kind="table"] .ek-ref-nowrap,
+.sl-markdown-content table[data-ref-kind="table"] .ek-ref-nowrap code {
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.sl-markdown-content table.ek-error-catalogue :is(th,td):nth-child(1),
+.sl-markdown-content table.ek-error-catalogue :is(th,td):nth-child(3) {
+  white-space:nowrap;
+}
+.sl-markdown-content table.ek-error-catalogue td:nth-child(2) { min-width:13rem; }
+.sl-markdown-content table.ek-error-catalogue td:nth-child(4) { overflow-wrap:anywhere; }
+@media print {
+  .sl-markdown-content details.ek-ref-event::details-content { content-visibility:visible !important; height:auto !important; }
+  .sl-markdown-content details.ek-ref-event > .ek-ref-event-body { display:block !important; }
+  .sl-markdown-content .ek-ref-event-summary::after { display:none; }
+  .sl-markdown-content .ek-ref-event { break-inside:avoid; }
+}
+
+/* Use one disclosure indicator, not Starlight's default plus our caret. */
+.sl-markdown-content summary.ek-ref-event-summary::before {
+  content:none !important;
+  display:none !important;
+}
+.sl-markdown-content summary.ek-ref-event-summary::marker { content:''; }
+.sl-markdown-content table.ek-error-catalogue td:nth-child(2) { min-width:16rem; width:44%; }
+.sl-markdown-content table.ek-error-catalogue :is(th,td):nth-child(4) { max-width:13rem; width:26%; }
+.sl-markdown-content table[data-ref-kind="table"] code { word-break:normal; overflow-wrap:normal; }
+/* Keep full code/exception strings copyable while letting long names wrap at
+   semantic boundaries. The native table scrolls if a token cannot fit. */
+.sl-markdown-content table[data-ref-kind="table"] code.ek-ref-readable-code {
+  white-space:normal;
+}

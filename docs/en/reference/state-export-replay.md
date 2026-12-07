@@ -3,11 +3,9 @@ title: State export and replay contracts
 description: StateExport, complete debug traces, inspection windows, replay inputs, evidence levels and divergence results.
 ---
 
-Choose the artifact according to the evidence it actually contains. A state export describes a session and its recorded path. A complete debug trace supplies the per-step evidence needed for reconstruction. Reevaluation compares selected historical choices with a target graph under controlled time.
+Formats and signatures for `ExecKernel\Application\StateExport\StateExporter` and `ExecKernel\Replay`. See [Replay and state export](https://docs.execkernel.org/guides/replay-and-export/) for capture and comparison procedures.
 
-This reference covers `ExecKernel\Application\StateExport\StateExporter` and the types in `ExecKernel\Replay`. For the diagnostic workflow, see [Deterministic, comparative and partial replay](https://docs.execkernel.org/state/replay/).
-
-## Artifact and supported operation
+## Artifact formats
 
 | Artifact | Evidence | Supported operation |
 | --- | --- | --- |
@@ -17,11 +15,11 @@ This reference covers `ExecKernel\Application\StateExport\StateExporter` and the
 | `ReplayRequest` | Typed input, selected mode, graph references, initial evidence and `ReplayStep` objects. | `ReplayEngine::replay(): ReplayResult`. |
 | `ReplayResult` | Reconstructed or reevaluated state, evidence label, history and divergence report. | Interpretation of what was checked, attempted and compared. It is a PHP result object, not an HTTP response schema. |
 
-[Download a StateExport](../../examples/reference/state-export-replay-export.json), [the complete debug trace](../../examples/reference/state-export-replay-trace.json), [its inspection window](../../examples/reference/state-export-replay-window.json), and [the result-property examples](../../examples/reference/state-export-replay-result.json). The trace is an explicit two-step fixture: `10 → 20 → 30` through edges `101` and `102`. Its timestamps and context changes are declared evidence, not history inferred from the final export.
+Example artifacts: [StateExport](https://docs.execkernel.org/examples/reference/state-export-replay-export.json), [complete trace](https://docs.execkernel.org/examples/reference/state-export-replay-trace.json), [inspection window](https://docs.execkernel.org/examples/reference/state-export-replay-window.json), [result properties](https://docs.execkernel.org/examples/reference/state-export-replay-result.json). The trace explicitly records two steps (10 → 20 → 30, edges 101 and 102); its times and context changes are not inferred from the export.
 
 ## StateExporter
 
-The constructor accepts five optional values, all defaulting to null:
+Constructor (all optional):
 
 ```php
 new StateExporter(
@@ -150,9 +148,9 @@ A selection of step 1 from the example adds:
 }
 ```
 
-The fragment above describes the changed envelope fields. The [complete window document](../../examples/reference/state-export-replay-window.json) retains the source's initial and final state and only slices `session.steps`. Its lone step begins at node 20, while its source initial state is node 10. Replay from a selected interval therefore starts with the complete trace and reconstructs the prefix through `ReplayScenario`.
+The fragment above describes the changed envelope fields. The [complete window document](https://docs.execkernel.org/examples/reference/state-export-replay-window.json) retains the source's initial and final state and only slices `session.steps`. Its lone step begins at node 20, while its source initial state is node 10. Replay from a selected interval therefore starts with the complete trace and reconstructs the prefix through `ReplayScenario`.
 
-## Modes and request fields
+## ReplayMode and ReplayRequest
 
 `ReplayMode::STRICT` has value `strict`. `ReplayMode::REEVALUATION` has value `reeval`.
 
@@ -182,7 +180,7 @@ The fragment above describes the changed envelope fields. The [complete window d
 | `fixedEvaluationTimestamp` | `?int` | null; fixed clock for a state-export scenario. |
 | `sourceMetadata` | `array` | `[]`; provenance, source evidence and comparison scope. |
 
-The request copies declarative arrays and requires a list of `ReplayStep` objects. Identity strings must be valid tokens. The replay engine constructor is `new ReplayEngine(Navigator $navigator, string $engineVersion = '1.0.0')`; that default is a constructor value and is not inferred from a package release.
+`ReplayRequest` copies declarative arrays, requires a list of `ReplayStep` objects and valid identity tokens. Constructor: `new ReplayEngine(Navigator $navigator, string $engineVersion = '1.0.0')`; version is explicit, not inferred from a package.
 
 ### Prefix and time requirements
 
@@ -192,7 +190,7 @@ Reevaluation with a prefix additionally requires a valid target path from the ro
 
 Each reevaluated step uses its explicit timestamp or the request's fixed clock. Time cannot move backwards. Under a fixed clock, supplied step timestamps must agree with it. These rules prevent the current wall clock from silently replacing recorded time.
 
-## Constructing a scenario from evidence
+## ReplayScenario
 
 `ReplayScenario::fromTrace` has this signature:
 
@@ -211,11 +209,11 @@ fromTrace(
 ): ReplayRequest
 ```
 
-It normalizes and checks the full trace first. The selected interval uses inclusive zero-based bounds, but the factory reconstructs every earlier step needed to establish its initial state, history and times. The request keeps the original step numbers and the prefix history.
+Validates the full trace before selection. Inclusive zero-based bounds; reconstructs the prefix state/history/times and preserves original step numbers.
 
-In strict mode, context overrides are rejected. A supplied `target` must be the same object as `historicalGraph`. In reevaluation, `target` is required; `historicalGraph` remains the optional graph used to verify source evidence. Supplying a target does not establish historical consistency.
+Strict: overrides rejected; any target must be the same object as historicalGraph. Reevaluation: target required, historicalGraph optional for source verification.
 
-Reevaluation `overrides` replace keys in the reconstructed context at the selected boundary. Later recorded `context_diff` values can replace those same keys again. The factory records the override keys and source hash in `sourceMetadata`.
+Overrides replace reconstructed context keys at the selected boundary. Later recorded diffs can replace them again. `sourceMetadata` records override keys and source hash.
 
 `fromStateExport` instead accepts:
 
@@ -232,7 +230,7 @@ fromStateExport(
 ): ReplayRequest
 ```
 
-This factory requires `history.visited_nodes`, `history.used_edges`, context values and `time_snapshot.mode: fixed` with an explicit timestamp. It uses the exported context as scenario input at the beginning of the path. Since earlier context is unavailable, the start must be 0; a later start is rejected with reason `state_scenario_prefix_unavailable`. An end bound can limit the path attempted.
+State-export scenarios require `history.visited_nodes`, `history.used_edges`, context values, `time_snapshot.mode: fixed` and timestamp. Start must be 0 (`state_scenario_prefix_unavailable` otherwise); end can bound the path. Exported context becomes initial scenario input.
 
 The source is marked `source_kind: state_export_scenario`, `source_evidence_level: scenario_only` and `comparison_scope: scenario_path_only`. It has no recorded final historical boundary. The export's nested `versions` map is descriptive metadata; this factory reads optional source-version assertions from top-level keys rather than unpacking that map. The target graph and explicit engine-version argument supply the target assertions.
 
@@ -240,7 +238,7 @@ The source is marked `source_kind: state_export_scenario`, `source_evidence_leve
 
 Reevaluation supports deterministic built-in conditions on the selected edges. A `custom_rule` or an unsupported rule family on those edges raises a non-deterministic-rule error. The replay navigator isolates runtime callbacks; `allowSideEffects: true` or `allowWebhooks: true` is rejected with reason `replay_effects_forbidden`.
 
-The comparison covers selected edges, their recorded condition outcomes and the selected boundary. It does not claim that every alternative edge or every possible route has the same behavior.
+Comparison scope: selected edges, recorded outcomes and selected boundary, not equivalence of unselected paths.
 
 | Divergence type | Meaning |
 | --- | --- |
@@ -258,7 +256,7 @@ The comparison covers selected edges, their recorded condition outcomes and the 
 
 Rule occurrences are matched in order, including repeated rule families. Timing detail `duration_ms` is excluded from outcome comparison; value types and other compared details retain their meaning. Structural stops and blocked edges can end the attempted path. A destination mismatch retains the target state reached by that completed transition.
 
-## Reading ReplayResult
+## ReplayResult
 
 | Property | Type and interpretation |
 | --- | --- |
@@ -278,7 +276,7 @@ Rule occurrences are matched in order, including repeated rule families. Timing 
 | `historicalComparisonComplete` | Nullable boolean. A false value can reflect missing comparison evidence or an early stop; a state-export scenario cannot establish a full historical comparison. Strict results leave this reevaluation field null. |
 | `stopReason` | Nullable divergence reason that stopped the selected path. |
 
-In the checked example, strict replay of interval `[1, 1]` with the historical graph reconstructs node 30, retains history `[10, 20, 30]` and reports `graph_consistency` with no divergence. Reevaluation of the same selected edge against graph revision `1.1.0` reaches node 40:
+Example fixture: strict replay of [1, 1] with historical graph gives node 30, history [10, 20, 30], `graph_consistency` and no divergence. Target revision 1.1.0 reaches node 40:
 
 ```json
 {
@@ -290,4 +288,130 @@ In the checked example, strict replay of interval `[1, 1]` with the historical g
 }
 ```
 
-That result has `finalNodeId: 40`, `attemptedStepCount: 1`, `completedStepCount: 1`, `evidenceLevel: counterfactual`, `stopReason: node_after_mismatch` and `historicalComparisonComplete: false`. The [full result-property example](../../examples/reference/state-export-replay-result.json) also contains the source hash, target identity, temporal basis and reconstructed histories, so the divergence can be read with its evidence.
+Result: `finalNodeId: 40`, attempted/completed 1/1, `counterfactual`, `stopReason: node_after_mismatch`, `historicalComparisonComplete: false`. [Full result fixture](https://docs.execkernel.org/examples/reference/state-export-replay-result.json).
+
+## Replay middleware and required ports
+
+The embedded replay HTTP adapter is independent of the standalone service. It uses the [Core request and response objects](https://docs.execkernel.org/reference/core-http-replay-middleware/#request-and-response-objects) and its own evidence store. It has no automatic SDK/API version validator.
+
+`ReplayHttpMiddleware` has the following constructor:
+
+| Parameter | Type and default |
+| --- | --- |
+| `replayEngine` | Required `ExecKernel\Replay\ReplayEngine`. |
+| `sessionStore` | Required `ExecKernel\Application\Api\Replay\ReplaySessionStoreInterface`. |
+| `graphLoader` | Required `GraphLoaderInterface`. |
+| `engine` | Required core `ExecKernel`. |
+| `graphCodeResolver` | `?GraphCodeResolverInterface = null`. |
+| `responses` | `?ReplayHttpResponseFactory = null`. |
+| `validator` | `?ReplayRequestValidator = null`. |
+| `exporter` | `?DebugReplayExporter = null`. |
+
+Its public entry is `handle(HttpRequest $request): HttpResponse`. The evidence store is a different interface from the live session store:
+
+```php
+loadDebugReplayTrace(string $sessionId): ?array
+loadStateExport(string $sessionId): ?array
+saveComparisonReport(string $sessionId, array $report): void
+loadComparisonReport(string $sessionId): ?array
+```
+
+The evidence/report-store implementation owns durability, concurrency and retention. `GraphCodeResolverInterface::resolveGraphCode(int $flowId): string` resolves a numeric target.
+
+Strict replay reconstructs the trace without loading a target graph. Through this middleware it has no historical graph object, so the evidence level is `trace_consistency` and terminal verification can be null. Reevaluation loads the selected target and checks it against the requested identity. Neither operation updates a live session. Comparison additionally writes a report and requires an exact readback, including its unique report ID, before acknowledging success.
+
+## Replay routes and selectors
+
+| Method and path | Operation |
+| --- | --- |
+| `GET /api/replay/{session_id}` | Export a complete trace or an inspection window. Query only; a non-empty body is rejected. |
+| `POST /api/replay/session/{session_id}` | Replay the complete stored source. Body only; query fields and range selectors are rejected. |
+| `POST /api/replay/partial` | Replay a selected inclusive window. Requires body `session_id`, `start_step` and `end_step`. |
+| `POST /api/replay/compare` | Reevaluate against a target and confirm a comparison report. Requires body `session_id`. |
+
+A path ID must occupy one segment. A body/query `session_id` supplied alongside the path must match. Replay uses the path value supplied in `HttpRequest`; the host controls any prior URL decoding. Unknown routes/methods produce a malformed-request error.
+
+### Export query
+
+| Field | Accepted value |
+| --- | --- |
+| `step` | One non-negative representable integer or decimal-digit string. |
+| `range` | String `start-end`; bounds are inclusive and non-negative, and start must not exceed end. |
+| `mode` | Optional `strict` or `reeval` string. Validated but does not execute replay or change the export operation. |
+
+`step` and `range` are mutually exclusive. Export rejects execution selectors `start_step`, `end_step` and `replay_mode`. It validates the complete trace before selecting rows. A filtered result has `export_scope: "inspection_window"` and window metadata; it is a view for inspection, not a standalone executable trace. The unfiltered result has `export_scope: "full_trace"`.
+
+### Execution body
+
+| Field | Type, default and meaning |
+| --- | --- |
+| `replay_mode` | `strict` by default for session/partial. Compare always uses `reeval` and rejects another explicit value. |
+| `source_kind` | `debug_trace` by default; `state_export_scenario` requires reevaluation. |
+| `graph_code` | Optional non-empty string target selector. In reevaluation it takes precedence over an explicit `flow_id`. |
+| `flow_id` | Optional JSON integer. Used through the resolver when no explicit graph code selects the target. |
+| `graph_version`, `dsl_version`, `engine_version` | Optional non-empty identity strings. In strict mode supplied values must agree with the historical source; in reevaluation graph/DSL identities are checked against the loaded target. |
+| `start_step`, `end_step` | Optional non-negative integers or decimal-digit strings. Both required for partial; forbidden on the full-session route; optional on compare. |
+| `overrides` | Object with only optional `context`. Context overrides use string keys; omitted/null context means no overrides. A non-empty override is rejected in strict mode. |
+| `allow_side_effects`, `allow_webhooks` | Optional booleans or null. True is rejected by this HTTP boundary. Omission, null or false does not enable effects. |
+
+Execution rejects export selectors `step`, `range` and `mode`. Other unspecified fields are not a supported extension contract; the validator is not a blanket unknown-field rejection mechanism.
+
+For reevaluation, target selection uses an explicit graph code, otherwise an explicit numeric flow ID through the resolver, otherwise historical graph identity. Strict mode checks historical identity instead of loading a target. A state-export scenario also requires fixed-clock scenario evidence and a window starting at zero; it cannot supply a missing historical prefix.
+
+## Request examples and returned fields
+
+Examples use the expense-review scenario from [Replay and state export](https://docs.execkernel.org/guides/replay-and-export/): session `expense-example`, edges 101 (10 → 20) and 102 (20 → 30), final amount 120. Load the [recorded trace fixture](https://docs.execkernel.org/examples/state/evidence-trace.json) into the evidence store and the [graph definition](https://docs.execkernel.org/examples/guides/evidence-expense-graph.json) for reevaluation. The fixture retains its original runtime label.
+
+| Operation | Minimal request data for that evidence |
+| --- | --- |
+| Export second step | `GET /api/replay/expense-example?range=1-1` with an empty body. |
+| Full strict replay | `POST /api/replay/session/expense-example` with `{"replay_mode":"strict"}`. |
+| Partial strict replay | `POST /api/replay/partial` with `{"session_id":"expense-example","start_step":1,"end_step":1}`. |
+| Compare original target | `POST /api/replay/compare` with `{"session_id":"expense-example","graph_code":"expense-review","engine_version":"0.2.0","allow_side_effects":false,"allow_webhooks":false}`. |
+
+Export returns `{trace_id, replay}`. Execution returns these fields:
+
+| Group | Fields and meaning |
+| --- | --- |
+| Always | `trace_id: string`, `session_id: string`, `mode: string`, `final_node_id: int`, `final_context: array`, `steps: list`, `divergences: list`, `has_divergences: bool`. |
+| Evidence result | When an evidence level exists: `evidence_level`, nullable `terminal_verified` and `final_timestamp`, nullable `reconstructed_history`. |
+| Target reevaluation | When a target exists: `target_graph_code`, nullable target graph/DSL/engine versions, `attempted_step_count`, `completed_step_count`, `time_basis`, `historical_comparison_complete` and nullable `stop_reason`. |
+| Confirmed comparison | `report_id: string` and `report_write_confirmed: true`. |
+| Source metadata | `source_kind`, `source_hash`, source graph/flow/version fields, `window`, `source_step_count`, `source_evidence_level`, `override_keys`, `comparison_scope` and `uncompared_alternative_outcomes`. |
+
+A step row contains `step_number`, `node_before`, `node_after`, `selected_edge`, `available_edges`, `context_diff`, `timestamp` and `evaluated_conditions`. A divergence contains `step_number`, `type`, `expected`, `actual` and `details`.
+
+Strict example: node 30, context `{"amount":120}`, no divergence, `trace_consistency`, `terminal_verified: null`. Step-1 replay reconstructs the prefix. Compare uses `reeval` and confirms the stored report. HTTP 200 can contain divergences or an early stop.
+
+Download the [complete Core HTTP exchanges](https://docs.execkernel.org/examples/reference/core-http-exchanges.json) for replay/export/compare, live operations and errors. The recorded fixtures retain their original versions, IDs and times.
+
+## Replay HTTP errors
+
+Core errors: `error.ek_code`, catalog message, severity, filtered context, nullable hint, HTTP status and trace ID. Example invalid range on the full-session route:
+
+```json
+{
+  "error": {
+    "ek_code": "EK-API-001",
+    "message": "Invalid request.",
+    "severity": "BLOCKER",
+    "context": [],
+    "hint": null,
+    "http": 400,
+    "trace_id": "3f930e212f99f985"
+  },
+  "trace_id": "3f930e212f99f985",
+  "session_id": "expense-example"
+}
+```
+
+| Failure | Typical code/status |
+| --- | --- |
+| Malformed replay input or selector | `EK-API-001` / 400. |
+| Required replay field absent | `EK-API-002` / 400. |
+| Missing/inconsistent replay evidence or forbidden replay effects | `EK-REPLAY-001` / 400. |
+| Unconfirmed comparison-report write | `EK-SYS-002` / 500, with `report_write_confirmed: false` in error context. |
+
+`ErrorHttpMapper` uses its explicit map, then the domain exception's valid HTTP status; `EK-SYS-*` and `EK-INT-*` are server errors. Other throwables map to 500. Replay errors use catalogue messages and do not dispatch through live engine observers.
+
+Replay generates a fresh trace ID rather than adopting incoming trace headers. Use [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/) when interpreting failures across surfaces.

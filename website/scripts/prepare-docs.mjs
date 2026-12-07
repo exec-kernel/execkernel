@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { generatedDocs, owners, readSources, websiteRoot } from './docs-site.mjs';
+import { docsLanguages, generatedDocs, owners, readSources, websiteRoot } from './docs-site.mjs';
 
 import { loadReleaseVersions, renderReleaseVersions } from './release-versions.mjs';
 
@@ -27,5 +27,5 @@ for (const item of [...pages, ...resources]) {
 console.log(JSON.stringify({
   pages: sources.pages.length,
   resources: sources.resources.size,
-  languages: ['en', 'es'],
+  languages: docsLanguages,
 }));

@@ -3,7 +3,7 @@ title: "CLI commands, options and exit codes"
 description: "Exact command inputs, defaults, output formats and exit statuses for the main CLI and checkout tools."
 ---
 
-The CLI validates and inspects graphs, exports representations, manages template files, prepares migrations and reports analysis results. This reference identifies the executable and argument grammar for each operation so your application's scripts can distinguish a result from a usage or processing failure. [Command-line workflows](https://docs.execkernel.org/integration/command-line-workflows/) combines these commands into tasks.
+Command syntax, options, output formats and exit statuses. Workflows: [Validation and tools](https://docs.execkernel.org/guides/graph-tools/), [Performance and graph analysis](https://docs.execkernel.org/production/performance/).
 
 ## Executables and argument grammar
 
@@ -19,9 +19,24 @@ The main CLI accepts `--help` or `-h` alone, or directly after a recognized comm
 
 Options take `--name=value` or `--name value`. Boolean options accept a bare flag or `1/true/yes/on` and `0/false/no/off`, case-insensitively. Unknown and repeated options fail; only graph commands allow repeated `--allow-custom-handler`. The graph parser also accepts `--` before a literal positional input. Scaffold, migration, optimizer and benchmark options do not accept arbitrary positional arguments.
 
-In the synopsis tables, uppercase names such as `INPUT` and `PLAN` are placeholders for your paths or values.
+Uppercase names denote input paths or values.
 
-## Graph validation, inspection and export
+## Output envelopes and exit codes
+
+With `--json`, ordinary graph, scaffold and migration success contains `ok`, `command`, `version`, `timestamp`, `summary` and `data`. A failure contains `ok: false` and `error` with `ek_code`, `severity`, `message`, `context`, `timestamp` and optional `hint`. Timestamps are ISO 8601 strings. Graph export, optimizer and bench use the outputs specified above.
+
+| Exit | Common main-CLI mapping |
+| --- | --- |
+| `0` | Successful command. |
+| `1` | `EK-VALID-*`, `EK-VALIDATION-*`, `EK-GRAPH-*`, `EK-META-*`, `EK-OUTPUT-*`; also `EK-SEC-LOD-001` and `EK-IMPORT-001/002/004`. |
+| `2` | `EK-RULE-*` and `EK-IMPORT-003`. |
+| `3` | `EK-SESSION-*`, `EK-STATE-*`, `EK-SELECT-*`, `EK-CYCLE-*` and `EK-RUN-*`. |
+| `4` | Usage; `EK-LOADER-*`, `EK-API-*` and `EK-IMPORT-005`. |
+| `5` | Internal failures, `EK-SYS-*`, `EK-INT-*` and unmapped families. |
+
+Optimizer, bench and the auxiliary tools have the mode-specific meanings described here. Do not interpret every `2` as a rule failure.
+
+## Graph commands
 
 | Command after `execkernel` | Result |
 | --- | --- |
@@ -50,7 +65,7 @@ Export writes warnings to stderr so they do not corrupt the graph on stdout. Oth
 
 ### Concrete validation result
 
-From the checkout, the bundled onboarding template supplies a complete input:
+Example: validate the bundled onboarding v1.1 fixture from a source checkout.
 
 ```sh
 php bin/execkernel validate \
@@ -74,7 +89,7 @@ It exits `0`. The relevant result fields are:
 }
 ```
 
-This excerpt omits the envelope's `version` and execution `timestamp`. Adding an unknown flag fails with exit `4` and `EK-LOADER-004`, with `context.reason = "unknown_option"`.
+Excerpt omits envelope version and timestamp. Unknown flag: exit 4, `EK-LOADER-004`, `context.reason: unknown_option`.
 
 ## Template commands
 
@@ -88,7 +103,7 @@ All three commands accept `--json`, default `false`.
 
 Families are `wizard`, `decision_tree`, `eligibility` and `funnel`. Status is `pending` or `published`. Format is `json`, `dsl` or `mermaid`, but export also requires that the published template actually declares and contains it. The current bundled templates provide JSON.
 
-`init` does not register the resulting directory as a different CLI catalogue. Its default dry run checks destinations without writing. Scaffold can create missing output directories, rejects existing target files and refuses symlink traversal or `..` components. See [Template manifest schema](https://docs.execkernel.org/reference/template-manifest-schema/) for identity and layout.
+`init` does not register the resulting directory as a different CLI catalogue. Its default dry run checks destinations without writing. Scaffold can create missing output directories, rejects existing target files and refuses symlink traversal or `..` components. See [Template manifest schema](https://docs.execkernel.org/guides/graph-tools/) for identity and layout.
 
 ## Migration commands
 
@@ -105,7 +120,7 @@ Graph snapshots are JSON files. Plans use the [migration plan format](https://do
 
 `--mode` defaults to `strict` and accepts `strict` or `loose`. Author and description are absent by default. `--output` is absent by default; when supplied, it writes the result artifact as JSON to a new file in an existing parent directory. `--json` independently controls stdout's command envelope.
 
-A migration output is an artifact for your application to validate and publish. These commands do not update a running graph repository or persistent user sessions. Rollback requires the before/after snapshots; it is not an instruction to undo an unspecified deployment.
+Migration commands produce artifacts, not running-repository or session changes. Rollback requires before/after snapshots.
 
 ## Optimizer
 
@@ -125,9 +140,9 @@ execkernel optimize --graph=JSON \
 | `--max-paths` | `1000` | Integer `1–1,000,000`. |
 | `--max-work` | `100000` | Integer `1–1,000,000`. |
 
-The report is always JSON on stdout; there is no `--json`, output-path or graph-rewrite option. It includes structural, semantic and simulated findings. The bounds limit exploration, so an incomplete simulation must be interpreted from its coverage fields.
+Output: JSON stdout only; no `--json`, output-path or graph-rewrite option. Interpret structural/semantic findings and bounded simulation coverage separately.
 
-For a produced report, fatal findings exit `2`. Strict mode exits `1` for errors or warnings above the selected threshold, otherwise `0`. Permissive mode exits `0` unless a fatal finding exists. Usage/loading failures use their own handling, including `4` or `5`. [Graph analysis and optimization](https://docs.execkernel.org/production/graph-analysis-optimization/) explains what the report establishes.
+For a produced report, fatal findings exit `2`. Strict mode exits `1` for errors or warnings above the selected threshold, otherwise `0`. Permissive mode exits `0` unless a fatal finding exists. Usage/loading failures use their own handling, including `4` or `5`. [Graph analysis and optimization](https://docs.execkernel.org/production/performance/) explains what the report establishes.
 
 ## Benchmark reports and comparison
 
@@ -148,22 +163,7 @@ execkernel bench --compare --baseline=BASELINE.json --report=CURRENT.json
 | Combined report | At least one of `--phpbench`, `--k6`, `--locust`, `--metrics`; `--output` required. Optional JSON output and custom Markdown template; omitted template uses the bundled report template. | `0` generated; `5` processing/write failure. |
 | Compare | `--baseline` plus exactly one report path: `--report=PATH` or `--report-path=PATH`. Report-generation options are rejected. | `0` within baseline; `1` regression; `2` missing/incompatible data or read/parse failure. |
 
-Malformed option combinations exit `4`. Output artifacts must be new; the CLI does not truncate existing reports. `bench` reads measurements; it does not run load generators. Compare compatible measured records from the same protocol as explained in [Performance and benchmarking](https://docs.execkernel.org/production/performance-benchmarking/). A historical target file is not evidence that a baseline was measured.
-
-## Main CLI envelopes and common exit codes
-
-With `--json`, ordinary graph, scaffold and migration success contains `ok`, `command`, `version`, `timestamp`, `summary` and `data`. A failure contains `ok: false` and `error` with `ek_code`, `severity`, `message`, `context`, `timestamp` and optional `hint`. Timestamps are ISO 8601 strings. Graph export, optimizer and bench use the outputs specified above.
-
-| Exit | Common main-CLI mapping |
-| --- | --- |
-| `0` | Successful command. |
-| `1` | `EK-VALID-*`, `EK-VALIDATION-*`, `EK-GRAPH-*`, `EK-META-*`, `EK-OUTPUT-*`; also `EK-SEC-LOD-001` and `EK-IMPORT-001/002/004`. |
-| `2` | `EK-RULE-*` and `EK-IMPORT-003`. |
-| `3` | `EK-SESSION-*`, `EK-STATE-*`, `EK-SELECT-*`, `EK-CYCLE-*` and `EK-RUN-*`. |
-| `4` | Usage; `EK-LOADER-*`, `EK-API-*` and `EK-IMPORT-005`. |
-| `5` | Internal failures, `EK-SYS-*`, `EK-INT-*` and unmapped families. |
-
-Optimizer, bench and the auxiliary tools have the mode-specific meanings described here. Do not interpret every `2` as a rule failure.
+Invalid combinations: exit 4. Output files must be new. `bench` consumes compatible measurements; it does not generate load. A historical target file is not a measured baseline. See [Performance](https://docs.execkernel.org/production/performance/).
 
 ## Auxiliary checkout tools
 
@@ -179,4 +179,4 @@ php bin/ek-debug condition --graph=INPUT --state=STATE.json --edge=ID \
 
 `ek-debug condition` accepts graph input through the graph parser and a JSON session state. Only one of graph/state can use stdin. Edge and timestamp use canonical signed integers. Timestamp defaults to `state.updated_at`; `session-id` is optional correlation. `--include-context` is a bare flag, absent by default.
 
-The debugger returns an isolated, read-only observation with `availability`, `allowed`, condition details, a separate `navigation` result, `timestamp_source` and `effects_executed: false`. It has no application plugins, custom registry, store or sandbox. A valid observation exits `0` even if the option is blocked or deferred; usage exits `1` and failure to produce an observation exits `2`. The [debugging guide](https://docs.execkernel.org/production/debugging-troubleshooting/) explains how to interpret it.
+Read-only output: `availability`, `allowed`, condition details, separate `navigation`, `timestamp_source`, `effects_executed: false`. No application plugins, registry, store or sandbox. Valid observation exits 0 (even blocked/pending), usage 1, observation failure 2. See [Troubleshooting](https://docs.execkernel.org/production/troubleshooting/).

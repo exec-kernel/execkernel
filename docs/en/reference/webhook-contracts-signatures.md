@@ -3,13 +3,11 @@ title: "Webhook contracts and signatures"
 description: "Webhook subscriptions, payload fields, delivery identities, exact-byte HMAC verification and response classification."
 ---
 
-A webhook adapter receives an event payload and separate delivery configuration through `WebhookDispatcherInterface::dispatch(array $webhookConfig, array $payload): void`. The HTTP adapter serializes that payload, signs the exact bytes it sends and submits a JSON POST request.
-
-This reference distinguishes the graph subscription, the projected webhook event and the HTTP delivery. [Configuring webhooks](https://docs.execkernel.org/extending/configure-webhooks/) develops the setup procedure; [delivery, retries and queues](https://docs.execkernel.org/extending/webhook-delivery/) develops processing and recovery.
+`WebhookDispatcherInterface::dispatch(array $webhookConfig, array $payload): void` receives separate configuration and event data. HTTP delivery signs the exact JSON POST body. See [Webhooks](https://docs.execkernel.org/extending/webhooks/) for a runnable integration.
 
 ## Subscription and adapter configuration
 
-A graph, node or edge subscription uses `WebhookConfig`:
+Graph/node/edge subscription: `WebhookConfig`.
 
 | Field | Type | Requirement |
 |---|---|---|
@@ -19,9 +17,9 @@ A graph, node or edge subscription uses `WebhookConfig`:
 
 `WebhookConfig::fromArray()` rejects additional fields. In particular, arbitrary HTTP `headers` are not a persisted graph-subscription field. Direct delivery configuration passed to `WebhookDelivery` can contain a string-to-string `headers` map; the adapter validates header names and values and rejects duplicates ignoring case.
 
-For an edge event, resolution checks the edge's subscriptions, then its source node, then the graph. For a node event, it checks that node, then the graph. For each event, **all matching subscriptions at the first matching level are selected**. The remaining levels do not add more recipients. Invalid node/edge references produce no matching delivery.
+Resolution order: edge → source node → graph, or node → graph. All matching subscriptions at the first matching scope are selected; broader scopes are not added. Invalid references yield no delivery.
 
-The subscription schema accepts nonempty event-name strings. `WebhookRuntimeListener` projects only the five event names below; naming another event in a subscription does not make the listener emit it.
+Subscription events are nonempty strings. Only the five names below are projected by `WebhookRuntimeListener`.
 
 ## Webhook event catalogue
 
@@ -35,7 +33,7 @@ The subscription schema accepts nonempty event-name strings. `WebhookRuntimeList
 
 The first four are result notifications. `execkernel.rule.block` reports a diagnostic evaluation against candidate context, including proposed updates; it does not assert that a transition or state write succeeded. Resuming a session is not a new node-entry or terminal webhook.
 
-The runtime listener checks graph code and revision, the session shape, operation/event identities and the expected phase before projecting an event. It does not convert an arbitrary uncorrelated array into a webhook. The [event catalogue](https://docs.execkernel.org/reference/events-catalogue/) describes those runtime fields.
+The listener verifies graph code/revision, session shape, operation/event identities and event phase. See [Runtime events](https://docs.execkernel.org/reference/events-catalogue/).
 
 ### Common payload fields
 
@@ -55,7 +53,7 @@ The runtime listener checks graph code and revision, the session shape, operatio
 | `subscription_id` | `string` | Selected subscription's identity. |
 | `delivery_id` | `string` | Identity of delivery of this event to that subscription. |
 
-The secret and transport headers remain in configuration. They are not event payload fields.
+Secret and transport headers belong to configuration, not payload.
 
 ## Identity and idempotency
 
@@ -69,7 +67,7 @@ The secret and transport headers remain in configuration. They are not event pay
 
 A direct adapter call may supply its own nonempty `event_id` and `delivery_id`. `WebhookDelivery::prepare()` creates missing event identity with random bytes and derives a missing delivery ID from event ID, optional subscription ID and URL. Queue adapters must prepare identity before enqueueing and preserve the resulting payload for another attempt.
 
-The idempotency header is optional, controlled by `WebhookIdempotencyConfig`. Your receiver decides how to record and deduplicate accepted keys. Reusing an identity and key across attempts does not establish exactly-once processing by itself.
+`WebhookIdempotencyConfig` controls the optional header. The receiver owns durable deduplication; stable IDs do not guarantee exactly-once processing.
 
 ## HTTP request and signature
 
@@ -89,27 +87,11 @@ JSON_UNESCAPED_UNICODE
 | Configured idempotency header | Added when enabled, using the configured generator. Its name cannot be `Content-Type`, `Accept` or `X-ExecKernel-Signature`. |
 | `X-ExecKernel-Signature` | With a string secret: `sha256=` followed by the lowercase hexadecimal HMAC SHA-256 of the **raw body bytes**. Without a secret, absent. A caller-supplied signature header is removed and never trusted. |
 
-The HMAC input is the body only. Do not prepend a timestamp, event ID, URL or header. Do not decode/re-encode JSON, trim whitespace, normalize line endings or append a newline before verification: each would change the bytes being authenticated.
-
-This complete test request uses explicit test identities and the public test key `reference-test-key`. It is constructed through the production encoder; the body is 393 UTF-8 bytes with **no trailing newline**.
-
-```http
-POST /webhook HTTP/1.1
-Host: receiver.example.test
-Content-Type: application/json
-Accept: application/json
-Idempotency-Key: bb568b03c79fcdc495479d93e49654a610a7b31e8010e8bed8e2c2a5a51a020d
-X-ExecKernel-Signature: sha256=2a9d28567b2a4a84389afab592de301ba6d25007a056bf4f017d734b762360da
-Content-Length: 393
-
-{"event":"execkernel.node.terminal","version":"1.0","graph":"signature-contract","graph_version":"1.0.0","event_id":"event-42","runtime_event_id":"runtime-42","operation_id":"choose-42","timestamp":"2026-01-01T00:00:02Z","session_id":"session-42","context_scope":"result","context":{"reference":"R-42"},"node_id":30,"outputs":[],"subscription_id":"subscription-42","delivery_id":"delivery-42"}
-```
-
-Use the [exact body](../../examples/reference/webhook-signature-body.json), [complete request](../../examples/reference/webhook-signature-request.http) and [test vector](../../examples/reference/webhook-signature-vector.json) when reproducing the check. The body SHA-256 is `84c00ab1dd5f6db4fc6f6ee5276b052167f2950054883fb52f135cce2d2467e4`. The HTTP representation is a fixture, not an instruction to contact the example host.
+HMAC input: raw body only. No timestamp, URL, event ID or headers; no re-encoding, trimming, newline normalization or appended newline.
 
 ### Receiver verification
 
-Given the raw request body, the received signature header and your configured secret, this function checks the exact header format by comparing it with the complete expected value:
+Verify the complete expected header against the raw body:
 
 ```php
 function verifyWebhookSignature(
@@ -123,9 +105,27 @@ function verifyWebhookSignature(
 }
 ```
 
-Download [webhook-signature-verify.php](../../examples/reference/webhook-signature-verify.php). In a PHP HTTP handler, read `php://input` before decoding the body, obtain `X-ExecKernel-Signature` through your HTTP framework, and call this function. Decode and process the event only after it returns `true`.
+[Download verifier](https://docs.execkernel.org/examples/reference/webhook-signature-verify.php). Read `php://input` before decoding, obtain the signature header, verify, then parse.
 
-For the vector above, verification returns `true`. Replacing `R-42` with `R-43` while retaining the original header returns `false`. An absent header represented as an empty string also returns `false`. Configure the receiver's secret from your own settings; the published key is only a reproducible test value.
+The fixture verifies; changing `R-42` to `R-43` or omitting the header fails. The published key is a test value, not a production secret.
+
+### Signature test vector
+
+Test vector: public key `reference-test-key`, 393 UTF-8 bytes, no trailing newline.
+
+```http
+POST /webhook HTTP/1.1
+Host: receiver.example.test
+Content-Type: application/json
+Accept: application/json
+Idempotency-Key: bb568b03c79fcdc495479d93e49654a610a7b31e8010e8bed8e2c2a5a51a020d
+X-ExecKernel-Signature: sha256=2a9d28567b2a4a84389afab592de301ba6d25007a056bf4f017d734b762360da
+Content-Length: 393
+
+{"event":"execkernel.node.terminal","version":"1.0","graph":"signature-contract","graph_version":"1.0.0","event_id":"event-42","runtime_event_id":"runtime-42","operation_id":"choose-42","timestamp":"2026-01-01T00:00:02Z","session_id":"session-42","context_scope":"result","context":{"reference":"R-42"},"node_id":30,"outputs":[],"subscription_id":"subscription-42","delivery_id":"delivery-42"}
+```
+
+[Exact body](https://docs.execkernel.org/examples/reference/webhook-signature-body.json), [request fixture](https://docs.execkernel.org/examples/reference/webhook-signature-request.http), [test vector](https://docs.execkernel.org/examples/reference/webhook-signature-vector.json). Body SHA-256: `84c00ab1dd5f6db4fc6f6ee5276b052167f2950054883fb52f135cce2d2467e4`. Do not send the fixture to its example host.
 
 ## Timeout, retry and circuit contract
 

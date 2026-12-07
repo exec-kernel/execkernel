@@ -3,9 +3,7 @@ title: "Session state and serialization contracts"
 description: "Domain state, history, persistence envelopes, integrity signatures and the independent API's session snapshot."
 ---
 
-`SessionState` describes where a session is in a graph, the context used to evaluate its choices, and the path already taken. A store adds the identity and persistence information needed to retrieve that state. The independent HTTP API wraps it in its own `SessionSnapshot`.
-
-These representations answer different questions. Use the domain fields to inspect execution state, the store contract to save or reconstruct it, and the API snapshot to understand server-side concurrency. A client SDK snapshot is a separate client representation; importing it does not restore a server backup.
+Domain `SessionState`, store envelopes and standalone API `SessionSnapshot` are distinct formats. Importing an SDK snapshot does not restore backend state. See [Storing sessions](https://docs.execkernel.org/guides/session-storage/) for integration.
 
 ## Identify the representation
 
@@ -23,7 +21,7 @@ A [state export or debug trace](https://docs.execkernel.org/reference/state-expo
 
 ## Domain fields
 
-Every field below is emitted by `SessionState::toArray()`. The presence column describes `SessionState::fromArray()`; the persistence serializer imposes the additional requirements in the following section.
+Fields emitted by `SessionState::toArray()`; presence describes `fromArray()`. The persistence serializer has stricter requirements.
 
 | Field | PHP value | Presence and meaning |
 |---|---|---|
@@ -38,11 +36,31 @@ Every field below is emitted by `SessionState::toArray()`. The presence column d
 | `graph_version` | `?string` | Optional; defaults to `null`. Graph revision attached to the state. |
 | `dsl_version` | `?string` | Optional; defaults to `null`. DSL/model version attached to the state. |
 
-The ordering invariant is `created_at <= last_transition_at <= updated_at`. The state constructor does not impose a positive-ID or positive-timestamp rule. Reconstruction requires actual integer values for IDs and timestamps; it does not coerce numeric strings.
+Invariant: `created_at <= last_transition_at <= updated_at`. Domain reconstruction requires integer IDs/timestamps, without positivity or string coercion.
 
 `assertGraphCode(string $graphCode): void` requires exact graph-code equality. `assertGraphRevision(Graph $graph): void` additionally requires exact `graph_version` and `dsl_version` equality, including `null`. A snapshot of an old revision is not silently rebound to the latest graph.
 
-Here is a domain state after edge `101` moved a session from node `10` to node `20`. The application's `reviewed` flag is part of the context.
+### Context
+
+Top-level keys must be strings accepted by `ContextValidationPolicy`. The default policy allows UTF-8 strings, integers, finite floats and booleans as values. It rejects `null`, objects, resources and arrays. Arrays require `allowArrays: true` and remain subject to the depth and value checks.
+
+Reserved keys: `_execkernel`, `_history`, `_integrity`, `_session_age`. Whitelist and regex policies can restrict them further. See [Configuration and limits](https://docs.execkernel.org/reference/configuration-defaults-limits/).
+
+### History
+
+| Field | Contract |
+|---|---|
+| `edges` | Traversed integer edge IDs in retained order; defaults to `[]` in `History::fromArray()`. |
+| `nodes` | Visited integer node IDs in retained order; defaults to `[]` in `History::fromArray()`. |
+| `overflow_policy` | `preserve` or `reject`. Missing or `null` becomes `reject` during reconstruction. See the legacy forms below. |
+
+`new History()` defaults to `preserve`, whereas `History::fromArray()` without a policy defaults to `reject`. `reject` throws when either history collection exceeds the configured budget. `preserve` retains the complete collection.
+
+The persistence serializer requires both history collections to be lists. History alone does not provide the context updates and condition outcomes needed for historical replay.
+
+### Domain example
+
+State after edge 101 moves node 10 → 20:
 
 ```json
 {
@@ -63,25 +81,7 @@ Here is a domain state after edge `101` moved a session from node `10` to node `
 }
 ```
 
-Download [session-state-domain.json](../../examples/reference/session-state-domain.json). Its domain round trip preserves the types and values shown above.
-
-### Context
-
-Top-level keys must be strings accepted by `ContextValidationPolicy`. The default policy allows UTF-8 strings, integers, finite floats and booleans as values. It rejects `null`, objects, resources and arrays. Arrays require `allowArrays: true` and remain subject to the depth and value checks.
-
-The reserved top-level keys are `_execkernel`, `_history`, `_integrity` and `_session_age`. A configured whitelist or regular expression can further restrict keys. See [configuration, defaults and limits](https://docs.execkernel.org/reference/configuration-defaults-limits/) for the context and history budgets.
-
-### History
-
-| Field | Contract |
-|---|---|
-| `edges` | Traversed integer edge IDs in retained order; defaults to `[]` in `History::fromArray()`. |
-| `nodes` | Visited integer node IDs in retained order; defaults to `[]` in `History::fromArray()`. |
-| `overflow_policy` | `preserve`, `reject` or the legacy `truncate` value. Missing or `null` becomes `reject` during reconstruction. |
-
-`new History()` defaults to `preserve`, whereas `History::fromArray()` without a policy defaults to `reject`. `reject` throws when either history collection exceeds the configured budget. `preserve` retains the complete collection.
-
-Legacy `truncate` data at or above the historical limit is rejected because previous loss cannot be ruled out. A shorter legacy history can be read with its marker; subsequent changes use preservation rather than truncating new history. The persistence serializer also requires both history collections to be lists. History data alone does not provide the context updates and condition outcomes needed for historical replay.
+[Download session-state-domain.json](https://docs.execkernel.org/examples/reference/session-state-domain.json).
 
 ## Persistence serializer
 
@@ -98,7 +98,7 @@ Legacy `truncate` data at or above the historical limit is rejected because prev
 
 Unlike direct domain reconstruction, `normalize()` accepts timestamp strings that `DateTimeEvaluator` can parse as absolute dates and converts them to integer seconds. Use explicit timezone offsets when exchanging date strings. `engine_version` and `time_snapshot` are persistence metadata; they are not domain fields and `deserialize()` does not restore them into `SessionState` or use them as a compatibility check.
 
-The [filesystem envelope example](../../examples/reference/session-state-store-envelope.json) contains the same domain state plus:
+The [filesystem envelope](https://docs.execkernel.org/examples/reference/session-state-store-envelope.json) adds these fields to the domain state:
 
 ```json
 {
@@ -108,7 +108,7 @@ The [filesystem envelope example](../../examples/reference/session-state-store-e
 }
 ```
 
-This block shows only the additional fields. The complete download is a single object with both domain and store fields. The filesystem store chooses its filename from the SHA-256 of the session lookup ID, then checks the document's identity on load. The domain state itself still has no `sessionId` property.
+The full envelope is one object. Filesystem filenames derive from SHA-256 of the session lookup ID; identity is verified on load. `SessionState` has no `sessionId` property.
 
 ## Core store and conditional writes
 
@@ -122,9 +122,9 @@ This block shows only the additional fields. The complete download is a single o
 | | `saveWithExpectedHash(string $sessionId, SessionState $state, ?string $expectedHash): SessionPersistenceResult` |
 | | `createIfAbsent(string $sessionId, SessionState $state): SessionPersistenceResult` |
 
-`SessionPersistenceResult` contains `state: SessionState`, `persisted: bool`, `stateHash: ?string` and `warnings: array`. A successful calculation and a confirmed save are different outcomes: inspect `persisted`. The ordinary filesystem and in-memory stores return a persisted result with no state hash.
+`SessionPersistenceResult`: `state: SessionState`, `persisted: bool`, `stateHash: ?string`, `warnings: array`. Basic filesystem and memory stores return persisted results without a state hash.
 
-A state hash is an opaque concurrency value produced by the configured versioning/store implementation. It is not a field of `SessionState`, a graph version, or an authenticity signature. Base `SessionStoreInterface` implementations do not promise conditional writes merely because a hash has been calculated. [Concurrency and revisions](https://docs.execkernel.org/state/concurrency-revisions/) explains the supported composition and failure handling.
+State hash: opaque versioning/store token, not a domain field, graph version or signature. Calculating a hash does not give a basic store conditional writes. See [Concurrent requests](https://docs.execkernel.org/guides/concurrency/).
 
 ## Integrity contracts
 
@@ -133,13 +133,19 @@ A state hash is an opaque concurrency value produced by the configured versionin
 | `SessionIntegrityInterface` | `sign(SessionState $state): string`; `verify(SessionState $state, string $signature): bool` | Authenticates a state snapshot. |
 | `SessionBoundIntegrityInterface` | Adds `signForSession(string $sessionId, SessionState $state): string` and `verifyForSession(string $sessionId, SessionState $state, string $signature): bool` | Authenticates both the state and the session lookup identity. |
 
-`HmacSessionIntegritySigner` uses HMAC SHA-256 with separate domains for snapshot and session-bound signatures. `Infrastructure\Security\HmacSessionIntegrity` delegates to that implementation. A session-bound signature cannot be moved to another session ID, and a snapshot signature does not substitute for it.
+`HmacSessionIntegritySigner` uses HMAC SHA-256 with separate domains for snapshot and session-bound signatures. A session-bound signature cannot be moved to another session ID, and a snapshot signature does not substitute for it.
 
 When an integrity verifier is supplied to `SessionState::fromArray()` or `deserialize()`, the signature can come from the explicit argument or from `integrity`/`signature` in the payload. Every supplied value must be the same nonempty string. Missing, conflicting or invalid signatures raise `SessionIntegrityException`. Without a verifier, reconstruction does not authenticate these fields.
 
-`SignedSessionStore` requires session-bound integrity and a separate signature store. It checks signatures during load and confirms that a signature was stored after a state write. A signature-storage failure can therefore report that the state write already succeeded. It rejects wrapping an inner store that already advertises conditional writes; conditional persistence belongs outside this decorator. See [serialization and integrity](https://docs.execkernel.org/state/serialization-integrity/) for that composition.
+`SignedSessionStore` requires session-bound integrity and a separate signature store. It checks signatures during load and confirms that a signature was stored after a state write. A signature-storage failure can therefore report that the state write already succeeded. It rejects wrapping an inner store that already advertises conditional writes; conditional persistence belongs outside this decorator. See [serialization and integrity](https://docs.execkernel.org/guides/session-storage/) for that composition.
+
+## Accepted legacy forms
+
+Legacy `truncate` data at or above the historical limit is rejected because previous loss cannot be ruled out. A shorter legacy history can be read with its marker; subsequent changes use preservation rather than truncating new history.
 
 ## Independent API snapshot and SQL record
+
+**For implementers of a custom standalone API store.** If your application calls the API over HTTP, use the [Standalone HTTP API](https://docs.execkernel.org/reference/http-api-endpoints/) response contract instead.
 
 The API's PHP object has this constructor:
 
@@ -154,7 +160,7 @@ new SessionSnapshot(
 );
 ```
 
-Here `$state` is a domain `SessionState`. `writeVersion` is an optional API store token. `sameContent()` compares the session ID, language and encoded domain state; it does not compare the write token. `withWriteVersion(string $version): self` returns a snapshot carrying a token.
+`sameContent()` compares session ID, language and encoded domain state, excluding `writeVersion`. `withWriteVersion(string $version): self` returns the snapshot with a token.
 
 | API store operation | Contract |
 |---|---|
@@ -168,4 +174,4 @@ The API's PDO implementation requires SQLite. Its row fields are `session_id`, `
 
 The generated `write_version` is 32 lowercase hexadecimal characters and changes on each confirmed write. It belongs to this API persistence protocol. If a row has a signature, a configured verifier is required; when integrity is enabled, a missing or invalid session-bound signature is rejected. Unreadable records are errors, not absent sessions.
 
-For the API's public response envelope, use [HTTP endpoints and payloads](https://docs.execkernel.org/reference/http-api-endpoints/). It is not the SQL record or the server-side `SessionSnapshot` object.
+Public API wire format: [HTTP endpoints and payloads](https://docs.execkernel.org/reference/http-api-endpoints/), not the SQL record or `SessionSnapshot`.

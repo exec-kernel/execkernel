@@ -1,40 +1,34 @@
 ---
 title: "What is ExecKernel?"
-description: "Understand how ExecKernel executes a graph and how applications use its decisions."
+description: "What the engine does, when to use it and which quick start to follow."
 ---
 
-ExecKernel is a PHP library for running processes that can follow different paths depending on the decisions made and the information available at each step. It is designed to be integrated into applications: you can use it to drive a guided form, a product configurator or any other process in which the next step depends on more than a fixed sequence of screens.
+ExecKernel is a graph-based workflow engine for PHP. It is meant for processes where a user or a system moves through a series of steps, and where not every step is allowed at every moment: a support assistant, a returns flow, a booking process or a product configurator.
 
-Instead of writing the rules that govern the entire journey into your application's controllers or user interface, you describe the possible paths in a graph. ExecKernel keeps track of where an execution is, evaluates the conditions that apply to the possible transitions and checks whether a requested transition is allowed.
+Instead of spreading that logic across controllers and conditionals, you describe the process once as a **graph**. Its **nodes** are the steps, its **edges** are the possible transitions, and **conditions** on those edges say when each one may be taken. Every execution of the graph is a **session**, which remembers where it is and how it got there.
 
-## A process represented as a graph
+![A delivery graph branches into collection and home delivery. The application supplies a choice and trusted data; the engine returns the available options and session state.](https://docs.execkernel.org/docs-assets/getting-started/execution-model-en.svg)
 
-Imagine an online store where a customer has to choose how to receive an order. They can collect it from the store or request home delivery, but delivery is only available in certain areas. Once the customer has made a valid choice, the application needs to show the appropriate collection or delivery instructions.
+## What the engine does, and what stays with you
 
-In ExecKernel, each step or outcome in this process is a **node**. An **edge** is a directed connection from one node to another, representing a transition the application can request. The graph defines the initial node (the **root**) and the nodes where navigation ends (the **terminals**). Conditions attached to edges can restrict the paths that are available.
+Your application supplies the facts it knows, such as whether an address can be served. The engine uses them to tell you which choices are available, rejects the ones that are not and returns the content of the new step. With the same graph, state, input, time and rule behaviour, it produces the same decision.
 
-![A graph branches from Choose delivery method to Collection and Home delivery. The latter requires an address within the delivery area. The engine receives a choice and order data from the application and returns state and options; the application displays collection as available and delivery as unavailable when the address is outside the area.](../../assets/getting-started/execution-model-en.svg)
+It does not act on your behalf. Reaching the end of a graph tells your application which outcome was selected, but creating the shipment or updating the order is still your code.
 
-*Illustration of a graph and one possible application interface. The interface is not part of the engine.*
+## When it is a good fit
 
-A single graph can describe the process for many customers. To execute it for a particular customer, the application starts a **session**, which represents an individual journey through the graph. The session records the current node, the transitions already taken and the **context**: data associated with the execution, such as whether the customer's address is within the delivery area.
+ExecKernel pays off when a process has real branching and rules you need to enforce, especially if several clients (PHP, HTTP, JavaScript) must follow the same one. For a fixed form or a single condition, plain code is simpler. Bear in mind too that an edge cannot be taken twice in the same session, which matters if your process relies on unlimited retries.
 
-When the customer selects an option, the application asks ExecKernel to take the corresponding edge. The engine checks the transition using the session and the graph's conditions. On success it returns the new state and the data the application needs to continue. A terminal can also carry output data, such as a message with collection instructions.
+## Where to start
 
-## What the engine does — and what your application does
+Read [Your first graph](first-graph.md) after [installing](installation.md), then pick the route that matches your project. All of them use the same delivery example.
 
-ExecKernel is responsible for navigation through the graph. Your application remains responsible for its own business operations. In the store example, it is the application that determines whether an address is served, displays the available options, and arranges shipment or collection. Reaching a terminal does not by itself create a shipment or update an order in your database.
+| I want to... | Quick start |
+| --- | --- |
+| Run graphs inside my PHP application | [Local PHP](local-php-quickstart.md) |
+| Keep sessions between requests | [Persistent sessions](persistent-sessions-quickstart.md) |
+| Run the engine as a service | [HTTP API](https://docs.execkernel.org/getting-started/http-api-quickstart/) |
+| Call that service from PHP | [Remote PHP](remote-php-quickstart.md) |
+| Call it from JavaScript or TypeScript | [JavaScript and TypeScript](javascript-typescript-quickstart.md) |
 
-This separation means the same process definition can be used by different interfaces. A web application could display buttons for the available transitions, while another consumer could present the options as a series of questions. Both use the same graph rules without having to duplicate the navigation logic in each interface.
-
-ExecKernel supports extensions for situations where built-in conditions or output types are not enough, but you do not need to implement an extension to start using it.
-
-## How to use ExecKernel
-
-You can embed the engine directly in a PHP application. The PHP package includes a local client for working with graphs and sessions without making HTTP requests. Alternatively, the independent HTTP API runs the engine as a service and allows applications to communicate with it through HTTP, the remote PHP client or the JavaScript and TypeScript SDK.
-
-These integration options use the same execution model. Choose the one that fits how your application is deployed; using PHP locally does not require the HTTP API.
-
-If you want to see a graph in action before installing anything, open [Graph basics in the Showcase](https://showcase.execkernel.org/graph-basics/). Follow different edges and observe how the current node changes until you reach a terminal.
-
-To decide whether this approach fits your application, continue with [When to use ExecKernel](when-to-use.md). If you are ready to try it, see [Installation and requirements](installation.md).
+Want to see a working application before writing code? Explore the [Showcase](https://showcase.execkernel.org/).

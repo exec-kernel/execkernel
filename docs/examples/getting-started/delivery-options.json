@@ -3,37 +3,30 @@
   "graph_id": 1001,
   "root_node_id": 1,
   "default_lang": "en",
-  "allowed_langs": ["en","es"],
+  "allowed_langs": ["en"],
   "nodes": [
-    {"id":1,"is_terminal":false},
-    {"id":2,"is_terminal":true},
-    {"id":3,"is_terminal":true}
+    {"id": 1, "is_terminal": false},
+    {"id": 2, "is_terminal": true},
+    {"id": 3, "is_terminal": true}
   ],
   "edges": [
-    {"id":10,"from":1,"to":2},
-    {"id":20,"from":1,"to":3}
+    {"id": 10, "from": 1, "to": 2},
+    {"id": 20, "from": 1, "to": 3}
   ],
   "labels": [
-    {"edge_id":10,"lang":"en","text":"Collect from store"},
-    {"edge_id":10,"lang":"es","text":"Recoger en tienda"},
-    {"edge_id":20,"lang":"en","text":"Home delivery"},
-    {"edge_id":20,"lang":"es","text":"Entrega a domicilio"}
+    {"edge_id": 10, "lang": "en", "text": "Collect from store"},
+    {"edge_id": 20, "lang": "en", "text": "Home delivery"}
   ],
   "metadata": [
-    {"node_id":1,"lang":"en","title":"How would you like to receive your order?"},
-    {"node_id":1,"lang":"es","title":"¿Cómo quieres recibir tu pedido?"},
-    {"node_id":2,"lang":"en","title":"Collection selected"},
-    {"node_id":2,"lang":"es","title":"Recogida seleccionada"},
-    {"node_id":3,"lang":"en","title":"Home delivery selected"},
-    {"node_id":3,"lang":"es","title":"Entrega a domicilio seleccionada"}
+    {"node_id": 1, "lang": "en", "title": "How would you like to receive your order?"},
+    {"node_id": 2, "lang": "en", "title": "Collection selected"},
+    {"node_id": 3, "lang": "en", "title": "Home delivery selected"}
   ],
   "conditions": [
-    {"edge_id":20,"rule":"context_value","params":{"key":"delivery_available","operator":"==","value":true}}
+    {"edge_id": 20, "rule": "context_value", "params": {"key": "delivery_available", "operator": "==", "value": true}}
   ],
   "outputs": [
-    {"node_id":2,"type":"content","lang":"en","content":"Bring your order number when you collect your order."},
-    {"node_id":2,"type":"content","lang":"es","content":"Trae el número de pedido cuando vengas a recogerlo."},
-    {"node_id":3,"type":"content","lang":"en","content":"Confirm the delivery address for your order."},
-    {"node_id":3,"type":"content","lang":"es","content":"Confirma la dirección de entrega de tu pedido."}
+    {"node_id": 2, "type": "content", "lang": "en", "content": "Bring your order number when you collect your order."},
+    {"node_id": 3, "type": "content", "lang": "en", "content": "Confirm the delivery address for your order."}
   ]
 }

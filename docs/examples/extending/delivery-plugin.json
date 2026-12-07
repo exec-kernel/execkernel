@@ -1,0 +1,6 @@
+{
+  "name": "delivery-activity",
+  "version": "1.0.0",
+  "requires": {"execkernel": "{{CORE_VERSION}}"},
+  "provides": {"listeners": ["DeliveryLog"]}
+}

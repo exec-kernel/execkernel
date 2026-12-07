@@ -48,7 +48,7 @@ final class RepositoryGraphLoader implements GraphLoaderInterface
         return (new ArrayGraphLoader(
             $definition,
             pluginRegistry: $this->plugins,
-            engineVersion: '0.2.0',
+            engineVersion: '{{CORE_VERSION}}',
         ))->load($graphCode);
     }
 }
@@ -102,13 +102,13 @@ $repository = new ApplicationGraphRepository([
     'support-request' => $definition,
 ]);
 $plugins = new PluginRegistry(
-    engineVersion: '0.2.0',
+    engineVersion: '{{CORE_VERSION}}',
     compatibilityMode: CompatibilityMode::STRICT,
 );
 $plugins->registerPlugin(new RepositoryLoaderPlugin($repository), [
     'name' => 'app-repository-loader',
     'version' => '1.0.0',
-    'requires' => ['execkernel' => '0.2.0'],
+    'requires' => ['execkernel' => '{{CORE_VERSION}}'],
     'provides' => ['loaders' => [RepositoryGraphLoader::class]],
 ]);
 

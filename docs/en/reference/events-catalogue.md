@@ -3,9 +3,9 @@ title: Runtime and scheduler event catalogue
 description: Canonical event names, listener payloads, scheduler envelopes, bridge projections and analytics event contracts.
 ---
 
-Use the event family and consumer together when selecting a subscription. `FlowEventsDispatcher` delivers named runtime payloads, accepts typed facts from an external scheduler, and maps selected runtime notifications to `ExecKernelEvent` objects. `FlowAnalyticsEvent` (FAE) has a separate analytics contract.
+Contracts for named runtime events, external scheduler facts, bridge objects and Flow Analytics Events (FAE). Subscription and publication procedure: [Reacting to events](https://docs.execkernel.org/extending/reacting-to-events/).
 
-## Consumers and envelopes
+## Event consumers
 
 | Consumer | Input | Identity and time |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ Use the event family and consumer together when selecting a subscription. `FlowE
 | `EventBridgeInterface::publish(ExecKernelEvent $event): void` | A typed object with `type`, `data` and correlation properties. | The runtime mapper derives `eventId` from the runtime identity and bridge type. |
 | `AnalyticsEmitterInterface::emit(FlowAnalyticsEvent $event): void` | An analytics value object whose `toArray()` uses camelCase keys. | `sessionId`, numeric `flowId` and `timestamp` belong to the FAE contract. |
 
-[Download the envelope examples](../../examples/reference/events-catalogue-envelopes.json). The runtime payload and bridge object came from starting the same session; the scheduler and FAE examples were constructed through their respective public types. The JSON representation of the bridge lists its object properties and renders its enum as its string value.
+Download the [envelope examples (JSON)](https://docs.execkernel.org/examples/reference/events-catalogue-envelopes.json) to compare a runtime array and its bridge object with separate scheduler and FAE examples.
 
 ### Subscription scope and delivery
 
-The dispatcher exposes these methods; each callback receives one payload array:
+Dispatcher methods (each listener receives one payload array):
 
 ```php
 on(string $event, callable $listener): void
@@ -30,15 +30,13 @@ onSession(string $event, string $sessionId, callable $listener): void
 
 `onGraph` uses the canonical `graph_code`; `onFlow` uses the numeric legacy identifier. Delivery visits global, graph, flow and session listeners in that order where their correlation is available, then monitors and the bridge. Alias delivery follows the canonical delivery. Registering or changing subscriptions during an operation is rejected.
 
-Listener and bridge failures are isolated from the completed runtime result. `onDeliveryFailure` can observe the delivery channel, event and exception class. That isolation does not retry the delivery or persist it.
+Delivery failures do not replace runtime results. `onDeliveryFailure` observes channel, event and exception class; no persistence or automatic retry.
 
-Within an operation, result notifications are retained until successful completion; a failed operation discards its result notifications and retains diagnostic observations. A deferred `RuntimeEventBatch` exposes `publish(): bool` and `discard(): bool`. The first action consumes it; subsequent actions return `false`. A result event reports a logical result. A durable store write and an external delivery require their own confirmation.
-
-For integration procedure and publication after persistence, see [Events and listeners](https://docs.execkernel.org/extending/events-listeners/).
+Successful result notifications are held until completion; failed operations discard them, retaining diagnostics. Deferred `RuntimeEventBatch::publish()/discard(): bool` consumes the batch once (later calls return false). Result events are not persistence or external-delivery receipts.
 
 ## Runtime operation fields
 
-These fields are added by an active runtime operation. A generic dispatch outside an operation does not acquire an operation identity merely by using a familiar event name.
+Operation fields are added by an active operation; generic dispatch does not create one.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -54,65 +52,76 @@ These fields are added by an active runtime operation. A generic dispatch outsid
 | `event_phase` | `result` or `diagnostic` | Whether the event asserts a logical result or reports observation during the operation. |
 | `canonical_event` | `string` | Original event name, including when a listener receives its alias. |
 
-Payloads are copied as declarative data. A field named `session` contains the domain representation described in [Session state and serialization contracts](https://docs.execkernel.org/reference/session-state-serialization/). It is not a store receipt.
+Payloads contain declarative data. A field named `session` contains the domain representation described in [Session state and serialization contracts](https://docs.execkernel.org/reference/session-state-serialization/). It is not a store receipt.
 
-The tables below list event-specific fields in addition to the operation fields. Node and edge IDs are integers, `session` is an array, and `available_edges` contains edge IDs. The runtime can evaluate conditions when preparing available choices; those condition observations can therefore occur outside a selected transition.
+Event-specific fields extend the operation fields. Node/edge IDs are integers; `session` is an array; `available_edges` lists edge IDs. Condition observations can occur during preview.
 
 ### Session and engine results
 
-| Canonical event | Phase | Emission and event-specific fields |
-| --- | --- | --- |
-| `engine.start` | Diagnostic | Start operation entry; no additional fields. |
-| `engine.choose` | Diagnostic | Choice operation entry; no additional fields. |
-| `engine.started` | Result | Start completed: `node`. |
-| `runtime.session_started` | Result | Initial payload: `session`, `node`, `payload_type`, `available_edges`, `lang`. |
-| `session.created` | Result | Newly created domain state: `session`. |
-| `engine.transitioned` | Result | Choice completed: `edge`, `from_node`, `to_node`, `session`. |
-| `runtime.node_visited` | Result | New node payload after a choice: `node`, `payload_type`, `session`, `available_edges`. |
-| `session.serialized` | Result | A domain-state serialization is available: `session`. It can occur at more than one runtime layer and does not confirm saving. |
-| `session.restored` | Result | State was restored: `session`, `payload_type`. |
-| `runtime.session_resumed` | Result | Resumed payload: `session`, `node`, `payload_type`, `available_edges`, `lang`. |
-| `terminal.reached`, `engine.terminal.reached` | Result | A start or choice reached a terminal node: `node`, `outputs`, `session`. |
-| `runtime.session_finished` | Result | A choice reached a terminal node: `node`, `session`. Resuming a terminal session does not emit this event; starting directly on a terminal node does not imply it either. |
-| `payload.build` | Diagnostic | Payload construction: `payload_type`, `duration_ms`, `node_id`. |
-| `runtime.error_detected`, `runtime.fatal_error`, `engine.error` | Diagnostic | Error-formatting paths: `error` and `exception`. Their presence depends on the path that formats the failure. |
+| Event | Phase | Emitted when | Additional fields |
+| --- | --- | --- | --- |
+| `engine.start` | Diagnostic | Start operation entry. | No additional fields. |
+| `engine.choose` | Diagnostic | Choice operation entry. | No additional fields. |
+| `engine.started` | Result | Start completed. | `node`. |
+| `runtime.session_started` | Result | Initial payload. | `session`, `node`, `payload_type`, `available_edges`, `lang`. |
+| `session.created` | Result | Newly created domain state. | `session`. |
+| `engine.transitioned` | Result | Choice completed. | `edge`, `from_node`, `to_node`, `session`. |
+| `runtime.node_visited` | Result | New node payload after a choice. | `node`, `payload_type`, `session`, `available_edges`. |
+| `session.serialized` | Result | A domain-state serialization is available. | `session`. It can occur at more than one runtime layer and does not confirm saving. |
+| `session.restored` | Result | State was restored. | `session`, `payload_type`. |
+| `runtime.session_resumed` | Result | Resumed payload. | `session`, `node`, `payload_type`, `available_edges`, `lang`. |
+| `terminal.reached` | Result | A start or choice reached a terminal node. | `node`, `outputs`, `session`. Both terminal notifications are emitted separately; they are not dispatcher aliases. |
+| `engine.terminal.reached` | Result | A start or choice reached a terminal node. | `node`, `outputs`, `session`. Both terminal notifications are emitted separately; they are not dispatcher aliases. |
+| `runtime.session_finished` | Result | A choice reached a terminal node. | `node`, `session`. Resuming a terminal session does not emit this event; starting directly on a terminal node does not imply it either. |
+| `payload.build` | Diagnostic | Payload construction. | `payload_type`, `duration_ms`, `node_id`. |
+| `runtime.error_detected` | Diagnostic | A domain exception is converted into an error response. | `error` and `exception`. Their presence depends on the path that formats the failure. |
+| `runtime.fatal_error` | Diagnostic | A non-domain throwable is converted into a fatal error response. | `error` and `exception`. Their presence depends on the path that formats the failure. |
+| `engine.error` | Diagnostic | A domain or non-domain error is converted into a response. | `error` and `exception`. Their presence depends on the path that formats the failure. |
 
 ### Navigation and conditions
 
-| Canonical event | Phase | Emission and event-specific fields |
-| --- | --- | --- |
-| `navigation.start` | Diagnostic | Transition begins: `current_node`, `selected_edge`. |
-| `navigation.edge.validated` | Diagnostic | The selected edge has valid endpoints: `edge`, `from_node`, `to_node`. |
-| `navigation.conditions.start` | Diagnostic | Selected-edge conditions begin: `edge`, `conditions_total`. |
-| `navigation.condition.pass` | Diagnostic | Predicate accepted: `node_id`, `edge`, `edge_id`, `rule`, `input`, `actual`, `result: true`, `reason: null`, `ek_code: null`, `duration_ms`. |
-| `navigation.condition.fail` | Diagnostic | Predicate rejected: `session`, `node_id`, `edge`, `edge_id`, `rule`, `input`, `actual`, `result: false`, `reason`, `ek_code`, `context`, `duration_ms`. |
-| `navigation.conditions.invalid` | Diagnostic | Invalid temporal condition declaration: `edge`, `ek_code`, `rule`, `reason`. |
-| `navigation.cycle.check` | Diagnostic | Cycle check: `edge` and the edge-history array `history`. |
-| `navigation.cycle.detected` | Diagnostic | Cycle rejected: `edge`, `history`, `ek_code`. |
-| `navigation.next_node.resolved` | Result | Destination resolved: `edge`, `next_node`. |
-| `navigation.session.updated` | Result | Candidate state updated: `session`, `edge`, `from_node`, `to_node`, `terminal`. |
-| `navigation.end` | Result | Navigation payload completed: `payload_type`, `from_node`, `node`, `edge`, `latency_ms`. |
+| Event | Phase | Emitted when | Additional fields |
+| --- | --- | --- | --- |
+| `navigation.start` | Diagnostic | Transition begins. | `current_node`, `selected_edge`. |
+| `navigation.edge.validated` | Diagnostic | The selected edge has valid endpoints. | `edge`, `from_node`, `to_node`. |
+| `navigation.conditions.start` | Diagnostic | Selected-edge conditions begin. | `edge`, `conditions_total`. |
+| `navigation.condition.pass` | Diagnostic | Predicate accepted. | `node_id`, `edge`, `edge_id`, `rule`, `input`, `actual`, `result: true`, `reason: null`, `ek_code: null`, `duration_ms`. |
+| `navigation.condition.fail` | Diagnostic | Predicate rejected. | `session`, `node_id`, `edge`, `edge_id`, `rule`, `input`, `actual`, `result: false`, `reason`, `ek_code`, `context`, `duration_ms`. |
+| `navigation.conditions.invalid` | Diagnostic | Invalid temporal condition declaration. | `edge`, `ek_code`, `rule`, `reason`. |
+| `navigation.cycle.check` | Diagnostic | Cycle check. | `edge` and the edge-history array `history`. |
+| `navigation.cycle.detected` | Diagnostic | Cycle rejected. | `edge`, `history`, `ek_code`. |
+| `navigation.next_node.resolved` | Result | Destination resolved. | `edge`, `next_node`. |
+| `navigation.session.updated` | Result | Candidate state updated. | `session`, `edge`, `from_node`, `to_node`, `terminal`. |
+| `navigation.end` | Result | Navigation payload completed. | `payload_type`, `from_node`, `node`, `edge`, `latency_ms`. |
 
-Condition `input`, `actual`, `reason` and `context` depend on the rule family. They are diagnostic values; the selected edge and its result remain separate fields.
+Condition diagnostic `input`, `actual`, `reason` and `context` vary by rule; selected edge and result are separate fields.
 
 ### Temporal observations
 
-| Canonical event | Phase | Additional fields and meaning |
-| --- | --- | --- |
-| `runtime.temporal.rule_evaluated` | Diagnostic | `graph_version`, `node_id`, `edge_id`, `rule_index`, `rule`, `params`, nullable `window_id`, `allowed`, `reason`, `ek_code`, `evaluation_timezone`, `local_time`, `occurred_at`, `context_scope: candidate`. Reports a predicate evaluation against candidate context. |
-| `runtime.session_expired` | Diagnostic | `ek_code: EK-TIME-002`, `reason`, `graph_code`, `graph_version`, `node_id`, `created_at`, `last_activity_at`, `session_age`, `session_ttl`, `idle_age`, `idle_ttl`, `hard_expiration`, `observed_at`, `occurred_at`. Reports expiry observed by the runtime. |
+| Event | Phase | Emitted when | Additional fields |
+| --- | --- | --- | --- |
+| `runtime.temporal.rule_evaluated` | Diagnostic | Reports a predicate evaluation against candidate context. | `graph_version`, `node_id`, `edge_id`, `rule_index`, `rule`, `params`, nullable `window_id`, `allowed`, `reason`, `ek_code`, `evaluation_timezone`, `local_time`, `occurred_at`, `context_scope: candidate`. |
+| `runtime.session_expired` | Diagnostic | Reports expiry observed by the runtime. | `ek_code: EK-TIME-002`, `reason`, `graph_code`, `graph_version`, `node_id`, `created_at`, `last_activity_at`, `session_age`, `session_ttl`, `idle_age`, `idle_ttl`, `hard_expiration`, `observed_at`, `occurred_at`. |
 
 `observed_at` is an integer instant; `occurred_at` is a UTC timestamp string. `local_time` retains the evaluation timezone offset. A temporal predicate result is independent of a scheduler's report that a cron trigger fired, a time window opened, or a worker observed session expiry.
 
-### Loader and monitor boundaries
+### Loader events
 
-The DSL loader also uses the dispatcher. It emits `graph.load.start`, `graph.load.nodes.indexed`, `graph.load.edges.indexed`, `graph.load.metadata.ready` and `graph.load.complete`, in that order, with the completed load summary: `loader`, `nodes_count`, `edges_count`, `checksum`, `graph_code`, `graph_version` and `duration_ms`. These stage names do not constitute separate timed spans around the individual indexing operations.
+The DSL-loader stage notifications are emitted in the order below. Loader correlation can include `session_id` and `timestamp` when you supply `GraphLoadEventContext`; a session operation is not implied.
 
-`graph_checksum_mismatch` supplies `checksum`, `expected_checksum`, `loader` and `graph_code`. `graph_invalid` supplies nullable `flow_id`, `ek_code`, `reason`, `loader` and the available `graph_code` and exception `context`. Loader correlation can include `session_id` and `timestamp` when the caller provides `GraphLoadEventContext`; no session operation is implied.
+| Event | Source | Emitted when | Additional fields |
+| --- | --- | --- | --- |
+| `graph.load.start` | DSL loader | Reports the load-start stage. | `loader`, `nodes_count`, `edges_count`, `checksum`, `graph_code`, `graph_version` and `duration_ms`. All five DSL-loader notifications carry the completed-load summary, not separate stage timings. |
+| `graph.load.nodes.indexed` | DSL loader | Reports the indexed-node stage. | `loader`, `nodes_count`, `edges_count`, `checksum`, `graph_code`, `graph_version` and `duration_ms`. All five DSL-loader notifications carry the completed-load summary, not separate stage timings. |
+| `graph.load.edges.indexed` | DSL loader | Reports the indexed-edge stage. | `loader`, `nodes_count`, `edges_count`, `checksum`, `graph_code`, `graph_version` and `duration_ms`. All five DSL-loader notifications carry the completed-load summary, not separate stage timings. |
+| `graph.load.metadata.ready` | DSL loader | Reports the metadata-ready stage. | `loader`, `nodes_count`, `edges_count`, `checksum`, `graph_code`, `graph_version` and `duration_ms`. All five DSL-loader notifications carry the completed-load summary, not separate stage timings. |
+| `graph.load.complete` | DSL loader | Reports the completed load. | `loader`, `nodes_count`, `edges_count`, `checksum`, `graph_code`, `graph_version` and `duration_ms`. All five DSL-loader notifications carry the completed-load summary, not separate stage timings. |
+| `graph_checksum_mismatch` | Loader | Graph checksum does not match the expected value. | `checksum`, `expected_checksum`, `loader` and `graph_code`. |
+| `graph_invalid` | Loader | Graph loading reports an invalid definition. | Nullable `flow_id`, `ek_code`, `reason`, `loader`, and available `graph_code` and exception `context`. |
 
-Configured monitors produce derived `EK:monitor.*` diagnostics through their telemetry sink. `runtime.operation.outcome` is a private monitor observation and cannot be submitted through generic `dispatch`. See [Metrics and monitoring](https://docs.execkernel.org/production/metrics-monitoring/) for monitor outputs and configuration.
+Configured monitors send derived `EK:monitor.*` diagnostics to their telemetry sink. See [Metrics and analytics](https://docs.execkernel.org/production/metrics-and-analytics/).
 
-## External scheduler contract
+## SchedulerEvent
 
 `SchedulerEvent` represents a fact supplied by the actual worker. The constructor requires:
 
@@ -131,30 +140,30 @@ new SchedulerEvent(
 
 `occurredAt` requires an explicit instant of the form `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS±HH:MM`. Fractional seconds are not accepted here. The object normalizes it to UTC `Z` and exposes the corresponding integer `timestamp`.
 
-The factory methods produce the following contexts. A `?` suffix in this table means the factory permits a null value; the general constructor's context validation is not a schema requiring every factory field.
+All scheduler facts are external notifications. The factory methods produce the following contexts. A `?` suffix in this table means the factory permits a null value; the general constructor's context validation is not a schema requiring every factory field.
 
-| Event suffix after `SCHED.` | Factory | Context fields | Factory severity |
-| --- | --- | --- | --- |
-| `LIFECYCLE.START` | `lifecycleStart` | `version: string` | `info` |
-| `LIFECYCLE.STOP` | `lifecycleStop` | `reason: string` | `info` |
-| `LIFECYCLE.RESTART` | `lifecycleRestart` | `reason: string` | `info` |
-| `LIFECYCLE.HEARTBEAT` | `lifecycleHeartbeat` | `uptime_seconds: int`, `queued_tasks: int` | `info` |
-| `TASK.ENQUEUED` | `taskEnqueued` | `task_id: string`, `session_id: ?string`, `flow_code: ?string`, `node_id: ?int`, `edge_id: ?int`, `run_at: string`, `task_type: string` | `info` |
-| `TASK.DISPATCHED` | `taskDispatched` | `task_id`, `session_id?`, `flow_code?`, `node_id?`, `edge_id?`, with the types above | `info` |
-| `TASK.COMPLETED` | `taskCompleted` | `task_id: string`, `duration_ms: int`, `result: string` | `info` |
-| `TASK.RETRIED` | `taskRetried` | `task_id: string`, `retry: int`, `max_retries: int`, `reason: string` | `warning` |
-| `TASK.TIMEOUT` | `taskTimeout` | `task_id: string`, `timeout_ms: int` | `warning` |
-| `TASK.DROPPED` | `taskDropped` | `task_id: string`, `reason: string` | `warning` |
-| `ERROR.TASK_FAILED` | `errorTaskFailed` | `task_id: string`, `session_id: ?string`, `error_code: string`, `message: string`, `retry: int`, `max_retries: int`, optional `metadata: array` | `error` |
-| `ERROR.INTERNAL` | `errorInternal` | Optional `metadata: array` | `error` |
-| `ERROR.BACKEND_UNAVAILABLE` | `errorBackendUnavailable` | Optional `metadata: array` | `error` |
-| `CRON.TRIGGER_FIRED` | `cronTriggerFired` | `trigger_id: string`, `scheduled_for: string`, `flow_code: ?string`, `session_id: ?string`, `metadata: array` | `info` |
-| `TIME.WINDOW_OPENED` | `timeWindowOpened` | `flow_code: ?string`, `node_id: ?int`, `edge_id: ?int`, `window_id: ?string`, `from: ?string`, `to: ?string`, optional `metadata: array` | `info` |
-| `TIME.WINDOW_CLOSED` | `timeWindowClosed` | The same fields as `TIME.WINDOW_OPENED` | `info` |
-| `TIME.SESSION_EXPIRED` | `sessionExpired` | `session_id: string`, `flow_code: string`, `expired_at: string`, `reason: string`, optional `metadata: array` | `info` |
-| `BACKPRESSURE.APPLIED` | `backpressureApplied` | `reason: string`, `queued_tasks: int`, `limit: int`, `action: string` | `warning` |
-| `BACKPRESSURE.RELEASED` | `backpressureReleased` | `queued_tasks: int` | `info` |
-| `THROTTLING.APPLIED` | `throttlingApplied` | `reason: string`, `limit: int` | `warning` |
+| Event | Factory severity | Reported fact | Factory | Context fields |
+| --- | --- | --- | --- | --- |
+| `SCHED.LIFECYCLE.START` | `info` | Scheduler starts. | `lifecycleStart` | `version: string` |
+| `SCHED.LIFECYCLE.STOP` | `info` | Scheduler stops. | `lifecycleStop` | `reason: string` |
+| `SCHED.LIFECYCLE.RESTART` | `info` | Scheduler restarts. | `lifecycleRestart` | `reason: string` |
+| `SCHED.LIFECYCLE.HEARTBEAT` | `info` | Worker reports its heartbeat. | `lifecycleHeartbeat` | `uptime_seconds: int`, `queued_tasks: int` |
+| `SCHED.TASK.ENQUEUED` | `info` | A task is queued. | `taskEnqueued` | `task_id: string`, `session_id: ?string`, `flow_code: ?string`, `node_id: ?int`, `edge_id: ?int`, `run_at: string`, `task_type: string` |
+| `SCHED.TASK.DISPATCHED` | `info` | A task is dispatched. | `taskDispatched` | `task_id`, `session_id?`, `flow_code?`, `node_id?`, `edge_id?`, with the types above |
+| `SCHED.TASK.COMPLETED` | `info` | A task completes. | `taskCompleted` | `task_id: string`, `duration_ms: int`, `result: string` |
+| `SCHED.TASK.RETRIED` | `warning` | A task is retried. | `taskRetried` | `task_id: string`, `retry: int`, `max_retries: int`, `reason: string` |
+| `SCHED.TASK.TIMEOUT` | `warning` | A task times out. | `taskTimeout` | `task_id: string`, `timeout_ms: int` |
+| `SCHED.TASK.DROPPED` | `warning` | A task is dropped. | `taskDropped` | `task_id: string`, `reason: string` |
+| `SCHED.ERROR.TASK_FAILED` | `error` | A task fails. | `errorTaskFailed` | `task_id: string`, `session_id: ?string`, `error_code: string`, `message: string`, `retry: int`, `max_retries: int`, optional `metadata: array` |
+| `SCHED.ERROR.INTERNAL` | `error` | The scheduler reports an internal failure. | `errorInternal` | Optional `metadata: array` |
+| `SCHED.ERROR.BACKEND_UNAVAILABLE` | `error` | The scheduler reports an unavailable backend. | `errorBackendUnavailable` | Optional `metadata: array` |
+| `SCHED.CRON.TRIGGER_FIRED` | `info` | The worker reports a cron trigger. | `cronTriggerFired` | `trigger_id: string`, `scheduled_for: string`, `flow_code: ?string`, `session_id: ?string`, `metadata: array` |
+| `SCHED.TIME.WINDOW_OPENED` | `info` | A time window opens. | `timeWindowOpened` | `flow_code: ?string`, `node_id: ?int`, `edge_id: ?int`, `window_id: ?string`, `from: ?string`, `to: ?string`, optional `metadata: array` |
+| `SCHED.TIME.WINDOW_CLOSED` | `info` | A time window closes. | `timeWindowClosed` | The same fields as `TIME.WINDOW_OPENED` |
+| `SCHED.TIME.SESSION_EXPIRED` | `info` | The worker reports session expiry. | `sessionExpired` | `session_id: string`, `flow_code: string`, `expired_at: string`, `reason: string`, optional `metadata: array` |
+| `SCHED.BACKPRESSURE.APPLIED` | `warning` | Backpressure is applied. | `backpressureApplied` | `reason: string`, `queued_tasks: int`, `limit: int`, `action: string` |
+| `SCHED.BACKPRESSURE.RELEASED` | `info` | Backpressure is released. | `backpressureReleased` | `queued_tasks: int` |
+| `SCHED.THROTTLING.APPLIED` | `warning` | Throttling is applied. | `throttlingApplied` | `reason: string`, `limit: int` |
 
 Context is copied as declarative data. Present non-null session, graph, task, window and trigger IDs must be nonempty strings without surrounding whitespace; `node_id` and `edge_id` must be actual integers. Simultaneous `flow_code` and `graph_code` must agree.
 
@@ -177,7 +186,7 @@ It rejects publication inside an active runtime operation. Explicit `timestamp` 
 
 `SchedulerDispatcher` also offers family-specific publishers: `publishLifecycleEvent`, `publishTaskEvent`, `publishErrorEvent`, `publishTemporalEvent` and `publishBackpressureEvent`. Their family validation and correlation arguments preserve the typed event boundary.
 
-This is a complete example listener payload for a completion fact:
+Complete scheduler-listener payload:
 
 ```json
 {
@@ -201,24 +210,7 @@ This is a complete example listener payload for a completion fact:
 
 `SchedulerEvent::toArray()` ends at `context`. The dispatcher adds the remaining fields, plus `graph_code` from context when available and `flow_id` when supplied. It does not generate `operation_id`, `event_sequence` or `runtime_event_id` for scheduler facts.
 
-## Canonical names and aliases
-
-| Canonical name | Delivered alias |
-| --- | --- |
-| `navigation.next_node.resolved` | `navigator.transition` |
-| `navigation.condition.pass` | `condition.evaluate` |
-| `navigation.condition.fail` | `condition.evaluate` |
-| `navigation.cycle.detected` | `cyclebreaker.block` |
-| `SCHED.LIFECYCLE.START` | `scheduler_started` |
-| `SCHED.LIFECYCLE.STOP` | `scheduler_stopped` |
-| `SCHED.CRON.TRIGGER_FIRED` | `cron_trigger_fired` |
-| `SCHED.TASK.ENQUEUED` | `task_scheduled` |
-| `SCHED.TASK.COMPLETED` | `task_completed` |
-| `SCHED.ERROR.TASK_FAILED` | `task_failed` |
-
-An alias preserves the payload, `canonical_event` and event identity. Subscribing to both names observes two deliveries of the same fact. Monitors and bridge mapping run for the canonical delivery only.
-
-## Bridge projection
+## ExecKernelEvent bridge projection
 
 `ExecKernelEvent` has required properties `type: ExecKernelEventType`, `data: array`, `timestamp: int` and `sessionId: string`. Optional properties default to null: `graphCode: ?string`, `flowId: ?int`, `operationId: ?string`, `eventId: ?string`, `phase: ?string` and `sequence: ?int`.
 
@@ -240,7 +232,7 @@ Mappings requiring node, edge or rule data are skipped when the source lacks the
 
 ## Flow Analytics Event (FAE)
 
-FAE is the analytics contract exposed by `FlowAnalyticsEvent` and `resources/schemas/execkernel_analytics_event_schema.json`. The dispatcher mapper above does not automatically produce FAE records.
+FAE: `FlowAnalyticsEvent` and [JSON schema](https://docs.execkernel.org/examples/production/fae-event-schema.json). The dispatcher mapper above does not automatically produce FAE records.
 
 | Field | Type and requirement |
 | --- | --- |
@@ -268,4 +260,21 @@ The schema rejects additional top-level properties. Its camelCase keys and analy
 }
 ```
 
-Choosing an emitter or bridge establishes the consumer contract. Storage, retries and external delivery guarantees depend on the implementation connected to that consumer.
+Delivery, storage and retry guarantees belong to the configured consumer.
+
+## Accepted aliases and legacy forms
+
+| Canonical name | Delivered alias |
+| --- | --- |
+| `navigation.next_node.resolved` | `navigator.transition` |
+| `navigation.condition.pass` | `condition.evaluate` |
+| `navigation.condition.fail` | `condition.evaluate` |
+| `navigation.cycle.detected` | `cyclebreaker.block` |
+| `SCHED.LIFECYCLE.START` | `scheduler_started` |
+| `SCHED.LIFECYCLE.STOP` | `scheduler_stopped` |
+| `SCHED.CRON.TRIGGER_FIRED` | `cron_trigger_fired` |
+| `SCHED.TASK.ENQUEUED` | `task_scheduled` |
+| `SCHED.TASK.COMPLETED` | `task_completed` |
+| `SCHED.ERROR.TASK_FAILED` | `task_failed` |
+
+A dispatcher alias preserves the payload, `canonical_event` and event identity. A bridge projection such as `session.resumed` is a different consumer contract, not an alias for `runtime.session_resumed`. Subscribing to both names observes two deliveries of the same fact. Monitors and bridge mapping run for the canonical delivery only.

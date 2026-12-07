@@ -1,7 +1,7 @@
 # ExecKernel documentation site
 
 This site builds the English and Spanish documentation as a standalone static
-website. The canonical Markdown, figures and downloadable examples live in the
+website, using the same canonical page inventory in both languages. The canonical Markdown, figures and downloadable examples live in the
 core and API repositories. The site generates its content from those sources;
 edit the originals in `docs/en`, `docs/es`, `docs/assets` or `docs/examples`.
 
@@ -26,6 +26,17 @@ to its path, relative to `website/` or absolute. The build requires matching
 documentation from both repositories and fails if a listed page is missing,
 if a page is absent from the navigation, or if resources conflict.
 
+An explicit English-only review is available during translation:
+
+```sh
+DOCS_REVIEW_EN=1 DOCS_BASE_PATH=/ EXECKERNEL_API_DIR=/path/to/execkernel-api npm run build
+```
+
+This mode is non-indexable, has no Spanish navigation or routes, and cannot
+be combined with `DOCS_PUBLIC=1`. The normal build requires complete EN/ES
+coverage. Do not copy obsolete translations into the canonical tree to make
+a build pass.
+
 ```sh
 EXECKERNEL_API_DIR=/path/to/execkernel-api npm run build
 ```
@@ -44,14 +55,17 @@ DOCS_BASE_PATH=/ npm run build
 Then serve `dist/docs` at `/`. `npm run build:docs` runs the same documentation
 build and accepts the same environment variables.
 
-The project website and Showcase are linked as external sites. `LANDING_URL`
-and `SHOWCASE_URL` override those navigation destinations; the default links
-use the official ExecKernel domains.
+Links to the project website and Showcase use their official domains.
 
 ## Navigation and generated files
 
-`docs-navigation.json` defines the section order and identifies which
-repository owns each page. Markdown links and images are resolved against
+`docs-navigation.json` defines the canonical page order and owner.
+`scripts/sidebar.mjs` groups the same inventory into a nested sidebar;
+only Getting started is open initially, plus the active page's ancestors.
+`scripts/reference-layout.mjs` and the checked per-language layout plans
+render reference records directly from parsed Markdown, using the styles in
+`src/styles/reference.css`. The Markdown is the only source of contract data.
+Retired pages and obsolete public resources are removed, not redirected. Markdown links and images are resolved against
 their canonical source files during rendering. Code examples keep their contents and public URLs, except for explicit
 release-version markers that are resolved during preparation.
 
@@ -91,13 +105,13 @@ which removes the review robots metadata, enables crawling, and emits
 `https://docs.execkernel.org/sitemap-index.xml` in `robots.txt`.
 
 Starlight generates canonical URLs, English/Spanish `hreflang` alternates and
-Open Graph metadata for `https://docs.execkernel.org`. Its sitemap covers all
-208 canonical pages. Cloudflare Workers Static Assets serves the files using
+Open Graph metadata for `https://docs.execkernel.org`. Its sitemap covers the current canonical page inventory (60 pages per
+language when both translations are complete). Cloudflare Workers Static Assets serves the files using
 `auto-trailing-slash` HTML routing, `_redirects` sends `/` and `/es/` to the
 corresponding getting-started overview, and `_headers` applies security headers
 and discourages indexing of `workers.dev` URLs.
 
-This website is **not deployed** during D03. Only after the Worker has been
+Building locally does not deploy this website. Only after the Worker has been
 created by an authorized publication, attach the Cloudflare Custom Domain
 `docs.execkernel.org`; Cloudflare then manages the DNS record and certificate.
 See `ci/docs/README.md` for the version-locked CI deployment workflow and the

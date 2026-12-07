@@ -3,13 +3,11 @@ title: "Built-in rules and condition parameters"
 description: "Find the default evaluator's rule names, parameter types, aliases, comparison semantics and error behavior."
 ---
 
-A condition attaches a rule name and parameters to an edge. The rule reads the session context, navigation history or evaluation time and returns whether that condition passes. Conditions on the same edge form an ordered AND: every condition must pass for the choice to proceed.
-
-The default `ConditionEvaluator` registers the **15 names** in the catalogue below. These are the names for canonical `Condition` objects, flat graph `conditions` records and FlowDSL's `when condition` form. `RuleFactory` accepts a separate set of import aliases, documented later; those aliases are not automatically runtime rule names.
+The default `ConditionEvaluator` registers the 15 rule names below. Conditions attached to one edge are evaluated as an ordered AND. Canonical runtime names and [RuleFactory aliases](#rulefactory-import-aliases) are distinct.
 
 ## Condition and result contracts
 
-A flat graph condition has this shape. It belongs in the complete graph's `conditions` array:
+Flat `conditions[]` record:
 
 ```json
 {
@@ -20,7 +18,7 @@ A flat graph condition has this shape. It belongs in the complete graph's `condi
 }
 ```
 
-The outer `edge_id` identifies the choice being checked. `params` belongs to the selected rule; `version` is optional and has a separate compatibility check. See the [graph schema](https://docs.execkernel.org/reference/graph-schema/) for record requirements.
+`edge_id` identifies the evaluated edge; optional `version` has an independent compatibility check. See [Graph definition schema](https://docs.execkernel.org/reference/graph-schema/).
 
 At the rule interface, the operation is:
 
@@ -33,21 +31,19 @@ public function evaluate(
 ): ConditionEvaluationResult;
 ```
 
-This is a signature, not a standalone program. `Edge` is the candidate choice, `SessionState` is the state used for evaluation, and `$now` is the explicit instant passed by the evaluator. Temporal rules require it. `ConditionEvaluationResult` contains `allowed: bool`, nullable `rule`, `reason`, `ekCode` and an array `context`. A normal false result is different from an invalid rule that throws.
+`Edge` is the candidate edge; `SessionState` is the candidate state; `$now` is the evaluation instant (required for temporal rules). `ConditionEvaluationResult`: `allowed: bool`, nullable `rule`, `reason`, `ekCode`, and `context: array`. False results and thrown errors are distinct.
 
-For built-ins, parameter validation rejects unknown keys, missing required values, wrong types and conflicting aliases. It normalizes a local copy for evaluation; it does not rewrite the graph's declared parameters. Parameters are declarative arrays: scalars, null and nested arrays, without PHP objects or recursive references.
+Built-in validation rejects unknown keys, missing required values, wrong types and conflicting aliases. Evaluation does not modify the declared parameters. Parameters are declarative scalars, null and nested arrays, not PHP objects or recursive references.
 
 ## Context and history rules
 
 | Rule | Required parameters | Optional parameters / defaults | Meaning |
 |---|---|---|---|
-| `context_value` | `key`: nonblank string; `operator`: supported string; `value`: required except for existence operators | `op` aliases `operator`; no default comparison operator | Compare the exact context key with the operand. No dotted-path traversal. |
+| `context_value` | `key`: nonblank string; `operator`: supported string; `value`: required except for existence operators | No default comparison operator | Compare the exact context key with the operand. No dotted-path traversal. |
 | `visited_node` | `node_id`: integer | `must_be_visited`: boolean, default true | Whether node history contains that ID anywhere. The starting root already counts as visited. |
 | `selected_edge` | `edge_id`: integer | `must_be_used`: boolean, default true | Whether edge history contains that previously accepted edge. |
 
-For `visited_node`, `nodeId` aliases `node_id`; `mustBeVisited` and `expected` alias `must_be_visited`. For `selected_edge`, `edgeId` aliases `edge_id`; `mustBeUsed` and `expected` alias `must_be_used`. Supplied aliases must agree by value and type.
-
-History rules test presence, not counts, order or recency. A false flag requires absence. Evaluation happens before the candidate edge and its destination are added to history; a rule requiring the current edge to have been selected does not accept its first use. [Context and history-based rules](https://docs.execkernel.org/execution/context-history-rules/) develops this distinction.
+History rules test presence, not count, order or recency. A false flag requires absence. Evaluation precedes adding the candidate edge/node; requiring the current edge to have been selected blocks its first use.
 
 ### Context operators
 
@@ -66,7 +62,7 @@ For other current types, `contains` is false and `not_contains` is true, provide
 
 The session context imposes its own input contract before rule evaluation: **null values are rejected**; arrays require a core context policy with `allowArrays: true`. The deployed HTTP API accepts scalar context values only. A null rule operand is declarative data, but it does not make a missing context key compare equal to null.
 
-The following cases use context key `x`:
+Examples use context key `x`:
 
 | Context | Operator and operand | Outcome |
 |---|---|---|
@@ -83,7 +79,7 @@ The following cases use context key `x`:
 | `{"x": 7}` | `not_contains "7"` | true |
 | `{"x": null}` | Any rule | Rejected as invalid context before evaluating the rule |
 
-The [complete context cases](../../examples/reference/rules-condition-parameters/context-cases.json) include the corresponding condition parameters, normal-failure reasons and the rejected-null diagnostic.
+Download the [complete context cases](https://docs.execkernel.org/examples/reference/rules-condition-parameters/context-cases.json) for the parameters, failure reasons and rejected-null diagnostic.
 
 ## Temporal rules
 
@@ -91,14 +87,14 @@ Temporal rules use the evaluator's timezone, UTC by default, for calendar dates,
 
 | Rule | Parameters | Semantics and defaults |
 |---|---|---|
-| `date_equals` | Required string `value`; aliases `date`, `datetime` | Same local calendar day for a date-only value, or the same instant for an absolute target. |
+| `date_equals` | Required string `value` | Same local calendar day for a date-only value, or the same instant for an absolute target. |
 | `date_before` | Same parameter contract | Inclusive: current day/instant is less than or equal to the target. |
 | `date_after` | Same parameter contract | Inclusive: current day/instant is greater than or equal to the target. |
 | `absolute` | At least one of string `after`, `before`, `equals` | Conjunction of the corresponding date-family comparisons. Bounds are inclusive. |
 | `date_range` | At least one of `start_date`, `end_date` | Valid `YYYY-MM-DD` dates, inclusive. If both exist, start must not exceed end. |
 | `time_range` | At least one of `start_time`, `end_time` | Valid `HH:MM` local clock labels. Inclusive whole minutes. Missing start/end means 00:00/23:59; start greater than end crosses midnight. Equal limits select one minute. |
 | `weekday` | `weekdays`: nonempty list of full English weekday names | Case-insensitive `monday` through `sunday`. Uses the observed local weekday. |
-| `session_age` | At least one of integer `min`, `max` | Nonnegative elapsed seconds since `createdAt`, inclusive. Aliases: `min_session_age`, `max_session_age`. Min must not exceed max; a future creation time blocks. |
+| `session_age` | At least one of integer `min`, `max` | Nonnegative elapsed seconds since `createdAt`, inclusive. Min must not exceed max; a future creation time blocks. |
 | `time_window` | At least one of `start_date`, `end_date`, `start_time`, `end_time`, `weekdays`, `min_session_age`, `max_session_age` | All supplied constraints must pass, with the corresponding rules above. Optional nonblank `window_id` identifies the window in observations; it is not itself a constraint. |
 | `cron` | `expression`: valid cron string | Predicate over the current local minute. Seconds do not distinguish matches within that minute. It does not schedule an operation. |
 | `time` | `operator`, `source`, `target` | Source-based instant or elapsed-age comparison, described next. |
@@ -121,7 +117,7 @@ For `time_window`, optional fields cannot be supplied as null in place of a vali
 
 Duration strings use seconds, such as `"60"`, not `"1m"`, decimal fractions or redundant leading zeros. A date-only target in `time` resolves to local midnight, rather than a whole-day comparison. The low-level date-time helper also accepts a `DateTimeImmutable`; PHP objects are not declarative `Condition.params`.
 
-This parameter fragment describes a strict deadline:
+Strict-deadline parameter fragment:
 
 ```json
 {
@@ -131,17 +127,48 @@ This parameter fragment describes a strict deadline:
 }
 ```
 
-At exactly that instant it fails. By comparison, `time_range` with `end_time: "12:15"` includes 12:15:59, and `absolute` with a `before` target includes equality. Choose the rule with the boundary your application requires.
+Equality fails here. By contrast, `time_range` with end `12:15` includes 12:15:59, and `absolute.before` includes equality.
 
 ## Custom and registered rules
 
-The fifteenth built-in is `custom_rule`. It requires nonblank string `handler`; optional `args` and `sandbox_context` are arrays and default to `[]`. The handler name must be registered in the evaluator's `customRules` map, and actual execution needs a sandbox driver.
+| Rule | Required parameters | Optional parameters / defaults | Meaning |
+|---|---|---|---|
+| `custom_rule` | `handler`: nonblank string | `args` and `sandbox_context`: arrays, default `[]` | The handler must be registered in `customRules`; execution requires a driver. |
 
-The wrapper passes the current context, candidate edge, current node, evaluation timestamp, arguments and sandbox context to that driver. A false handler result is a normal condition block; a missing driver or failed execution is an error. [Custom rule evaluation](https://docs.execkernel.org/execution/custom-rule-evaluation/) gives the integration contract.
+The driver receives candidate context, edge, current node, evaluation timestamp, arguments and sandbox context. False is a condition block; a missing driver or execution failure is a technical error. See [Custom rules](https://docs.execkernel.org/guides/custom-rules/).
 
-A separate PHP extension implements `RuleInterface`, exposes its name through `getType(): string`, and returns `ConditionEvaluationResult`. Registered external types own their parameter schema. Registration cannot replace a built-in or another registered name, and cannot occur during a runtime operation. See [Plugin manifests and extension contracts](https://docs.execkernel.org/reference/plugin-extension-contracts/).
+External `RuleInterface` implementations return `ConditionEvaluationResult` and own their parameter schema. `getType(): string` supplies the name. Names cannot replace built-in or registered rules; registration during an operation is rejected. See [Plugin contracts](https://docs.execkernel.org/reference/plugin-extension-contracts/).
 
-## RuleFactory import aliases
+## Query, execution and errors
+
+A payload query evaluates built-ins without running custom handlers or registered external rule implementations. Those rules normally remain `pending`; a known false built-in condition can still make the edge `blocked`. Invalid parameters, an unknown type or an unregistered custom handler are known errors and block the query rather than becoming pending. A missing sandbox driver is discovered on actual custom execution, not proved by a pending query.
+
+A choice validates every declared condition contract, then evaluates in order and stops on false. Preview is not a reservation. See [Conditions and availability](https://docs.execkernel.org/guides/conditions/).
+
+| Situation | Rule-level result / diagnostic |
+|---|---|
+| Valid condition passes | `allowed: true` |
+| Context comparison fails with key present | `context_value_failed`, `EK-RULE-003` |
+| Context comparison fails with key absent | `context_value_failed`, `EK-SESSION-003` |
+| History requirement fails | `visited_node_failed` or `selected_edge_failed`, `EK-RULE-003` |
+| Valid temporal restriction fails | Rule-specific reason, `EK-TIME-001` |
+| Unsupported evaluator type | `UnknownRuleTypeException`, `EK-RULE-001` |
+| Invalid built-in parameter | `InvalidRuleFormatException`, `EK-RULE-002`, with `rule`, `field`, `reason` |
+| Inconsistent temporal range | `TemporalValidationException`, `EK-VALIDATION-001` |
+| Unsupported factory rule name | `ImporterUnsupportedRuleException`, `EK-IMPORT-003` |
+| Missing/malformed factory operand or checked alias conflict | `ImporterMalformedSchemaException`, `EK-IMPORT-005` |
+
+Strict graph loading can wrap a parameter error in `EK-GRAPH-040` and then a loader structure exception; flexible loading records warnings for these parameter defects but does not make the invalid rule executable. A query exposes a safe `condition_evaluation_error` availability reason. Navigation rejection, SDK and HTTP mappings have their own surrounding contracts in [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/).
+
+## Accepted aliases and legacy forms
+
+### Runtime parameter aliases
+
+`context_value` accepts `op` for `operator`. The date family accepts `date` or `datetime` for `value`. `session_age` accepts `min_session_age` and `max_session_age` for `min` and `max`.
+
+For `visited_node`, `nodeId` aliases `node_id`; `mustBeVisited` and `expected` alias `must_be_visited`. For `selected_edge`, `edgeId` aliases `edge_id`; `mustBeUsed` and `expected` alias `must_be_used`. Supplied aliases must agree by value and type.
+
+### RuleFactory import aliases
 
 `RuleFactory::create(array $rule): Condition` is used by the nested schema and TimeDSL compilation. It reads `type`, falling back to `rule`, and reads operands **beside that name**. For example:
 
@@ -194,24 +221,3 @@ The remaining factory operand mappings are:
 `weekday` uses `weekdays` directly. The factory accepts optional `version` or legacy `rule.version` as a nonblank numeric semver string. Recognised aliases checked as a group must agree; the factory copies supported operands, while later rule validation establishes their semantic validity.
 
 There are no factory cases for `date_equals`, `date_before` or `date_after`: use their canonical condition form, or the factory's `absolute` family. Conversely, producing `authz_policy` does not install an authorization implementation. Its strict import and runtime use require the relevant extension. Do not copy factory aliases directly into canonical `rule` fields and assume the evaluator will translate them.
-
-## Query, execution and errors
-
-A payload query evaluates built-ins without running custom handlers or registered external rule implementations. Those rules normally remain `pending`; a known false built-in condition can still make the edge `blocked`. Invalid parameters, an unknown type or an unregistered custom handler are known errors and block the query rather than becoming pending. A missing sandbox driver is discovered on actual custom execution, not proved by a pending query.
-
-Actual choice validates all declared condition contracts before executing rule implementations, then evaluates in order and stops on a false result. The application must still call `choose()`; displayed availability is not a reservation. See [Condition evaluation and edge availability](https://docs.execkernel.org/execution/condition-evaluation/).
-
-| Situation | Rule-level result / diagnostic |
-|---|---|
-| Valid condition passes | `allowed: true` |
-| Context comparison fails with key present | `context_value_failed`, `EK-RULE-003` |
-| Context comparison fails with key absent | `context_value_failed`, `EK-SESSION-003` |
-| History requirement fails | `visited_node_failed` or `selected_edge_failed`, `EK-RULE-003` |
-| Valid temporal restriction fails | Rule-specific reason, `EK-TIME-001` |
-| Unsupported evaluator type | `UnknownRuleTypeException`, `EK-RULE-001` |
-| Invalid built-in parameter | `InvalidRuleFormatException`, `EK-RULE-002`, with `rule`, `field`, `reason` |
-| Inconsistent temporal range | `TemporalValidationException`, `EK-VALIDATION-001` |
-| Unsupported factory rule name | `ImporterUnsupportedRuleException`, `EK-IMPORT-003` |
-| Missing/malformed factory operand or checked alias conflict | `ImporterMalformedSchemaException`, `EK-IMPORT-005` |
-
-Strict graph loading can wrap a parameter error in `EK-GRAPH-040` and then a loader structure exception; flexible loading records warnings for these parameter defects but does not make the invalid rule executable. A query exposes a safe `condition_evaluation_error` availability reason. Navigation rejection, SDK and HTTP mappings have their own surrounding contracts in [Error codes and exceptions](https://docs.execkernel.org/reference/error-codes-exceptions/).

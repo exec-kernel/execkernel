@@ -1,0 +1,92 @@
+graph_code: delivery-options
+graph_id: 1001
+root_node_id: 1
+graph_version: null
+dsl_version: null
+schema_version: null
+default_lang: en
+allowed_langs:
+  - en
+nodes:
+  -
+    id: 1
+    is_terminal: false
+  -
+    id: 2
+    is_terminal: true
+  -
+    id: 3
+    is_terminal: true
+edges:
+  -
+    id: 10
+    from: 1
+    to: 2
+  -
+    id: 20
+    from: 1
+    to: 3
+labels:
+  -
+    edge_id: 10
+    lang: en
+    text: 'Collect from store'
+    description: null
+    extras: null
+  -
+    edge_id: 20
+    lang: en
+    text: 'Home delivery'
+    description: null
+    extras: null
+metadata:
+  -
+    id: 1
+    node_id: 1
+    lang: en
+    title: 'How would you like to receive your order?'
+    subtitle: null
+    description: null
+    extras: null
+  -
+    id: 2
+    node_id: 2
+    lang: en
+    title: 'Collection selected'
+    subtitle: null
+    description: null
+    extras: null
+  -
+    id: 3
+    node_id: 3
+    lang: en
+    title: 'Home delivery selected'
+    subtitle: null
+    description: null
+    extras: null
+outputs:
+  -
+    node_id: 2
+    type: content
+    url: null
+    label: null
+    open_behavior: null
+    lang: en
+    content: 'Bring your order number when you collect your order.'
+  -
+    node_id: 3
+    type: content
+    url: null
+    label: null
+    open_behavior: null
+    lang: en
+    content: 'Confirm the delivery address for your order.'
+conditions:
+  -
+    edge_id: 20
+    rule: context_value
+    params:
+      key: delivery_available
+      operator: '=='
+      value: true
+webhooks: {  }

@@ -59,7 +59,7 @@ The release workflow explicitly builds with **`DOCS_PUBLIC=1`** and
 **`DOCS_BASE_PATH=/`**. D03 made public output indexable while the default
 review build still includes `noindex, nofollow` and `robots.txt: Disallow: /`.
 The publication gate checks canonical URL, hreflang, Open Graph, sitemap,
-robots and asset delivery **across all 208 English/Spanish pages**, in addition
+robots and asset delivery **across all current English/Spanish canonical pages**, in addition
 to verifying the resource inventory byte for byte after explicit version rendering. It rejects a review build.
 
 Configure these in GitHub Actions of `exec-kernel/execkernel`:

@@ -8,6 +8,17 @@ export const docsBase = (process.env.DOCS_BASE_PATH || '/docs').replace(/\/+$/, 
 if (!/^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*)?$/.test(docsBase)) {
   throw new Error('DOCS_BASE_PATH must be / or an absolute URL path without a query or fragment.');
 }
+// EN-only is an explicit, non-publishable editorial build. The default
+// still requires complete EN/ES parity; never silently omit translations.
+const reviewEN = process.env.DOCS_REVIEW_EN;
+if (reviewEN !== undefined && reviewEN !== '0' && reviewEN !== '1') {
+  throw new Error('DOCS_REVIEW_EN must be 0 or 1.');
+}
+export const englishReview = reviewEN === '1';
+export const publicBuild = process.env.DOCS_PUBLIC === '1';
+if (englishReview && publicBuild) throw new Error('English-only review cannot be a public build.');
+if (publicBuild && docsBase !== '/') throw new Error('Public docs require DOCS_BASE_PATH=/.' );
+export const docsLanguages = englishReview ? ['en'] : ['en', 'es'];
 export const generatedDocs = resolve(websiteRoot, 'src/content/docs');
 export const owners = {
   core: resolve(websiteRoot, '..'),
@@ -41,7 +52,7 @@ export function readSources() {
       if (!Object.hasOwn(owners, page.owner) || !/^[a-z0-9-]+(?:\/[a-z0-9-]+)+$/.test(page.slug)) {
         throw new Error('Invalid documentation navigation entry.');
       }
-      for (const lang of ['en', 'es']) {
+      for (const lang of docsLanguages) {
         const source = resolve(owners[page.owner], 'docs', lang, page.slug + '.md');
         const output = (lang === 'es' ? 'es/' : '') + page.slug + '.md';
         const route = '/' + (lang === 'es' ? 'es/' : '') + page.slug + '/';
@@ -61,7 +72,7 @@ export function readSources() {
     }
   }
   for (const owner of Object.values(owners)) {
-    for (const lang of ['en', 'es']) {
+    for (const lang of docsLanguages) {
       for (const source of filesBelow(resolve(owner, 'docs', lang))) {
         if (source.endsWith('.md') && !bySource.has(source)) {
           throw new Error('Canonical page is missing from docs-navigation.json: ' + source);

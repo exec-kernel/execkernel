@@ -3,9 +3,7 @@ title: "Migration plan format"
 description: "Migration identity, source binding, action fields, publication restrictions and verified compensation artifacts."
 ---
 
-A migration plan is an ordered list of changes to a graph snapshot. The parser recognizes the document and its action names; the validator checks the actions against a specific source; the applier produces a new snapshot. The publication pipeline adds further requirements before treating that snapshot as an executable graph revision.
-
-Use this reference to look up an action or identify which surface can apply it. [Migrations and rollback](https://docs.execkernel.org/state/migrations-rollback/) and the [upgrade publication pipeline](https://docs.execkernel.org/state/upgrade-publication-pipeline/) explain the complete procedures.
+Ordered changes to a graph snapshot, with source binding and optional compensation. See [Publishing graph changes](https://docs.execkernel.org/production/publishing-changes/) for the application procedure.
 
 ## Plan document
 
@@ -34,48 +32,27 @@ The numeric components of `version` must fit the supported integer range. The le
 
 `MigrationApplier::apply()` does not derive a target graph version from the migration name and does not change `graph_version` automatically. The pipeline materializes the actions, then assigns the separately requested target version.
 
-## Minimal bound plan
-
-This plan changes the English title of node `10` from `Review` to `Review request`. It leaves the node ID and graph topology unchanged. Its hash binds it to the [source snapshot](../../examples/reference/migration-plan-source.json) supplied with the example.
-
-```json
-{
-  "version": "1.0.0-mig.1",
-  "source_snapshot_hash": "a23cb1f12e8ca983df20e75779e9f63ac810e0139bdf9dd12e65cf8d9d64343a",
-  "actions": [
-    {
-      "type": "RENAME_NODE",
-      "nodeId": 10,
-      "lang": "en",
-      "title": "Review request"
-    }
-  ]
-}
-```
-
-Download [migration-plan-example.json](../../examples/reference/migration-plan-example.json), which also includes optional author and description fields. Applied to that source in `CompatibilityMode::LOOSE`, it changes the title, appends `1.0.0-mig.1` to the ledger and retains graph version `1.0.0`. A pipeline request can separately choose a later graph revision.
-
 ## Node and presentation actions
 
-IDs below are actual integers. Strings such as `"10"` are not coerced. “Pipeline” means the action is admitted by the publication action check; graph validation, source binding and the remaining stages must still succeed.
+IDs are integers, not numeric strings. “Pipeline” denotes admission by the publication action check; all other validation still applies.
 
 | Action | Required fields after `type` | Optional fields and effect | Pipeline |
 |---|---|---|---|
-| `ADD_NODE` | `nodeId: int`, `metadata: array` | `is_terminal: bool` or alias `isTerminal`. Adds the node and its metadata. Empty metadata is allowed at this action boundary, subject to resulting graph validation. | Yes |
+| `ADD_NODE` | `nodeId: int`, `metadata: array` | `is_terminal: bool`. Adds the node and its metadata. Empty metadata is allowed at this action boundary, subject to resulting graph validation. | Yes |
 | `REMOVE_NODE` | `nodeId: int` | Node must exist and have no incident edges at this point in the plan. Removes its metadata and outputs as well. Strict mode rejects an active node. | Yes |
 | `UPDATE_NODE_METADATA` | `nodeId: int`, `metadata: array` | Replaces all metadata rows for that node. | Yes |
-| `RENAME_NODE` | `nodeId: int`, `title: string` | Title aliases: `name`, `value`, `text`. `lang` may be omitted if the snapshot has `default_lang`. Changes a localized title, never the ID. | Yes |
+| `RENAME_NODE` | `nodeId: int`, `title: string` | `lang` may be omitted if the snapshot has `default_lang`. Changes a localized title, never the ID. | Yes |
 | `MARK_AS_TERMINAL` | `nodeId: int` | Sets terminal state to `true`. Strict mode rejects changing an active node. | Yes |
-| `SET_NODE_TERMINAL` | `nodeId: int`, `is_terminal: bool` | `isTerminal` is an alias. Sets either terminal state; strict mode rejects a change on an active node. | Yes |
-| `SET_TITLE` | `nodeId: int`, `lang: string`, `value: string` | Value aliases: `title` or `text`. Updates this field in the language row. | Yes |
-| `SET_SUBTITLE` | `nodeId: int`, `lang: string`, `value: string` | Value aliases: `subtitle` or `text`. | Yes |
-| `SET_DESCRIPTION` | `nodeId: int`, `lang: string`, `value: string` | Value aliases: `description` or `text`. | Yes |
+| `SET_NODE_TERMINAL` | `nodeId: int`, `is_terminal: bool` | Sets either terminal state; strict mode rejects a change on an active node. | Yes |
+| `SET_TITLE` | `nodeId: int`, `lang: string`, `value: string` | Updates this field in the language row. | Yes |
+| `SET_SUBTITLE` | `nodeId: int`, `lang: string`, `value: string` | Uses the supplied value. | Yes |
+| `SET_DESCRIPTION` | `nodeId: int`, `lang: string`, `value: string` | Uses the supplied value. | Yes |
 | `ADD_TRANSLATION` | `nodeId: int`, `lang: string`, at least one non-null `title`/`subtitle`/`description` string | Upserts the language row. Unspecified presentation fields become `null`. | Yes |
 | `REMOVE_TRANSLATION` | `nodeId: int`, `lang: string` | Removes the matching metadata language row if present. | Yes |
 
-Except for `ADD_NODE`, these actions require an existing node. A title/value required by a field-setting action must be a nonempty string. If several aliases are present, their values must be strictly equal.
+Except for `ADD_NODE`, these actions require an existing node. A title/value required by a field-setting action must be a nonempty string.
 
-`metadata` accepts either a list of language rows or maps of language to value under `title`, `subtitle` and `description`. For example, these two payloads express the same title:
+`metadata` accepts language rows or per-field language maps (`title/subtitle/description`). Equivalent fragments:
 
 ```json
 [
@@ -108,9 +85,9 @@ Every edge action except `ADD_EDGE` requires an existing edge. An edge added ear
 
 `labels` accepts a language/text map such as `{"en":"Continue"}` or a list such as `[{"lang":"en","text":"Continue"}]`. Both language and text must be nonempty strings. `UPDATE_EDGE_LABELS` with an empty list removes all labels for that edge.
 
-A nested `rule` payload identifies its family with `rule` or its alias `type`. Parameters can be under `params` or directly beside the family name. Combining a `params` wrapper with extra parameter fields is ambiguous and rejected. Optional `edge_id` must agree with the outer `edgeId`; optional `version` is retained.
+A nested `rule` payload identifies its family with `rule`, with parameters under `params`. Combining a `params` wrapper with extra parameter fields is ambiguous and rejected. Optional `edge_id` must agree with the outer `edgeId`; optional `version` is retained.
 
-This action fragment replaces the parameters of the unique `context_value` condition on edge `101`:
+Replace the parameters of the unique `context_value` on edge 101:
 
 ```json
 {
@@ -123,7 +100,7 @@ This action fragment replaces the parameters of the unique `context_value` condi
 }
 ```
 
-If that edge has two `context_value` conditions, the action is rejected; it has no occurrence-index selector. `PATCH_RULE` does not merge individual parameter keys. [Rule parameters](https://docs.execkernel.org/reference/rules-condition-parameters/) defines the resulting condition's own requirements.
+Multiple matching rule occurrences are rejected; there is no occurrence-index selector. `PATCH_RULE` replaces parameters rather than merging keys. See [Rule parameters](https://docs.execkernel.org/reference/rules-condition-parameters/).
 
 In loose mode, adding an existing node, edge or identical rule can be a no-op only when the requested declaration agrees with what already exists. Loose mode does not turn contradictory duplicate declarations into updates. A rule with the same family and parameters but a conflicting version is rejected.
 
@@ -131,13 +108,13 @@ In loose mode, adding an existing node, edge or identical rule can be a no-op on
 
 | Action | Fields | Snapshot effect | Pipeline |
 |---|---|---|---|
-| `CREATE_FLOW_VERSION` | `value: string`, alias `version` | Adds a SemVer entry to `flow_versions`. | **No** |
-| `DEPRECATE_FLOW_VERSION` | `value: string`, alias `version` | Requires an existing entry and removes it. Clears `default_flow_version` if it selected that entry. | **No** |
-| `SET_DEFAULT_FLOW_VERSION` | `value: string`, alias `version` | Requires an existing entry and selects it as `default_flow_version`. | **No** |
+| `CREATE_FLOW_VERSION` | `value: string` | Adds a SemVer entry to `flow_versions`. | **No** |
+| `DEPRECATE_FLOW_VERSION` | `value: string` | Requires an existing entry and removes it. Clears `default_flow_version` if it selected that entry. | **No** |
+| `SET_DEFAULT_FLOW_VERSION` | `value: string` | Requires an existing entry and selects it as `default_flow_version`. | **No** |
 
 These actions and `DISABLE_EDGE`/`ENABLE_EDGE` are recognized by the format and the snapshot applier. The publication pipeline rejects all five through `UpgradeGraphExport::assertRuntimeActions()` because they do not have a verifiable runtime effect through this path. It also rejects a candidate with nonempty `disabled_edges`. That field does not disable navigation at runtime.
 
-The version-catalogue actions do not substitute for `targetGraphVersion` and do not publish graph revisions themselves. No action in this format migrates running sessions.
+Catalogue actions neither select `targetGraphVersion` nor publish revisions. No action migrates running sessions.
 
 ## Source snapshot and validation
 
@@ -154,9 +131,30 @@ The version-catalogue actions do not substitute for `targetGraphVersion` and do 
 | `default_flow_version` | Optional `null` or an entry present in `flow_versions`. |
 | `applied_migrations` | Optional list, default `[]`, following the ordering rules above. |
 
-Actions are validated in order. Remove an edge before removing a node it references, and add a node before an edge targeting it. The final graph still needs valid root, terminal, language and rule contracts; an action being syntactically valid is insufficient.
+Actions are validated sequentially: remove referencing edges before nodes; add nodes before referencing edges. Final graph validation still applies.
 
 `MigrationApplier::apply(MigrationPlan $plan, array $graphSnapshot, CompatibilityMode $mode): array` returns a detached new snapshot and appends the migration version. It validates before and after applying. It does not write a repository or mutate the caller's source array.
+
+## Minimal bound plan
+
+Bound example: node 10 English title `Review` → `Review request`, with [source snapshot](https://docs.execkernel.org/examples/reference/migration-plan-source.json).
+
+```json
+{
+  "version": "1.0.0-mig.1",
+  "source_snapshot_hash": "a23cb1f12e8ca983df20e75779e9f63ac810e0139bdf9dd12e65cf8d9d64343a",
+  "actions": [
+    {
+      "type": "RENAME_NODE",
+      "nodeId": 10,
+      "lang": "en",
+      "title": "Review request"
+    }
+  ]
+}
+```
+
+[Complete plan](https://docs.execkernel.org/examples/reference/migration-plan-example.json) includes optional author/description. In LOOSE mode, it appends `1.0.0-mig.1` and retains graph version `1.0.0`. Target revision is selected separately.
 
 ## Compensation contract
 
@@ -164,8 +162,22 @@ Actions are validated in order. Remove an edge before removing a node it referen
 
 The comparison deliberately excludes `applied_migrations` and normalizes selected absent/empty metadata fields. The ledger continues forward: compensation is another migration, not erasure of history. Collection order and meaningful value types still matter.
 
-Download the example's [compensation plan](../../examples/reference/migration-plan-compensation.json). It restores `Review` and leaves the ledger containing `1.0.0-mig.1` followed by `1.0.0-mig.2`. A changed forward snapshot fails the compensation's source-hash check.
+[Compensation plan](https://docs.execkernel.org/examples/reference/migration-plan-compensation.json): restores `Review`, ledger `1.0.0-mig.1`, then `1.0.0-mig.2`. Changed forward snapshots fail the hash check.
 
 A syntactically reversible action may lack a faithful automatic compensation. Removing a node can remove outputs that the generated `ADD_NODE` cannot restore; replacing a missing former default cannot recover an unknown value. The builder rejects a compensation that fails its content comparison. Retain the original immutable revision and the forward candidate as evidence.
 
 Within the publication pipeline, the compensation is rebound to the materialized target candidate and checked again. It compensates content while retaining the candidate's graph-version identity; producing the plan does not automatically republish the old revision or restore live sessions.
+
+## Accepted aliases and legacy forms
+
+| Action or field | Accepted alternatives |
+|---|---|
+| `ADD_NODE`, `SET_NODE_TERMINAL`: `is_terminal` | `isTerminal` |
+| `RENAME_NODE`: `title` | `name`, `value`, `text` |
+| `SET_TITLE`: `value` | `title`, `text` |
+| `SET_SUBTITLE`: `value` | `subtitle`, `text` |
+| `SET_DESCRIPTION`: `value` | `description`, `text` |
+| Version-catalogue actions: `value` | `version` |
+| Nested rule family: `rule` | `type` |
+
+Rule operands can also appear directly beside the family name, without a `params` wrapper. Combining both forms is rejected. If several aliases are present, their values must be strictly equal.

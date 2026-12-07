@@ -3,9 +3,7 @@ title: "PHP SDK reference"
 description: "Look up PHP client, transport, builder and DTO signatures, defaults, hydration rules and exceptions for local and HTTP integrations."
 ---
 
-The PHP SDK presents session operations through typed objects. A local client calls a PHP adapter in the same process; an HTTP client sends requests to a server and hydrates its replies. Both implement `ExecKernelClientInterface`, but persistence, language and transport behavior come from different components.
-
-Use this page to look up a call or returned object. Complete sequences are in [Local PHP SDK](https://docs.execkernel.org/integration/local-php-sdk/) and [Remote PHP SDK](https://docs.execkernel.org/integration/remote-php-sdk/). The [machine-readable signature index](https://docs.execkernel.org/examples/reference/sdk-php-signatures.json) includes public methods, parameter defaults and DTO properties. Public visibility alone does not make an implementation helper a supported extension point; internal methods are marked in that index.
+Both local and HTTP clients implement `ExecKernelClientInterface`; their stores, language and transport behavior differ. [Public signature index (JSON)](https://docs.execkernel.org/examples/reference/sdk-php-signatures.json). Implementation helpers marked internal in that index are not extension points. For usage, see the [local](https://docs.execkernel.org/getting-started/local-php-quickstart/) and [remote](https://docs.execkernel.org/getting-started/remote-php-quickstart/) quick starts.
 
 ## Namespaces and construction
 
@@ -20,7 +18,7 @@ Use this page to look up a call or returned object. Complete sequences are in [L
 | Returned objects | `ExecKernel\DTO\SessionStateDTO`, `NodePayloadDTO`, `TerminalPayloadDTO`, `GraphInspectionDTO`, `SessionStatusDTO`, `ErrorDTO` |
 | Conversion and observation | `ExecKernel\Serializer\PayloadHydrator`, `StateSerializer`; `ExecKernel\Utils\SdkEventDispatcher`, `ExecKernelErrorMapper` |
 
-The shorter names below refer to these namespaces. The adapter's engine, graph loader and session store are core types; the SDK's `LocalEngineInterface` is a separate port.
+Names below use the namespaces above. The SDK local port is separate from the Core engine, loader and store interfaces.
 
 | Constructor | Arguments, in order |
 | --- | --- |
@@ -80,7 +78,7 @@ The local adapter uses the explicit language, otherwise the graph default, other
 
 `LocalEngineInterface` exposes `start(string $flowId, array $context = [], ?string $lang = null): array`, `next(array $state, int $edgeId, array $context = []): array`, `restore(string $sessionId, ?string $lang = null): array`, `destroy(string $sessionId): array`, `inspect(string $flowId): array` and `status(string $sessionId): array`.
 
-The client hydrates session, inspection and status arrays using the rules below. `destroy` expects a `deleted` boolean. Your port owns execution and persistence; matching these method names alone does not provide the standard adapter's save confirmation or conditional writes.
+The client hydrates the returned arrays; `destroy` expects a `deleted` boolean. Custom local ports own persistence and confirmation.
 
 ## Session and payload DTOs
 
@@ -95,13 +93,13 @@ The properties listed here are public and readonly. Session and payload construc
 | `SessionStatusDTO` | `int $currentNode`, `?string $nodeStatus = null`, `?array $logsTail = null`. |
 | `ErrorDTO` | `string $ekCode`, `string $message`, `string $severity = 'error'`, `array $context = []`, `?string $hint = null`, `array $details = []`. Also exposes `code` as an alias of `ekCode`. |
 
-A session's payload node and terminal kind must agree with `nodeId` and `isTerminal`. Edges and outputs remain arrays of records, rather than separate PHP DTO classes. Edge records use an integer identifier and may include labels, source/target nodes, availability and a disabled reason. Outputs contain data your application interprets, such as content or a URL. See [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/) for their field contracts.
+Payload node/kind must match `nodeId` and `isTerminal`. Edges and outputs are arrays of records, not DTOs. See [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/).
 
-`SessionStateDTO` is the SDK's reduced view. It has no graph version, revision or timestamp properties, even if the server response's `state` contains more fields.
+`SessionStateDTO` has no graph version, revision or timestamp properties, even if the server state carries them.
 
 ## Hydration and serialization
 
-Call the hydration methods on a `new PayloadHydrator()` instance. `StateSerializer::encode` and `decode` are static methods.
+Use a `PayloadHydrator` instance; `StateSerializer::encode/decode` are static.
 
 | Method | Input and result |
 | --- | --- |
@@ -112,15 +110,15 @@ Call the hydration methods on a `new PayloadHydrator()` instance. `StateSerializ
 | `StateSerializer::encode(SessionStateDTO $state): string` | JSON representation of the SDK DTO. |
 | `StateSerializer::decode(string $json): SessionStateDTO` | Decodes and hydrates it; rejects duplicate JSON keys. |
 
-The hydrator accepts `session_id/sessionId`; current-node aliases `node_id/nodeId/current_node/currentNode`; and `is_terminal/isTerminal`. Payloads accept `node_id/nodeId` and infer `type` from exactly one of `edges` or `outputs` when it is absent. Conflicting aliases, contradictory payload identities, invalid types and duplicate edge IDs produce `ExecKernelInvalidStateException`.
+Payloads infer `type` from exactly one of `edges` or `outputs` when it is absent. Contradictory payload identities, invalid types, conflicting aliases and duplicate edge IDs produce `ExecKernelInvalidStateException`.
 
 The HTTP client additionally accepts session data inside `state`, merges compatible outer fields and verifies an echoed session ID. It rejects `persisted: false` with `EK-SYS-002`; the independent API does not include that flag. A requested start/resume language can fill the DTO when no `lang` arrives; `navigate` has no language fallback.
 
-Serialization keeps this reduced representation. Decoding it does not restore a backend session or produce the core persistence format. `StateSerializer::toArray` is marked internal; use `encode/decode` for public JSON conversion.
+Serialization is a reduced SDK representation, not a Core store envelope or backend restore. Use `StateSerializer::encode()` and `decode()` for public JSON conversion.
 
 ## Builders
 
-Builder methods return a new builder; retain the result. Producing an array does not execute a session operation.
+Builders return new instances. Exporting data does not execute an operation.
 
 | Builder | Constructor and methods |
 | --- | --- |
@@ -134,11 +132,11 @@ Snapshot updates are `withSessionId(?string $sessionId)`, `withState(?array $sta
 
 `EdgeChoiceBuilder` requires an edge ID when exporting. It emits `edge_id`, plus `context` when non-empty and `lang` when non-null. PHP `navigate` takes the edge ID and context separately; it does not accept a builder or forward its `lang`.
 
-`SessionSnapshotBuilder` emits supplied non-null fields as `sessionId`, `state`, `payload`, `flowId`, `lang` and `correlationId`. It accepts snake-case identifier aliases on import and checks supplied identity, node, timestamp and payload relationships. It does not invent missing fields or write them to a store.
+`SessionSnapshotBuilder` emits supplied non-null fields as `sessionId`, `state`, `payload`, `flowId`, `lang` and `correlationId`. It checks supplied identity, node, timestamp and payload relationships. It does not invent missing fields or write them to a store.
 
-### A small data example
+### Builder example
 
-Suppose your application presents a review screen at node `4` with confirmation edge `7`. This fragment prepares the choice without changing the original context:
+Builder fragment: immutable context update and edge selection.
 
 ```php
 use ExecKernel\Builders\ContextBuilder;
@@ -151,7 +149,7 @@ $choice = (new EdgeChoiceBuilder())
     ->toArray();
 ```
 
-`$choice` is `['edge_id' => 7, 'context' => ['reviewed' => true]]`; the original retains `reviewed: false`. These IDs belong to synthetic example data; this fragment loads no graph. The [complete data example](https://docs.execkernel.org/examples/reference/sdk-php-data.php) also hydrates a node, round-trips the DTO through JSON and builds a reduced snapshot. It requires the SDK autoloader and makes no server request.
+Result: `['edge_id' => 7, 'context' => ['reviewed' => true]]`. Original context remains false. [Runnable DTO, builder and snapshot example](https://docs.execkernel.org/examples/reference/sdk-php-data.php); no backend required.
 
 ## HTTP transports and retries
 
@@ -168,7 +166,7 @@ Both built-in transports require a JSON object response and reject duplicate key
 
 Only `inspect` and `status` are marked read-only for retries. Connection/timeout exceptions can be retried up to the configured additional attempts, with a fixed delay, when `($exception->details()['retryable_transport'] ?? true) === true`. An absent marker or `null` allows retry. The client does not retry start, navigate, resume or delete, nor ordinary HTTP 429/5xx errors. Guzzle's connection exception with handler error `28` is classified as a timeout; other PSR network exceptions are retryable, while generic thrown transport errors are not.
 
-The client supplies content type, optional bearer/correlation headers and `X-Session-Id` for session operations. It sends no SDK/API version declaration automatically. The independent API uses `X-Trace-Id` for tracing; a correlation header is not a substitute.
+Headers: JSON content type, optional bearer/correlation, and `X-Session-Id` on session operations. No automatic SDK/API version declarations. Standalone API tracing uses `X-Trace-Id`.
 
 ## Exceptions and SDK events
 
@@ -187,4 +185,10 @@ An `ExecKernelErrorMapper` instance exposes `fromErrorDto(ErrorDTO $error): Exec
 
 `SdkEventDispatcher::on(string $event, callable $listener): void` registers observers; `emit(string $event, array $payload = []): void` invokes them. Event names are `session:start`, `session:node`, `session:terminal`, `session:error`, `http:request` and `http:response`. Start emits its start event followed by a node or terminal outcome; navigate and resume emit the outcome.
 
-Session success events include session/node identifiers, terminal status, context, history and the typed payload; start also includes `flow_id`. HTTP events expose a structural method/endpoint/status projection. Error events expose a reduced error and safe HTTP/trace metadata. Observers are best-effort: listener failure does not replace a confirmed operation result. Your application still owns how it stores or displays successful session data.
+Success events expose session/node IDs, terminal status, context, history and typed payload; start adds `flow_id`. HTTP events expose method/endpoint/status; error events expose reduced error and safe HTTP/trace data. Observer failures do not replace the operation result.
+
+## Accepted aliases and legacy forms
+
+The hydrator accepts `session_id/sessionId`; current-node aliases `node_id/nodeId/current_node/currentNode`; and `is_terminal/isTerminal`. Payloads accept `node_id/nodeId`. Conflicting aliases are rejected.
+
+The snapshot builder accepts snake-case identifier aliases on import. Exports use the camelCase names documented above.

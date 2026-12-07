@@ -3,28 +3,7 @@ title: "FlowDSL syntax reference"
 description: "Find FlowDSL tokens, declarations, condition forms, output fields and parse diagnostics."
 ---
 
-FlowDSL declares a graph as text. `FlowDslParser::parse(string $source): array` produces the flat graph representation; `SchemaImporter::importDsl(string $code): Graph` also constructs and validates the graph. A syntactically valid declaration can therefore still fail a reference, presentation or rule check.
-
-This reference uses `NAME`, `INT`, `STRING` and `VALUE` as notation for token categories, not literal words to type. Examples labelled as fragments belong inside the stated surrounding declaration. For a progressive introduction, see [FlowDSL](https://docs.execkernel.org/graphs/flowdsl/); for entity constraints, see the [graph definition schema](https://docs.execkernel.org/reference/graph-schema/).
-
-## Tokens, values and separators
-
-| Category | Accepted form |
-|---|---|
-| Keyword | Case-sensitive words such as `flow`, `nodes`, `meta` and `when`. The TimeDSL body has its own keyword rules. |
-| `NAME` | An unquoted atom or a double-quoted string. Use quotes for whitespace or delimiter characters in graph codes, rule names, map keys or language names. |
-| `STRING` | Double-quoted JSON string, including JSON escapes such as `\n`, `\"` and Unicode escapes. Single quotes are not string delimiters. |
-| `INT` | Signed decimal integer, without a leading plus or redundant leading zeros; within the PHP integer range. IDs cannot be quoted or fractional. |
-| Numeric `VALUE` | JSON-style integer or finite floating-point number, including exponent notation. Out-of-range integer literals and nonfinite numbers are rejected. |
-| Other scalar `VALUE` | A quoted string, `true`, `false` or `null`. Bare names are not general string values. |
-| Array `VALUE` | `[VALUE, VALUE]`; `[]` is allowed. No trailing comma. |
-| Map `VALUE` | `{NAME: VALUE, NAME: VALUE}`; `{}` is allowed. Keys may be quoted; duplicate keys are rejected. |
-| Comments | `//` to end of line and `/* ... */` block comments. |
-| Whitespace | Spaces and line breaks separate tokens; indentation does not create structure. |
-
-The lexer recognises `->`, `==`, `!=`, `>=`, `<=`, braces, brackets, comma, colon, semicolon, `=`, `<` and `>`. Recognising a token does not make it valid in every production: a single `=` is not a context comparison operator.
-
-An optional semicolon follows a flow-level declaration, a field inside a node or edge body, or a field inside a `meta`, label, condition or output object. It is not a universal terminator: do not append it after individual `node`, `edge`, `terminal` or `output` declarations inside their collection blocks. Nested values use commas. Value parsing rejects a recursive depth greater than 64.
+`FlowDslParser::parse(string $source): array` returns the flat definition; `SchemaImporter::importDsl(string $code): Graph` also validates and constructs the graph. `NAME`, `INT`, `STRING` and `VALUE` below denote token categories. See [Building graphs](https://docs.execkernel.org/guides/building-graphs/) for a complete introductory example.
 
 ## Document and graph declarations
 
@@ -48,6 +27,25 @@ A document contains exactly one `flow NAME { ... }` and no trailing input. Each 
 
 Tags are checked while importing and may produce deprecation warnings. They are not a stored `Graph` field and are not reconstructed by export.
 
+## Tokens, values and separators
+
+| Category | Accepted form |
+|---|---|
+| Keyword | Case-sensitive words such as `flow`, `nodes`, `meta` and `when`. The TimeDSL body has its own keyword rules. |
+| `NAME` | An unquoted atom or a double-quoted string. Use quotes for whitespace or delimiter characters in graph codes, rule names, map keys or language names. |
+| `STRING` | Double-quoted JSON string, including JSON escapes such as `\n`, `\"` and Unicode escapes. Single quotes are not string delimiters. |
+| `INT` | Signed decimal integer, without a leading plus or redundant leading zeros; within the PHP integer range. IDs cannot be quoted or fractional. |
+| Numeric `VALUE` | JSON-style integer or finite floating-point number, including exponent notation. Out-of-range integer literals and nonfinite numbers are rejected. |
+| Other scalar `VALUE` | A quoted string, `true`, `false` or `null`. Bare names are not general string values. |
+| Array `VALUE` | `[VALUE, VALUE]`; `[]` is allowed. No trailing comma. |
+| Map `VALUE` | `{NAME: VALUE, NAME: VALUE}`; `{}` is allowed. Keys may be quoted; duplicate keys are rejected. |
+| Comments | `//` to end of line and `/* ... */` block comments. |
+| Whitespace | Spaces and line breaks separate tokens; indentation does not create structure. |
+
+The lexer recognises `->`, `==`, `!=`, `>=`, `<=`, braces, brackets, comma, colon, semicolon, `=`, `<` and `>`. Recognising a token does not make it valid in every production: a single `=` is not a context comparison operator.
+
+Optional semicolons follow flow fields or fields within node, edge, metadata, label, condition and output bodies. They are not terminators for individual node/edge/terminal/output declarations inside collections. Nested values use commas; maximum value-parsing depth is 64.
+
 ## Nodes and metadata
 
 The node production is `node INT [root] [terminal] [{ ... }]`. The square brackets here denote optional syntax; do not type them. Each flag may occur once, and their order may be reversed. Graph validation rejects a root that is terminal.
@@ -61,7 +59,7 @@ A node body accepts repeated `meta NAME { ... }` declarations for distinct langu
 | `subtitle`, `description` | `STRING` or `null` | Optional; default null. |
 | `extras` | Array/map `VALUE` or `null` | Optional; default null. |
 
-Each field can appear once in a metadata block. For example, this node fragment declares an English title and application-specific screen data:
+Fields cannot repeat. Node fragment:
 
 ```text
 node 1 root {
@@ -72,7 +70,7 @@ node 1 root {
 }
 ```
 
-The parser adds `node_id: 1` and `lang: "en"` to the metadata row. The decimal `1.0` remains a float; the integer `2` remains an integer.
+The parser adds `node_id: 1` and `lang: "en"`; `1.0` remains a float, `2` an integer.
 
 ## Edges and labels
 
@@ -111,15 +109,15 @@ Each `when` adds conditions to the containing edge. Conditions are combined with
 
 Context shorthand accepts exactly `==`, `!=`, `>`, `<`, `>=`, `<=`, `in`, `not_in`, `exists` and `not_exists`. The operator must be unquoted. Existence operators take no operand; the others require a typed `VALUE`.
 
-For example, the following fragment requires one of two service levels:
+Context shorthand example:
 
 ```text
 when context_value tier in ["standard", "priority"]
 ```
 
-It creates `{"rule":"context_value","params":{"key":"tier","operator":"in","value":["standard","priority"]}}`. The runtime membership comparison is strict about types.
+Produces `{"rule":"context_value","params":{"key":"tier","operator":"in","value":["standard","priority"]}}` (strict membership).
 
-Use the full form for `contains`, `not_contains`, `selected_edge`, negative history flags and other parameter combinations. There is no shorthand `when selected_edge 11` or `when context_value name contains "x"`. This valid fragment expresses the latter:
+Use the full form for `contains`, `not_contains`, `selected_edge`, negative history flags and other combinations; no shorthand exists for them.
 
 ```text
 when condition context_value {
@@ -138,26 +136,25 @@ Inside `terminals`, write `terminal INT { output NAME { ... } ... }`. The node m
 |---|---|
 | `lang` | Optional language `NAME`. Omit for a language-neutral output; unquoted `null` here is a name, not a null literal. |
 | `url`, `content`, `label`, `open_behavior` | Optional `STRING` or `null`, subject to the selected output type's validation. |
-| `value` | Optional `STRING` alias: becomes `url` for `url`/`redirect`, or `content` for `content`. |
 
-`value` is ambiguous for `mixed` and custom types, so it is rejected there. Do not supply both `value` and its target field. Output fields cannot repeat, and unknown fields are rejected even when the output type is registered.
+Output fields cannot repeat, and unknown fields are rejected even when the output type is registered.
 
-A terminal fragment with separate display content and a link is:
+Terminal fragment:
 
 ```text
 terminal 2 {
-  output content { lang en value "Confirmed." }
+  output content { lang en content "Confirmed." }
   output url { lang en url "https://example.org/confirmation" label "Open" }
 }
 ```
 
-These declarations produce data for your application to display. They do not open the URL. The [payload reference](https://docs.execkernel.org/reference/node-terminal-payloads/) describes the emitted output fields and language selection.
+Outputs are presentation data; the engine does not navigate. See [Node and terminal payloads](https://docs.execkernel.org/reference/node-terminal-payloads/).
 
 ## Parsing, validation and export
 
-The [complete reference.flowdsl](../../examples/reference/flowdsl-syntax/reference.flowdsl) exercises graph configuration, bilingual metadata and labels, three condition forms, a temporal condition, a webhook subscription and terminal outputs. Its root `1` offers confirmation at terminal `2` or information at terminal `3`. Importing the subscription configures data only; it does not make a delivery.
+Download [reference.flowdsl](https://docs.execkernel.org/examples/reference/flowdsl-syntax/reference.flowdsl) for a complete bilingual definition including conditions, a webhook subscription and terminal outputs. Import does not send notifications.
 
-For an existing Composer project, these are the relevant operations. `$source` is the complete FlowDSL string and `$graph` is the returned graph:
+Import/export fragment (with the complete DSL string in `$source`):
 
 ```php
 use ExecKernel\Infrastructure\Importer\SchemaImporter;
@@ -177,6 +174,9 @@ The exported string preserves represented graph data and meaningful list order. 
 | Unsupported shorthand | `rule_block_required` or `invalid_context_operator` |
 | No root or multiple roots | `MissingRootException` or `MultipleRootsException` |
 | Temporal syntax inside `when time` | A TimeDSL diagnostic; see the [temporal error table](https://docs.execkernel.org/reference/timedsl-syntax/) |
-| Valid syntax with invalid graph references or parameters | Graph validation, after parsing; see [Graph validation and diagnostics](https://docs.execkernel.org/graphs/validation-diagnostics/) |
+| Valid syntax with invalid graph references or parameters | Graph validation, after parsing; see [Graph validation and diagnostics](https://docs.execkernel.org/guides/graph-tools/) |
 
-Changing `ready == true` to `ready = true` in the downloadable file yields reason `invalid_context_operator`, line `31`, column `32`. The position belongs to that exact file; edits change it. `expected` may be null or name the token/field the parser expected. Keep these coordinates with the diagnostic rather than treating every `EK-LOADER-004` as malformed JSON.
+In the downloadable fixture, changing `ready == true` to `ready = true` produces `invalid_context_operator`, line 31, column 32. `expected` is null or the expected token/field. Coordinates depend on the input.
+## Accepted aliases and legacy forms
+
+The optional output field `value` accepts a string and becomes `url` for `url`/ `redirect`, or `content` for `content`. It is ambiguous for `mixed` and custom types, so it is rejected there. Do not supply both `value` and its target field. Prefer the named canonical field.

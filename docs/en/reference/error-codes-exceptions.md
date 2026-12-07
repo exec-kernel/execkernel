@@ -3,166 +3,130 @@ title: "Error codes and exceptions"
 description: "Core error codes, exception context, SDK representations and the standalone API's explicit HTTP mappings."
 ---
 
-An ExecKernel error identifies a failed operation, but its representation depends on the interface your application uses. The core exposes domain exceptions; SDKs normalize local or remote failures; HTTP adapters choose response codes and fields. Start with the observed interface and `ek_code`/`code`, then inspect the associated context.
-
-## Core exception fields and conversion
-
-Core exceptions derive from `ExecKernel\Exception\ExecKernelException`.
-
-| Member | Contract |
-| --- | --- |
-| `ekCode: string` | Readonly ExecKernel identifier such as `EK-STATE-007`. |
-| `getMessage(): string` | Explanation supplied by the producer; do not parse it as a stable identifier. |
-| `context: array` | Readonly associated data. Fields depend on the exception and call site. |
-| `severity: string` | Readonly severity; explicit value, catalogue default or family fallback. |
-| `hint: ?string` | Optional readonly recovery hint. |
-| `httpStatus(): int` / `getCode()` | The exception's integer status, default `400` unless overridden. It is not `ekCode` and does not dictate every adapter's HTTP mapping. |
-
-The severity vocabulary is `INFO`, `WARNING`, `RULE_FAILURE`, `BLOCKER` and `FATAL`. Severity describes the domain classification; it does not prescribe a retry, process exit or universal HTTP status.
-
-`ExecKernel::toErrorResponse` converts a core exception to `{"error": …}` with `ek_code`, `message`, `severity`, `context`, `hint` and a Unix `timestamp`. It also emits error observations. For example, a `SessionNotFoundException('session-ref')` converted at timestamp `1700000000` yields:
-
-```json
-{
-  "error": {
-    "ek_code": "EK-SESSION-001",
-    "message": "Session not found.",
-    "severity": "BLOCKER",
-    "context": {"session_id": "session-ref"},
-    "hint": null,
-    "timestamp": 1700000000
-  }
-}
-```
-
-The message remains the core's supplied text. For an unrelated `Throwable`, this conversion uses `EK-INT-999`, severity `FATAL` and the exception class in context, with a generic message.
-
-`ExceptionFactory::fromCode(string $code, array $context = []): ExecKernelException` and `fromArray(array $data): ExecKernelException` reconstruct errors. A concrete exception is used only when it can preserve the supplied code, message, metadata and context faithfully; otherwise the result is `GenericExecKernelException`. Code aliases `ek_code`, `ekCode` and `code` must agree when present in a wire envelope. Invalid or conflicting wire codes fall back to `EK-SYS-001` in this factory.
-
-Constructor and configuration failures can also be ordinary PHP `InvalidArgumentException`, `TypeError` or `ValueError`. They do not acquire a domain code merely because they occur during integration.
+Match on the stable EK code, not diagnostic message text. Core uses `ekCode`/`ek_code`; the standalone API uses `error.code`; SDK representations are specified below.
 
 ## Central catalogue
 
-The tables below cover the entries in `ErrorCatalog::get()`. Meanings describe their default catalogue interpretation, and the associated types identify constructors using those codes. A code is not necessarily unique to one class or producer; additional validation uses and context distinctions follow the tables.
+All 87 catalogue codes, with a starting point for diagnosis. Some codes have multiple producers: inspect the associated context and do not infer a safe retry from the code alone.
 
-Download the [catalogue and exception index](https://docs.execkernel.org/examples/reference/error-codes-exceptions.json) for exact default messages and a searchable class index. Catalogue presence alone does not mean every adapter can emit or reconstruct a dedicated class for that code.
+Download the [machine-readable catalogue and exception index](https://docs.execkernel.org/examples/reference/error-codes-exceptions.json) for exact default messages and class names. A catalogue entry does not imply a dedicated class in every adapter.
 
 ### Graph validation and import
 
-| Code | Meaning | Severity | Associated exception types |
+| Code | Meaning and what to check | Severity | Exception types |
 | --- | --- | --- | --- |
-| `EK-VALID-001` | General validation failure. | `FATAL` | `EmptyGraphException`, `FlowConfigurationException`, `GraphValidationException`, `InvalidMetadataException`, `InvalidNodeTypeException` |
-| `EK-VALID-002` | Inconsistent graph structure. | `FATAL` | `InconsistentGraphException` |
-| `EK-VALID-003` | Strict validation requirements not met. | `FATAL` | `StrictValidationException` |
-| `EK-GRAPH-001` | Missing root node. | `FATAL` | `MissingRootError`, `MissingRootException` |
-| `EK-GRAPH-002` | Multiple root nodes. | `FATAL` | `MultipleRootsException` |
-| `EK-GRAPH-003` | Duplicate node identifier. | `FATAL` | `DuplicateNodeIdException` |
-| `EK-GRAPH-004` | Duplicate edge identifier. | `FATAL` | `DuplicateEdgeIdException` |
-| `EK-GRAPH-005` | Duplicate connection between nodes. | `FATAL` | `DuplicateEdgeException` |
-| `EK-GRAPH-006` | Edge references a missing node. | `FATAL` | `BrokenReferenceException` |
-| `EK-GRAPH-007` | Terminal node has outgoing edges. | `FATAL` | `TerminalNodeHasEdgesException` |
-| `EK-GRAPH-008` | Node is unreachable from the root. | `FATAL` | `UnreachableNodeException` |
-| `EK-GRAPH-060` | Graph or DSL version incompatible with the engine. | `FATAL` | `VersionCompatibilityException` |
-| `EK-IMPORT-001` | Schema node lacks a valid ID. | `FATAL` | `ImporterMissingNodeIdException` |
-| `EK-IMPORT-002` | Schema edge references a missing node. | `FATAL` | `ImporterBrokenEdgeReferenceException`, `UnknownNodeError` |
-| `EK-IMPORT-003` | Unsupported schema rule type. | `FATAL` | `ImporterUnsupportedRuleException` |
-| `EK-IMPORT-004` | Invalid schema terminal output. | `FATAL` | `ImporterInvalidTerminalOutputException`, `InvalidTerminalError` |
-| `EK-IMPORT-005` | Malformed JSON schema input. | `FATAL` | `ImporterMalformedSchemaException` |
+| `EK-VALID-001` | General validation failure. **Check:** Inspect the validation message and context; validate the full definition before loading. | `FATAL` | `EmptyGraphException`, `FlowConfigurationException`, `GraphValidationException`, `InvalidMetadataException`, `InvalidNodeTypeException` |
+| `EK-VALID-002` | Inconsistent graph structure. **Check:** Check node/edge references, terminal reachability and graph structure. | `FATAL` | `InconsistentGraphException` |
+| `EK-VALID-003` | Strict validation requirements not met. **Check:** Correct strict-mode diagnostics rather than disabling validation. | `FATAL` | `StrictValidationException` |
+| `EK-GRAPH-001` | Missing root node. **Check:** Declare one existing nonterminal root. | `FATAL` | `MissingRootError`, `MissingRootException` |
+| `EK-GRAPH-002` | Multiple root nodes. **Check:** Keep exactly one root declaration. | `FATAL` | `MultipleRootsException` |
+| `EK-GRAPH-003` | Duplicate node identifier. **Check:** Check node IDs for uniqueness and valid integer values. | `FATAL` | `DuplicateNodeIdException` |
+| `EK-GRAPH-004` | Duplicate edge identifier. **Check:** Check edge IDs for uniqueness and valid integer values. | `FATAL` | `DuplicateEdgeIdException` |
+| `EK-GRAPH-005` | Duplicate connection between nodes. **Check:** Remove duplicate connections with the same origin and destination. | `FATAL` | `DuplicateEdgeException` |
+| `EK-GRAPH-006` | Edge references a missing node. **Check:** Ensure both endpoint IDs exist in the definition. | `FATAL` | `BrokenReferenceException` |
+| `EK-GRAPH-007` | Terminal node has outgoing edges. **Check:** Remove outgoing edges from the terminal node or change its type. | `FATAL` | `TerminalNodeHasEdgesException` |
+| `EK-GRAPH-008` | Node is unreachable from the root. **Check:** Connect the reported node to a path from the root, or remove it. | `FATAL` | `UnreachableNodeException` |
+| `EK-GRAPH-060` | Graph or DSL version incompatible with the engine. **Check:** Compare graph, DSL and session revision assertions with the configured version policy. | `FATAL` | `VersionCompatibilityException` |
+| `EK-IMPORT-001` | Schema node lacks a valid ID. **Check:** Supply a valid integer ID for each node. | `FATAL` | `ImporterMissingNodeIdException` |
+| `EK-IMPORT-002` | Schema edge references a missing node. **Check:** Correct edge endpoints that reference absent nodes. | `FATAL` | `ImporterBrokenEdgeReferenceException`, `UnknownNodeError` |
+| `EK-IMPORT-003` | Unsupported schema rule type. **Check:** Check the input rule name and its supported import form or registered extension. | `FATAL` | `ImporterUnsupportedRuleException` |
+| `EK-IMPORT-004` | Invalid schema terminal output. **Check:** Check terminal IDs, output types and required fields. | `FATAL` | `ImporterInvalidTerminalOutputException`, `InvalidTerminalError` |
+| `EK-IMPORT-005` | Malformed JSON schema input. **Check:** Read the reason and field; correct malformed records, mixed representations or conflicting aliases. | `FATAL` | `ImporterMalformedSchemaException` |
 
 ### Loading, presentation and outputs
 
-| Code | Meaning | Severity | Associated exception types |
+| Code | Meaning and what to check | Severity | Exception types |
 | --- | --- | --- | --- |
-| `EK-META-001` | Duplicate metadata for a node and language. | `WARNING` | `DuplicateMetadataException` |
-| `EK-META-002` | Duplicate label for an edge and language. | `WARNING` | `DuplicateLabelException` |
-| `EK-META-003` | Unrecognized language. | `WARNING` | `UnknownLanguageException` |
-| `EK-META-004` | Required metadata or label unavailable. | `WARNING` | `MissingLabelException`, `MissingMetadataException`, `NodeMetadataMissingException` |
-| `EK-WARN-033` | Deprecated import/export element. | `WARNING` | Catalogue entry |
-| `EK-OUTPUT-001` | Outputs attached to a nonterminal node. | `FATAL` | `NonTerminalOutputException` |
-| `EK-OUTPUT-002` | Invalid or missing output. | `FATAL` | `InvalidOutputException`, `InvalidOutputFormatException`, `MissingOutputException` |
-| `EK-LOADER-001` | Invalid ArrayGraphLoader input. | `FATAL` | `LoaderInvalidArrayException` |
-| `EK-LOADER-002` | SQL loader query failure. | `FATAL` | `SqlLoaderQueryException` |
-| `EK-LOADER-003` | Broken or incompatible SQL schema. | `FATAL` | `BrokenSqlSchemaException` |
-| `EK-LOADER-004` | Importer or DSL parsing failure. | `FATAL` | `ImporterParseException`, `MermaidSyntaxError` |
+| `EK-META-001` | Duplicate metadata for a node and language. **Check:** Keep one metadata record per node and language. | `WARNING` | `DuplicateMetadataException` |
+| `EK-META-002` | Duplicate label for an edge and language. **Check:** Keep one label per edge and language. | `WARNING` | `DuplicateLabelException` |
+| `EK-META-003` | Unrecognized language. **Check:** Check the requested language against the graph and security policy. | `WARNING` | `UnknownLanguageException` |
+| `EK-META-004` | Required metadata or label unavailable. **Check:** Supply the required title or label for the default language. | `WARNING` | `MissingLabelException`, `MissingMetadataException`, `NodeMetadataMissingException` |
+| `EK-WARN-033` | Deprecated import/export element. **Check:** Read the warning and replace the deprecated element or correct the compatibility declaration. | `WARNING` | Catalogue entry |
+| `EK-OUTPUT-001` | Outputs attached to a nonterminal node. **Check:** Attach outputs only to terminal nodes. | `FATAL` | `NonTerminalOutputException` |
+| `EK-OUTPUT-002` | Invalid or missing output. **Check:** Check the output type, required content/URL and validator result. | `FATAL` | `InvalidOutputException`, `InvalidOutputFormatException`, `MissingOutputException` |
+| `EK-LOADER-001` | Invalid ArrayGraphLoader input. **Check:** Check that the loader receives the required array representation. | `FATAL` | `LoaderInvalidArrayException` |
+| `EK-LOADER-002` | SQL loader query failure. **Check:** Check the PDO connection, query error and repository configuration. | `FATAL` | `SqlLoaderQueryException` |
+| `EK-LOADER-003` | Broken or incompatible SQL schema. **Check:** Compare the actual SQL schema with the required graph tables. | `FATAL` | `BrokenSqlSchemaException` |
+| `EK-LOADER-004` | Importer or DSL parsing failure. **Check:** Inspect format, reason and line/column when available; correct the JSON or DSL input. | `FATAL` | `ImporterParseException`, `MermaidSyntaxError` |
 
 ### Rules and time syntax
 
-| Code | Meaning | Severity | Associated exception types |
+| Code | Meaning and what to check | Severity | Exception types |
 | --- | --- | --- | --- |
-| `EK-RULE-001` | Unknown rule type. | `RULE_FAILURE` | `UnknownRuleTypeException` |
-| `EK-RULE-002` | Malformed rule. | `RULE_FAILURE` | `InvalidRuleFormatException` |
-| `EK-RULE-003` | Edge conditions are not satisfied. | `BLOCKER` | `ConditionEvaluationException`, `EdgeConditionBlockedException` |
-| `EK-RULE-004` | Condition references a missing edge; also used by a rule evaluation timeout. | `RULE_FAILURE` | `BrokenConditionReferenceException`, `RuleEvaluationTimeoutException` |
-| `EK-RULE-006` | Rule circuit breaker is open. | `RULE_FAILURE` | `RuleCircuitOpenException` |
-| `EK-RULE-021` | Sandbox execution failure. | `RULE_FAILURE` | `SandboxRuntimeException` |
-| `EK-RULE-022` | Invalid sandbox return value. | `RULE_FAILURE` | `SandboxInvalidReturnException` |
-| `EK-FATAL-003` | Sandbox unavailable. | `FATAL` | `SandboxDriverUnavailableException` |
-| `EK-DSL-001` | Invalid TimeDSL syntax. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-002` | Invalid TimeDSL block header. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-003` | Unclosed TimeDSL block. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-004` | Cron mixed with temporal-window rules. | `RULE_FAILURE` | Catalogue entry |
-| `EK-DSL-005` | Additional rules attached to cron. | `RULE_FAILURE` | Catalogue entry |
-| `EK-DSL-006` | Invalid TimeDSL date range. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-007` | Invalid TimeDSL time range. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-008` | Invalid TimeDSL weekday. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-009` | Invalid TimeDSL session-age range. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-010` | Unknown TimeDSL expression. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-011` | Invalid TimeDSL date. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-012` | Invalid TimeDSL time. | `RULE_FAILURE` | `TimeDslException` |
-| `EK-DSL-013` | Unknown TimeDSL edge. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-RULE-001` | Unknown rule type. **Check:** Use a registered evaluator rule name, not an import-only alias. | `RULE_FAILURE` | `UnknownRuleTypeException` |
+| `EK-RULE-002` | Malformed rule. **Check:** Check the reported rule, field and reason against its parameter contract. | `RULE_FAILURE` | `InvalidRuleFormatException` |
+| `EK-RULE-003` | Edge conditions are not satisfied. **Check:** Inspect condition results and current context/history; select an available alternative. | `BLOCKER` | `ConditionEvaluationException`, `EdgeConditionBlockedException` |
+| `EK-RULE-004` | Condition references a missing edge; also used by a rule evaluation timeout. **Check:** Distinguish a missing edge reference from an elapsed-time overrun using exception context. | `RULE_FAILURE` | `BrokenConditionReferenceException`, `RuleEvaluationTimeoutException` |
+| `EK-RULE-006` | Rule circuit breaker is open. **Check:** Inspect repeated handler failures and its circuit recovery policy; fix the failing handler. | `RULE_FAILURE` | `RuleCircuitOpenException` |
+| `EK-RULE-021` | Sandbox execution failure. **Check:** Inspect the sandbox failure and driver configuration; correct the handler or execution environment. | `RULE_FAILURE` | `SandboxRuntimeException` |
+| `EK-RULE-022` | Invalid sandbox return value. **Check:** Make the handler return the required boolean result. | `RULE_FAILURE` | `SandboxInvalidReturnException` |
+| `EK-FATAL-003` | Sandbox unavailable. **Check:** Configure a supported sandbox driver before executing custom handlers. | `FATAL` | `SandboxDriverUnavailableException` |
+| `EK-DSL-001` | Invalid TimeDSL syntax. **Check:** Read the parser reason and correct the temporal clause syntax. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-002` | Invalid TimeDSL block header. **Check:** Use a valid time-block header for the intended edge. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-003` | Unclosed TimeDSL block. **Check:** Close the time block with the required delimiter. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-004` | Cron mixed with temporal-window rules. **Check:** Use cron separately from incompatible temporal-window clauses. | `RULE_FAILURE` | Catalogue entry |
+| `EK-DSL-005` | Additional rules attached to cron. **Check:** Remove incompatible additional rules from the cron declaration. | `RULE_FAILURE` | Catalogue entry |
+| `EK-DSL-006` | Invalid TimeDSL date range. **Check:** Check calendar dates and the order of the bounds. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-007` | Invalid TimeDSL time range. **Check:** Check the clock-literal syntax and supported range form. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-008` | Invalid TimeDSL weekday. **Check:** Use supported weekday abbreviations. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-009` | Invalid TimeDSL session-age range. **Check:** Use nonnegative integer second bounds in the correct order. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-010` | Unknown TimeDSL expression. **Check:** Use a supported TimeDSL clause. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-011` | Invalid TimeDSL date. **Check:** Correct the date literal and calendar value. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-012` | Invalid TimeDSL time. **Check:** Correct the time literal and clock value. | `RULE_FAILURE` | `TimeDslException` |
+| `EK-DSL-013` | Unknown TimeDSL edge. **Check:** Check that the referenced edge exists. | `RULE_FAILURE` | `TimeDslException` |
 
 ### Navigation, sessions and persistence
 
-| Code | Meaning | Severity | Associated exception types |
+| Code | Meaning and what to check | Severity | Exception types |
 | --- | --- | --- | --- |
-| `EK-CYCLE-002` | Direct self-loop. | `BLOCKER` | `DirectCycleException` |
-| `EK-CYCLE-003` | Risk of an infinite loop. | `BLOCKER` | `InfiniteLoopRiskException` |
-| `EK-SELECT-001` | Invalid edge selection for the current state. | `BLOCKER` | `EdgeNotAllowedException`, `EdgeNotFoundException`, `InvalidEdgeSelectionException` |
-| `EK-SELECT-002` | Invalid destination node. | `BLOCKER` | `InvalidNodeSelectionException`, `NodeNotFoundException` |
-| `EK-SELECT-003` | No edge selected. | `BLOCKER` | `MissingSelectionException` |
-| `EK-CYCLE-001` | Edge already used in this session. | `BLOCKER` | `EdgeReuseException` |
-| `EK-SESSION-001` | Session not found. | `BLOCKER` | `SessionNotFoundException` |
-| `EK-SESSION-002` | Invalid or corrupt session state. | `FATAL` | `InvalidSessionStateException`, `SessionStateCorruptedException` |
-| `EK-SESSION-003` | Context key unavailable. | `BLOCKER` | `ContextAccessException`, `ContextKeyMissingException` |
-| `EK-STATE-004` | Cannot continue from a terminal node. | `BLOCKER` | `TerminalNodeTransitionException` |
-| `EK-STATE-007` | Session persistence conflict. | `BLOCKER` | `SessionPersistenceConflictException` |
-| `EK-LOCK-001` | Session lock could not be acquired. | `BLOCKER` | `SessionLockNotAcquiredException` |
-| `EK-RACE-001` | Concurrent navigation detected. | `BLOCKER` | `ConcurrentNavigationException` |
+| `EK-CYCLE-002` | Direct self-loop. **Check:** Remove the edge that connects a node to itself. | `BLOCKER` | `DirectCycleException` |
+| `EK-CYCLE-003` | Risk of an infinite loop. **Check:** Review the graph pattern and ensure there is a usable route to a terminal. | `BLOCKER` | `InfiniteLoopRiskException` |
+| `EK-SELECT-001` | Invalid edge selection for the current state. **Check:** Refresh the current session payload and select an existing outgoing edge. | `BLOCKER` | `EdgeNotAllowedException`, `EdgeNotFoundException`, `InvalidEdgeSelectionException` |
+| `EK-SELECT-002` | Invalid destination node. **Check:** Verify the destination node against the graph revision used by the session. | `BLOCKER` | `InvalidNodeSelectionException`, `NodeNotFoundException` |
+| `EK-SELECT-003` | No edge selected. **Check:** Supply the selected edge ID. | `BLOCKER` | `MissingSelectionException` |
+| `EK-CYCLE-001` | Edge already used in this session. **Check:** Inspect used-edge history and choose another available edge; do not erase history. | `BLOCKER` | `EdgeReuseException` |
+| `EK-SESSION-001` | Session not found. **Check:** Check session ID, environment and store expiry/deletion; start a new session only when appropriate. | `BLOCKER` | `SessionNotFoundException` |
+| `EK-SESSION-002` | Invalid or corrupt session state. **Check:** Inspect the state reason, identity, node, history and timestamps before reconstruction. | `FATAL` | `InvalidSessionStateException`, `SessionStateCorruptedException` |
+| `EK-SESSION-003` | Context key unavailable. **Check:** Provide the required validated context value or handle its absence. | `BLOCKER` | `ContextAccessException`, `ContextKeyMissingException` |
+| `EK-STATE-004` | Cannot continue from a terminal node. **Check:** Return the terminal result instead of choosing another edge. | `BLOCKER` | `TerminalNodeTransitionException` |
+| `EK-STATE-007` | Session persistence conflict. **Check:** Reload the confirmed session after the write conflict before deciding whether to repeat the choice. | `BLOCKER` | `SessionPersistenceConflictException` |
+| `EK-LOCK-001` | Session lock could not be acquired. **Check:** Inspect lock ownership and provider availability; recover the confirmed session before retrying. | `BLOCKER` | `SessionLockNotAcquiredException` |
+| `EK-RACE-001` | Concurrent navigation detected. **Check:** Load the latest state and resolve competing requests before selecting again. | `BLOCKER` | `ConcurrentNavigationException` |
 
 ### Security and performance
 
-| Code | Meaning | Severity | Associated exception types |
+| Code | Meaning and what to check | Severity | Exception types |
 | --- | --- | --- | --- |
-| `EK-PERF-001` | Engine operation or navigation duration exceeded. | `BLOCKER` | `NavigationTimeExceededException`, `NodeExecutionTimeExceededException` |
-| `EK-PERF-002` | Custom rule duration exceeded. | `BLOCKER` | `UserRuleTooSlowException` |
-| `EK-PERF-003` | Payload size or context entry limit exceeded. | `BLOCKER` | `ContextLimitExceededException`, `PayloadTooLargeException` |
-| `EK-SEC-NAV-001` | Invalid edge for the current node. | `BLOCKER` | `InvalidEdgeException` |
-| `EK-SEC-NAV-002` | Edge blocked by its conditions. | `BLOCKER` | `ForbiddenEdgeException` |
-| `EK-SEC-CYC-001` | Repeated edge in the session. | `BLOCKER` | `CycleBreakerViolationException` |
-| `EK-SEC-CON-001` | Invalid or failed rule. | `RULE_FAILURE` | `RuleFailureException` |
-| `EK-SEC-CTX-001` | Invalid or prohibited context key. | `BLOCKER` | `InvalidContextKeyException` |
-| `EK-SEC-LOD-001` | Invalid or corrupt graph structure. | `FATAL` | `InvalidGraphStructureException` |
-| `EK-SEC-SES-001` | Session integrity failure. | `BLOCKER` | `SessionIntegrityException` |
-| `EK-SEC-POL-001` | Edge prohibited by security policy. | `BLOCKER` | `ForbiddenEdgePolicyException` |
-| `EK-SEC-POL-002` | Maximum traversal depth exceeded. | `BLOCKER` | `MaxDepthExceededException` |
-| `EK-SEC-POL-003` | Transition frequency limit exceeded. | `BLOCKER` | `TransitionRateLimitExceededException` |
-| `EK-SEC-POL-004` | Session-state size limit exceeded. | `BLOCKER` | `SessionStateSizeExceededException` |
+| `EK-PERF-001` | Engine operation or navigation duration exceeded. **Check:** Inspect measured duration and configured navigation/operation budget; investigate slow work. | `BLOCKER` | `NavigationTimeExceededException`, `NodeExecutionTimeExceededException` |
+| `EK-PERF-002` | Custom rule duration exceeded. **Check:** Inspect the custom-rule duration and configured budget; optimize or configure it appropriately. | `BLOCKER` | `UserRuleTooSlowException` |
+| `EK-PERF-003` | Payload size or context entry limit exceeded. **Check:** Inspect payload type, size/entries and limit; reduce unnecessary payload or context data. | `BLOCKER` | `ContextLimitExceededException`, `PayloadTooLargeException` |
+| `EK-SEC-NAV-001` | Invalid edge for the current node. **Check:** Check the selected edge against the current node and graph. | `BLOCKER` | `InvalidEdgeException` |
+| `EK-SEC-NAV-002` | Edge blocked by its conditions. **Check:** Inspect rule, reason and underlying error code; distinguish false conditions from execution failures. | `BLOCKER` | `ForbiddenEdgeException` |
+| `EK-SEC-CYC-001` | Repeated edge in the session. **Check:** Check used-edge history and select an available alternative without resetting the history. | `BLOCKER` | `CycleBreakerViolationException` |
+| `EK-SEC-CON-001` | Invalid or failed rule. **Check:** Inspect the failed rule and underlying evaluation error; fix the rule or its inputs. | `RULE_FAILURE` | `RuleFailureException` |
+| `EK-SEC-CTX-001` | Invalid or prohibited context key. **Check:** Check invalid keys against reserved names, whitelist and regex policy. | `BLOCKER` | `InvalidContextKeyException` |
+| `EK-SEC-LOD-001` | Invalid or corrupt graph structure. **Check:** Inspect the underlying validation code and correct the graph before loading. | `FATAL` | `InvalidGraphStructureException` |
+| `EK-SEC-SES-001` | Session integrity failure. **Check:** Verify state/signature pairing, session ID and integrity key configuration before reuse. | `BLOCKER` | `SessionIntegrityException` |
+| `EK-SEC-POL-001` | Edge prohibited by security policy. **Check:** Check whether the requested edge is permitted by the application policy. | `BLOCKER` | `ForbiddenEdgePolicyException` |
+| `EK-SEC-POL-002` | Maximum traversal depth exceeded. **Check:** Inspect current traversal depth and the configured maximum; use an appropriate allowed route. | `BLOCKER` | `MaxDepthExceededException` |
+| `EK-SEC-POL-003` | Transition frequency limit exceeded. **Check:** Respect the configured transition-frequency limit before another choice. | `BLOCKER` | `TransitionRateLimitExceededException` |
+| `EK-SEC-POL-004` | Session-state size limit exceeded. **Check:** Inspect the configured state-size limit and reduce unnecessary state data. | `BLOCKER` | `SessionStateSizeExceededException` |
 
 ### API, replay, versioning and system
 
-| Code | Meaning | Severity | Associated exception types |
+| Code | Meaning and what to check | Severity | Exception types |
 | --- | --- | --- | --- |
-| `EK-API-001` | Invalid request. | `BLOCKER` | `InvalidFlowIdException`, `MalformedRequestException` |
-| `EK-API-002` | Missing required parameter. | `BLOCKER` | `MissingParameterException` |
-| `EK-API-003` | Unauthorized request. | `BLOCKER` | `UnauthorizedException` |
-| `EK-API-004` | Flow not found. | `BLOCKER` | `FlowNotFoundException`, `MissingFlowException` |
-| `EK-REPLAY-001` | Incomplete or inconsistent session data for replay. | `BLOCKER` | `ReplayMissingSessionDataException` |
-| `EK-REPLAY-002` | Incompatible replay engine version. | `BLOCKER` | `ReplayIncompatibleEngineVersionException` |
-| `EK-REPLAY-003` | Nondeterministic rule encountered during replay. | `RULE_FAILURE` | `ReplayNonDeterministicRuleException` |
-| `EK-VERSION-100` | Incompatible SDK/API declaration. | `BLOCKER` | `SdkApiCompatibilityException` |
-| `EK-SYS-001` | Unexpected error. | `FATAL` | `UnexpectedException` |
-| `EK-SYS-002` | External dependency failure. | `FATAL` | `DependencyFailureException` |
-| `EK-SYS-003` | Serialization failure. | `FATAL` | `SerializationException` |
+| `EK-API-001` | Invalid request. **Check:** Check the request shape, field types and identity selectors for the actual HTTP surface. | `BLOCKER` | `InvalidFlowIdException`, `MalformedRequestException` |
+| `EK-API-002` | Missing required parameter. **Check:** Supply the missing required field. | `BLOCKER` | `MissingParameterException` |
+| `EK-API-003` | Unauthorized request. **Check:** Check the configured access policy and credentials; do not expose secrets. | `BLOCKER` | `UnauthorizedException` |
+| `EK-API-004` | Flow not found. **Check:** Check the graph identity and configured catalogue. | `BLOCKER` | `FlowNotFoundException`, `MissingFlowException` |
+| `EK-REPLAY-001` | Incomplete or inconsistent session data for replay. **Check:** Verify complete evidence, identity, window selectors and the no-effects requirement. | `BLOCKER` | `ReplayMissingSessionDataException` |
+| `EK-REPLAY-002` | Incompatible replay engine version. **Check:** Compare recorded and requested engine compatibility versions. | `BLOCKER` | `ReplayIncompatibleEngineVersionException` |
+| `EK-REPLAY-003` | Nondeterministic rule encountered during replay. **Check:** Use a deterministic supported rule for reevaluation or strict reconstruction of recorded evidence. | `RULE_FAILURE` | `ReplayNonDeterministicRuleException` |
+| `EK-VERSION-100` | Incompatible SDK/API declaration. **Check:** Check both declared SDK/API versions against the supported policy matrix. | `BLOCKER` | `SdkApiCompatibilityException` |
+| `EK-SYS-001` | Unexpected error. **Check:** Use the trace ID and diagnostic logs to investigate; do not assume an uncertain write failed. | `FATAL` | `UnexpectedException` |
+| `EK-SYS-002` | External dependency failure. **Check:** Check the failing dependency and reconcile any unconfirmed persistence before retrying. | `FATAL` | `DependencyFailureException` |
+| `EK-SYS-003` | Serialization failure. **Check:** Check the serialized data, encoding and expected response shape. | `FATAL` | `SerializationException` |
 
 ## Additional producer codes and overlapping meanings
 
@@ -214,12 +178,48 @@ Other constructors and parsers add these codes outside the central catalogue:
 | Invalid state | `reason` and field-specific data | [State serialization](https://docs.execkernel.org/reference/session-state-serialization/). |
 | Malformed rule | `rule`, `field`, `reason` where supplied | [Rule parameters](https://docs.execkernel.org/reference/rules-condition-parameters/). |
 | Blocked navigation | `ForbiddenEdgeException`: `edge_id`; optional `rule`, `reason`, `blocked_ek_code` and `details` | The outer code is `EK-SEC-NAV-002`; the underlying condition code can differ. |
-| Persistence conflict | `session_id`; optional `expected_hash` and `actual_hash` | [Concurrency and revisions](https://docs.execkernel.org/state/concurrency-revisions/). |
+| Persistence conflict | `session_id`; optional `expected_hash` and `actual_hash` | [Concurrency and revisions](https://docs.execkernel.org/guides/concurrency/). |
 | Lock unavailable | `session_id`; optional `lock_key` and `ttl_seconds` | Lock-provider state; a later retry is an application decision. |
 | Integrity failure | `reason` and producer-supplied data | Verify the persisted representation and key configuration before reuse. |
 | Replay failure | `reason`, `expected_version`/`actual_version` or `rule_type` | [State export and replay](https://docs.execkernel.org/reference/state-export-replay/). |
 
 These are available diagnostic fields, not a closed schema guaranteed on every wire error. A remote adapter may intentionally omit domain context.
+
+## Core exception fields and conversion
+
+Core exceptions derive from `ExecKernel\Exception\ExecKernelException`.
+
+| Member | Contract |
+| --- | --- |
+| `ekCode: string` | Readonly ExecKernel identifier such as `EK-STATE-007`. |
+| `getMessage(): string` | Explanation supplied by the producer; do not parse it as a stable identifier. |
+| `context: array` | Readonly associated data. Fields depend on the exception and call site. |
+| `severity: string` | Readonly severity; explicit value, catalogue default or family fallback. |
+| `hint: ?string` | Optional readonly recovery hint. |
+| `httpStatus(): int` / `getCode()` | The exception's integer status, default `400` unless overridden. It is not `ekCode` and does not dictate every adapter's HTTP mapping. |
+
+Severity: `INFO`, `WARNING`, `RULE_FAILURE`, `BLOCKER`, `FATAL`. Not a universal HTTP status, retry or process-exit policy.
+
+`ExecKernel::toErrorResponse` converts a core exception to `{"error": …}` with `ek_code`, `message`, `severity`, `context`, `hint` and a Unix `timestamp`. It also emits error observations. For example, a `SessionNotFoundException('session-ref')` converted at timestamp `1700000000` yields:
+
+```json
+{
+  "error": {
+    "ek_code": "EK-SESSION-001",
+    "message": "Session not found.",
+    "severity": "BLOCKER",
+    "context": {"session_id": "session-ref"},
+    "hint": null,
+    "timestamp": 1700000000
+  }
+}
+```
+
+Unrelated Throwable conversion: `EK-INT-999`, FATAL, exception class in context, generic message.
+
+`ExceptionFactory::fromCode(string $code, array $context = []): ExecKernelException` and `fromArray(array $data): ExecKernelException` reconstruct errors. A concrete exception is used only when it can preserve the supplied code, message, metadata and context faithfully; otherwise the result is `GenericExecKernelException`. Code aliases `ek_code`, `ekCode` and `code` must agree when present in a wire envelope. Invalid or conflicting wire codes fall back to `EK-SYS-001` in this factory.
+
+Ordinary PHP `InvalidArgumentException`, `TypeError`, `ValueError` are not automatically domain errors.
 
 ## Standalone API mappings
 
@@ -238,7 +238,7 @@ The standalone API has an explicit exception mapper. Its ordinary mapped respons
 }
 ```
 
-This illustrates a missing or expired session. The actual request supplies or receives its trace identifier. The mapper emits fixed public messages and does not forward arbitrary core context.
+Example missing session (404); explicit engine expiry is 410. Trace ID correlates the request. Mapper uses fixed public messages and omits arbitrary Core context.
 
 | Observed API code | HTTP status | Mapped condition |
 | --- | --- | --- |
@@ -262,7 +262,7 @@ This illustrates a missing or expired session. The actual request supplies or re
 
 Nginx uses `EK-RATE-429` for ingress request limits, with only `http` and `trace_id` in the error details. The engine returns `EK-SEC-POL-003` when its optional transition-frequency policy rejects a choice.
 
-The standalone mapper preserves known safe domain codes and uses fixed public messages; it never serializes the underlying exception context. Unknown or internal failures return a generic server error. The Core HTTP middleware has a separate response envelope and shares the known status mapping.
+Known safe codes use fixed public messages; unknown/internal errors are generic. Core HTTP has its own envelope with shared known status mapping.
 
 ## SDK representations and transport failures
 
@@ -278,6 +278,6 @@ JavaScript `ExecKernelError` exposes `ekCode`, `type`, `context`, optional `seve
 | Invalid JSON on a successful HTTP response | `EK-SYS-003`. |
 | Invalid JSON on HTTP `300` or greater | `EK-EXTERNAL-000`. |
 
-The SDK does not infer a universally safe retry from these names. See the [PHP SDK](https://docs.execkernel.org/reference/php-sdk/), [JavaScript SDK](https://docs.execkernel.org/reference/javascript-sdk/) and [diagnostic guide](https://docs.execkernel.org/production/debugging-troubleshooting/) for the corresponding transport and recovery boundaries.
+Retry eligibility is transport- and operation-specific. See [PHP SDK](https://docs.execkernel.org/reference/php-sdk/), [JavaScript SDK](https://docs.execkernel.org/reference/javascript-sdk/), [Errors and recovery](https://docs.execkernel.org/guides/errors/).
 
-Extension constructors, plugin registration and user-provided adapters may propagate ordinary exceptions or caller-defined codes. The catalogue does not impose a new code on an arbitrary application failure.
+Extensions may propagate ordinary exceptions or caller-defined codes; no universal catalogue code is imposed.
