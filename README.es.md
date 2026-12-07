@@ -1,16 +1,20 @@
-# ExecKernel
+<img src="https://execkernel.org/favicon.svg" alt="Logo de ExecKernel" width="64" height="64">
 
-[English](README.md)
+# ExecKernel
 
 **Un motor determinista de ejecución de flujos basado en grafos para PHP.**
 
-Define flujos mediante grafos, controla la navegación con reglas contextuales y temporales, y conserva el estado de ejecución entre interacciones.
+[Web](https://execkernel.org/es/) · [Documentación](https://docs.execkernel.org/es/) · [Showcase interactivo](https://showcase.execkernel.org/?lang=es) · [English](README.md)
 
-ExecKernel es una librería de ejecución integrable, no un editor visual ni una plataforma de automatización. Utilízala para construir procesos guiados, árboles de decisión, comprobaciones de elegibilidad y flujos de aplicaciones con estado.
+Define un proceso como un grafo en lugar de repartir sus pasos y reglas entre los controladores de tu aplicación. ExecKernel evalúa qué transiciones están disponibles, valida la transición solicitada y conserva el estado de cada ejecución.
 
-## Un pequeño ejemplo
+Utilízalo para construir procesos guiados, árboles de decisión, comprobaciones de elegibilidad, asistentes de soporte y flujos de aplicaciones con estado. Integra el motor en PHP o ejecútalo como un servicio HTTP al que puedes acceder desde PHP, JavaScript o TypeScript.
 
-El motor evalúa las transiciones según el contexto de la sesión. Tu aplicación elige una transición disponible; el motor la valida y devuelve el siguiente estado.
+## Cómo funciona
+
+Un **nodo** representa un paso o un resultado; una **arista** representa una posible transición. Las condiciones de las aristas determinan qué opciones están disponibles. Cada **sesión** conserva el paso actual y el recorrido realizado.
+
+Por ejemplo, una comprobación de elegibilidad se bifurca según la edad proporcionada por tu aplicación:
 
 ```mermaid
 flowchart TD
@@ -18,52 +22,83 @@ flowchart TD
     A -->|"age < 18"| C["No elegible"]
 ```
 
+Con el mismo grafo, estado, entradas, tiempo y comportamiento de las reglas, el motor toma la misma decisión. Tu aplicación elige una arista disponible; el motor vuelve a comprobarla antes de cambiar el estado.
+
 ## Inicio rápido
 
-Requisitos: PHP 8.2 o posterior dentro de la serie PHP 8 y Composer.
+Requisitos: PHP 8.2 o posterior dentro de la serie PHP 8 y Composer. Para la ejecución local no necesitas un servidor HTTP.
 
-Instala el paquete PHP en tu aplicación:
+Desde un directorio de proyecto nuevo y vacío, instala el paquete y copia el ejemplo de elegibilidad incluido:
 
 ```bash
 composer require execkernel/execkernel
+mkdir -p examples
+cp vendor/execkernel/execkernel/examples/eligibility.php examples/
+cp vendor/execkernel/execkernel/examples/eligibility.json examples/
+vendor/bin/execkernel validate examples/eligibility.json
 ```
 
-Para ejecutar el ejemplo incluido desde una copia de este repositorio:
+Ejecútalo con distintas edades e idiomas:
 
 ```bash
-composer install
 php examples/eligibility.php 21 es
 # Elegible
 php examples/eligibility.php 17 en
 # Not eligible
 ```
 
-Consulta la [definición del grafo](examples/eligibility.json) y el [ejemplo PHP completo](examples/eligibility.php). El ejemplo utiliza el SDK local de PHP, un almacén de sesiones en memoria y navegación explícita. No necesita un servidor HTTP.
+Si estás trabajando desde una copia de este repositorio, ejecuta `composer install` en lugar de instalar el paquete y copiar los archivos. El ejemplo ya está en `examples/`.
 
-## Capacidades
+### Qué hace el código PHP
 
-- Definición de grafos en JSON, YAML y FlowDSL, con validación, importación, exportación y adaptadores de repositorio.
-- Reglas contextuales y temporales, navegación controlada, resultados terminales e historial de sesión.
-- Contratos de persistencia de sesiones, grafos versionados y replay determinista con entradas de ejecución explícitas.
-- Eventos, plugins, webhooks, logs, métricas y tracing.
-- SDK PHP local y remoto, SDK HTTP JavaScript/TypeScript y herramientas de línea de comandos.
+El ejemplo crea un cliente local con un motor, un cargador de grafos y un almacén de sesiones en memoria. Una vez configurado el cliente, iniciar una sesión y navegar por una arista elegida es así de sencillo:
 
-## Componentes
+```php
+$state = $client->start('eligibility', ['age' => 21], 'es');
 
-| Componente | Función |
+foreach ($state->payload->edges as $edge) {
+    printf("%d: %s\n", $edge['id'], $edge['availability']);
+}
+
+$state = $client->navigate($state, 10);
+echo $state->payload->outputs[0]['content'], PHP_EOL;
+```
+
+La arista 10 lleva al resultado elegible. Con 17 años, esa arista está bloqueada. La aplicación no puede saltarse la regla solicitando directamente esa arista.
+
+Consulta el [ejemplo PHP completo y ejecutable](examples/eligibility.php), la [definición del grafo](examples/eligibility.json) y el [inicio rápido de PHP local](https://docs.execkernel.org/es/getting-started/local-php-quickstart/) para ver la configuración y una explicación paso a paso.
+
+## Qué puedes construir
+
+- **Flujos guiados de aplicaciones:** utiliza títulos de nodos, etiquetas de aristas y resultados terminales para presentar cada paso a tus usuarios, en varios idiomas.
+- **Lógica de decisión:** define grafos en JSON, YAML o FlowDSL, con condiciones contextuales y temporales y reglas personalizadas.
+- **Procesos con estado:** conserva sesiones entre peticiones, trabaja con grafos versionados e inspecciona o reproduce el historial de ejecución.
+- **Integraciones:** utiliza eventos, plugins y webhooks para conectar el motor con tu aplicación e instrumenta su ejecución con logs, métricas y tracing.
+
+ExecKernel controla la ejecución, no las operaciones de negocio de tu aplicación. Tu código proporciona contexto fiable, gestiona la autenticación y autorización, y controla los efectos externos y la infraestructura. No es un editor visual, una plataforma general de automatización ni un servicio de ejecución distribuida. Una arista no puede recorrerse dos veces en una misma sesión.
+
+## Elige cómo integrarlo
+
+| Quiero... | Empieza aquí |
 | --- | --- |
-| [Motor](src/) | Grafos y motor de ejecución |
-| [SDK PHP](Application/sdk/php/) | Clientes locales y remotos |
-| [SDK JavaScript](Application/sdk/js/) | Cliente HTTP |
-| [CLI](bin/execkernel) | Validación de grafos y herramientas de desarrollo |
-| [ExecKernel API](https://github.com/exec-kernel/execkernel-api) | Servicio HTTP opcional con sesiones en SQLite |
+| Integrar el motor en PHP | [PHP local](https://docs.execkernel.org/es/getting-started/local-php-quickstart/) |
+| Continuar sesiones entre peticiones | [Sesiones persistentes](https://docs.execkernel.org/es/getting-started/persistent-sessions-quickstart/) |
+| Ejecutar un servicio HTTP independiente | [API HTTP y Docker](https://docs.execkernel.org/es/getting-started/http-api-quickstart/) |
+| Acceder a la API desde PHP | [PHP remoto](https://docs.execkernel.org/es/getting-started/remote-php-quickstart/) |
+| Acceder a la API desde JavaScript o TypeScript | [JavaScript y TypeScript](https://docs.execkernel.org/es/getting-started/javascript-typescript-quickstart/) |
 
-## Documentación
+El [paquete de Composer](https://packagist.org/packages/execkernel/execkernel) incluye el motor, los dos clientes PHP y la CLI. La [API HTTP](https://github.com/exec-kernel/execkernel-api) es un proyecto independiente con sesiones en SQLite e [imágenes Docker](https://hub.docker.com/r/execkernel/api) publicadas. El [SDK JavaScript](https://www.npmjs.com/package/@execkernel/sdk) está disponible en npm.
 
-Empieza por la [introducción](docs/es/getting-started/overview.md), la [guía de instalación](docs/es/getting-started/installation.md) y el [inicio rápido de PHP local](docs/es/getting-started/local-php-quickstart.md). La documentación también explica la [definición de grafos](docs/es/graphs/anatomy.md), la [ejecución](docs/es/concepts/execution-lifecycle.md), la [integración mediante el SDK](docs/es/integration/local-php-sdk.md) y los [ejemplos del Showcase](docs/es/examples/showcase-overview.md).
+## Explora el proyecto
+
+- [Define tu primer grafo](https://docs.execkernel.org/es/getting-started/first-graph/) y explora la [definición de grafos](https://docs.execkernel.org/es/guides/defining-graphs/).
+- Visita el [Showcase interactivo](https://showcase.execkernel.org/?lang=es) con doce demos ejecutables, entre ellas [Technical Support](https://showcase.execkernel.org/support/?lang=es), [Returns Center](https://showcase.execkernel.org/returns/?lang=es) y [Product Configurator](https://showcase.execkernel.org/configurator/?lang=es).
+- Explora el [motor](src/), el [SDK PHP](Application/sdk/php/), el [SDK JavaScript](Application/sdk/js/) y la [CLI](bin/execkernel), o consulta la [referencia](https://docs.execkernel.org/es/reference/finding-your-way/).
 
 ## Estado y licencia
 
-Versión: v0.2.0. Las suites de PHP 8.2/8.3 y las comprobaciones de JavaScript/TypeScript se ejecutan en CI. Las políticas de autenticación y autorización, los efectos externos y la operación distribuida son responsabilidad de la aplicación; el motor no es una frontera de seguridad de propósito general.
+Versión: v0.2.0. ExecKernel está en desarrollo público (0.x). Las versiones minor pueden introducir cambios incompatibles deliberados; las versiones patch están pensadas para ser compatibles. Mantén tus dependencias dentro de la serie minor que hayas probado y conserva los archivos de bloqueo en el repositorio.
 
-[Licencia MIT](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md)
+Las suites de PHP 8.2/8.3 y las comprobaciones de JavaScript/TypeScript se ejecutan en CI.
+
+[Historial de cambios](CHANGELOG.md) · [Licencia MIT](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md) · [Issues](https://github.com/exec-kernel/execkernel/issues)
