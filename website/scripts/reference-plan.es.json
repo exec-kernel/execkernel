@@ -1,0 +1,1612 @@
+{
+  "finding-your-way": [
+    {
+      "kind": "table",
+      "headers": [
+        "Buscas",
+        "Referencia"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Buscas",
+        "Referencia"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Buscas",
+        "Referencia"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Buscas",
+        "Referencia"
+      ],
+      "rows": 6
+    }
+  ],
+  "graph-schema": [
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y valor predeterminado",
+        "Contrato"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Registro",
+        "Campo",
+        "Tipo, valor predeterminado y significado"
+      ],
+      "rows": 6,
+      "name": 1,
+      "meta": [
+        0
+      ]
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Colección",
+        "Campos",
+        "Presencia y restricciones"
+      ],
+      "rows": 6,
+      "name": 1,
+      "meta": [
+        0
+      ]
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y obligatoriedad",
+        "Significado"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y obligatoriedad",
+        "Significado"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Problema",
+        "Diagnóstico útil"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Parte",
+        "Definición plana",
+        "Definición anidada"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Ubicación",
+        "Campos admitidos y valores predeterminados"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Campo canónico",
+        "Alternativa admitida"
+      ],
+      "rows": 6
+    }
+  ],
+  "flowdsl-syntax": [
+    {
+      "kind": "contract",
+      "headers": [
+        "Declaración dentro de flow",
+        "Campo plano / efecto",
+        "Valor predeterminado o restricción"
+      ],
+      "rows": 11,
+      "signatureColumns": [
+        0
+      ]
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Categoría",
+        "Forma admitida"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo dentro de meta LANGUAGE { ... }",
+        "Sintaxis",
+        "Contrato"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Forma dentro de una arista",
+        "Condición generada"
+      ],
+      "rows": 7,
+      "signatureColumns": [
+        0
+      ]
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo dentro de output TYPE { ... }",
+        "Sintaxis y significado"
+      ],
+      "rows": 2
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Fallo",
+        "Diagnóstico"
+      ],
+      "rows": 7
+    }
+  ],
+  "timedsl-syntax": [
+    {
+      "kind": "contract",
+      "headers": [
+        "Cláusula",
+        "Regla intermedia y operandos",
+        "Restricción"
+      ],
+      "rows": 8,
+      "signatureColumns": [
+        0
+      ]
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Literal",
+        "Sintaxis admitida"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Posición",
+        "Regla",
+        "Parámetros aportados"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Entrada",
+        "Dónde se proporciona",
+        "Qué controla"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Cuerpo TimeDSL",
+        "Instante de evaluación",
+        "Resultado"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Expresión",
+        "Primera ocurrencia",
+        "Segunda ocurrencia",
+        "Resultado"
+      ],
+      "rows": 2
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Firma",
+        "Entrada y resultado"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Motivo habitual / corrección"
+      ],
+      "rows": 14
+    }
+  ],
+  "rules-condition-parameters": [
+    {
+      "kind": "contract",
+      "headers": [
+        "Regla",
+        "Parámetros obligatorios",
+        "Parámetros opcionales / valores predeterminados",
+        "Significado"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Operador",
+        "Contrato del operando",
+        "Coincidencia"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Contexto",
+        "Operador y operando",
+        "Resultado"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Regla",
+        "Parámetros",
+        "Semántica y valores predeterminados"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "operator",
+        "target",
+        "Comparación"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Regla",
+        "Parámetros obligatorios",
+        "Parámetros opcionales / valores predeterminados",
+        "Significado"
+      ],
+      "rows": 1
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Situación",
+        "Resultado / diagnóstico en el ámbito de la regla"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Nombres del factory",
+        "Regla / operador generado"
+      ],
+      "rows": 21
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Familia",
+        "Alias de operandos del factory"
+      ],
+      "rows": 9
+    }
+  ],
+  "node-terminal-payloads": [
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo",
+        "Significado y valor predeterminado"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo en edges[]",
+        "Tipo",
+        "Contrato"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo en labels[]",
+        "Tipo",
+        "Significado"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "availability",
+        "enabled",
+        "disabled_reason",
+        "Interpretación"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo en outputs[]",
+        "Tipo estándar y obligatoriedad",
+        "Significado"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Tipo integrado",
+        "Datos obligatorios de cadena no vacía",
+        "Uso previsto en la aplicación"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Datos",
+        "Ámbito de selección",
+        "Orden de alternativas"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo de depuración de arista",
+        "Tipo / significado"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Payload",
+        "Tamaño máximo codificado"
+      ],
+      "rows": 2
+    }
+  ],
+  "core-php-interfaces": [
+    {
+      "kind": "table",
+      "headers": [
+        "Tipo",
+        "Espacio de nombres",
+        "Responsabilidad de la aplicación"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Operación",
+        "Estado y resultado"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Firma",
+        "Comportamiento"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Valor predeterminado",
+        "Contenido"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Tipo de valor",
+        "Constructor"
+      ],
+      "rows": 6,
+      "style": "constructors"
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Firma del almacén",
+        "Contrato"
+      ],
+      "rows": 7
+    }
+  ],
+  "php-sdk": [
+    {
+      "kind": "table",
+      "headers": [
+        "Responsabilidad",
+        "Espacio de nombres y tipos"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Constructor",
+        "Argumentos, en orden"
+      ],
+      "rows": 4,
+      "style": "arguments"
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Parámetro del constructor",
+        "Tipo y valor predeterminado",
+        "Significado"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Llamada",
+        "Comportamiento del adaptador local",
+        "Petición del cliente HTTP"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Tipo",
+        "Parámetros del constructor y propiedades públicas"
+      ],
+      "rows": 6,
+      "style": "arguments"
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Método",
+        "Entrada y resultado"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Builder",
+        "Constructor y métodos"
+      ],
+      "rows": 3,
+      "style": "php-builders"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Transporte",
+        "Construcción y comportamiento"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Excepción",
+        "Origen habitual"
+      ],
+      "rows": 4
+    }
+  ],
+  "javascript-sdk": [
+    {
+      "kind": "table",
+      "headers": [
+        "Exportación de ejecución",
+        "Responsabilidad"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Opción",
+        "Tipo",
+        "Valor predeterminado y comportamiento"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Método",
+        "Resultado y operación"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Propiedad o getter",
+        "Tipo declarado y significado"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Firma",
+        "Comportamiento"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Tipo",
+        "Campos"
+      ],
+      "rows": 8,
+      "style": "fields"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Interfaz",
+        "Campos declarados"
+      ],
+      "rows": 7,
+      "style": "fields"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Builder",
+        "Constructor y métodos"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Fallo",
+        "Resultado"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento del SDK",
+        "Payload"
+      ],
+      "rows": 4,
+      "style": "event-details"
+    }
+  ],
+  "http-api-endpoints": [
+    {
+      "kind": "table",
+      "headers": [
+        "Capacidad",
+        "API HTTP independiente",
+        "Middleware HTTP embebido"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "endpoint",
+      "headers": [
+        "Método y ruta",
+        "Entrada utilizada",
+        "Cuerpo de éxito antes de añadir la traza"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Cabecera",
+        "Contrato"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y finalidad"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y valor predeterminado",
+        "Comportamiento"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo",
+        "Comportamiento"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo de respuesta",
+        "Estructura de registro"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Condición",
+        "HTTP",
+        "Código de API"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Superficie",
+        "Contrato efectivo"
+      ],
+      "rows": 4
+    }
+  ],
+  "core-http-replay-middleware": [
+    {
+      "kind": "table",
+      "headers": [
+        "Capacidad",
+        "API HTTP independiente",
+        "Middleware HTTP embebido"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Tipo",
+        "Constructor y métodos"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Parámetro",
+        "Tipo y valor predeterminado"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "endpoint",
+      "headers": [
+        "Método y ruta",
+        "Campos utilizados"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Regla de validación"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Operación",
+        "Cuerpo de éxito, HTTP 200"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Fallo",
+        "Código / estado"
+      ],
+      "rows": 2
+    }
+  ],
+  "session-state-serialization": [
+    {
+      "kind": "table",
+      "headers": [
+        "Representación",
+        "Contiene",
+        "Reconstrucción o uso"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Valor PHP",
+        "Obligatoriedad y significado"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Contrato"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Firma",
+        "Resultado y comprobaciones"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Puerto de Core",
+        "Firma"
+      ],
+      "rows": 7,
+      "style": "port"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Interfaz",
+        "Métodos",
+        "Significado"
+      ],
+      "rows": 2,
+      "style": "methods"
+    },
+    {
+      "kind": "signature",
+      "headers": [
+        "Operación de almacén de API",
+        "Contrato"
+      ],
+      "rows": 5
+    }
+  ],
+  "state-export-replay": [
+    {
+      "kind": "table",
+      "headers": [
+        "Artefacto",
+        "Evidencia",
+        "Operación admitida"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y origen"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Ubicación",
+        "Evidencia obligatoria o restricción"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo de traza",
+        "Propiedad PHP",
+        "Evidencia estricta"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Propiedad",
+        "Estricto",
+        "Reevaluación"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo",
+        "Valor predeterminado y uso"
+      ],
+      "rows": 12
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Tipo de divergencia",
+        "Significado"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Propiedad",
+        "Tipo e interpretación"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Parámetro",
+        "Tipo y valor predeterminado"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "endpoint",
+      "headers": [
+        "Método y ruta",
+        "Operación"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Valor admitido"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo, valor predeterminado y significado"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Operación",
+        "Datos mínimos de petición para esa evidencia"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Grupo",
+        "Campos y significado"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Fallo",
+        "Código/estado habitual"
+      ],
+      "rows": 4
+    }
+  ],
+  "migration-plan": [
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y obligatoriedad",
+        "Contrato"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Valor",
+        "Significado"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Acción",
+        "Campos obligatorios después de type",
+        "Campos opcionales y efecto",
+        "Pipeline"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Acción",
+        "Campos obligatorios después de type",
+        "Efecto y restricciones",
+        "Pipeline"
+      ],
+      "rows": 10
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Acción",
+        "Campos",
+        "Efecto en la instantánea",
+        "Pipeline"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Datos de instantánea",
+        "Requisito"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Acción o campo",
+        "Alternativas admitidas"
+      ],
+      "rows": 7
+    }
+  ],
+  "version-compatibility": [
+    {
+      "kind": "table",
+      "headers": [
+        "Versión",
+        "Dónde aparece",
+        "Interpretación"
+      ],
+      "rows": 9
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Componente",
+        "Declaración"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Versión mayor del motor",
+        "Modelo mayor 1",
+        "Modelo mayor 2",
+        "Modelo mayor 3",
+        "Modelo mayor 4"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Entrada o resultado",
+        "LOOSE",
+        "STRICT"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Versión mayor del editor",
+        "Modelo mayor 1",
+        "Modelo mayor 2",
+        "Modelo mayor 3"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Versión mayor del SDK",
+        "Declaraciones de API admitidas"
+      ],
+      "rows": 3
+    }
+  ],
+  "plugin-extension-contracts": [
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y obligatoriedad",
+        "Contrato"
+      ],
+      "rows": 7
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Sección de provides",
+        "Método de registro",
+        "Contrato de extensión"
+      ],
+      "rows": 7,
+      "signatureColumns": [
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Operación",
+        "Efecto y restricción"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Límite",
+        "Condición rechazada"
+      ],
+      "rows": 6
+    }
+  ],
+  "events-catalogue": [
+    {
+      "kind": "table",
+      "headers": [
+        "Consumidor",
+        "Entrada",
+        "Identidad y tiempo"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo",
+        "Significado"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento",
+        "Fase",
+        "Se emite cuando",
+        "Campos adicionales"
+      ],
+      "rows": 17,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento",
+        "Fase",
+        "Se emite cuando",
+        "Campos adicionales"
+      ],
+      "rows": 11,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento",
+        "Fase",
+        "Se emite cuando",
+        "Campos adicionales"
+      ],
+      "rows": 2,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento",
+        "Origen",
+        "Se emite cuando",
+        "Campos adicionales"
+      ],
+      "rows": 7,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento",
+        "Severidad del factory",
+        "Hecho comunicado",
+        "Factory",
+        "Campos del contexto"
+      ],
+      "rows": 20,
+      "style": "event-details",
+      "summaryMeta": 1,
+      "summaryDescription": 2
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Origen en la ejecución",
+        "Tipo del bridge",
+        "data"
+      ],
+      "rows": 9,
+      "style": "event-details",
+      "summaryDescription": 1
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo y requisito"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Nombre canónico",
+        "Alias entregado"
+      ],
+      "rows": 10
+    }
+  ],
+  "webhook-contracts-signatures": [
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo",
+        "Requisito"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "contract",
+      "headers": [
+        "Evento webhook",
+        "Origen en la ejecución",
+        "Campos específicos del evento"
+      ],
+      "rows": 5,
+      "style": "event-details",
+      "summaryDescription": 1
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Tipo",
+        "Significado"
+      ],
+      "rows": 13
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Valor",
+        "Ámbito de identidad"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Cabecera",
+        "Contrato"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Configuración",
+        "Tipo y restricción"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Resultado del transporte",
+        "Comportamiento del dispatcher"
+      ],
+      "rows": 6
+    }
+  ],
+  "configuration-defaults-limits": [
+    {
+      "kind": "field",
+      "headers": [
+        "Punto de configuración",
+        "Valor predeterminado efectivo",
+        "Ámbito y valor admitido"
+      ],
+      "rows": 18
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Valor predeterminado",
+        "Significado"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo",
+        "Valor predeterminado",
+        "Tipo, rango y efecto"
+      ],
+      "rows": 4
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Campo de FlowSecurityPolicy",
+        "Valor predeterminado",
+        "Tipo, rango y efecto"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Ajuste",
+        "Valor predeterminado",
+        "Se aplica a"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Constante",
+        "Valor",
+        "Se aplica a"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Punto de configuración",
+        "Valor predeterminado",
+        "Efecto"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Driver",
+        "Valores predeterminados del constructor",
+        "Límite de ejecución"
+      ],
+      "rows": 3,
+      "style": "methods"
+    },
+    {
+      "kind": "type",
+      "headers": [
+        "Objeto de configuración",
+        "Campos requeridos y validación"
+      ],
+      "rows": 4,
+      "style": "fields"
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Componente y opción",
+        "Valor predeterminado",
+        "Ámbito y restricción"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Opción",
+        "Valor predeterminado",
+        "Ámbito"
+      ],
+      "rows": 2
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Ajuste",
+        "Valor predeterminado",
+        "Dónde se aplica"
+      ],
+      "rows": 15
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Archivo incluido",
+        "Límite predeterminado"
+      ],
+      "rows": 4
+    }
+  ],
+  "cli-commands": [
+    {
+      "kind": "table",
+      "headers": [
+        "Contexto de instalación",
+        "Invocación"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Salida",
+        "Correspondencia común de la CLI principal"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Comando después de execkernel",
+        "Resultado"
+      ],
+      "rows": 5
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Opción",
+        "Comandos",
+        "Valor predeterminado y restricción"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Comando",
+        "Opciones requeridas",
+        "Opciones opcionales y valores predeterminados",
+        "Salida"
+      ],
+      "rows": 3
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Comando",
+        "Opciones requeridas",
+        "Opciones opcionales",
+        "Resultado"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "field",
+      "headers": [
+        "Opción",
+        "Valor predeterminado",
+        "Valor admitido"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "command",
+      "headers": [
+        "Modo",
+        "Entradas y valores predeterminados",
+        "Comportamiento de salida"
+      ],
+      "rows": 3
+    }
+  ],
+  "error-codes-exceptions": [
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado y qué comprobar",
+        "Severidad",
+        "Tipos de excepción"
+      ],
+      "rows": 17
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado y qué comprobar",
+        "Severidad",
+        "Tipos de excepción"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado y qué comprobar",
+        "Severidad",
+        "Tipos de excepción"
+      ],
+      "rows": 21
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado y qué comprobar",
+        "Severidad",
+        "Tipos de excepción"
+      ],
+      "rows": 13
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado y qué comprobar",
+        "Severidad",
+        "Tipos de excepción"
+      ],
+      "rows": 14
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado y qué comprobar",
+        "Severidad",
+        "Tipos de excepción"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Significado en el productor"
+      ],
+      "rows": 13
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código",
+        "Excepción u origen",
+        "Significado y datos útiles"
+      ],
+      "rows": 11
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Fallo",
+        "Campos que inspeccionar",
+        "Contrato relevante"
+      ],
+      "rows": 8
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Miembro",
+        "Contrato"
+      ],
+      "rows": 6
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Código API observado",
+        "Estado HTTP",
+        "Condición asignada"
+      ],
+      "rows": 17
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Fallo de transporte JavaScript",
+        "Resultado"
+      ],
+      "rows": 3
+    }
+  ]
+}

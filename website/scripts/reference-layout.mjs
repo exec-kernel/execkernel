@@ -122,7 +122,27 @@ function cell(cells, index, mode = 'normal') {
   return cls('div','ek-ref-value',contents,{'data-ref-cell':String(index)});
 }
 
+const builderLabels = {
+  en: {
+    constructor: 'Constructor', factory: 'Factory methods',
+    modification: 'Modification methods', serialization: 'Serialization',
+    snapshot: 'Snapshot operations', returns: 'All return ',
+    snapshotPrefix: 'Snapshot updates are ', snapshotSuffix: '; all return self.',
+  },
+  es: {
+    constructor: 'Constructor', factory: 'Métodos factory',
+    modification: 'Métodos de modificación', serialization: 'Serialización',
+    snapshot: 'Operaciones de instantánea', returns: 'Todos devuelven ',
+    snapshotPrefix: 'Las actualizaciones de la instantánea son ',
+    snapshotSuffix: '; todas devuelven self.',
+  },
+};
 function captionFor(header) {
+  if (/^Valor predeterminado(?: efectivo)?$/i.test(header)) return 'Valor predeterminado';
+  if (/^Tipo(?: estándar)? y (?:valor predeterminado|obligatoriedad|presencia)$/i.test(header)) return 'Tipo y requisitos';
+  if (/^(Registro|Colección)$/i.test(header)) return 'Ámbito';
+  if (/^(Valor PHP|Tipo admitido)$/i.test(header)) return 'Tipo';
+  if (/^(Parámetros opcionales \/ valores predeterminados|Opciones opcionales y valores predeterminados)$/i.test(header)) return 'Parámetros opcionales y valores predeterminados';
   if (/^(Effective )?Default$/i.test(header)) return 'Default';
   if (/^(Standard )?Type and (default|presence)$/i.test(header)) return 'Type and requirements';
   if (/^(Record|Collection)$/i.test(header)) return 'Scope';
@@ -186,30 +206,31 @@ export function RefType(cells, spec, rowIndex, extra) {
   const title = cell(cells,0);
   let details = [];
   if (spec.style === 'php-builders') {
+    const labels = builderLabels[spec.lang || 'en'];
     const methods = parseBuilderMethods(cells[1].children);
     const groups = [
-      methodGroup('Constructor',methods.filter(s=>s.startsWith('__construct('))),
-      methodGroup('Factory methods',methods.filter(s=>s.startsWith('static '))),
-      methodGroup('Modification methods',methods.filter(s=>!s.startsWith('__construct(')&&!s.startsWith('static ')&&!/^to(Array|Json)\(/.test(s))),
-      methodGroup('Serialization',methods.filter(s=>/^to(Array|Json)\(/.test(s))),
+      methodGroup(labels.constructor,methods.filter(s=>s.startsWith('__construct('))),
+      methodGroup(labels.factory,methods.filter(s=>s.startsWith('static '))),
+      methodGroup(labels.modification,methods.filter(s=>!s.startsWith('__construct(')&&!s.startsWith('static ')&&!/^to(Array|Json)\(/.test(s))),
+      methodGroup(labels.serialization,methods.filter(s=>/^to(Array|Json)\(/.test(s))),
     ].filter(Boolean);
     const value = cls('div','ek-ref-value',groups,{'data-ref-cell':'1'});
     details = [value];
     if (extra) {
       const signatures = extra.children.filter(signatureLike).map(n=>n.value);
-      if (signatures.length !== 6 || !toString(extra).startsWith('Snapshot updates are ') || !toString(extra).endsWith('; all return self.'))
+      if (signatures.length !== 6 || !toString(extra).startsWith(labels.snapshotPrefix) || !toString(extra).endsWith(labels.snapshotSuffix))
         throw new Error('Snapshot builder update contract changed');
       // Keep the signature suffix contract explicit, rather than inventing it.
       details.splice(0,0,cls('div','ek-ref-method-group',[
-        ui('Snapshot operations'),
+        ui(labels.snapshot),
         signatureBlock(signatures.join('\n')),
-        cls('div','ek-ref-note',[text('All return '),code('self'),text('.')]),
+        cls('div','ek-ref-note',[text(labels.returns),code('self'),text('.')]),
       ],{'data-ref-extra':'snapshot-updates'}));
       // Put construction first, then snapshot operations, then serialization.
       details = [cls('div','ek-ref-builder-group',[
-        ...groups.filter(g=>toString(g.children[0])!=='Serialization'),
+        ...groups.filter(g=>toString(g.children[0])!==labels.serialization),
         details[0],
-        ...groups.filter(g=>toString(g.children[0])==='Serialization'),
+        ...groups.filter(g=>toString(g.children[0])===labels.serialization),
       ],{'data-ref-cell':'1'})];
     }
   } else if (spec.style === 'constructors') {
@@ -266,7 +287,7 @@ function RefEvent(cells,spec,rowIndex) {
   if (spec.summaryMeta!==undefined) {
     const i=spec.summaryMeta;used.add(i);
     top.push(cls('span','ek-ref-event-meta',[
-      ...(spec.headers[i]==='Phase'?[]:[ui(captionFor(spec.headers[i])+': ','ek-ref-event-meta-label')]),
+      ...((spec.canonicalHeaders || spec.headers)[i]==='Phase'?[]:[ui(captionFor(spec.headers[i])+': ','ek-ref-event-meta-label')]),
       eventSummaryCell(cells,i,'ek-ref-event-meta-value'),
     ]));
   }
@@ -289,7 +310,7 @@ export function RefContract(cells,spec,rowIndex) {
   return record('contract',cell(cells,0,sigs.has(0)?'signature':'normal'),
     cells.slice(1).map((_,i)=>{
       const header=spec.headers[i+1];
-      const mode=sigs.has(i+1)?'signature':/^(Required parameters|Optional parameters|Parameters|Required fields|Optional fields)/i.test(header)?'members':'normal';
+      const mode=sigs.has(i+1)?'signature':/^(Required parameters|Optional parameters|Parameters|Required fields|Optional fields)/i.test((spec.canonicalHeaders || spec.headers)[i+1])?'members':'normal';
       return item(cells,i+1,header,mode);
     }),rowIndex);
 }
@@ -303,20 +324,21 @@ export function applyReferenceLayout(tree,slug,lang='en') {
   for(let i=0;i<tree.children.length;i++) {
     const t=tree.children[i];
     if(t.type!=='table')continue;
-    const spec=specs[index++];
-    if(!spec)throw new Error(slug+': unexpected table '+index);
+    const entry=specs[index++];
+    if(!entry)throw new Error(slug+': unexpected table '+index);
+    const spec={...entry,lang,canonicalHeaders:plans.en[slug][index-1].headers};
     const headers=t.children[0].children.map(c=>toString(c));
     if(JSON.stringify(headers)!==JSON.stringify(spec.headers) || t.children.length-1!==spec.rows)
       throw new Error(slug+': table '+index+' differs from reviewed layout plan');
     if(spec.kind==='table') {
       // Compact lookup columns must not split codes or status labels.
-      const errorCatalogue=spec.headers[0]==='Code'&&spec.headers[1]==='Meaning and what to check';
+      const errorCatalogue=spec.canonicalHeaders[0]==='Code'&&spec.canonicalHeaders[1]==='Meaning and what to check';
       t.data ||= {};
       t.data.hProperties={...t.data.hProperties,'data-ref-table':String(index),'data-ref-kind':'table',
         ...(errorCatalogue?{className:['ek-error-catalogue']}:{}),
       };
       for(const row of t.children)for(let ci=0;ci<row.children.length;ci++){
-        const c=row.children[ci];const header=spec.headers[ci];
+        const c=row.children[ci];const header=spec.canonicalHeaders[ci];
         if(/^(Code|Severity|Exit|HTTP|HTTP status)$/.test(header)){
           if(row===t.children[0]||/^(?:`?EK-[A-Z0-9-]+`?|[A-Z_]+|[0-9]+)$/.test(toString(c))){
             c.data ||= {};c.data.hProperties={...c.data.hProperties,className:['ek-ref-nowrap']};
@@ -337,7 +359,7 @@ export function applyReferenceLayout(tree,slug,lang='en') {
         });
         // Keep the meaning and actionable check in one column, with distinct lines.
         if(errorCatalogue&&ci===1&&row!==t.children[0]){
-          const at=c.children.findIndex(x=>x.type==='strong'&&toString(x)==='Check:');
+          const at=c.children.findIndex(x=>x.type==='strong'&&toString(x)===(lang==='es'?'Comprueba:':'Check:'));
           if(at<0)throw new Error('Missing error check');
           c.children.splice(at,0,{type:'break'});
         }
@@ -349,7 +371,7 @@ export function applyReferenceLayout(tree,slug,lang='en') {
     let extra;
     if(spec.style==='php-builders') {
       extra=tree.children[i+1];
-      if(extra?.type!=='paragraph'||!toString(extra).startsWith('Snapshot updates are '))
+      if(extra?.type!=='paragraph'||!toString(extra).startsWith(builderLabels[lang].snapshotPrefix))
         throw new Error('Missing snapshot update paragraph');
       tree.children.splice(i+1,1);
     }
