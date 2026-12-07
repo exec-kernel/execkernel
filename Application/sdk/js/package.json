@@ -14,7 +14,7 @@
     "prettier": "^3.3.3",
     "typescript": "5.9.3"
   },
-  "description": "JavaScript client SDK for the ExecKernel HTTP API.",
+  "description": "JavaScript and TypeScript SDK for the ExecKernel HTTP API.",
   "license": "MIT",
   "main": "index.js",
   "types": "index.d.ts",
@@ -34,7 +34,7 @@
     "url": "git+https://github.com/exec-kernel/execkernel.git",
     "directory": "Application/sdk/js"
   },
-  "homepage": "https://docs.execkernel.org/integration/javascript-typescript-sdk/",
+  "homepage": "https://docs.execkernel.org/reference/javascript-sdk/",
   "bugs": {
     "url": "https://github.com/exec-kernel/execkernel/issues"
   },
@@ -44,6 +44,15 @@
     "graph",
     "http-api",
     "sdk",
-    "typescript"
-  ]
+    "typescript",
+    "javascript",
+    "workflow-engine",
+    "graph-execution",
+    "http-client",
+    "decision-engine"
+  ],
+  "author": {
+    "name": "Raul Piera",
+    "url": "https://rpiera.es"
+  }
 }

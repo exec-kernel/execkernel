@@ -40,11 +40,16 @@
     },
     "license": "MIT",
     "keywords": [
+        "php",
         "workflow",
+        "workflow-engine",
         "graph",
-        "state-machine",
+        "graph-execution",
         "rules",
-        "php"
+        "rules-engine",
+        "decision-engine",
+        "state-machine",
+        "execkernel"
     ],
     "archive": {
         "exclude": [
@@ -86,6 +91,13 @@
     "homepage": "https://execkernel.org/",
     "support": {
         "issues": "https://github.com/exec-kernel/execkernel/issues",
-        "source": "https://github.com/exec-kernel/execkernel"
-    }
+        "source": "https://github.com/exec-kernel/execkernel",
+        "docs": "https://docs.execkernel.org/"
+    },
+    "authors": [
+        {
+            "name": "Raul Piera",
+            "homepage": "https://rpiera.es"
+        }
+    ]
 }
