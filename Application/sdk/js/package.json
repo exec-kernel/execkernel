@@ -23,7 +23,8 @@
     "index.d.ts",
     "src/",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "README.es.md"
   ],
   "publishConfig": {
     "access": "public"
