@@ -15,6 +15,9 @@ from pathlib import Path
 
 SITE = "https://docs.execkernel.org"
 SITEMAP = SITE + "/sitemap-index.xml"
+LANDING = "https://execkernel.org"
+SHOWCASE = "https://showcase.execkernel.org"
+GITHUB = "https://github.com/exec-kernel"
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -30,6 +33,12 @@ class HeadParser(HTMLParser):
         self.alternates: dict[str, str] = {}
         self.og_urls: list[str] = []
         self.robots: list[str] = []
+        self.crawler_robots: list[str] = []
+        self.navigation: dict[str, dict[str, str | None]] = {}
+        self.language_links: dict[str, str | None] = {}
+        self.active_section: str | None = None
+        self.github_links: list[str] = []
+        self._masthead_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -41,8 +50,32 @@ class HeadParser(HTMLParser):
             self.alternates[values["hreflang"]] = values.get("href") or ""
         elif tag == "meta" and values.get("property") == "og:url":
             self.og_urls.append(values.get("content") or "")
-        elif tag == "meta" and values.get("name") == "robots":
-            self.robots.append(values.get("content") or "")
+        elif tag == "meta" and (values.get("name") or "").lower() in {"robots", "googlebot", "googlebot-news", "bingbot"}:
+            directive = values.get("content") or ""
+            self.crawler_robots.append(directive)
+            if (values.get("name") or "").lower() == "robots":
+                self.robots.append(directive)
+        if tag == "div":
+            if self._masthead_depth:
+                self._masthead_depth += 1
+            elif "ek-masthead" in (values.get("class") or "").split():
+                self._masthead_depth = 1
+        if tag == "a" and self._masthead_depth:
+            href = values.get("href") or ""
+            if "ek-brand" in (values.get("class") or "").split():
+                self.navigation["landing"] = values
+            if href.startswith(SHOWCASE + "/"):
+                self.navigation["showcase"] = values
+            if values.get("aria-current") == "location":
+                self.active_section = href
+            if values.get("hreflang"):
+                self.language_links[values["hreflang"]] = href
+            if href == GITHUB:
+                self.github_links.append(href)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self._masthead_depth:
+            self._masthead_depth -= 1
 
 
 def check_site(out: Path, expected_paths: set[str], *, public: bool) -> dict:
@@ -73,9 +106,20 @@ def check_site(out: Path, expected_paths: set[str], *, public: bool) -> dict:
             or head.alternates.get("x-default") != english
         ):
             raise SiteError(f"Incorrect canonical/locale/OG metadata: {path}")
-        indexed = not any("noindex" in value.lower() for value in head.robots)
-        if indexed != public:
-            raise SiteError(f"Incorrect robots meta policy: {path}")
+        blocked = lambda value: re.search(r"\b(?:noindex|none)\b", value, re.I) is not None
+        if public and any(blocked(value) for value in head.crawler_robots):
+            raise SiteError(f"Public page contains a crawler indexing block: {path}")
+        if not public and not any(blocked(value) for value in head.robots):
+            raise SiteError(f"Missing preview robots meta policy: {path}")
+        home = "/es/" if lang == "es" else "/"
+        if (
+            head.navigation.get("landing", {}).get("href") != LANDING + home
+            or head.navigation.get("showcase", {}).get("href") != SHOWCASE + "/?lang=" + lang
+            or head.active_section != home
+            or head.language_links != {"en": "/" + twin, "es": "/es/" + twin}
+            or head.github_links != [GITHUB]
+        ):
+            raise SiteError(f"Incorrect shared navigation or locale links: {path}")
         page_results.append(url)
 
     if public:
@@ -107,9 +151,27 @@ def check_site(out: Path, expected_paths: set[str], *, public: bool) -> dict:
         raise SiteError("Worker static headers missing security or workers.dev noindex")
     if "/*\n" not in headers:
         raise SiteError("Missing global security headers block")
-    global_headers = headers.split("/*\n", 1)[1].split("\n\n", 1)[0]
-    if "X-Robots-Tag" in global_headers:
-        raise SiteError("Global noindex header would also block the canonical domain")
+    # Restrict indexing-blocking response headers to the two intentional
+    # Workers preview host scopes, never a path or the canonical host.
+    preview_scopes = {
+        "https://:script.:account.workers.dev/*",
+        "https://:version.:script.:account.workers.dev/*",
+    }
+    blocked_scopes = set()
+    scope = ""
+    for line in headers.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not line[0].isspace():
+            scope = stripped
+        elif stripped.lower().startswith("x-robots-tag:"):
+            if re.search(r"\b(?:noindex|none)\b", stripped, re.I):
+                if scope not in preview_scopes:
+                    raise SiteError("An indexing-blocking header would also block the canonical domain: " + scope)
+                blocked_scopes.add(scope)
+    if blocked_scopes != preview_scopes:
+        raise SiteError("Missing intended Workers preview noindex header")
     if not all(
         line in redirects.splitlines()
         for line in (

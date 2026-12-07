@@ -1,0 +1,43 @@
+---
+import config from 'virtual:starlight/user-config';
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import navigation from '../../docs-navigation.json';
+
+const { id, lang } = Astro.locals.starlightRoute;
+const es = lang === 'es';
+const locale = es ? 'es' : 'en';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const slugs = new Set(navigation.flatMap(group => group.pages.map(page => page.slug)));
+const currentSlug = id.replace(/^es\//, '').replace(/\/$/, '');
+const slug = slugs.has(currentSlug) ? currentSlug : 'getting-started/overview';
+const localePath = (language: 'en' | 'es') => base + (language === 'es' ? '/es/' : '/') + slug + '/';
+const docsHome = base + (es ? '/es/' : '/');
+const landing = 'https://execkernel.org' + (es ? '/es/' : '/');
+const showcase = 'https://showcase.execkernel.org/?lang=' + locale;
+---
+
+<div class="ek-masthead" data-pagefind-ignore>
+  <a class="ek-brand" href={landing} aria-label={es ? 'ExecKernel — Inicio' : 'ExecKernel — Home'}>
+    <img src={base + '/favicon.svg'} width="36" height="36" alt="" />
+    <span translate="no">ExecKernel</span>
+  </a>
+  <div class="ek-header-search print:hidden">
+    <Search />
+  </div>
+  <div class="ek-header-right print:hidden">
+    <nav class="ek-header-nav" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
+      <a href={docsHome} aria-current="location">{es ? 'Documentación' : 'Documentation'}</a>
+      <a href={showcase}>Showcase</a>
+      <div class="ek-header-social"><SocialIcons /></div>
+    </nav>
+    <div class="ek-header-preferences">
+      <ThemeSelect />
+      {config.isMultilingual && <div class="ek-header-language" role="group" aria-label={es ? 'Idioma' : 'Language'}>
+        <a href={localePath('en')} lang="en" hreflang="en" aria-label="English" aria-current={!es ? 'page' : undefined}>EN</a>
+        <a href={localePath('es')} lang="es" hreflang="es" aria-label="Español" aria-current={es ? 'page' : undefined}>ES</a>
+      </div>}
+    </div>
+  </div>
+</div>

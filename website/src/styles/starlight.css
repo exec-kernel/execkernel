@@ -1,8 +1,7 @@
-/* Minimal customization of native Starlight. Native components, no component overrides or community theme. */
+/* Documentation layout and palette. Header presentation is defined separately. */
 :root {
   --sl-font: var(--ek-font);
   --sl-font-mono: var(--ek-mono);
-  --sl-nav-height: 4.5rem;
   --sl-sidebar-width: 17.5rem;
   --sl-content-width: 47rem;
   --sl-color-accent-high: var(--ek-accent);
@@ -42,8 +41,6 @@
   --sl-color-black: #111a2b;
   --sl-color-text-invert: #fff;
 }
-.site-title { gap: 10px; color: var(--ek-fg); font-size: 1.1875rem; font-weight: 750; letter-spacing: -.025em; }
-.site-title img { height: 2rem; width: 2rem; }
 header.header { border-bottom-color: var(--ek-divider); }
 h1#_top { letter-spacing: -.035em; font-weight: 760; }
 .sl-markdown-content h2, .sl-markdown-content h3 { letter-spacing: -.022em; }
@@ -52,7 +49,6 @@ h1#_top { letter-spacing: -.035em; font-weight: 760; }
 .sl-markdown-content .expressive-code { --ec-brdRad: 8px; }
 .sidebar-content a[aria-current="page"] { color: #fff; background: var(--ek-cta); border-radius: 6px; }
 :focus-visible { outline-color: var(--ek-focus); }
-@media (max-width: 799px) { :root { --sl-nav-height: 4rem; } }
 
 /* Use the Showcase card surface for the reading pane and preserve the syntax theme's code background. */
 .main-pane { background: var(--ek-surface); }

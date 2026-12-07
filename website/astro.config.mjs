@@ -31,7 +31,11 @@ export default defineConfig({
       }),
       // Reviews stay out of search results. Only an explicit release build is indexable.
       head: publicBuild ? [] : [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
-      customCss: ['./src/styles/identity.css', './src/styles/starlight.css', './src/styles/reference.css'],
+      components: {
+        Header: './src/components/Header.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+      },
+      customCss: ['./src/styles/identity.css', './src/styles/starlight.css', './src/styles/reference.css', './src/styles/header.css'],
       social: [{ icon: 'github', label: 'GitHub', href: github }],
       sidebar: documentationSidebar(navigation),
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },

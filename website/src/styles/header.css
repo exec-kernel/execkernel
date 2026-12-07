@@ -1,0 +1,132 @@
+/* The landing masthead defines the visual contract. Keep the native
+   Starlight search, theme, fixed frame and sidebar mechanics. */
+:root {
+  --sl-nav-height: 82px;
+  --sl-nav-pad-x: clamp(18px, 1.8vw, 28px);
+  --sl-nav-pad-y: 14px;
+  --sl-color-bg-nav: var(--ek-bg);
+}
+.ek-masthead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  font-family: var(--ek-font);
+  line-height: 1.55;
+}
+.ek-masthead a { color: inherit; text-decoration: none; }
+.ek-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--ek-fg);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+  line-height: 1.08;
+}
+.ek-brand img { display: block; flex: 0 0 36px; width: 36px; height: 36px; }
+.ek-header-search { min-width: 0; width: 100%; max-width: 352px; justify-self: center; }
+.ek-header-search button[data-open-modal] {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  min-width: 0;
+  gap: 8px;
+  padding-inline: 12px;
+  border: 1px solid var(--ek-border);
+  border-radius: 8px;
+  background: var(--ek-surface);
+  color: var(--ek-muted);
+  font-size: 13px;
+}
+.ek-header-search button[data-open-modal]:hover { color: var(--ek-accent); border-color: var(--ek-accent); }
+.ek-header-right, .ek-header-nav, .ek-header-preferences, .ek-header-social {
+  display: flex;
+  align-items: center;
+}
+.ek-header-right { gap: 22px; }
+.ek-header-nav { gap: 24px; font-size: 13px; font-weight: 650; color: var(--ek-muted); white-space: nowrap; }
+.ek-header-nav > a[aria-current="location"] { color: var(--ek-accent); }
+.ek-header-nav > a:hover { color: var(--ek-accent); text-decoration: underline; }
+.ek-header-social { min-width: 28px; min-height: 36px; justify-content: center; }
+.ek-header-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 36px; color: var(--ek-muted); }
+.ek-header-social a:hover { color: var(--ek-accent); }
+.ek-header-social svg { width: 19px; height: 19px; }
+.ek-header-preferences { gap: 13px; flex-shrink: 0; }
+.ek-header-preferences starlight-theme-select label {
+  position: relative;
+  min-height: 36px;
+  border: 1px solid var(--ek-border);
+  border-radius: 8px;
+  background: var(--ek-bg);
+  color: var(--ek-muted);
+}
+.ek-header-preferences starlight-theme-select select {
+  appearance: none;
+  min-height: 34px;
+  height: 34px;
+  width: auto;
+  min-width: 91px;
+  padding: 6px 23px 6px 29px;
+  margin: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px var(--ek-font);
+}
+.ek-header-preferences starlight-theme-select .label-icon { inset-inline-start: 8px; font-size: 16px; }
+.ek-header-preferences starlight-theme-select .caret { inset-inline-end: 7px; font-size: 12px; }
+.ek-header-language { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--ek-border); border-radius: 8px; }
+.ek-header-language a { padding: 6px 9px; border-radius: 5px; font-size: 11px; font-weight: 650; }
+.ek-header-language a[aria-current="page"] { color: white; background: var(--ek-cta); }
+.ek-masthead :is(a,select,button):focus-visible { outline: 3px solid var(--ek-focus); outline-offset: 3px; border-radius: 6px; }
+
+@media (min-width: 50rem) and (max-width: 64rem) {
+  .ek-masthead { gap: 14px; }
+  .ek-header-right { gap: 12px; }
+  .ek-header-nav { gap: 14px; }
+  .ek-header-preferences { gap: 7px; }
+}
+@media (max-width: 799px) {
+  :root { --sl-nav-height: 112px; --sl-nav-pad-y: 10px; }
+  /* PageFrame reserves the native sidebar toggle's space. Reserve it on
+     the first row only; keep navigation/preferences available below it. */
+  [data-has-sidebar] header.header { padding-inline-end: var(--sl-nav-pad-x); }
+  .ek-masthead { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 40px auto; gap: 8px 12px; }
+  .ek-brand { font-size: 18px; }
+  .ek-brand img { width: 32px; height: 32px; flex-basis: 32px; }
+  .ek-header-search { justify-self: end; width: 36px; margin-inline-end: 44px; }
+  .ek-header-search button[data-open-modal] { padding: 7px; width: 36px; height: 36px; justify-content: center; }
+  .ek-header-right { grid-column: 1 / -1; justify-content: space-between; gap: 8px; }
+  .ek-header-nav { gap: 16px; font-size: 12px; }
+  .ek-header-preferences { gap: 7px; }
+  .ek-header-preferences starlight-theme-select .label-icon { display: none; }
+  .ek-header-preferences starlight-theme-select select { min-width: 0; padding-inline: 8px 20px; }
+  .ek-header-language a { padding: 5px 7px; }
+  .sidebar .sl-menu-button { top: 14px; }
+  :root:not([data-has-sidebar]) .ek-header-search { margin-inline-end: 0; }
+}
+@media (max-width: 439px) {
+  :root { --sl-nav-height: 104px; --sl-nav-pad-x: 16px; }
+  .ek-masthead { grid-template-rows: 38px auto; gap: 5px 8px; }
+  .ek-header-right { gap: 6px; }
+  .ek-header-nav { gap: 8px; }
+  .ek-header-social, .ek-header-social a { min-width: 24px; }
+  .ek-header-preferences { gap: 5px; }
+}
+@media (max-width: 369px) {
+  :root { --sl-nav-height: 138px; }
+  .ek-header-right { flex-wrap: wrap; row-gap: 4px; }
+  .ek-header-nav { flex: 1 0 100%; justify-content: flex-start; min-height: 30px; gap: 16px; }
+  .ek-header-social, .ek-header-social a { min-height: 30px; }
+  .ek-header-preferences { margin-inline-start: auto; }
+}
+@media print {
+  .ek-masthead { display: flex; }
+}

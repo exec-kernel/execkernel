@@ -62,6 +62,12 @@ Links to the project website and Showcase use their official domains.
 `docs-navigation.json` defines the canonical page order and owner.
 `scripts/sidebar.mjs` groups the same inventory into a nested sidebar;
 only Getting started is open initially, plus the active page's ancestors.
+The full-width header in `src/components/Header.astro` follows the landing's
+visual identity, with native Starlight search and theme controls. Its EN/ES
+links navigate to the corresponding canonical chapter; the logo goes to the
+landing and Showcase receives the selected language. Mobile preferences stay
+in the header, so the sidebar does not duplicate them. Header styles live in
+`src/styles/header.css`.
 `scripts/reference-layout.mjs` and the checked per-language layout plans
 render reference records directly from parsed Markdown, using the styles in
 `src/styles/reference.css`. The Markdown is the only source of contract data.
