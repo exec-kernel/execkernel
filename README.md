@@ -108,7 +108,7 @@ The [Composer package](https://packagist.org/packages/execkernel/execkernel) inc
 
 ## Status and license
 
-Version: v0.2.0. ExecKernel is in public development (0.x). Minor releases may introduce deliberate breaking changes; patch releases are intended to be compatible. Keep dependencies within the minor series you have tested and commit your lock files.
+Version: v0.3.0. ExecKernel is in public development (0.x). Minor releases may introduce deliberate breaking changes; patch releases are intended to be compatible. Keep dependencies within the minor series you have tested and commit your lock files.
 
 The PHP 8.2/8.3 suites and JavaScript/TypeScript checks run in CI.
 

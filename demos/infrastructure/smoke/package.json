@@ -2,16 +2,16 @@
   "name": "execkernel-showcase-prep-smoke",
   "version": "0.0.1",
   "private": true,
-  "dependencies": {
-    "@execkernel/sdk": "file:../../.artifacts/execkernel-sdk-0.2.0.tgz"
-  },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "@types/node": "22.18.12"
+    "@types/node": "22.18.12",
+    "typescript": "5.9.3"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "smoke": "node build/remote.js"
+  },
+  "dependencies": {
+    "@execkernel/sdk": "file:../../.artifacts/execkernel-sdk-0.3.0.tgz"
   }
 }

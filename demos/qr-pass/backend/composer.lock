@@ -4,7 +4,7 @@
     "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
     "This file is @generated automatically"
   ],
-  "content-hash": "bee1f08d3d7fb1565db925103b1975b5",
+  "content-hash": "7e08f418b190fb52b898dd35fd97e847",
   "packages": [
     {
       "name": "dragonmantank/cron-expression",
@@ -72,11 +72,11 @@
     },
     {
       "name": "execkernel/execkernel",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dist": {
         "type": "zip",
-        "url": "file:///dist/execkernel-0.2.0.zip",
-        "reference": "v0.2.0"
+        "url": "file:///dist/execkernel-0.3.0.zip",
+        "reference": "v0.3.0"
       },
       "require": {
         "dragonmantank/cron-expression": "^3.3",

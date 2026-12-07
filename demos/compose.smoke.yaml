@@ -20,7 +20,7 @@ services:
 
   api:
     <<: *hardened
-    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0}
+    image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.3.0}
     pull_policy: never
     depends_on:
       init-token:
@@ -43,7 +43,7 @@ services:
 
   api-web:
     <<: *hardened
-    image: ${SHOWCASE_WEB_IMAGE:-execkernel/web:0.2.0}
+    image: ${SHOWCASE_WEB_IMAGE:-execkernel/web:0.3.0}
     pull_policy: never
     depends_on:
       api:
