@@ -1,6 +1,6 @@
 # Chart Lab (Plugins)
 
-A fixed production survey records four departmental quantities and reaches a report terminal. The same strictly loaded graph runs either in base mode or with the actual RC2 ChartPlugin registered. The plugin supplies chart data and statistics by implementing PayloadOutputHookInterface. It preserves graph structure, edges, metadata and confirmed execution. The graph has no conditions and no declared terminal outputs.
+A fixed production survey records four departmental quantities and reaches a report terminal. The same strictly loaded graph runs either in base mode or with the actual ChartPlugin registered. The plugin supplies chart data and statistics by implementing PayloadOutputHookInterface. It preserves graph structure, edges, metadata and confirmed execution. The graph has no conditions and no declared terminal outputs.
 
 Inputs are declared in localized node metadata extras.inputs; the application is responsible for rendering/validating them. Only the current department's integer quantity (0–1000) is accepted per transition. The context starts with dataset=production, then acquires each quantity upon successful navigation. Missing quantities are absent, not zero. Zero is a valid observation.
 

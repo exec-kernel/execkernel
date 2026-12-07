@@ -1,6 +1,6 @@
 # Terminal outputs
 
-A minimal star graph demonstrates the four built-in RC2 terminal output types, using the real local PHP SDK. Node 10 is the root; edges 101–104 reach terminal nodes 90–93 directly.
+A minimal star graph demonstrates the four built-in terminal output types, using the real local PHP SDK. Node 10 is the root; edges 101–104 reach terminal nodes 90–93 directly.
 
 | Edge | Terminal | Output type | Data |
 | --- | --- | --- | --- |

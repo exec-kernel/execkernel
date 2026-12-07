@@ -2,7 +2,7 @@
 
 [English](API.md) · [Diseño](DESIGN.es.md)
 
-Rutas relativas a /booking/api. JSON sin caché, SDK JS RC2 real mediante API privada, una sesión por workspace. Agenda ficticia; no reservas, pagos, datos personales ni exclusión de inventario.
+Rutas relativas a /booking/api. JSON sin caché, SDK JS real mediante API privada, una sesión por workspace. Agenda ficticia; no reservas, pagos, datos personales ni exclusión de inventario.
 
 | Método | Ruta | Entrada | Respuesta |
 |---|---|---|---|
@@ -41,4 +41,4 @@ GET devuelve {case:null,recovery:null} si no hay caso autorizado (incluido works
 
 ## Pruebas
 
-La comprobación check-prep.sh incluye el grafo real, pruebas de servicio con transporte inyectado sólo en tests, frontera exacta de lead con observación factual controlada (no reloj motor), caducidad de ventana por tiempo real, HTTP Playwright y persistencia de caso/agenda tras reinicio integral. check-booking-ttl.sh examina TTL de API real corto sólo en proyecto Compose desechable separado; no cambia configuración de producción ni de la comprobación común. No switches de fallo/clock en rutas públicas. La interfaz ofrece agenda, reloj informativo, recuperación e inspector.
+La comprobación check-release.sh incluye el grafo real, pruebas de servicio con transporte inyectado sólo en tests, frontera exacta de lead con observación factual controlada (no reloj motor), caducidad de ventana por tiempo real, HTTP Playwright y persistencia de caso/agenda tras reinicio integral. check-booking-ttl.sh examina TTL de API real corto sólo en proyecto Compose desechable separado; no cambia configuración de producción ni de la comprobación común. No switches de fallo/clock en rutas públicas. La interfaz ofrece agenda, reloj informativo, recuperación e inspector.

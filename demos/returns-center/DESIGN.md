@@ -2,7 +2,7 @@
 
 [Español](DESIGN.es.md)
 
-Returns Center is a fictional ecommerce portal consuming the installed local PHP SDK (RC2). It demonstrates contextual and time-based graph decisions, candidate preview, negative transitions, terminal outputs, and persistence. No real refund, shipment, inventory reservation, repair appointment, legal entitlement, or human approval is promised. Manual review is a simulated terminal referral.
+Returns Center is a fictional ecommerce portal consuming the installed local PHP SDK. It demonstrates contextual and time-based graph decisions, candidate preview, negative transitions, terminal outputs, and persistence. No real refund, shipment, inventory reservation, repair appointment, legal entitlement, or human approval is promised. Manual review is a simulated terminal referral.
 
 ## Fixtures and policy
 

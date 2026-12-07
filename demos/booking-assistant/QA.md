@@ -14,11 +14,11 @@
 
 ## Reproduce
 
-From demos, with private RC2 artifacts prepared:
+From demos, after preparing the release as described in [RELEASE.md](../RELEASE.md):
 
 ```bash
-bash infrastructure/scripts/check-prep.sh
-bash infrastructure/scripts/check-booking-ttl.sh
+SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /path/to/api-checkout
+bash infrastructure/scripts/check-booking-ttl.sh /path/to/api-checkout
 ```
 
 Run sequentially: each uses a disposable four-container project, loopback gateway and removes test resources afterwards. Second script sets API store TTL=10s only via temporary override. Set SHOWCASE_SCREENSHOT_DIR outside the repository to retain screenshots/axe JSON. E2E paces operations/reads to honor actual rate limits.

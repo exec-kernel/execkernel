@@ -2,7 +2,7 @@
 
 [Español](QA.es.md)
 
-Evergreen is a fictional shop. The installed local PHP RC2 SDK executes the strictly validated returns-center revision 1.0.0 graph using synthetic fixtures and an explicitly displayed fixed simulation clock. No real refund, shipment, reservation, repair or human review occurs.
+Evergreen is a fictional shop. The installed local PHP SDK executes the strictly validated returns-center revision 1.0.0 graph using synthetic fixtures and an explicitly displayed fixed simulation clock. No real refund, shipment, reservation, repair or human review occurs.
 
 ## Reproducible cases
 
@@ -22,7 +22,7 @@ The graph is the only eligibility authority. Candidate preview does not commit c
 
 ## Test execution
 
-From demos with verified RC2 artifacts/images prepared: bash infrastructure/scripts/check-prep.sh. It starts four services, tests both SDKs, graph design, fault injection, HTTP, browser flows and restart, then cleans its own disposable project. Browser scenarios cover all terminal outcomes and graph edges, language, recovery without replay, expiry handling, keyboard, 320/390 px viewports and dialogs. Axe checks selected states with WCAG A/AA and 2.1 A/AA tags; not a comprehensive manual accessibility audit or certification. The UI expiry response is simulated; the actual service TTL is tested using an isolated test clock.
+From demos after preparing the verified artifacts and images: SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /path/to/api-checkout. It starts four services, tests both SDKs, graph design, fault injection, HTTP, browser flows and restart, then cleans its own disposable project. Browser scenarios cover all terminal outcomes and graph edges, language, recovery without replay, expiry handling, keyboard, 320/390 px viewports and dialogs. Axe checks selected states with WCAG A/AA and 2.1 A/AA tags; not a comprehensive manual accessibility audit or certification. The UI expiry response is simulated; the actual service TTL is tested using an isolated test clock.
 
 ## Limits
 

@@ -8,9 +8,9 @@ Laboratorio de decisiones mínimo que demuestra la regla predefinida context_val
 | 102 | 91 — Avanzada | score >= 10 |
 | 103 | 92 — Bonus | score >= 20 AND bonus == true, en ese orden |
 
-Contexto inicial score=0, bonus=false. Candidato como pareja completa: score entero de 0 a 30 y bonus booleano. Las rutas no son excluyentes; el motor determina disponibilidad, no elige por el visitante. Tres condiciones mediante context_value real de RC2, sin reglas custom, temporales o externas. Sin output terminal.
+Contexto inicial score=0, bonus=false. Candidato como pareja completa: score entero de 0 a 30 y bonus booleano. Las rutas no son excluyentes; el motor determina disponibilidad, no elige por el visitante. Tres condiciones mediante context_value real de ExecKernel, sin reglas custom, temporales o externas. Sin output terminal.
 
-Preview candidato mediante proyección real RC2 de lectura con contextUpdates. Evalúa sin mover nodo, cambiar revisión/historial ni persistir candidato. Un fallo puede cortocircuitar la evaluación; una traza posterior omitida no es una condición incumplida. El diagnóstico procede del motor, no de un evaluador duplicado.
+Preview candidato mediante proyección real de lectura con contextUpdates. Evalúa sin mover nodo, cambiar revisión/historial ni persistir candidato. Un fallo puede cortocircuitar la evaluación; una traza posterior omitida no es una condición incumplida. El diagnóstico procede del motor, no de un evaluador duplicado.
 
 Al elegir arista, se envía al SDK el candidato completo validado y revisión vigente. La navegación real vuelve a evaluar y consolida atómicamente contexto y nodo únicamente al tener éxito. Una transición rechazada o fallida deja intacto el snapshot guardado. Reiniciar crea una ejecución nueva con valores iniciales.
 

@@ -1,6 +1,6 @@
 # local execution boundary
 
-Private Showcase BFF at /terminal-outputs/api, not the public engine API. Pinned PHP SDK RC2, strict graph terminal-outputs ID 62103, version 1.0.0. Independent SQLite volume terminal-outputs-state and cookie ek_terminal_outputs_v (HttpOnly, SameSite=Strict, Path=/terminal-outputs/, optional Secure, visitor TTL 3600s). One run per visitor. Same transaction, ownership and recovery pattern as B02.
+Private Showcase BFF at /terminal-outputs/api, not the public engine API. Pinned PHP SDK, strict graph terminal-outputs ID 62103, version 1.0.0. Independent SQLite volume terminal-outputs-state and cookie ek_terminal_outputs_v (HttpOnly, SameSite=Strict, Path=/terminal-outputs/, optional Secure, visitor TTL 3600s). One run per visitor. Same transaction, ownership and recovery pattern as B02.
 
 | Method | Path | Input |
 |---|---|---|
@@ -17,7 +17,7 @@ Definition: graphCode, graphRevision, checksum, rootNodeId, nodes, edges, labels
 
 Source: graphCode, graphRevision, checksum, exact loaded JSON and canonical SDK FlowDSL. No arbitrary file or graph selector.
 
-Run: run:null or workspaceId, opaque runId, revision, graphCode, graphRevision, definitionChecksum, effective SDK lang, state (nodeId, isTerminal, history including overflow_policy, empty context), payload (nodeId, title, subtitle, description, extras, type, edges, outputs). Actual SDK outputs passed through unchanged: type, url, label, open_behavior, lang, content; nulls are retained. Empty list at root, one effective row at terminal. Language resolution is performed by RC2, not the BFF. URL output is neutral; content/mixed and redirect label are localized. GET run and idempotent start do not change state, revision, history or SQLite snapshot. Reset creates a new run at the root and clears outputs.
+Run: run:null or workspaceId, opaque runId, revision, graphCode, graphRevision, definitionChecksum, effective SDK lang, state (nodeId, isTerminal, history including overflow_policy, empty context), payload (nodeId, title, subtitle, description, extras, type, edges, outputs). Actual SDK outputs passed through unchanged: type, url, label, open_behavior, lang, content; nulls are retained. Empty list at root, one effective row at terminal. Language resolution is performed by ExecKernel, not the BFF. URL output is neutral; content/mixed and redirect label are localized. GET run and idempotent start do not change state, revision, history or SQLite snapshot. Reset creates a new run at the root and clears outputs.
 
 No HTTP redirect or external call occurs in the BFF. The three URL-bearing output types reference the same fixed local destination. The UI allowlists the destination and interprets open_behavior explicitly; never consume arbitrary URLs or HTML. No editable outputs/context or internal engine IDs.
 

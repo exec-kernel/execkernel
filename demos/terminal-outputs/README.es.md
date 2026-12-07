@@ -1,6 +1,6 @@
 # Salidas terminales
 
-Grafo estrella mínimo para demostrar los cuatro tipos de output predefinidos RC2 con el SDK PHP local real. Nodo 10 raíz; aristas 101–104 alcanzan directamente terminales 90–93.
+Grafo estrella mínimo para demostrar los cuatro tipos de output predefinidos con el SDK PHP local real. Nodo 10 raíz; aristas 101–104 alcanzan directamente terminales 90–93.
 
 | Arista | Terminal | Tipo | Datos |
 | --- | --- | --- | --- |

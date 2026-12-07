@@ -4,7 +4,7 @@
 
 ## Scope
 
-Fictional telecom help desk (proposed Northline Connect brand). All device, Wi-Fi, router, operator and DNS observations are synthetic scenario facts. No live diagnostics, network changes, real tickets or human response promises. React calls the Fastify BFF; the installed RC2 JavaScript SDK calls the independent private HTTP API. No new runtime service. See the Spanish design for detailed screen and edge tables.
+Fictional telecom help desk (proposed Northline Connect brand). All device, Wi-Fi, router, operator and DNS observations are synthetic scenario facts. No live diagnostics, network changes, real tickets or human response promises. React calls the Fastify BFF; the installed JavaScript SDK calls the independent private HTTP API. No new runtime service. See the Spanish design for detailed screen and edge tables.
 
 ## Fixtures and graph
 

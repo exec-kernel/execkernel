@@ -2,7 +2,7 @@
 
 [Español](DESIGN.es.md)
 
-Vector Workstations is a proposed fictional premium hardware shop, using the installed RC2 local PHP SDK. Components, names, specifications and prices are synthetic, not real hardware recommendations or performance claims. No actual order, payment, stock reservation or shipping.
+Vector Workstations is a proposed fictional premium hardware shop, using the installed local PHP SDK. Components, names, specifications and prices are synthetic, not real hardware recommendations or performance claims. No actual order, payment, stock reservation or shipping.
 
 ## Catalog and rules
 
@@ -10,7 +10,7 @@ fixtures/catalog.v1.json: 13 selectable components across CPU (2), motherboard (
 
 ## Strict graph
 
-product-configurator graph id 62003 rev1.0.0, EN/ES, strict DSL/schema1.0: 27 nodes, 39 edges, 42 context_value conditions. RC2 forbids parallel edges between the same node pair. Each component option edge e leads to its own acknowledgement node 1000+e; actual continuation edge 2000+e leads to the next category. No motor modification, no fabricated transitions, no atomic multi-transition claim.
+product-configurator graph id 62003 rev1.0.0, EN/ES, strict DSL/schema1.0: 27 nodes, 39 edges, 42 context_value conditions. ExecKernel forbids parallel edges between the same node pair. Each component option edge e leads to its own acknowledgement node 1000+e; actual continuation edge 2000+e leads to the next category. No motor modification, no fabricated transitions, no atomic multi-transition claim.
 
 10 CPU ->20 board ->30 RAM ->40 GPU ->50 PSU ->60 review (through acknowledgement nodes). Review 601 within budget ->90; 602 explicitly accept above budget ->91; 603 reconsider GPU ->70. At 70 choose one compatible different GPU (701-703) or keep (704), acknowledge, then 80 revised review ->90/91 (801/802); no second reconsideration. GPU reconsideration retains CPU/board/RAM/PSU and initial_gpu_id. Original GPU cannot be selected as an alternative; keep always offers a route. No undo history. Other changes require reset. Overbudget compatibility is allowed only through explicitly labeled acceptance.
 

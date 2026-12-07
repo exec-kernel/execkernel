@@ -18,4 +18,4 @@ Shared lazy read-only inspector consumes /booking/api/inspection with real graph
 
 ## C verification
 
-Vitest covers DTO/year boundary, candidate separation, expiry from payload, exact reconciliation and uncertain reset. Playwright booking-ui.spec.ts covers calendar and confirmation, real lead/roster rejection without mutation, reselection and language/reload, lost response and reload interlock, ambiguous start/reset, mobile/keyboard and real elapsed expiry without automatic navigation. Tests use the actual four-container RC2 stack and honor real rate limits.
+Vitest covers DTO/year boundary, candidate separation, expiry from payload, exact reconciliation and uncertain reset. Playwright booking-ui.spec.ts covers calendar and confirmation, real lead/roster rejection without mutation, reselection and language/reload, lost response and reload interlock, ambiguous start/reset, mobile/keyboard and real elapsed expiry without automatic navigation. Tests use the actual four-container stack and honor real rate limits.

@@ -18,4 +18,4 @@ Inspector compartido lazy, sólo /booking/api/inspection, muestra grafo real sin
 
 ## Verificación
 
-Vitest: DTO/agenda al cruzar año, separación de candidato, expiración por payload, reconciliación exacta y reset incierto. Playwright booking-ui.spec.ts: calendario y confirmación, rechazo de antelación/agenda sin mutación, reelección y EN/ES/reload, respuesta perdida y bloqueo tras reload, inicio/reset ambiguo, móvil/teclado y expiración real por reloj sin navegación automática. Pruebas sobre los cuatro contenedores y SDK/API RC2 congelados. Las pruebas respetan el rate limit real.
+Vitest: DTO/agenda al cruzar año, separación de candidato, expiración por payload, reconciliación exacta y reset incierto. Playwright booking-ui.spec.ts: calendario y confirmación, rechazo de antelación/agenda sin mutación, reelección y EN/ES/reload, respuesta perdida y bloqueo tras reload, inicio/reset ambiguo, móvil/teclado y expiración real por reloj sin navegación automática. Pruebas sobre los cuatro contenedores y SDK/API fijados. Las pruebas respetan el rate limit real.

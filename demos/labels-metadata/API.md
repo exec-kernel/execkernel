@@ -13,7 +13,7 @@ Private Showcase BFF at /labels-metadata/api; not the public engine API. The pin
 | POST | /run/choose | workspaceId, runId, revision, edgeId, lang |
 | POST | /run/reset | workspaceId, runId, revision, lang |
 
-Definition returns graphCode, graphRevision, checksum, rootNodeId, nodes, edges, labels and metadata. Nodes, edges and labels are RC2 SDK inspect data. The SDK inspection DTO has no node metadata: the additional metadata rows are an explicitly read-only projection of the same validated domain graph (nodeId, lang, title, subtitle, description, extras). Both language variants are present. Do not present definition rows as historical payload observations.
+Definition returns graphCode, graphRevision, checksum, rootNodeId, nodes, edges, labels and metadata. Nodes, edges and labels are SDK inspection data. The SDK inspection DTO has no node metadata: the additional metadata rows are an explicitly read-only projection of the same validated domain graph (nodeId, lang, title, subtitle, description, extras). Both language variants are present. Do not present definition rows as historical payload observations.
 
 Source returns graphCode, graphRevision, checksum, exact JSON file text and canonical exporter DSL text. No user-selected graph or filesystem path.
 

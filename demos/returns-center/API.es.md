@@ -30,4 +30,4 @@ TTL real de una hora independiente del reloj simulado. Limpieza oportunista al a
 
 ## Pruebas
 
-bash infrastructure/scripts/check-prep.sh desde demos con artefactos/imágenes RC2 preparados ejecuta grafo, inyección aislada de fallos (reloj de prueba sin ruta HTTP), escenarios HTTP, concurrencia, ownership y persistencia tras reinicio. La UI de ecommerce y su inspector consumen el backend real y muestran la sesión consolidada.
+SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /ruta/checkout-api desde demos con artefactos/imágenes preparados ejecuta grafo, inyección aislada de fallos (reloj de prueba sin ruta HTTP), escenarios HTTP, concurrencia, ownership y persistencia tras reinicio. La UI de ecommerce y su inspector consumen el backend real y muestran la sesión consolidada.

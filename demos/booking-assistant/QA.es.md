@@ -14,11 +14,11 @@
 
 ## Reproducción
 
-Desde demos, con artefactos privados RC2 preparados:
+Desde demos, tras preparar la distribución según [RELEASE.md](../RELEASE.md):
 
 ```bash
-bash infrastructure/scripts/check-prep.sh
-bash infrastructure/scripts/check-booking-ttl.sh
+SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /ruta/checkout-api
+bash infrastructure/scripts/check-booking-ttl.sh /ruta/checkout-api
 ```
 
 Ejecutar secuencialmente: cada script crea un proyecto desechable de cuatro contenedores, gateway loopback y elimina los recursos de prueba al terminar. El segundo usa TTL de almacenamiento API=10 s exclusivamente mediante override temporal. Se puede definir SHOWCASE_SCREENSHOT_DIR fuera del repositorio para guardar capturas y JSON de axe. Las pruebas E2E espacian acciones y lecturas para respetar el rate limit real.

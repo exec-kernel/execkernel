@@ -2,7 +2,7 @@
 
 [Español](QA.es.md) · [Design](DESIGN.md) · [API](API.md)
 
-Northline Connect is fictional. The installed RC2 JS SDK calls the private API; the strict technical-support graph v1.0.0 runs seven reproducible scenarios. No actual network measurement, device change or ticket submission occurs.
+Northline Connect is fictional. The installed JS SDK calls the private API; the strict technical-support graph v1.0.0 runs seven reproducible scenarios. No actual network measurement, device change or ticket submission occurs.
 
 | Scenario | Confirmed edges | Result |
 |---|---|---|
@@ -25,4 +25,4 @@ Unknown remote start IDs require explicit acknowledgement before reset; the 20 u
 
 ## Test execution
 
-From demos with verified RC2 artifacts/images prepared, run bash infrastructure/scripts/check-prep.sh. It checks the real HTTP SDK (8 scenarios, 19 edges, 3 terminals), isolated transport failures, BFF API, UI, restart/isolation and all four containers. UI scenarios cover all edges, both cycles, locale, reload, browser response uncertainty via Playwright interception, keyboard and 320/390 px viewports. Axe checks six representative views with WCAG 2/2.1 A/AA tags; not comprehensive manual accessibility certification. Real SDK transport loss is tested separately against the actual API.
+From demos after preparing the verified artifacts and images, run SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /path/to/api-checkout. It checks the real HTTP SDK (8 scenarios, 19 edges, 3 terminals), isolated transport failures, BFF API, UI, restart/isolation and all four containers. UI scenarios cover all edges, both cycles, locale, reload, browser response uncertainty via Playwright interception, keyboard and 320/390 px viewports. Axe checks six representative views with WCAG 2/2.1 A/AA tags; not comprehensive manual accessibility certification. Real SDK transport loss is tested separately against the actual API.

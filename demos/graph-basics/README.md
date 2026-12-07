@@ -9,7 +9,7 @@ This demo shows a minimal directed acyclic graph with a designated root, one ord
 | 201 | 20 | 90 (terminal) |
 | 202 | 20 | 91 (terminal) |
 
-The three possible complete paths are 10 → 91, 10 → 20 → 90 and 10 → 20 → 91. The graph is validated by the pinned RC2 loader and executed with the installed PHP local SDK, not the remote API. The runtime payload and history determine the UI; no client-side transition evaluator is needed. Labels and metadata are minimal and bilingual; no conditions, editable context, cycles, output types, plugins or replay.
+The three possible complete paths are 10 → 91, 10 → 20 → 90 and 10 → 20 → 91. The graph is validated by the pinned loader and executed with the installed PHP local SDK, not the remote API. The runtime payload and history determine the UI; no client-side transition evaluator is needed. Labels and metadata are minimal and bilingual; no conditions, editable context, cycles, output types, plugins or replay.
 
 ## Entry and reset contract
 

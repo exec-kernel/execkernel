@@ -2,7 +2,7 @@
 
 [English](QA.md) · [Diseño](DESIGN.es.md) · [API](API.es.md)
 
-Vector Workstations es una tienda ficticia. Los componentes, precios y requisitos de perfil no representan asesoramiento técnico ni compatibilidad de equipos comerciales. El SDK PHP local RC2 instalado ejecuta el grafo product-configurator v1.0.0. No hay compra, pago, inventario ni envío.
+Vector Workstations es una tienda ficticia. Los componentes, precios y requisitos de perfil no representan asesoramiento técnico ni compatibilidad de equipos comerciales. El SDK PHP local instalado ejecuta el grafo product-configurator v1.0.0. No hay compra, pago, inventario ni envío.
 
 ## Recorridos reproducibles
 
@@ -25,4 +25,4 @@ Intención local no secreta en sessionStorage antes de mutar: mantiene el bloque
 
 ## Examen
 
-Desde demos con artefactos/imágenes RC2 preparados, ejecutar bash infrastructure/scripts/check-prep.sh. Incluye pruebas del grafo, fallos de almacenamiento, API HTTP y navegador, reinicio real y aislamiento de los cuatro contenedores y regresiones del Showcase. QA de teclado y móvil 320/390 px y axe WCAG 2/2.1 A/AA en siete vistas representativas. Las comprobaciones automatizadas no constituyen certificación de accesibilidad ni auditoría manual exhaustiva. Los recursos de pruebas son desechables; no se modifica el despliegue histórico ni se publican artefactos.
+Desde demos con artefactos/imágenes preparados, ejecutar SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /ruta/checkout-api. Incluye pruebas del grafo, fallos de almacenamiento, API HTTP y navegador, reinicio real y aislamiento de los cuatro contenedores y regresiones del Showcase. QA de teclado y móvil 320/390 px y axe WCAG 2/2.1 A/AA en siete vistas representativas. Las comprobaciones automatizadas no constituyen certificación de accesibilidad ni auditoría manual exhaustiva. Los recursos de pruebas son desechables; no se modifica el despliegue histórico ni se publican artefactos.

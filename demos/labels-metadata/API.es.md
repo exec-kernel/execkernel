@@ -1,6 +1,6 @@
 # contrato de ejecución local
 
-BFF privado del Showcase en /labels-metadata/api, no API pública del motor. SDK PHP RC2 fijado y loader estricto, un grafo fijo labels-metadata, ID 62102, versión 1.0.0. Volumen SQLite separado, cookie ek_labels_metadata_v, HttpOnly, SameSite=Strict, Path=/labels-metadata/, Secure opcional, TTL 3600s. Patrón transaccional, propiedad y recuperación de B01, sin compartir identidad de visitante entre demos.
+BFF privado del Showcase en /labels-metadata/api, no API pública del motor. SDK PHP fijado y loader estricto, un grafo fijo labels-metadata, ID 62102, versión 1.0.0. Volumen SQLite separado, cookie ek_labels_metadata_v, HttpOnly, SameSite=Strict, Path=/labels-metadata/, Secure opcional, TTL 3600s. Patrón transaccional, propiedad y recuperación de B01, sin compartir identidad de visitante entre demos.
 
 | Método | Ruta | Entrada |
 |---|---|---|
@@ -13,7 +13,7 @@ BFF privado del Showcase en /labels-metadata/api, no API pública del motor. SDK
 | POST | /run/choose | workspaceId, runId, revision, edgeId, lang |
 | POST | /run/reset | workspaceId, runId, revision, lang |
 
-Definition devuelve graphCode, graphRevision, checksum, rootNodeId, nodes, edges, labels y metadata. Nodos/aristas/labels proceden del inspect del SDK RC2. Como ese DTO no contiene metadata de nodos, se añade una proyección de solo lectura del mismo grafo validado (nodeId, lang, title, subtitle, description, extras), con ambas variantes lingüísticas. No atribuir a payloads históricos información procedente de la definición.
+Definition devuelve graphCode, graphRevision, checksum, rootNodeId, nodes, edges, labels y metadata. Nodos/aristas/labels proceden del inspect del SDK. Como ese DTO no contiene metadata de nodos, se añade una proyección de solo lectura del mismo grafo validado (nodeId, lang, title, subtitle, description, extras), con ambas variantes lingüísticas. No atribuir a payloads históricos información procedente de la definición.
 
 Source devuelve identidad y checksum, texto JSON exacto del fichero y FlowDSL canónico. No acepta selección de grafo ni ruta de fichero.
 

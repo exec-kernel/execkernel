@@ -2,7 +2,7 @@
 
 [English](QA.md)
 
-La demo utiliza el SDK PHP RC2 instalado, el grafo estricto returns-center revisión 1.0.0 y los pedidos sintéticos incluidos. Evergreen es una marca ficticia. La fecha de simulación es fija y se muestra en la UI; no hay pagos, inventario, envíos, reparaciones ni revisión humana real.
+La demo utiliza el SDK PHP instalado, el grafo estricto returns-center revisión 1.0.0 y los pedidos sintéticos incluidos. Evergreen es una marca ficticia. La fecha de simulación es fija y se muestra en la UI; no hay pagos, inventario, envíos, reparaciones ni revisión humana real.
 
 ## Recorridos reproducibles
 
@@ -22,7 +22,7 @@ El grafo, no esta tabla ni la interfaz, determina la disponibilidad. El candidat
 
 ## Ejecución de pruebas
 
-Desde demos, con artefactos/imágenes RC2 verificados: bash infrastructure/scripts/check-prep.sh. Se levantan cuatro contenedores, se prueban ambos SDK, diseño del grafo, inyección de fallos, API, UI y reinicios, y se elimina únicamente el proyecto desechable. Las pruebas de UI verifican todos los resultados terminales y aristas del grafo entre los escenarios; incluyen idioma, recuperación sin replay, expiración, teclado, viewport 320/390 y diálogos. Axe se usa solo en el harness (WCAG A/AA y 2.1 A/AA en vistas seleccionadas). No equivale a una auditoría manual exhaustiva o certificación de accesibilidad. La prueba de expiración visual simula el error HTTP; TTL real se prueba con reloj inyectado exclusivamente en el test de servicio.
+Desde demos, con artefactos/imágenes verificados: SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /ruta/checkout-api. Se levantan cuatro contenedores, se prueban ambos SDK, diseño del grafo, inyección de fallos, API, UI y reinicios, y se elimina únicamente el proyecto desechable. Las pruebas de UI verifican todos los resultados terminales y aristas del grafo entre los escenarios; incluyen idioma, recuperación sin replay, expiración, teclado, viewport 320/390 y diálogos. Axe se usa solo en el harness (WCAG A/AA y 2.1 A/AA en vistas seleccionadas). No equivale a una auditoría manual exhaustiva o certificación de accesibilidad. La prueba de expiración visual simula el error HTTP; TTL real se prueba con reloj inyectado exclusivamente en el test de servicio.
 
 ## Límites
 

@@ -1,6 +1,6 @@
 # local execution interface
 
-Private Showcase BFF under /graph-basics/api, not the public ExecKernel API. All responses are JSON with no-store; the same-origin browser calls are backed by the embedded PHP RC2 SDK.
+Private Showcase BFF under /graph-basics/api, not the public ExecKernel API. All responses are JSON with no-store; the same-origin browser calls are backed by the embedded PHP SDK.
 
 | Method | Path | Input | Result |
 |---|---|---|---|
@@ -16,4 +16,4 @@ All successes return 200. Run responses use {run: ...}; run contains workspaceId
 
 All POSTs require matching Origin and application/json, max 4096 bytes, exact fields and integer edge IDs. No client-supplied graph, snapshot, context, engine session ID or file path. Scope ownership using cookie and workspace identity; stale state revision is 409, foreign/old run handle 404, unknown edge 400, real SDK wrong-origin edge 422 (EK-SEC-NAV-001), terminal 409. Invalid/expired workspace 409; no automatic mutation under a different identity. Unexpected errors or damaged snapshots fail closed (503). Explicit reset of an identified owned run is allowed even if its snapshot cannot be restored; it requires current handle/revision.
 
-Persistence: independent SQLite volume, shared VisitorStore (3600s visitor TTL, bounded visitors), one run per visitor, FK cascade. SDK in-memory state hydrated via RC2 public serializer and committed with ownership and revision in a SQLite transaction. No remote side effects or distributed locking guarantees. Concurrent writes serialize; a stale write cannot overwrite a newer run. For an uncertain mutation, re-read the run and verify identity and actual history; do not replay choose/reset automatically. Start is idempotent with the same verified workspace. Locale reads do not change history or revision.
+Persistence: independent SQLite volume, shared VisitorStore (3600s visitor TTL, bounded visitors), one run per visitor, FK cascade. SDK in-memory state hydrated via public serializer and committed with ownership and revision in a SQLite transaction. No remote side effects or distributed locking guarantees. Concurrent writes serialize; a stale write cannot overwrite a newer run. For an uncertain mutation, re-read the run and verify identity and actual history; do not replay choose/reset automatically. Start is idempotent with the same verified workspace. Locale reads do not change history or revision.

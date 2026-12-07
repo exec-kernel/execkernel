@@ -28,7 +28,7 @@ Next reconstruye el candidato desde catálogo y estado real. Valida categoría y
 
 ## Persistencia y recuperación
 
-FilesystemSessionStore instalado RC2, SQLite de ownership/metadata, lock flock por app con espera acotada de 2 segundos. Intención durable de inicio con ID interno preasignado, reconciliación leyendo store después de error; intención de borrado conservada hasta ausencia confirmada. Estado activo perdido falla cerrado. Metadata fija la revisión del grafo y huella conjunta de archivos de catálogo/grafo; cambios de definición no reinterpretan una sesión existente. Revision de la app es hash de estado con salt handle; preview/lectura/idioma no cambian revisión. No atomicidad entre archivos y SQLite ni lock distribuido.
+FilesystemSessionStore instalado, SQLite de ownership/metadata, lock flock por app con espera acotada de 2 segundos. Intención durable de inicio con ID interno preasignado, reconciliación leyendo store después de error; intención de borrado conservada hasta ausencia confirmada. Estado activo perdido falla cerrado. Metadata fija la revisión del grafo y huella conjunta de archivos de catálogo/grafo; cambios de definición no reinterpretan una sesión existente. Revision de la app es hash de estado con salt handle; preview/lectura/idioma no cambian revisión. No atomicidad entre archivos y SQLite ni lock distribuido.
 
 TTL real workspace 3600 s; cleanup oportunista acotado a 8 casos vencidos y 32 visitantes vacíos por pase, además de poda compartida. Fallos persistentes de borrado retienen ownership y pueden requerir mantenimiento. No scheduler ni servicios nuevos. Ante error de resultado incierto, leer GET /case antes de actuar; no repetir una mutación automáticamente.
 
@@ -36,4 +36,4 @@ Errores 400 inputs o edge/SKU discordante, 403 origen, 404 componente/caso, 409 
 
 ## Comprobaciones
 
-bash infrastructure/scripts/check-prep.sh desde demos con RC2 privado preparado. Incluye grafo, pruebas del servicio con fallos antes/después de guardar/borrar, pruebas HTTP, restart y aislamiento. El frontend consume previews por lote sin mutar la configuración guardada; confirmación y continuación son transiciones separadas. El inspector opcional muestra solo estado consolidado. Las intenciones locales por pestaña impiden repetir mutaciones a ciegas tras recarga.
+SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /ruta/checkout-api desde demos tras preparar la distribución según RELEASE.md. Incluye grafo, pruebas del servicio con fallos antes/después de guardar/borrar, pruebas HTTP, restart y aislamiento. El frontend consume previews por lote sin mutar la configuración guardada; confirmación y continuación son transiciones separadas. El inspector opcional muestra solo estado consolidado. Las intenciones locales por pestaña impiden repetir mutaciones a ciegas tras recarga.

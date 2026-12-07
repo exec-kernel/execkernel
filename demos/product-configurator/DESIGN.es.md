@@ -4,7 +4,7 @@
 
 ## Propósito y límites
 
-Configurador de estaciones de trabajo de una tienda ficticia, marca **Vector Workstations**. SDK PHP local de ExecKernel RC2 instalado. El visitante selecciona un perfil de uso, presupuesto y componentes. El grafo determina compatibilidad, disponibilidad de transiciones y resultado de presupuesto; catálogo y aritmética de precios pertenecen a la aplicación. No es asesoramiento de hardware real: plataformas L4/A5, nombres, especificaciones, precios, requisitos de perfil y mínimos de fuente son inventados, deliberadamente simplificados. No stock, compra, pago, envío ni promesa de rendimiento o compatibilidad de equipos comerciales.
+Configurador de estaciones de trabajo de una tienda ficticia, marca **Vector Workstations**. SDK PHP local de ExecKernel instalado. El visitante selecciona un perfil de uso, presupuesto y componentes. El grafo determina compatibilidad, disponibilidad de transiciones y resultado de presupuesto; catálogo y aritmética de precios pertenecen a la aplicación. No es asesoramiento de hardware real: plataformas L4/A5, nombres, especificaciones, precios, requisitos de perfil y mínimos de fuente son inventados, deliberadamente simplificados. No stock, compra, pago, envío ni promesa de rendimiento o compatibilidad de equipos comerciales.
 
 ## Catálogo
 
@@ -21,7 +21,7 @@ Todas las demás restricciones se expresan en aristas de ExecKernel: socket CPU/
 
 ## Contrato del grafo
 
-graphs/product-configurator.v1.json: graph_code product-configurator, id 62003, revisión 1.0.0, DSL/schema 1.0, strict_validation, EN/ES. 27 nodos, 39 aristas y 42 condiciones context_value. RC2 no admite aristas paralelas entre mismo origen y destino; cada opción tiene su nodo de confirmación y una única continuación real. No se modifica el motor. No es necesario mostrar 27 etapas en la UI: son estados internos, no categorías distintas.
+graphs/product-configurator.v1.json: graph_code product-configurator, id 62003, revisión 1.0.0, DSL/schema 1.0, strict_validation, EN/ES. 27 nodos, 39 aristas y 42 condiciones context_value. ExecKernel no admite aristas paralelas entre mismo origen y destino; cada opción tiene su nodo de confirmación y una única continuación real. No se modifica el motor. No es necesario mostrar 27 etapas en la UI: son estados internos, no categorías distintas.
 
 | Nodo | Opciones / destino |
 |---|---|

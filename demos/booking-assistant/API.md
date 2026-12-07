@@ -2,7 +2,7 @@
 
 [Español](API.es.md) · [Design](DESIGN.md)
 
-Routes relative to /booking/api. No-cache JSON, real RC2 JS SDK over private API, one case per workspace. Synthetic agenda: no real appointment, payment, personal data or inventory lock.
+Routes relative to /booking/api. No-cache JSON, real JS SDK over private API, one case per workspace. Synthetic agenda: no real appointment, payment, personal data or inventory lock.
 
 | Method | Route | Input | Response |
 |---|---|---|---|
@@ -41,4 +41,4 @@ GET {case:null,recovery:null} means no authorized case (including expired worksp
 
 ## Tests
 
-check-prep.sh runs actual graph tests, test-only transport fault injection, exact lead boundary with controlled BFF observation (not engine clock), real-time booking expiry, HTTP Playwright and case/agenda persistence through restart. check-booking-ttl.sh checks actual short API storage TTL only in a separate disposable Compose project; common test suite and production configuration remain unchanged. No public fault/clock switches. The interface provides the agenda, informational timer, recovery and inspector.
+check-release.sh runs actual graph tests, test-only transport fault injection, exact lead boundary with controlled BFF observation (not engine clock), real-time booking expiry, HTTP Playwright and case/agenda persistence through restart. check-booking-ttl.sh checks actual short API storage TTL only in a separate disposable Compose project; common test suite and production configuration remain unchanged. No public fault/clock switches. The interface provides the agenda, informational timer, recovery and inspector.

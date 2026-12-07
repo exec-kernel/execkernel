@@ -2,7 +2,7 @@
 
 [English](QA.md) · [Diseño](DESIGN.es.md) · [API](API.es.md)
 
-Northline Connect es una operadora ficticia. Las observaciones son de fixtures, no mediciones de la conexión del usuario. El SDK JS instalado de RC2 consume el API privado y ejecuta el grafo estricto technical-support v1.0.0. No se modifica ningún dispositivo ni se envía un ticket real.
+Northline Connect es una operadora ficticia. Las observaciones son de fixtures, no mediciones de la conexión del usuario. El SDK JS instalado de ExecKernel consume el API privado y ejecuta el grafo estricto technical-support v1.0.0. No se modifica ningún dispositivo ni se envía un ticket real.
 
 ## Recorridos reproducibles
 
@@ -27,4 +27,4 @@ El inicio cuyo ID remoto no se conoce no puede reconciliarse; el reset requiere 
 
 ## Examen
 
-Desde demos, con artefactos/imágenes RC2 verificados, ejecutar bash infrastructure/scripts/check-prep.sh. Incluye SDK remoto real (8 recorridos, 19 aristas, 3 terminales), pruebas de transporte aisladas, API BFF, UI, reinicio y aislamiento de cuatro contenedores, y regresiones del resto del Showcase. La UI cubre las 19 aristas entre los recorridos, ambos ciclos, idioma, recarga, incertidumbre de navegador (intercepción de respuestas por Playwright), teclado y viewports 320/390 px. Axe realiza comprobaciones automatizadas WCAG 2/2.1 A/AA en seis vistas representativas; no certificación de accesibilidad ni revisión manual exhaustiva. Los fallos de transporte del SDK se ejercitan contra el API real en el test de servicio separado.
+Desde demos, con artefactos/imágenes verificados, ejecutar SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /ruta/checkout-api. Incluye SDK remoto real (8 recorridos, 19 aristas, 3 terminales), pruebas de transporte aisladas, API BFF, UI, reinicio y aislamiento de cuatro contenedores, y regresiones del resto del Showcase. La UI cubre las 19 aristas entre los recorridos, ambos ciclos, idioma, recarga, incertidumbre de navegador (intercepción de respuestas por Playwright), teclado y viewports 320/390 px. Axe realiza comprobaciones automatizadas WCAG 2/2.1 A/AA en seis vistas representativas; no certificación de accesibilidad ni revisión manual exhaustiva. Los fallos de transporte del SDK se ejercitan contra el API real en el test de servicio separado.

@@ -30,4 +30,4 @@ Real workspace lifetime one hour, separate from fixed simulation clock. Cleanup 
 
 ## Checks
 
-From demos run bash infrastructure/scripts/check-prep.sh after RC2 artifact preparation. Includes graph and fault-injection tests (test clock only, no HTTP override), actual HTTP and concurrent requests, ownership and restart persistence. The ecommerce interface and its inspector consume the real backend and display the committed session.
+From demos run SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /path/to/api-checkout after release preparation. Includes graph and fault-injection tests (test clock only, no HTTP override), actual HTTP and concurrent requests, ownership and restart persistence. The ecommerce interface and its inspector consume the real backend and display the committed session.

@@ -9,7 +9,7 @@ Esta demo muestra un grafo dirigido y acíclico con raíz 10, nodo ordinario 20 
 | 201 | 20 | 90 (terminal) |
 | 202 | 20 | 91 (terminal) |
 
-Tres recorridos completos: 10 → 91, 10 → 20 → 90 y 10 → 20 → 91. El loader RC2 fijado valida el grafo y el SDK PHP local instalado ejecuta las transiciones, sin API remota ni evaluador duplicado en cliente. Labels y metadata bilingües mínimos; sin condiciones, contexto editable, ciclos, outputs, plugins ni replay.
+Tres recorridos completos: 10 → 91, 10 → 20 → 90 y 10 → 20 → 91. El loader fijado valida el grafo y el SDK PHP local instalado ejecuta las transiciones, sin API remota ni evaluador duplicado en cliente. Labels y metadata bilingües mínimos; sin condiciones, contexto editable, ciclos, outputs, plugins ni replay.
 
 ## Entrada y reinicio
 

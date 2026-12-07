@@ -6,7 +6,7 @@
 
 **Milepost Motorworks** (marca ficticia): asistente de citas de taller mecánico, con elección de servicio, calendario de cuatro días, franjas, revisión, confirmación, reanudación y cancelación preterminal. No es un taller real ni una agenda de producción. No hay reservas reales, datos personales, matrículas, pagos, exclusión de inventario, notificaciones, ni garantía de ocupación entre visitantes. Dos sesiones independientes pueden elegir la misma franja sintética. Una confirmación terminal no se modifica ni cancela; reset inicia otra simulación.
 
-React → BFF Fastify de booking → SDK JS/TS RC2 real → API privada. Cuatro contenedores del Showcase, sin servicios ni dependencias nuevos. El motor decide transiciones y resultados; la app aporta hechos de catálogo, reloj de servidor para calcular antelación y persistencia de negocio. No preview remoto, replay, reloj remoto manipulable ni nuevas capacidades del motor.
+React → BFF Fastify de booking → SDK JS/TS real → API privada. Cuatro contenedores del Showcase, sin servicios ni dependencias nuevos. El motor decide transiciones y resultados; la app aporta hechos de catálogo, reloj de servidor para calcular antelación y persistencia de negocio. No preview remoto, replay, reloj remoto manipulable ni nuevas capacidades del motor.
 
 ## Agenda y política ficticias
 

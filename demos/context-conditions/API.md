@@ -1,6 +1,6 @@
 # local execution boundary
 
-Private Showcase BFF at /context-conditions/api, not the public engine API. Pinned PHP SDK RC2; strict graph context-conditions, ID 62104, version 1.0.0. Separate SQLite volume context-conditions-state; cookie ek_context_conditions_v, HttpOnly, SameSite=Strict, Path=/context-conditions/, optional Secure; visitor TTL 3600s. One run per visitor.
+Private Showcase BFF at /context-conditions/api, not the public engine API. Pinned PHP SDK; strict graph context-conditions, ID 62104, version 1.0.0. Separate SQLite volume context-conditions-state; cookie ek_context_conditions_v, HttpOnly, SameSite=Strict, Path=/context-conditions/, optional Secure; visitor TTL 3600s. One run per visitor.
 
 | Method | Path | Input |
 |---|---|---|
@@ -14,7 +14,7 @@ Private Showcase BFF at /context-conditions/api, not the public engine API. Pinn
 | POST | /run/choose | workspaceId, runId, revision, edgeId, lang, candidate |
 | POST | /run/reset | workspaceId, runId, revision, lang |
 
-Definition: graphCode, graphRevision, checksum, rootNodeId, actual SDK inspect nodes/edges/labels, metadata and conditions (explicit read-only projections of the same strictly loaded graph; conditions in evaluation order), initialContext. Each condition has edgeId, rule, params and optional version from the declaration. Source returns exact loaded JSON and canonical RC2 FlowDSL bound to graph identity/checksum. The initial context is an application start parameter, not a separate invented graph rule.
+Definition: graphCode, graphRevision, checksum, rootNodeId, actual SDK inspect nodes/edges/labels, metadata and conditions (explicit read-only projections of the same strictly loaded graph; conditions in evaluation order), initialContext. Each condition has edgeId, rule, params and optional version from the declaration. Source returns exact loaded JSON and canonical FlowDSL bound to graph identity/checksum. The initial context is an application start parameter, not a separate invented graph rule.
 
 Run: workspaceId, opaque runId, revision, graphCode, graphRevision, definitionChecksum, effective SDK lang, state (nodeId, isTerminal, history including overflow_policy, context), payload (metadata, type, actual SDK edges and outputs). Context is the CONFIRMED snapshot. At root payload availability uses confirmed context; terminal outputs are empty. GET run returns null before entry. Idempotent start or EN/ES read never consolidates an unconfirmed candidate.
 

@@ -6,7 +6,7 @@
 
 Asistente guiado de diagnóstico de conectividad para una operadora ficticia (marca **Northline Connect**). La aplicación simula una conversación de soporte y comprobaciones en un entorno controlado. No ejecuta comandos de red, no consulta la conexión real, no modifica DNS, router ni dispositivos, y no comunica incidencias reales. Los hechos son fixtures, no resultados de mediciones del visitante.
 
-La aplicación es un ejemplo del SDK JavaScript sobre HTTP; React habla solo con su backend Fastify. El BFF habla con el API privado RC2 mediante el SDK instalado. No se exponen credenciales, IDs internos ni endpoints del motor al navegador. Cuatro contenedores compartidos del Showcase, sin servicios nuevos.
+La aplicación es un ejemplo del SDK JavaScript sobre HTTP; React habla solo con su backend Fastify. El BFF habla con el API privado mediante el SDK instalado. No se exponen credenciales, IDs internos ni endpoints del motor al navegador. Cuatro contenedores compartidos del Showcase, sin servicios nuevos.
 
 ## Escenarios
 

@@ -2,7 +2,7 @@
 
 [Español](QA.es.md) · [Design](DESIGN.md) · [API](API.md)
 
-Vector Workstations is fictional. The installed local PHP RC2 SDK runs the product-configurator v1.0.0 graph. Synthetic components, prices and workload requirements are not real hardware recommendations. No order, payment, stock or shipping.
+Vector Workstations is fictional. The installed local PHP SDK runs the product-configurator v1.0.0 graph. Synthetic components, prices and workload requirements are not real hardware recommendations. No order, payment, stock or shipping.
 
 ## Reproducible browser paths
 
@@ -25,4 +25,4 @@ Non-secret tab-local sessionStorage intent is saved before mutation; uncertainty
 
 ## Test execution
 
-From demos with RC2 artifacts/images prepared: bash infrastructure/scripts/check-prep.sh. Runs graph and storage faults, HTTP API, browser coverage, restart/isolation of four containers and all Showcase regressions. Keyboard, 320/390 px viewports, seven representative axe WCAG 2/2.1 A/AA checks. Automated accessibility checks are not full manual certification. Disposable test resources only; historical deployment untouched.
+From demos after preparing the artifacts and images: SHOWCASE_RELEASE_E2E=1 bash infrastructure/scripts/check-release.sh /path/to/api-checkout. Runs graph and storage faults, HTTP API, browser coverage, restart/isolation of four containers and all Showcase regressions. Keyboard, 320/390 px viewports, seven representative axe WCAG 2/2.1 A/AA checks. Automated accessibility checks are not full manual certification. Disposable test resources only; historical deployment untouched.

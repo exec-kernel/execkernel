@@ -1,6 +1,6 @@
 # contrato de ejecución local
 
-BFF privado del Showcase en /context-conditions/api, no API pública del motor. SDK PHP RC2 fijado, grafo estricto context-conditions ID 62104, versión 1.0.0. Volumen SQLite independiente context-conditions-state, cookie ek_context_conditions_v HttpOnly, SameSite=Strict, Path=/context-conditions/, Secure opcional; TTL visitante 3600s. Una ejecución por visitante.
+BFF privado del Showcase en /context-conditions/api, no API pública del motor. SDK PHP fijado, grafo estricto context-conditions ID 62104, versión 1.0.0. Volumen SQLite independiente context-conditions-state, cookie ek_context_conditions_v HttpOnly, SameSite=Strict, Path=/context-conditions/, Secure opcional; TTL visitante 3600s. Una ejecución por visitante.
 
 | Método | Ruta | Entrada |
 |---|---|---|
@@ -14,7 +14,7 @@ BFF privado del Showcase en /context-conditions/api, no API pública del motor. 
 | POST | /run/choose | workspaceId, runId, revision, edgeId, lang, candidate |
 | POST | /run/reset | workspaceId, runId, revision, lang |
 
-Definition: graphCode, graphRevision, checksum, rootNodeId, nodes/edges/labels del inspect real del SDK, metadata y conditions (proyecciones explícitas de lectura del mismo grafo cargado estrictamente, condiciones en orden de evaluación), initialContext. Cada condición contiene edgeId, rule, params y version opcional de la declaración. Source devuelve JSON exacto y FlowDSL canónico RC2, asociados a identidad/checksum. Contexto inicial es parámetro de arranque de la aplicación, no una regla adicional inventada del grafo.
+Definition: graphCode, graphRevision, checksum, rootNodeId, nodes/edges/labels del inspect real del SDK, metadata y conditions (proyecciones explícitas de lectura del mismo grafo cargado estrictamente, condiciones en orden de evaluación), initialContext. Cada condición contiene edgeId, rule, params y version opcional de la declaración. Source devuelve JSON exacto y FlowDSL canónico, asociados a identidad/checksum. Contexto inicial es parámetro de arranque de la aplicación, no una regla adicional inventada del grafo.
 
 Run: workspaceId, runId opaco, revision, graphCode, graphRevision, definitionChecksum, lang efectivo SDK, state (nodeId, isTerminal, historial con overflow_policy, context), payload (metadata, type, aristas y outputs reales del SDK). Contexto CONFIRMADO. Disponibilidad de raíz según contexto confirmado; outputs terminales vacíos. GET run devuelve null antes del inicio. Start idempotente y lectura EN/ES no consolidan candidato.
 

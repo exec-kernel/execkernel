@@ -4,7 +4,7 @@
 
 ## Objetivo y alcance
 
-Centro de devoluciones de un comercio ficticio, no un servicio real ni una exposición de derechos legales. SDK PHP local instalado de ExecKernel v0.2.0. Una solicitud simulada de un artículo (cantidad uno) por workspace anónimo. El catálogo, los pedidos, los importes y la disponibilidad son fixtures. No pagos, reservas de inventario, envíos, etiquetas, agenda de reparaciones, correos ni aprobaciones humanas reales. Un resultado terminal es una solicitud simulada; la revisión manual no equivale a aprobación. No IA, RBAC ni servicios adicionales.
+Centro de devoluciones de un comercio ficticio, no un servicio real ni una exposición de derechos legales. SDK PHP local de ExecKernel instalado. Una solicitud simulada de un artículo (cantidad uno) por workspace anónimo. El catálogo, los pedidos, los importes y la disponibilidad son fixtures. No pagos, reservas de inventario, envíos, etiquetas, agenda de reparaciones, correos ni aprobaciones humanas reales. Un resultado terminal es una solicitud simulada; la revisión manual no equivale a aprobación. No IA, RBAC ni servicios adicionales.
 
 ## Datos y política de demostración
 

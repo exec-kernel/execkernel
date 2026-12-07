@@ -6,7 +6,7 @@
 
 **Milepost Motorworks** (proposed fictional brand): workshop appointment assistant with service selection, four-day calendar, time slots, review, confirmation, resume and preterminal cancellation. No real workshop or booking, personal details, vehicle registration, payment, inventory exclusion, notification or cross-visitor capacity guarantee. Two independent sessions can choose the same synthetic slot. A confirmed terminal cannot be modified/cancelled; reset starts another simulation.
 
-React → Fastify booking BFF → installed real RC2 JS/TS SDK → private API. Exactly four Showcase containers; no new services or dependencies. Engine owns transitions and outcomes. App supplies catalog facts, server time for lead-time arithmetic and business persistence. No remote preview/replay, adjustable remote clock or new engine features.
+React → Fastify booking BFF → installed real JS/TS SDK → private API. Exactly four Showcase containers; no new services or dependencies. Engine owns transitions and outcomes. App supplies catalog facts, server time for lead-time arithmetic and business persistence. No remote preview/replay, adjustable remote clock or new engine features.
 
 ## Fictional agenda and policy
 

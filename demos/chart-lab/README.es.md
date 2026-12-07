@@ -1,6 +1,6 @@
 # Chart Lab (Plugins)
 
-Encuesta fija de producción: cuatro cantidades por departamento y terminal de informe. El mismo grafo estricto se ejecuta en modo base o con ChartPlugin registrado realmente en RC2. El plugin usa PayloadOutputHookInterface para aportar series y estadísticas; conserva topología, aristas, metadatos y ejecución confirmada. Sin condiciones ni outputs terminales declarados.
+Encuesta fija de producción: cuatro cantidades por departamento y terminal de informe. El mismo grafo estricto se ejecuta en modo base o con ChartPlugin registrado realmente en ExecKernel. El plugin usa PayloadOutputHookInterface para aportar series y estadísticas; conserva topología, aristas, metadatos y ejecución confirmada. Sin condiciones ni outputs terminales declarados.
 
 Metadatos localizados extras.inputs declaran el input de aplicación, no un control nativo del motor. Cada transición acepta exclusivamente la cantidad entera 0–1000 del departamento actual. Contexto inicial dataset=production; las claves se incorporan al confirmar cada navegación. Dato ausente no equivale a cero.
 
