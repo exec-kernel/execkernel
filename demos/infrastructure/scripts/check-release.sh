@@ -19,7 +19,7 @@ export SHOWCASE_PORT="${SHOWCASE_TEST_PORT:-14331}"
 export COMPOSE_PARALLEL_LIMIT="${COMPOSE_PARALLEL_LIMIT:-2}"
 
 project="execkernel-c07-gate-$(id -u)-$$"
-dc=(docker compose --env-file .artifacts/release.env -p "$project")
+dc=(docker compose --env-file .artifacts/release.env -p "$project" -f compose.yaml -f compose.build.yaml)
 cleanup() {
   result="$?"
   trap - EXIT
@@ -39,7 +39,7 @@ python3 infrastructure/testing/runtime-versions.py
 if [[ "${SHOWCASE_RELEASE_SKIP_BUILD:-0}" != "1" ]]; then
   "${dc[@]}" build
 fi
-"${dc[@]}" up -d --wait --wait-timeout 120
+"${dc[@]}" up -d --no-build --pull never --wait --wait-timeout 120
 url="http://127.0.0.1:$SHOWCASE_PORT"
 
 python3 infrastructure/testing/topology-check.py "$project" "$url"

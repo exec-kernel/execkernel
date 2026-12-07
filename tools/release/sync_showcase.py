@@ -12,7 +12,7 @@ from sync_versions import VERSION, load_manifest
 METADATA = "demos/shared/ui/release-versions.json"
 # Match exact fields, not every occurrence of a semantic version.
 IMAGE_RULES = {
-    "demos/compose.yaml": ("api",),
+    "demos/compose.yaml": ("api", "showcase-web", "showcase-php", "showcase-node"),
     "demos/compose.smoke.yaml": ("api", "web"),
 }
 
@@ -40,12 +40,16 @@ def synchronize(root: Path, showcase: str | None, check: bool) -> list[Path]:
         before = path.read_text()
         after = before
         for image in images:
-            env = "SHOWCASE_API_IMAGE" if image == "api" else "SHOWCASE_WEB_IMAGE"
+            env = {
+                "api": "SHOWCASE_API_IMAGE", "web": "SHOWCASE_WEB_IMAGE",
+                "showcase-web": "SHOWCASE_PORTAL_IMAGE", "showcase-php": "SHOWCASE_PHP_IMAGE",
+                "showcase-node": "SHOWCASE_NODE_IMAGE",
+            }[image]
             pattern = rf"(\$\{{{env}:-execkernel/{image}:)([^}}]+)(\}})"
             def replace(match):
                 if not VERSION.fullmatch(match[2]):
                     raise ValueError(f"Invalid existing image tag in {path}: {match[2]}")
-                return match[1] + versions["api"] + match[3]
+                return match[1] + versions["showcase" if image.startswith("showcase-") else "api"] + match[3]
             after, count = re.subn(pattern, replace, after)
             if count != 1:
                 raise ValueError(f"Expected exactly one {env} default in {path}, got {count}")

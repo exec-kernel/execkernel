@@ -6,12 +6,17 @@ The catalogue contains four basic demos, four advanced demos and four applicatio
 
 ## Run locally
 
-Requires Docker Compose, Git, Node.js 22/npm, Python 3, curl, and the verified RC2 artifacts and API checkout. From this directory:
+Use the published images from the matching tagged Core checkout, which provides
+the Compose file and graph definitions. Requires Docker with Compose and Git.
+From this directory:
 
 ```bash
-bash infrastructure/scripts/prepare-private.sh /path/to/verified-dist /path/to/api-rc2-checkout
-docker compose up --build -d --wait
+docker compose pull
+docker compose up -d --wait
 ```
+
+No build, package artifacts, checksums or local language toolchains are needed.
+To compile from sources instead, see the [release preparation instructions](RELEASE.md).
 
 The default gateway listens on `http://127.0.0.1:4330`. Set `SHOWCASE_PORT` to use another local port. No API or individual backend port is published. Internal services remain isolated behind the gateway.
 
@@ -38,20 +43,26 @@ The bundled applications and portal start together. Exactly four persistent cont
 - `showcase-web`: Nginx, the independently built static frontends, and a private HTTP listener for the engine.
 - `showcase-php`: the shared PHP-FPM runtime for PHP applications.
 - `showcase-node`: one Fastify runtime with independently compiled application plugins.
-- `execkernel-api`: the unchanged RC2 PHP-FPM image, reachable only through the private listener.
+- `execkernel-api`: the versioned API PHP-FPM image, reachable only through the private listener.
 
 The gateway generates the service credential on its first start; there is no fifth initializer container. Only the public gateway port is mapped to the host. Each application has its own code, lockfiles and persistent SQLite volume; apps sharing a runtime also share its failure and resource boundary.
 
 To stop, use `docker compose down`; this retains state volumes. The application workspace reset is visitor-scoped; `down -v` deletes the entire Compose project's persistent data and is not a visitor reset.
 
-## Checks
+## Development checks
+
+After preparing the exact Core/API pair and verified artifacts as described in
+[RELEASE.md](RELEASE.md), run the isolated SDK and four-container integration checks:
 
 ```bash
-bash infrastructure/scripts/smoke.sh
-bash infrastructure/scripts/check-prep.sh
+bash infrastructure/scripts/smoke.sh /path/to/api-checkout
+bash infrastructure/scripts/check-release.sh /path/to/api-checkout
 ```
 
-The latter runs checks in a disposable Compose project; it builds all services, starts exactly four containers together, checks private API isolation and both real SDKs, runs Playwright, verifies restart persistence of state and credentials and cross-app reset isolation, and removes only its disposable project. Optionally pass the same two preparation arguments to this script. It defaults to loopback port 14330 (override with `SHOWCASE_TEST_PORT`). It requires Playwright Chromium, installed automatically if absent.
+The integration check uses the explicit build overlay, starts a disposable
+loopback-only project, checks the twelve routes and installed packages, runs
+backend tests, and removes only its own containers and volumes. Set
+`SHOWCASE_RELEASE_E2E=1` to include the browser suite.
 
 Each frontend/backend has its own manifest and lock. Shared visitor stores hold opaque ownership mappings, not business decisions. Each application implements its flows and session recovery; the build scripts use the artifacts and revisions pinned in their manifests.
 

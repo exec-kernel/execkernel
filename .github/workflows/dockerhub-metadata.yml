@@ -1,0 +1,82 @@
+name: Docker Hub metadata
+
+on:
+  workflow_dispatch:
+    inputs:
+      core_version:
+        description: Published Core version, without v
+        required: true
+        type: string
+      registry_digests:
+        description: JSON map of approved registry digests for the five images
+        required: true
+        type: string
+      apply:
+        description: Authorize updating descriptions and overviews
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dockerhub-metadata
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check published sources and image digests (read only)
+        env:
+          CORE_VERSION: ${{ inputs.core_version }}
+          REGISTRY_DIGESTS: ${{ inputs.registry_digests }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$REGISTRY_DIGESTS" > "$RUNNER_TEMP/digests.json"
+          python3 tools/release/render_dockerhub.py --output "$RUNNER_TEMP/overviews"
+          python3 tools/release/update_dockerhub.py --release-core "$CORE_VERSION" --expected-digests "$RUNNER_TEMP/digests.json" --evidence "$RUNNER_TEMP/read-only"
+      - name: Save read-only evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dockerhub-metadata-plan
+          path: |
+            ${{ runner.temp }}/overviews
+            ${{ runner.temp }}/read-only
+          if-no-files-found: warn
+  apply:
+    needs: plan
+    if: github.ref == 'refs/heads/main' && inputs.apply == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: dockerhub-metadata
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Update only description and overview
+        env:
+          CORE_VERSION: ${{ inputs.core_version }}
+          REGISTRY_DIGESTS: ${{ inputs.registry_digests }}
+          DOCKERHUB_IDENTIFIER: ${{ vars.DOCKERHUB_IDENTIFIER }}
+          DOCKERHUB_PAT: ${{ secrets.DOCKERHUB_PAT }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$REGISTRY_DIGESTS" > "$RUNNER_TEMP/digests.json"
+          python3 tools/release/update_dockerhub.py --release-core "$CORE_VERSION" --expected-digests "$RUNNER_TEMP/digests.json" --evidence "$RUNNER_TEMP/applied" --apply
+      - name: Save publication evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dockerhub-metadata-result
+          path: ${{ runner.temp }}/applied
+          if-no-files-found: warn

@@ -1,0 +1,29 @@
+# Add to compose.yaml for a local build using verified release artifacts.
+services:
+  showcase-web:
+    image: ${SHOWCASE_PORTAL_IMAGE:?Set a local candidate image in .artifacts/release.env}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+  showcase-php:
+    image: ${SHOWCASE_PHP_IMAGE:?Set a local candidate image in .artifacts/release.env}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infrastructure/docker/php.Dockerfile
+      args:
+        SHOWCASE_CORE_VERSION: ${SHOWCASE_CORE_VERSION:?Run infrastructure/scripts/prepare-release.sh}
+        SHOWCASE_CORE_SHA256: ${SHOWCASE_CORE_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+  showcase-node:
+    image: ${SHOWCASE_NODE_IMAGE:?Set a local candidate image in .artifacts/release.env}
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+      args:
+        SHOWCASE_SDK_VERSION: ${SHOWCASE_SDK_VERSION:?Run infrastructure/scripts/prepare-release.sh}
+        SHOWCASE_SDK_SHA256: ${SHOWCASE_SDK_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+  execkernel-api:
+    image: ${SHOWCASE_API_IMAGE:?Set the verified API image in .artifacts/release.env}
+    pull_policy: never

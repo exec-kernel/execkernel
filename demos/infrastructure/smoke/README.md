@@ -2,7 +2,7 @@
 
 This harness checks the installed PHP SDK and the installed JavaScript SDK over HTTP against the selected release. It uses a new synthetic graph and an isolated Compose project. No API port is published. No legacy app, data or credentials are used.
 
-From the repository's `demos/` directory, with access to the a verified Core/API checkout pair:
+From the repository's `demos/` directory, with access to a verified Core/API checkout pair:
 
 ```bash
 bash infrastructure/scripts/prepare-release.sh /path/to/api-checkout

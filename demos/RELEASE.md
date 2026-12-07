@@ -18,8 +18,26 @@ python3 tools/release/sync_showcase.py --showcase-version "$SHOWCASE_VERSION" --
 ~~~
 
 Run these commands from the Core root. They generate the shared frontend
-release metadata and synchronize the API image defaults. They do not update
-dependency manifests or lockfiles, or publish anything.
+release metadata and synchronize the API and Showcase image defaults. They do
+not update dependency manifests or lockfiles, or publish anything.
+
+## Update dependencies before sealing Core
+
+After setting the package versions and the SDK package/lock, regenerate the
+eleven PHP and three Node consumers with their actual package managers:
+
+~~~bash
+python3 demos/infrastructure/scripts/sync-dependencies.py --composer-image "$PHP83_COMPOSER_IMAGE"
+python3 demos/infrastructure/scripts/sync-dependencies.py --composer-image "$PHP83_COMPOSER_IMAGE" --check
+~~~
+
+`PHP83_COMPOSER_IMAGE` must identify a locally available, pinned PHP 8.3 image
+with Composer and the runtime extensions. The script stages inputs outside the
+checkout, packs the SDK with the pinned Node image and validates the regenerated
+locks, including the TGZ integrity. It refuses unrelated dependency changes by
+default. Review the diff before committing; the draft SDK archive does not
+constitute a prepared release. The final Core/API pin and artifact verification
+still take place after sealing Core.
 
 ## Local release preparation
 
@@ -49,6 +67,19 @@ Showcase dependency references, and records the versions, exact Core SHA,
 artifact SHA-256 values and image references in `release.env`. The Node
 dependency locks must also match the TGZ SHA-512 integrity value. Docker builds
 verify the artifact hashes.
+
+The default `compose.yaml` uses published images only. For a source build, add
+the explicit build overlay and the verified environment:
+
+~~~bash
+cd "$CORE_ROOT/demos"
+docker compose --env-file .artifacts/release.env -f compose.yaml -f compose.build.yaml build
+docker compose --env-file .artifacts/release.env -f compose.yaml -f compose.build.yaml up -d --no-build --pull never --wait
+~~~
+
+Use a disposable project and an available loopback port for local testing.
+The build overlay requires candidate tags and artifact hashes; never overwrite
+a published image tag.
 
 ## Disposable local integration check
 

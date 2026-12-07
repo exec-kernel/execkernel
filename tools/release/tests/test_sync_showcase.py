@@ -52,7 +52,11 @@ class ShowcaseVersions(unittest.TestCase):
             root.mkdir()
             subprocess.run(["git", "init", "-q", str(root)], check=True)
         write(self.core, "release/versions.json", {k: v for k, v in VERSIONS.items() if k != "showcase"})
-        write(self.core, "demos/compose.yaml", 'image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}\n# graph schema 0.2.0\n')
+        write(self.core, "demos/compose.yaml",
+              'image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}\n'
+              'image: ${SHOWCASE_PORTAL_IMAGE:-execkernel/showcase-web:0.2.0}\n'
+              'image: ${SHOWCASE_PHP_IMAGE:-execkernel/showcase-php:0.2.0}\n'
+              'image: ${SHOWCASE_NODE_IMAGE:-execkernel/showcase-node:0.2.0}\n# graph schema 0.2.0\n')
         write(self.core, "demos/compose.smoke.yaml",
               'image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0-c07}\n'
               'image: ${SHOWCASE_WEB_IMAGE:-execkernel/web:0.2.0-c07}\n')
@@ -110,6 +114,8 @@ class ShowcaseVersions(unittest.TestCase):
         self.assertEqual(len(self.sync()), 3)
         self.assertEqual(load_showcase(self.core), VERSIONS)
         self.assertIn("execkernel/api:2.3.4", (self.demo / "compose.yaml").read_text())
+        for image in ("showcase-web", "showcase-php", "showcase-node"):
+            self.assertIn(f"execkernel/{image}:4.5.6", (self.demo / "compose.yaml").read_text())
         self.assertIn("execkernel/web:2.3.4", (self.demo / "compose.smoke.yaml").read_text())
         self.assertIn("graph schema 0.2.0", (self.demo / "compose.yaml").read_text())
         self.assertEqual(self.sync(), [])
@@ -118,7 +124,7 @@ class ShowcaseVersions(unittest.TestCase):
         self.sync()
         path = self.core / METADATA
         before = path.read_bytes()
-        self.assertEqual(synchronize(self.core, "4.5.7", True), [path])
+        self.assertEqual(synchronize(self.core, "4.5.7", True), [path, self.demo / "compose.yaml"])
         self.assertEqual(path.read_bytes(), before)
 
     def test_invalid_showcase_version(self):

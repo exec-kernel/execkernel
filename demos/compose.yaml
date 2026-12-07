@@ -17,9 +17,8 @@ x-hardened: &hardened
 services:
   showcase-web:
     <<: *hardened
-    build:
-      context: .
-      dockerfile: infrastructure/docker/web.Dockerfile
+    image: ${SHOWCASE_PORTAL_IMAGE:-execkernel/showcase-web:0.2.0}
+    pull_policy: missing
     environment:
       SHOWCASE_PUBLIC: "${SHOWCASE_PUBLIC:-0}"
     ports:
@@ -43,12 +42,8 @@ services:
 
   showcase-php:
     <<: *hardened
-    build:
-      context: .
-      dockerfile: infrastructure/docker/php.Dockerfile
-      args:
-        SHOWCASE_CORE_VERSION: ${SHOWCASE_CORE_VERSION:?Run infrastructure/scripts/prepare-release.sh}
-        SHOWCASE_CORE_SHA256: ${SHOWCASE_CORE_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+    image: ${SHOWCASE_PHP_IMAGE:-execkernel/showcase-php:0.2.0}
+    pull_policy: missing
     environment:
       SHOWCASE_SECURE_COOKIES: "${SHOWCASE_SECURE_COOKIES:-0}"
       SHOWCASE_QR_ORIGIN: "${SHOWCASE_QR_ORIGIN:-http://127.0.0.1:${SHOWCASE_PORT:-4330}}"
@@ -73,12 +68,8 @@ services:
 
   showcase-node:
     <<: *hardened
-    build:
-      context: .
-      dockerfile: infrastructure/docker/node.Dockerfile
-      args:
-        SHOWCASE_SDK_VERSION: ${SHOWCASE_SDK_VERSION:?Run infrastructure/scripts/prepare-release.sh}
-        SHOWCASE_SDK_SHA256: ${SHOWCASE_SDK_SHA256:?Run infrastructure/scripts/prepare-release.sh}
+    image: ${SHOWCASE_NODE_IMAGE:-execkernel/showcase-node:0.2.0}
+    pull_policy: missing
     environment:
       SHOWCASE_SECURE_COOKIES: "${SHOWCASE_SECURE_COOKIES:-0}"
     volumes:
@@ -101,7 +92,7 @@ services:
   execkernel-api:
     <<: *hardened
     image: ${SHOWCASE_API_IMAGE:-execkernel/api:0.2.0}
-    pull_policy: never
+    pull_policy: missing
     depends_on:
       showcase-web:
         condition: service_healthy

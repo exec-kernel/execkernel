@@ -134,9 +134,26 @@ def safe_image(value):
     # Compose env files are consumed by shell too; never allow executable syntax.
     return bool(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:/@-]*", value))
 
-def write_env(path, metadata, versions):
-    images = {key: os.environ.get(key) or value for key, value in image_defaults(versions).items()}
+def build_images(versions, core_ref):
+    images = image_defaults(versions)
+    # Build outputs must never replace a local copy of a published stable image.
+    for key in ("SHOWCASE_PORTAL_IMAGE", "SHOWCASE_PHP_IMAGE", "SHOWCASE_NODE_IMAGE"):
+        images[key] += "-candidate-" + core_ref[:12]
+    return images
+
+def verify_build_images(images):
     require(all(safe_image(x) for x in images.values()), "Invalid image reference")
+    for key in ("SHOWCASE_PORTAL_IMAGE", "SHOWCASE_PHP_IMAGE", "SHOWCASE_NODE_IMAGE"):
+        name = images[key]
+        require(not name.startswith(("execkernel/api:", "execkernel/web:")),
+                "A Showcase build cannot replace an API image")
+        require(bool(re.search(r":(?:[A-Za-z0-9_.-]*-)?candidate-[A-Za-z0-9_.-]+$", name)),
+                f"Expected an explicit local candidate tag for {key}")
+    require(len(set(images.values())) == len(images), "Build image references must be distinct")
+
+def write_env(path, metadata, versions):
+    images = {key: os.environ.get(key) or value for key, value in build_images(versions, metadata["SHOWCASE_CORE_REF"]).items()}
+    verify_build_images(images)
     path.write_text("".join(f"{key}={value}\n" for key, value in {**metadata, **images}.items()))
     path.chmod(0o600)
 
@@ -148,7 +165,7 @@ def check_env(path, metadata, versions):
         values[key] = value
     require(set(values) == set(metadata) | set(image_defaults(versions)), "Unexpected or missing release.env fields")
     require(all(values[k] == v for k, v in metadata.items()), "Stale release.env versions, Core ref or archive hashes")
-    require(all(safe_image(values[k]) for k in image_defaults(versions)), "Invalid release.env image reference")
+    verify_build_images({k: values[k] for k in image_defaults(versions)})
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

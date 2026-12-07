@@ -66,10 +66,39 @@ then repeat with `--check`. The generated
 `demos/shared/ui/release-versions.json` records the four distinct versions;
 do not add a fourth key to the Core package version manifest. The portal uses
 the Showcase value, PHP demo labels use the Core value, and the JavaScript SDK
-label uses its own package value. The synchronizer also updates the API image
+label uses its own package value. The synchronizer also updates the API and Showcase image
 defaults in the Compose files. Core CI checks the generated metadata.
 
 The release preparation process validates the actual Core/API pin and the
 dependency manifests and locks; it does not silently change them. See
 [Showcase release preparation](../../demos/RELEASE.md) for the local build
 and artifact checks.
+
+
+## Docker Hub overviews
+
+The five Markdown templates and short descriptions live in
+`tools/release/dockerhub/`. Render them in a new directory outside the
+checkout:
+
+~~~bash
+python3 tools/release/render_dockerhub.py --output /path/to/overviews
+~~~
+
+The renderer uses C/A/J/S independently and writes a manifest with the five
+image tags and Markdown SHA-256 values. It does not publish. The Showcase
+overview uses the prebuilt Compose file from the tagged Core checkout;
+the API quick start uses the downloadable consumer Compose and graph.
+
+After the coordinated release is published, use the manually dispatched
+**Docker Hub metadata** workflow on Core main, at the exact published Core
+tag. Provide the published Core version and the approved registry digest
+map with keys `api`, `web`, `showcase-web`, `showcase-php`,
+`showcase-node` and values `sha256:...`. The default is read-only. Only an
+explicit apply runs the protected metadata job. Configure the
+`dockerhub-metadata` environment with an appropriate Docker Hub identifier
+variable and PAT secret, and review its access restrictions before enabling
+writes. The job verifies all five tags/digests/platforms and published source
+tags before authenticating. It writes only the short description and overview,
+verifies public readback and retains evidence; categories, visibility and
+existing tags are preserved. No credential is required for the read-only plan.

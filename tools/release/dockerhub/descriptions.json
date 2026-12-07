@@ -1,0 +1,7 @@
+{
+  "api": "ExecKernel HTTP API with SQLite-backed sessions (PHP-FPM).",
+  "web": "Nginx ingress for the standalone ExecKernel HTTP API.",
+  "showcase-web": "Nginx gateway and frontend assets for the 12 ExecKernel demos.",
+  "showcase-php": "PHP runtime for ExecKernel's embedded-engine Showcase demos.",
+  "showcase-node": "Node.js runtime for ExecKernel's HTTP SDK Showcase applications."
+}
